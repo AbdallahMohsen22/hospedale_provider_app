@@ -1,0 +1,16 @@
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:hospedale_app/gen/fonts.gen.dart';
+
+class UiConstants {
+  UiConstants._();
+
+  static String appName = "Hospedale";
+  static const mainFontFamily = FontFamily.inter;
+  static const alexandriaFontFamily = FontFamily.alexandria;
+  static const subFontFamily = "";
+  static const unknownStringValue = "UNKNOWN STRING VALUE";
+  static const unknownNumValue = 2077;
+  static const placeholderImg = "https://picsum.photos/";
+  static const placeholder = "https://via.placeholder.com/";
+  static const karbalaLocation = LatLng(32.6027147, 44.0196987);
+}

@@ -1,0 +1,49 @@
+buildscript {
+    ext.kotlin_version = '2.1.0'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.3.1'
+        classpath 'com.google.gms:google-services:4.4.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = rootProject.projectDir.toURI().resolve("libs")
+        }
+        maven {
+            url = uri("https://jitpack.io")
+        }
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+subprojects { subproject ->
+    subproject.configurations.configureEach {
+        resolutionStrategy {
+            force 'androidx.test:runner:1.6.2'
+            force 'androidx.test:rules:1.6.2'
+            force 'androidx.test:monitor:1.7.2'
+            force 'androidx.test.ext:junit:1.2.1'
+            force 'androidx.test.espresso:espresso-core:3.6.1'
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

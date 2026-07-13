@@ -1,0 +1,214 @@
+{
+  "project_info": {
+    "project_number": "45322806373",
+    "project_id": "hospedale",
+    "storage_bucket": "hospedale.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45322806373:android:4ca3cb79e3ddf413d2128c",
+        "android_client_info": {
+          "package_name": "com.coddive.hospedale_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "45322806373-obc5978dsepcpvge24b3eq19bd94rp4p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.coddive.hospedale_app",
+            "certificate_hash": "3d0d130efb29327673f4d68c88a056558db3db77"
+          }
+        },
+        {
+          "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjSWviyZ_BoymkTHT4_5mkZEjEniG6cGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "45322806373-3jooqph3buq78bo0a09mmcdhbji9stom.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.coddive.hospedale"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45322806373:android:cbdfbb24527ea7f1d2128c",
+        "android_client_info": {
+          "package_name": "com.coddive.hospedale_provider_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjSWviyZ_BoymkTHT4_5mkZEjEniG6cGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "45322806373-3jooqph3buq78bo0a09mmcdhbji9stom.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.coddive.hospedale"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45322806373:android:f9860e1ce422ad6fd2128c",
+        "android_client_info": {
+          "package_name": "com.hospedale.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "45322806373-3gagofgqts1sgeh6ilevjmku4abregq7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hospedale.app",
+            "certificate_hash": "982bb51344dc088b1ae1c6d548ef9d481e3a2afa"
+          }
+        },
+        {
+          "client_id": "45322806373-pmptq2391cb15r5hl3pgfr6lafc1i7r9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hospedale.app",
+            "certificate_hash": "3d0d130efb29327673f4d68c88a056558db3db77"
+          }
+        },
+        {
+          "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjSWviyZ_BoymkTHT4_5mkZEjEniG6cGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "45322806373-3jooqph3buq78bo0a09mmcdhbji9stom.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.coddive.hospedale"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45322806373:android:94dfaf3bd4905e9bd2128c",
+        "android_client_info": {
+          "package_name": "com.hospedale_provider.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjSWviyZ_BoymkTHT4_5mkZEjEniG6cGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "45322806373-3jooqph3buq78bo0a09mmcdhbji9stom.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.coddive.hospedale"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45322806373:android:783944acf9d41255d2128c",
+        "android_client_info": {
+          "package_name": "com.hospedale_provider_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjSWviyZ_BoymkTHT4_5mkZEjEniG6cGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "45322806373-7it9ole4ig5j6f6raiqvhsu6s36j8qnf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "45322806373-3jooqph3buq78bo0a09mmcdhbji9stom.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.coddive.hospedale"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

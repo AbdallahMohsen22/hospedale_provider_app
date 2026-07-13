@@ -1,0 +1,2304 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a en locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'en';
+
+  static String m0(errCode, err) => "Error: ${errCode}, ${err}";
+
+  static String m1(errCode) => "Error ${errCode}";
+
+  static String m2(location) => "${location} away from your location";
+
+  static String m3(error) => "Could not detect location: ${error}";
+
+  static String m4(value) => "Coding: ${value}";
+
+  static String m5(phoneNumber) =>
+      "Enter the 4 numbers that were sent to your phone number <a>${phoneNumber}</a>";
+
+  static String m6(size) => "Size: ${size}";
+
+  static String m7(errCode) => "Error: ${errCode}";
+
+  static String m8(userName) => "Hello\n<a>${userName}</a>";
+
+  static String m9(date) => "Member since ${date}";
+
+  static String m10(name, mins) => "Nurse ${name} is ${mins} mins away";
+
+  static String m11(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
+
+  static String m12(dateTime) => "Booked on ${dateTime}";
+
+  static String m13(id) => "#BK-${id}";
+
+  static String m14(price) => "${price} <a>/Month</a>";
+
+  static String m15(ratingCount) => "${ratingCount} Rating";
+
+  static String m16(name) =>
+      "Are you sure you want to remove ${name} from your family list?";
+
+  static String m17(count) => "(${count} reviews)";
+
+  static String m18(productId) =>
+      "check out this ad https://akark.coddiv.com/product/${productId}";
+
+  static String m19(date) => "Signed on ${date}";
+
+  static String m20(count) => "${count} SLOTS";
+
+  static String m21(count) =>
+      "${Intl.plural(count, zero: 'just now', one: '1 second ago', other: '${count} seconds ago')}";
+
+  static String m22(count) =>
+      "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
+
+  static String m23(count) =>
+      "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
+
+  static String m24(count) =>
+      "${Intl.plural(count, one: '1 minute ago', other: '${count} minutes ago')}";
+
+  static String m25(date) => "Uploaded at ${date}";
+
+  static String m26(description, price, id) =>
+      "Hello, I\'m interested in your property *${description}* listed at *${price} IQD*. Could you please provide more details? \nhttps://akark.coddiv.com/product/${id}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "A_fee_of_SAR_will_be_deducted_from_your_card":
+            MessageLookupByLibrary.simpleMessage(
+                "A fee of SAR 3.67 will be deducted from your card to verify it. The amount will be refunded immediately."),
+        "ErrorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
+            "Invalid data, please try again"),
+        "ErrorHandler_badRequestError": MessageLookupByLibrary.simpleMessage(
+            "bad request. try again later"),
+        "ErrorHandler_cacheError": MessageLookupByLibrary.simpleMessage(
+            "cache error, try again later"),
+        "ErrorHandler_conflictError": MessageLookupByLibrary.simpleMessage(
+            "conflict found, try again later"),
+        "ErrorHandler_connectionError":
+            MessageLookupByLibrary.simpleMessage("Connection to server failed"),
+        "ErrorHandler_connectionTimeout": MessageLookupByLibrary.simpleMessage(
+            "Connection timeout with the server"),
+        "ErrorHandler_connectionToServerFailed":
+            MessageLookupByLibrary.simpleMessage(
+                "Connection to the server failed due to internet connection"),
+        "ErrorHandler_defaultError": MessageLookupByLibrary.simpleMessage(
+            "some thing went wrong, try again later"),
+        "ErrorHandler_forbiddenError": MessageLookupByLibrary.simpleMessage(
+            "forbidden request. try again later"),
+        "ErrorHandler_internalServerError":
+            MessageLookupByLibrary.simpleMessage(
+                "some thing went wrong, try again later"),
+        "ErrorHandler_methodNotAllowedError":
+            MessageLookupByLibrary.simpleMessage(
+                "Unsupported, please try Again later"),
+        "ErrorHandler_movedPermanently": MessageLookupByLibrary.simpleMessage(
+            "This URL is no longer available"),
+        "ErrorHandler_multipleChoices": MessageLookupByLibrary.simpleMessage(
+            "Choose an option to continue"),
+        "ErrorHandler_noContent":
+            MessageLookupByLibrary.simpleMessage("success with not content"),
+        "ErrorHandler_noInternetError": MessageLookupByLibrary.simpleMessage(
+            "Please check your internet connection"),
+        "ErrorHandler_notFoundError": MessageLookupByLibrary.simpleMessage(
+            "url not found, try again later"),
+        "ErrorHandler_paymentRequired":
+            MessageLookupByLibrary.simpleMessage("Payment Required"),
+        "ErrorHandler_permanentRedirect": MessageLookupByLibrary.simpleMessage(
+            "Permanent redirect, method and body will not change"),
+        "ErrorHandler_receiveTimeout": MessageLookupByLibrary.simpleMessage(
+            "Receive timeout in connection with the server"),
+        "ErrorHandler_requestError": MessageLookupByLibrary.simpleMessage(
+            "Request to the server was cancelled"),
+        "ErrorHandler_sendTimeout": MessageLookupByLibrary.simpleMessage(
+            "Send timeout in connection with the server"),
+        "ErrorHandler_serviceUnavailable":
+            MessageLookupByLibrary.simpleMessage("Server is under maintenance"),
+        "ErrorHandler_somethingWentWrong":
+            MessageLookupByLibrary.simpleMessage("Something went wrong"),
+        "ErrorHandler_success": MessageLookupByLibrary.simpleMessage("success"),
+        "ErrorHandler_timeoutError":
+            MessageLookupByLibrary.simpleMessage("time out, try again late"),
+        "ErrorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
+            "Too many requests. Please try again later."),
+        "ErrorHandler_unauthorizedError": MessageLookupByLibrary.simpleMessage(
+            "user unauthorized, try again later"),
+        "ErrorHandler_unavailableForLegalReasons":
+            MessageLookupByLibrary.simpleMessage(
+                "Access to this resource is denied due to legal reasons."),
+        "ErrorHandler_unknownError": MessageLookupByLibrary.simpleMessage(
+            "some thing went wrong, try again later"),
+        "ErrorHandler_unknownErrorOccurred":
+            MessageLookupByLibrary.simpleMessage("Unknown error occurred"),
+        "ErrorHandler_unprocessableContentError":
+            MessageLookupByLibrary.simpleMessage(
+                "unprocessable data, check it and try again"),
+        "ErrorWidgets_errorCode":
+            MessageLookupByLibrary.simpleMessage("Error Code"),
+        "ErrorWidgets_errorContext":
+            MessageLookupByLibrary.simpleMessage("Error Context"),
+        "ErrorWidgets_errorOccurred":
+            MessageLookupByLibrary.simpleMessage("Error Occurred!"),
+        "ErrorWidgets_errorSummary":
+            MessageLookupByLibrary.simpleMessage("Error Summary"),
+        "ErrorWidgets_exception":
+            MessageLookupByLibrary.simpleMessage("Exception"),
+        "GeneralMessages_error": m0,
+        "GeneralMessages_noImageAvailable":
+            MessageLookupByLibrary.simpleMessage("No image available"),
+        "GeneralMessages_stateError": m1,
+        "New": MessageLookupByLibrary.simpleMessage("New"),
+        "NoInternetWidget_checkInternetConnection":
+            MessageLookupByLibrary.simpleMessage(
+                "Something wrong with your connection, Please try again after a moment"),
+        "NoInternetWidget_noInternetConnection":
+            MessageLookupByLibrary.simpleMessage("No Internet Connection"),
+        "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
+        "about_app": MessageLookupByLibrary.simpleMessage("About the App"),
+        "about_app_description": MessageLookupByLibrary.simpleMessage(
+            "\"Taskora Provider\" is a comprehensive app that connects you with a wide range of professional home and technical service providers, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates."),
+        "about_label": MessageLookupByLibrary.simpleMessage("About"),
+        "accept_assignment":
+            MessageLookupByLibrary.simpleMessage("Accept Assignment"),
+        "accept_assignment_button":
+            MessageLookupByLibrary.simpleMessage("Accept Assignment"),
+        "accept_continue":
+            MessageLookupByLibrary.simpleMessage("Accept and Continue"),
+        "accept_label": MessageLookupByLibrary.simpleMessage("Accept"),
+        "accepted_caps": MessageLookupByLibrary.simpleMessage("ACCEPTED"),
+        "account": MessageLookupByLibrary.simpleMessage("ACCOUNT"),
+        "account_records":
+            MessageLookupByLibrary.simpleMessage("ACCOUNT & RECORDS"),
+        "account_settings":
+            MessageLookupByLibrary.simpleMessage("Account Settings"),
+        "active_assignment_caps":
+            MessageLookupByLibrary.simpleMessage("ACTIVE ASSIGNMENT"),
+        "active_bookings":
+            MessageLookupByLibrary.simpleMessage("Active Bookings"),
+        "active_label": MessageLookupByLibrary.simpleMessage("ACTIVE"),
+        "ad": MessageLookupByLibrary.simpleMessage("ad"),
+        "adDescription": MessageLookupByLibrary.simpleMessage("Ad Description"),
+        "adTitle": MessageLookupByLibrary.simpleMessage("Ad Title"),
+        "addAnAd": MessageLookupByLibrary.simpleMessage("Add an ad"),
+        "addImages": MessageLookupByLibrary.simpleMessage("Add Image(s)"),
+        "addMore": MessageLookupByLibrary.simpleMessage("Add more"),
+        "addPhotosOfYourProperty": MessageLookupByLibrary.simpleMessage(
+            "Add <a>photos</a> of your property"),
+        "addYourReview":
+            MessageLookupByLibrary.simpleMessage("Add your review"),
+        "add_allergy_button":
+            MessageLookupByLibrary.simpleMessage("Add Allergy"),
+        "add_another_member":
+            MessageLookupByLibrary.simpleMessage("Add Another Member"),
+        "add_chat_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Start a chat with your doctor or support"),
+        "add_chat_title":
+            MessageLookupByLibrary.simpleMessage("New Conversation"),
+        "add_coupon_code":
+            MessageLookupByLibrary.simpleMessage("Add Coupon Code"),
+        "add_family_desc": MessageLookupByLibrary.simpleMessage(
+            "Add family members to manage their health"),
+        "add_first_member":
+            MessageLookupByLibrary.simpleMessage("Add First Member"),
+        "add_label": MessageLookupByLibrary.simpleMessage("Add"),
+        "add_locations_desc": MessageLookupByLibrary.simpleMessage(
+            "Add locations like Home or Work to quickly book services."),
+        "add_member": MessageLookupByLibrary.simpleMessage("Add Member"),
+        "add_new_address":
+            MessageLookupByLibrary.simpleMessage("Add New Address"),
+        "add_new_allergy_title":
+            MessageLookupByLibrary.simpleMessage("Add New Allergy"),
+        "add_new_card": MessageLookupByLibrary.simpleMessage("Add New Card"),
+        "add_new_location":
+            MessageLookupByLibrary.simpleMessage("Add New Location"),
+        "add_new_slot": MessageLookupByLibrary.simpleMessage("Add New Slot"),
+        "add_other": MessageLookupByLibrary.simpleMessage("Add Other"),
+        "add_other_condition":
+            MessageLookupByLibrary.simpleMessage("Add Other Condition"),
+        "add_other_condition_title":
+            MessageLookupByLibrary.simpleMessage("Add Other Condition"),
+        "add_other_label": MessageLookupByLibrary.simpleMessage("Add Other"),
+        "add_saved_location_title":
+            MessageLookupByLibrary.simpleMessage("Add Saved Location"),
+        "address": MessageLookupByLibrary.simpleMessage("Address"),
+        "addressDetails":
+            MessageLookupByLibrary.simpleMessage("Address Details"),
+        "address_details":
+            MessageLookupByLibrary.simpleMessage("Address Details"),
+        "address_hint":
+            MessageLookupByLibrary.simpleMessage("Address (Street, City)"),
+        "address_label": MessageLookupByLibrary.simpleMessage("Address"),
+        "address_required":
+            MessageLookupByLibrary.simpleMessage("Address is required"),
+        "address_verification_desc": MessageLookupByLibrary.simpleMessage(
+            "Verification of your addresses helps us match you with local providers."),
+        "age_label": MessageLookupByLibrary.simpleMessage("Age"),
+        "agree_terms": MessageLookupByLibrary.simpleMessage(
+            "I agree to the Terms & Conditions"),
+        "airConditioning":
+            MessageLookupByLibrary.simpleMessage("Air Conditioning"),
+        "alerts": MessageLookupByLibrary.simpleMessage("Notifications"),
+        "all": MessageLookupByLibrary.simpleMessage("All"),
+        "allergies_label": MessageLookupByLibrary.simpleMessage("Allergies"),
+        "allow_data_exchange": MessageLookupByLibrary.simpleMessage(
+            "Allow data exchange with partners"),
+        "almostDoneContinueFillingOutTheInformation":
+            MessageLookupByLibrary.simpleMessage(
+                "Almost done. Continue filling out the information"),
+        "alreadyHaveAccount":
+            MessageLookupByLibrary.simpleMessage("Already have an account? "),
+        "alreadyHaveAnAccount":
+            MessageLookupByLibrary.simpleMessage("Already have an account,"),
+        "already_have_account":
+            MessageLookupByLibrary.simpleMessage("Already have an account? "),
+        "amount_label": MessageLookupByLibrary.simpleMessage("Amount"),
+        "amount_reserved":
+            MessageLookupByLibrary.simpleMessage("Amount reserved via Xescrow"),
+        "and": MessageLookupByLibrary.simpleMessage(" and "),
+        "apartment_label": MessageLookupByLibrary.simpleMessage("Apartment"),
+        "apartment_number":
+            MessageLookupByLibrary.simpleMessage("Apartment Number"),
+        "apartment_number_hint":
+            MessageLookupByLibrary.simpleMessage("Apart. #"),
+        "app_version": MessageLookupByLibrary.simpleMessage("App Version"),
+        "appointments_history":
+            MessageLookupByLibrary.simpleMessage("Appointments History"),
+        "approved": MessageLookupByLibrary.simpleMessage("Approved"),
+        "areYouSureYouWantToCloseTheApp": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to close the app?"),
+        "areYouSureYouWantToDeleteYourAccount":
+            MessageLookupByLibrary.simpleMessage(
+                "Are you sure you want to delete your account?"),
+        "areYouWastingYourTimeLookingForSpareParts":
+            MessageLookupByLibrary.simpleMessage(
+                "Are you wasting your time looking for spare parts? \nAt Carak, we have collected the best and most affordable ones for youًً"),
+        "are_you_sure_exit": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to exit?"),
+        "arrived_at_location":
+            MessageLookupByLibrary.simpleMessage("Arrived at location."),
+        "arrived_label": MessageLookupByLibrary.simpleMessage("Arrived"),
+        "arrived_step": MessageLookupByLibrary.simpleMessage("Arrived"),
+        "arthritis": MessageLookupByLibrary.simpleMessage("Arthritis"),
+        "assessment_diagnosis":
+            MessageLookupByLibrary.simpleMessage("Assessment / Diagnosis"),
+        "assessment_diagnosis_hint":
+            MessageLookupByLibrary.simpleMessage("Assessment / Diagnosis"),
+        "assigned_label": MessageLookupByLibrary.simpleMessage("Assigned"),
+        "assigned_provider":
+            MessageLookupByLibrary.simpleMessage("Assigned Provider"),
+        "assigned_step": MessageLookupByLibrary.simpleMessage("Assigned"),
+        "assist_desc": MessageLookupByLibrary.simpleMessage(
+            "We\'re here to assist you with any questions or concerns you may have."),
+        "asthma": MessageLookupByLibrary.simpleMessage("Asthma"),
+        "auction": MessageLookupByLibrary.simpleMessage("Auction"),
+        "auctions": MessageLookupByLibrary.simpleMessage("Auctions"),
+        "authorization_medical_procedures":
+            MessageLookupByLibrary.simpleMessage(
+                "Authorization for medical procedures"),
+        "availability_available":
+            MessageLookupByLibrary.simpleMessage("Available"),
+        "availability_busy": MessageLookupByLibrary.simpleMessage("Busy"),
+        "availability_offline": MessageLookupByLibrary.simpleMessage("Offline"),
+        "available": MessageLookupByLibrary.simpleMessage("Available"),
+        "available_assignments_caps":
+            MessageLookupByLibrary.simpleMessage("AVAILABLE ASSIGNMENTS"),
+        "available_caps": MessageLookupByLibrary.simpleMessage("AVAILABLE"),
+        "available_label_caps":
+            MessageLookupByLibrary.simpleMessage("AVAILABLE"),
+        "available_services":
+            MessageLookupByLibrary.simpleMessage("Available Services"),
+        "awaiting_check_in":
+            MessageLookupByLibrary.simpleMessage("Awaiting Check-in"),
+        "awaiting_signature":
+            MessageLookupByLibrary.simpleMessage("Awaiting Signature"),
+        "awaiting_start":
+            MessageLookupByLibrary.simpleMessage("Awaiting start"),
+        "awayFromYourLocation": m2,
+        "back": MessageLookupByLibrary.simpleMessage("Back"),
+        "back_label": MessageLookupByLibrary.simpleMessage("Back"),
+        "back_to_dashboard":
+            MessageLookupByLibrary.simpleMessage("Back to Dashboard"),
+        "back_to_dashboard_button":
+            MessageLookupByLibrary.simpleMessage("Back to Dashboard"),
+        "back_to_login_button":
+            MessageLookupByLibrary.simpleMessage("Back to Login"),
+        "back_to_sign_in":
+            MessageLookupByLibrary.simpleMessage("Back to Sign In"),
+        "bad": MessageLookupByLibrary.simpleMessage("Bad"),
+        "balcony": MessageLookupByLibrary.simpleMessage("Balcony"),
+        "balconyTerrace":
+            MessageLookupByLibrary.simpleMessage("Balcony/Terrace"),
+        "bank_card_number":
+            MessageLookupByLibrary.simpleMessage("Bank Card Number"),
+        "bank_details": MessageLookupByLibrary.simpleMessage("Bank Details"),
+        "bathroom": MessageLookupByLibrary.simpleMessage("Bathroom"),
+        "bbqArea": MessageLookupByLibrary.simpleMessage("BBQ Area"),
+        "beTheFirstToReviewThisProperty": MessageLookupByLibrary.simpleMessage(
+            "Be the first to review this property"),
+        "bedroom": MessageLookupByLibrary.simpleMessage("Bedroom"),
+        "bestConstructionCompanies":
+            MessageLookupByLibrary.simpleMessage("Best Construction Companies"),
+        "bikeStorage": MessageLookupByLibrary.simpleMessage("Bike Storage"),
+        "bio_hint": MessageLookupByLibrary.simpleMessage(
+            "Write something about yourself..."),
+        "bio_label": MessageLookupByLibrary.simpleMessage("Bio"),
+        "blog": MessageLookupByLibrary.simpleMessage("Blog"),
+        "blood_glucose": MessageLookupByLibrary.simpleMessage("Blood Glucose"),
+        "blood_group": MessageLookupByLibrary.simpleMessage("Blood Group"),
+        "blood_group_label":
+            MessageLookupByLibrary.simpleMessage("Blood Group"),
+        "blood_pressure":
+            MessageLookupByLibrary.simpleMessage("Blood Pressure"),
+        "book_now": MessageLookupByLibrary.simpleMessage("Book Now"),
+        "book_visit": MessageLookupByLibrary.simpleMessage("Book Visit"),
+        "booked_on": MessageLookupByLibrary.simpleMessage("Booked on"),
+        "booking_fee_label":
+            MessageLookupByLibrary.simpleMessage("Booking Fee"),
+        "booking_successful":
+            MessageLookupByLibrary.simpleMessage("Booking successful!"),
+        "booking_total": MessageLookupByLibrary.simpleMessage("Booking Total"),
+        "booking_total_label":
+            MessageLookupByLibrary.simpleMessage("Booking Total"),
+        "bookings": MessageLookupByLibrary.simpleMessage("Bookings"),
+        "bookmarks": MessageLookupByLibrary.simpleMessage("Favorites"),
+        "bp_diastolic_hint": MessageLookupByLibrary.simpleMessage("e.g. 80"),
+        "bp_systolic_hint": MessageLookupByLibrary.simpleMessage("e.g. 120"),
+        "brief": MessageLookupByLibrary.simpleMessage("Brief"),
+        "buildingNumber":
+            MessageLookupByLibrary.simpleMessage("Building Number"),
+        "busy": MessageLookupByLibrary.simpleMessage("Busy"),
+        "buy": MessageLookupByLibrary.simpleMessage("Buy"),
+        "buyerInformation":
+            MessageLookupByLibrary.simpleMessage("Buyer information"),
+        "buyer_information":
+            MessageLookupByLibrary.simpleMessage("Buyer Information"),
+        "by_label": MessageLookupByLibrary.simpleMessage("By"),
+        "cableTV": MessageLookupByLibrary.simpleMessage("Cable TV"),
+        "cafeteria": MessageLookupByLibrary.simpleMessage("Cafeteria"),
+        "call": MessageLookupByLibrary.simpleMessage("Call"),
+        "callNow": MessageLookupByLibrary.simpleMessage("Call Now"),
+        "callNowOnWhatsapp":
+            MessageLookupByLibrary.simpleMessage("Call now on Whatsapp"),
+        "call_action": MessageLookupByLibrary.simpleMessage("CALL"),
+        "call_label": MessageLookupByLibrary.simpleMessage("CALL"),
+        "call_patient": MessageLookupByLibrary.simpleMessage("Call Patient"),
+        "call_patient_button":
+            MessageLookupByLibrary.simpleMessage("Call Patient"),
+        "cancel": MessageLookupByLibrary.simpleMessage("cancel"),
+        "cancel_booking":
+            MessageLookupByLibrary.simpleMessage("Cancel Booking"),
+        "cancel_button": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "cannot_proceed":
+            MessageLookupByLibrary.simpleMessage("Cannot Proceed"),
+        "cannot_proceed_button":
+            MessageLookupByLibrary.simpleMessage("Cannot Proceed"),
+        "carChargingStations": MessageLookupByLibrary.simpleMessage(
+            "Car Charging Stations (EV Charging)"),
+        "carak": MessageLookupByLibrary.simpleMessage("Carak"),
+        "card_method": MessageLookupByLibrary.simpleMessage("Card"),
+        "card_method_desc": MessageLookupByLibrary.simpleMessage(
+            "Pay securely with your credit/debit card"),
+        "card_number": MessageLookupByLibrary.simpleMessage("Card Number"),
+        "cash_label": MessageLookupByLibrary.simpleMessage("Cash"),
+        "cash_method": MessageLookupByLibrary.simpleMessage("Cash"),
+        "cash_method_desc": MessageLookupByLibrary.simpleMessage(
+            "Pay cash to the doctor upon arrival"),
+        "cash_subtitle":
+            MessageLookupByLibrary.simpleMessage("Pay at the home visit"),
+        "categories": MessageLookupByLibrary.simpleMessage("Categories"),
+        "category": MessageLookupByLibrary.simpleMessage("Category"),
+        "category_required":
+            MessageLookupByLibrary.simpleMessage("Category is required"),
+        "changePassRequestSuccess": MessageLookupByLibrary.simpleMessage(
+            "Your password changing request was sent to the admins, they will contact you soon"),
+        "changePassword":
+            MessageLookupByLibrary.simpleMessage("Change Password"),
+        "changeStatus": MessageLookupByLibrary.simpleMessage("Change Status"),
+        "change_language":
+            MessageLookupByLibrary.simpleMessage("Change Language"),
+        "changedMyMind":
+            MessageLookupByLibrary.simpleMessage("Changed my mind"),
+        "chat": MessageLookupByLibrary.simpleMessage("Chat"),
+        "chat_with_doctor": MessageLookupByLibrary.simpleMessage("My Doctor"),
+        "chat_with_support": MessageLookupByLibrary.simpleMessage("Support"),
+        "chats": MessageLookupByLibrary.simpleMessage("Chats"),
+        "checkOutThisAd":
+            MessageLookupByLibrary.simpleMessage("Check out this ad"),
+        "checkPrivacy": MessageLookupByLibrary.simpleMessage(
+            "By creating an account, you agree to our Terms of Use and Privacy Policy"),
+        "checklist_at_least_8":
+            MessageLookupByLibrary.simpleMessage("At least 8 characters long"),
+        "checklist_one_number":
+            MessageLookupByLibrary.simpleMessage("Include at least one number"),
+        "checklist_special_char": MessageLookupByLibrary.simpleMessage(
+            "Include one special character (@#!)"),
+        "checkout_title": MessageLookupByLibrary.simpleMessage("Checkout"),
+        "chief_complaint":
+            MessageLookupByLibrary.simpleMessage("Chief Complaint"),
+        "chief_complaint_hint":
+            MessageLookupByLibrary.simpleMessage("Chief Complaint"),
+        "choose_doctor_hint":
+            MessageLookupByLibrary.simpleMessage("Choose a doctor..."),
+        "choose_from_list":
+            MessageLookupByLibrary.simpleMessage("Choose from list"),
+        "choose_payment_header":
+            MessageLookupByLibrary.simpleMessage("Choose Payment"),
+        "choose_payment_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Choose how you\'d like to pay for your home visit."),
+        "chronic_conditions":
+            MessageLookupByLibrary.simpleMessage("Chronic Conditions"),
+        "chronic_conditions_label":
+            MessageLookupByLibrary.simpleMessage("Chronic Conditions"),
+        "city": MessageLookupByLibrary.simpleMessage("City"),
+        "city_hint": MessageLookupByLibrary.simpleMessage("City"),
+        "class_private": MessageLookupByLibrary.simpleMessage("Private"),
+        "class_public": MessageLookupByLibrary.simpleMessage("Public"),
+        "classification":
+            MessageLookupByLibrary.simpleMessage("Classification"),
+        "clear": MessageLookupByLibrary.simpleMessage("Clear"),
+        "clinical_findings":
+            MessageLookupByLibrary.simpleMessage("Clinical Findings"),
+        "clinical_findings_hint":
+            MessageLookupByLibrary.simpleMessage("Clinical Findings"),
+        "clinical_forms":
+            MessageLookupByLibrary.simpleMessage("Clinical Forms"),
+        "clinical_notes":
+            MessageLookupByLibrary.simpleMessage("Clinical Notes"),
+        "clinical_notes_label":
+            MessageLookupByLibrary.simpleMessage("Clinical Notes"),
+        "clinical_portal_active":
+            MessageLookupByLibrary.simpleMessage("CLINICAL PORTAL ACTIVE"),
+        "clinical_portal_desc": MessageLookupByLibrary.simpleMessage(
+            "Access your official medical records, clinical observations, and active prescriptions signed by your clinician."),
+        "clinical_report":
+            MessageLookupByLibrary.simpleMessage("Clinical Report"),
+        "clinically_signed":
+            MessageLookupByLibrary.simpleMessage("Clinically Signed"),
+        "clubhouse": MessageLookupByLibrary.simpleMessage("Clubhouse"),
+        "codeResend":
+            MessageLookupByLibrary.simpleMessage("Code Resend Successfully"),
+        "codeResendError":
+            MessageLookupByLibrary.simpleMessage("Code Resend Error"),
+        "code_hint": MessageLookupByLibrary.simpleMessage("Code"),
+        "come_back": MessageLookupByLibrary.simpleMessage("Come back"),
+        "comment": MessageLookupByLibrary.simpleMessage("Comment"),
+        "comments_optional":
+            MessageLookupByLibrary.simpleMessage("Comments (Optional)"),
+        "common_cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "common_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "common_error": MessageLookupByLibrary.simpleMessage("Error"),
+        "common_next": MessageLookupByLibrary.simpleMessage("Next"),
+        "common_no": MessageLookupByLibrary.simpleMessage("No"),
+        "common_ok": MessageLookupByLibrary.simpleMessage("OK"),
+        "common_somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+            "Something went wrong. Please restart the app."),
+        "common_success": MessageLookupByLibrary.simpleMessage("Success"),
+        "common_yes": MessageLookupByLibrary.simpleMessage("Yes"),
+        "communityGarden":
+            MessageLookupByLibrary.simpleMessage("Community Garden"),
+        "compareBetweenItems":
+            MessageLookupByLibrary.simpleMessage("compare between items"),
+        "complete_assessment":
+            MessageLookupByLibrary.simpleMessage("Complete Assessment"),
+        "complete_booking":
+            MessageLookupByLibrary.simpleMessage("Complete Booking"),
+        "complete_payment":
+            MessageLookupByLibrary.simpleMessage("Complete Payment"),
+        "complete_request":
+            MessageLookupByLibrary.simpleMessage("Complete Your Request"),
+        "complete_visit":
+            MessageLookupByLibrary.simpleMessage("Complete Visit"),
+        "complete_visit_confirm_desc": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to mark this visit as completed? This action cannot be undone."),
+        "completed_label": MessageLookupByLibrary.simpleMessage("Completed"),
+        "compliance_version": MessageLookupByLibrary.simpleMessage(
+            "Compliance Version 4.2.0 • Last updated: October 24, 2023"),
+        "conciergeService":
+            MessageLookupByLibrary.simpleMessage("Concierge Service"),
+        "conferenceRooms":
+            MessageLookupByLibrary.simpleMessage("Conference Rooms"),
+        "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "confirmPassword":
+            MessageLookupByLibrary.simpleMessage("CONFIRM PASSWORD"),
+        "confirm_address_header":
+            MessageLookupByLibrary.simpleMessage("CONFIRM ADDRESS"),
+        "confirm_continue":
+            MessageLookupByLibrary.simpleMessage("Confirm & Continue"),
+        "confirm_location":
+            MessageLookupByLibrary.simpleMessage("Confirm Location"),
+        "confirm_new_password_hint":
+            MessageLookupByLibrary.simpleMessage("Repeat new password"),
+        "confirm_new_password_label":
+            MessageLookupByLibrary.simpleMessage("Confirm New Password"),
+        "confirm_order": MessageLookupByLibrary.simpleMessage("Confirm Order"),
+        "confirm_password":
+            MessageLookupByLibrary.simpleMessage("Confirm Password"),
+        "confirm_pay": MessageLookupByLibrary.simpleMessage("Confirm & Pay"),
+        "confirm_quick_booking":
+            MessageLookupByLibrary.simpleMessage("Confirm Quick Booking"),
+        "confirm_read": MessageLookupByLibrary.simpleMessage(
+            "I confirm that I have read and agree to the "),
+        "consent_confirmed": MessageLookupByLibrary.simpleMessage(
+            "Consent for treatment confirmed and signed"),
+        "consent_confirmed_signed": MessageLookupByLibrary.simpleMessage(
+            "Consent for treatment confirmed and signed"),
+        "consent_treatment_label":
+            MessageLookupByLibrary.simpleMessage("Consent to treatment"),
+        "consents_and_legal":
+            MessageLookupByLibrary.simpleMessage("Consents & Legal"),
+        "consents_legal_label":
+            MessageLookupByLibrary.simpleMessage("Consents & Legal"),
+        "constructionCompanies":
+            MessageLookupByLibrary.simpleMessage("Construction Companies"),
+        "contactUs": MessageLookupByLibrary.simpleMessage("Contact us"),
+        "contact_medical":
+            MessageLookupByLibrary.simpleMessage("CONTACT & MEDICAL"),
+        "contact_support":
+            MessageLookupByLibrary.simpleMessage("Contact Support"),
+        "contact_us": MessageLookupByLibrary.simpleMessage("Contact Us"),
+        "continueAsAGuest":
+            MessageLookupByLibrary.simpleMessage("Continue as a guest"),
+        "continueBtn": MessageLookupByLibrary.simpleMessage("Continue"),
+        "continue_apple":
+            MessageLookupByLibrary.simpleMessage("Continue with Apple"),
+        "continue_google":
+            MessageLookupByLibrary.simpleMessage("Continue with Google"),
+        "continue_to_assessment":
+            MessageLookupByLibrary.simpleMessage("Continue to Assessment"),
+        "continue_to_booking":
+            MessageLookupByLibrary.simpleMessage("Continue to Booking"),
+        "could_not_launch_maps":
+            MessageLookupByLibrary.simpleMessage("Could not launch maps"),
+        "coupon_code": MessageLookupByLibrary.simpleMessage("Add Coupon Code"),
+        "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
+        "createAd": MessageLookupByLibrary.simpleMessage("Create Ad"),
+        "createAdFormIndividuals": MessageLookupByLibrary.simpleMessage(
+            "Create Ad Form (Individuals)"),
+        "createNewAccount":
+            MessageLookupByLibrary.simpleMessage("Create new account"),
+        "create_account":
+            MessageLookupByLibrary.simpleMessage("Create Account"),
+        "create_new_password_desc": MessageLookupByLibrary.simpleMessage(
+            "Your new password must be unique and\ndifferent from previous passwords used."),
+        "create_new_password_title":
+            MessageLookupByLibrary.simpleMessage("Create New Password"),
+        "created_at_label": MessageLookupByLibrary.simpleMessage("Created at"),
+        "current_medications":
+            MessageLookupByLibrary.simpleMessage("Current Medications"),
+        "current_medications_label":
+            MessageLookupByLibrary.simpleMessage("Current Medications"),
+        "current_orders":
+            MessageLookupByLibrary.simpleMessage("Current Orders"),
+        "custom_allergy_name":
+            MessageLookupByLibrary.simpleMessage("Custom Allergy Name"),
+        "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
+        "cvv_code": MessageLookupByLibrary.simpleMessage("CVV Code"),
+        "dark_mode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
+        "data_collection_content": MessageLookupByLibrary.simpleMessage(
+            "We collect information you provide directly to us when you create an account, update your profile, or communicate with us. This may include:\n\n• Identity data (Name, username, or similar identifier)\n• Contact data (Email address, billing address, telephone number)\n• Technical data (IP address, login data, browser type and version)"),
+        "data_collection_title":
+            MessageLookupByLibrary.simpleMessage("Data Collection"),
+        "data_review": MessageLookupByLibrary.simpleMessage("Data Review"),
+        "data_security_content": MessageLookupByLibrary.simpleMessage(
+            "We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used, or accessed in an unauthorized way. We limit access to your personal data to those employees, agents, and contractors who have a business need to know."),
+        "data_security_title":
+            MessageLookupByLibrary.simpleMessage("Data Security"),
+        "dateOfBirth": MessageLookupByLibrary.simpleMessage("DATE OF BIRTH"),
+        "date_label": MessageLookupByLibrary.simpleMessage("Date"),
+        "date_of_birth": MessageLookupByLibrary.simpleMessage("Date of Birth"),
+        "day_of_week": MessageLookupByLibrary.simpleMessage("Day of Week"),
+        "decline_button": MessageLookupByLibrary.simpleMessage("Decline"),
+        "decline_label": MessageLookupByLibrary.simpleMessage("Decline"),
+        "delete": MessageLookupByLibrary.simpleMessage("Delete"),
+        "deleteAccount": MessageLookupByLibrary.simpleMessage("Delete Account"),
+        "deleteAd": MessageLookupByLibrary.simpleMessage("Delete Ad"),
+        "delete_account":
+            MessageLookupByLibrary.simpleMessage("Delete Account"),
+        "delete_account_confirm": MessageLookupByLibrary.simpleMessage(
+            "I agree to delete my account"),
+        "delete_account_desc": MessageLookupByLibrary.simpleMessage(
+            "Deleting your account will remove all your personal information and medical records from our system. Are you sure you want to delete your account?"),
+        "delete_allergy_confirm": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to remove this allergy from your profile?"),
+        "delete_allergy_title":
+            MessageLookupByLibrary.simpleMessage("Delete Allergy"),
+        "delete_vital_confirm": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to delete this vital signs record?"),
+        "delivery_clinic": MessageLookupByLibrary.simpleMessage("Clinic"),
+        "delivery_home": MessageLookupByLibrary.simpleMessage("Home"),
+        "delivery_type": MessageLookupByLibrary.simpleMessage("Delivery Type"),
+        "describe_reaction_hint":
+            MessageLookupByLibrary.simpleMessage("Describe your reaction..."),
+        "description": MessageLookupByLibrary.simpleMessage("Description"),
+        "detect_location_error": m3,
+        "diabetes": MessageLookupByLibrary.simpleMessage("Diabetes"),
+        "diastolic": MessageLookupByLibrary.simpleMessage("Diastolic"),
+        "didntReceiveTheVerificationCoderesendTheVerificationCode":
+            MessageLookupByLibrary.simpleMessage(
+                "Didn\'t receive the verification code? <a>Resend the verification code</a>"),
+        "didnt_receive_code":
+            MessageLookupByLibrary.simpleMessage("Didn\'t receive a code?"),
+        "directions_action": MessageLookupByLibrary.simpleMessage("Directions"),
+        "directions_label": MessageLookupByLibrary.simpleMessage("Directions"),
+        "displayAd": MessageLookupByLibrary.simpleMessage("Display Ad"),
+        "distance_tracking_active":
+            MessageLookupByLibrary.simpleMessage("Distance tracking active."),
+        "doNotLetTheCostStopYou": MessageLookupByLibrary.simpleMessage(
+            "Don\'t let the cost stop you... with Cark, we\'ve fixed it for you"),
+        "doNotShowAgain":
+            MessageLookupByLibrary.simpleMessage("Do not show again"),
+        "dob_hint": MessageLookupByLibrary.simpleMessage("YYYY-MM-DD"),
+        "dob_label": MessageLookupByLibrary.simpleMessage("DOB"),
+        "doctor": MessageLookupByLibrary.simpleMessage("Doctor"),
+        "doctor_info":
+            MessageLookupByLibrary.simpleMessage("Doctor Information"),
+        "doctor_label": MessageLookupByLibrary.simpleMessage("Doctor"),
+        "doctor_signature":
+            MessageLookupByLibrary.simpleMessage("Doctor\'s Signature (Name)"),
+        "doctor_signature_hint":
+            MessageLookupByLibrary.simpleMessage("Doctor\'s Signature"),
+        "doctor_visit": MessageLookupByLibrary.simpleMessage("Doctor Visit"),
+        "dogPark": MessageLookupByLibrary.simpleMessage("Dog Park"),
+        "done_btn": MessageLookupByLibrary.simpleMessage("Done"),
+        "dontHaveAnAccount":
+            MessageLookupByLibrary.simpleMessage("Don\'t have an account,"),
+        "dont_have_account":
+            MessageLookupByLibrary.simpleMessage("Don\'t have an account? "),
+        "download_pdf": MessageLookupByLibrary.simpleMessage("Download PDF"),
+        "duration_label": MessageLookupByLibrary.simpleMessage("Duration"),
+        "earnings_label": MessageLookupByLibrary.simpleMessage("EARNINGS ↗"),
+        "earnings_label_caps":
+            MessageLookupByLibrary.simpleMessage("EARNINGS FOR THIS VISIT"),
+        "earnings_stat": MessageLookupByLibrary.simpleMessage("EARNINGS ↗"),
+        "earnings_this_visit_caps":
+            MessageLookupByLibrary.simpleMessage("EARNINGS FOR THIS VISIT"),
+        "earnings_this_visit_label":
+            MessageLookupByLibrary.simpleMessage("EARNINGS FOR THIS VISIT"),
+        "edit_member": MessageLookupByLibrary.simpleMessage("Edit Member"),
+        "edit_member_details":
+            MessageLookupByLibrary.simpleMessage("Edit Member Details"),
+        "edit_profile": MessageLookupByLibrary.simpleMessage("Edit Profile"),
+        "edit_profile_button":
+            MessageLookupByLibrary.simpleMessage("Edit Profile"),
+        "electricity": MessageLookupByLibrary.simpleMessage("Electricity"),
+        "elevator": MessageLookupByLibrary.simpleMessage("Elevator"),
+        "email": MessageLookupByLibrary.simpleMessage("Email"),
+        "emailAddress": MessageLookupByLibrary.simpleMessage("EMAIL ADDRESS"),
+        "email_address": MessageLookupByLibrary.simpleMessage("Email Address"),
+        "email_label": MessageLookupByLibrary.simpleMessage("Email"),
+        "email_or_phone":
+            MessageLookupByLibrary.simpleMessage("Email or Mobile Number"),
+        "email_or_phone_hint": MessageLookupByLibrary.simpleMessage(
+            "e.g. name@email.com or +1..."),
+        "email_or_phone_label":
+            MessageLookupByLibrary.simpleMessage("Email or Phone Number"),
+        "emergency_contact":
+            MessageLookupByLibrary.simpleMessage("Emergency Contact"),
+        "emergency_contact_label":
+            MessageLookupByLibrary.simpleMessage("Emergency Contact"),
+        "emergency_services":
+            MessageLookupByLibrary.simpleMessage("Emergency services"),
+        "emr_coding_label": m4,
+        "emr_instruction_status":
+            MessageLookupByLibrary.simpleMessage("Instruction / Status"),
+        "emr_recorded_value":
+            MessageLookupByLibrary.simpleMessage("Recorded Value"),
+        "emr_tab_all": MessageLookupByLibrary.simpleMessage("All"),
+        "emr_tab_condition": MessageLookupByLibrary.simpleMessage("Conditions"),
+        "emr_tab_medication_request":
+            MessageLookupByLibrary.simpleMessage("Prescriptions"),
+        "emr_tab_observation":
+            MessageLookupByLibrary.simpleMessage("Observations"),
+        "emr_tab_procedure": MessageLookupByLibrary.simpleMessage("Procedures"),
+        "en_route_label": MessageLookupByLibrary.simpleMessage("En Route"),
+        "en_route_step": MessageLookupByLibrary.simpleMessage("En Route"),
+        "enabled": MessageLookupByLibrary.simpleMessage("Enabled"),
+        "encryption_desc": MessageLookupByLibrary.simpleMessage(
+            "All data is encrypted in transit and at rest using industry-standard AES-256 protocols."),
+        "end_date": MessageLookupByLibrary.simpleMessage("End Date"),
+        "end_time": MessageLookupByLibrary.simpleMessage("End Time"),
+        "energyEfficientAppliances":
+            MessageLookupByLibrary.simpleMessage("Energy-Efficient Appliances"),
+        "engineeringOffices":
+            MessageLookupByLibrary.simpleMessage("Engineering Offices"),
+        "enterBasicDetails": MessageLookupByLibrary.simpleMessage(
+            "Enter the area, purpose, type, and details"),
+        "enterConfirmationCode":
+            MessageLookupByLibrary.simpleMessage("Enter confirmation code"),
+        "enterNewPassword":
+            MessageLookupByLibrary.simpleMessage("Enter new password"),
+        "enterOtpCode": MessageLookupByLibrary.simpleMessage("Enter OTP Code"),
+        "enterPriceCorrectly": MessageLookupByLibrary.simpleMessage(
+            "Enter the price in the correct format (optional field)"),
+        "enterThe4NumbersThatWereSentToYourPhone": m5,
+        "enterTheCode": MessageLookupByLibrary.simpleMessage("Enter the code"),
+        "enter_address_details": MessageLookupByLibrary.simpleMessage(
+            "Please enter your address details"),
+        "enter_city": MessageLookupByLibrary.simpleMessage("Please enter city"),
+        "enter_condition_name":
+            MessageLookupByLibrary.simpleMessage("Enter condition name"),
+        "enter_condition_name_hint":
+            MessageLookupByLibrary.simpleMessage("Enter condition name"),
+        "enter_house_number":
+            MessageLookupByLibrary.simpleMessage("Please enter house number"),
+        "enter_password_hint":
+            MessageLookupByLibrary.simpleMessage("Enter your password"),
+        "enter_phone_error":
+            MessageLookupByLibrary.simpleMessage("Please enter a phone number"),
+        "enter_phone_hint": MessageLookupByLibrary.simpleMessage(
+            "Enter phone number (e.g. +201...)"),
+        "enter_street_name":
+            MessageLookupByLibrary.simpleMessage("Please enter street name"),
+        "environmentFacilities":
+            MessageLookupByLibrary.simpleMessage("Environment/Facilities"),
+        "error": MessageLookupByLibrary.simpleMessage("Error"),
+        "errorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
+            "Invalid data. Please try again."),
+        "errorHandler_badRequest": MessageLookupByLibrary.simpleMessage(
+            "Bad request. Try again later."),
+        "errorHandler_cacheError": MessageLookupByLibrary.simpleMessage(
+            "Cache error. Try again later."),
+        "errorHandler_conflict": MessageLookupByLibrary.simpleMessage(
+            "Conflict found. Try again later."),
+        "errorHandler_connectionError": MessageLookupByLibrary.simpleMessage(
+            "Connection to the server failed."),
+        "errorHandler_connectionTimeout": MessageLookupByLibrary.simpleMessage(
+            "Connection timeout with the server."),
+        "errorHandler_forbidden": MessageLookupByLibrary.simpleMessage(
+            "Forbidden request. Try again later."),
+        "errorHandler_genericError": MessageLookupByLibrary.simpleMessage(
+            "Something went wrong. Please try again later."),
+        "errorHandler_internalServerError":
+            MessageLookupByLibrary.simpleMessage(
+                "Something went wrong. Please try again later."),
+        "errorHandler_methodNotAllowed": MessageLookupByLibrary.simpleMessage(
+            "Unsupported. Please try again later."),
+        "errorHandler_movedPermanently": MessageLookupByLibrary.simpleMessage(
+            "This URL is no longer available."),
+        "errorHandler_multipleChoices": MessageLookupByLibrary.simpleMessage(
+            "Choose an option to continue."),
+        "errorHandler_noContent":
+            MessageLookupByLibrary.simpleMessage("Success with no content."),
+        "errorHandler_noInternet": MessageLookupByLibrary.simpleMessage(
+            "Please check your internet connection."),
+        "errorHandler_notFound": MessageLookupByLibrary.simpleMessage(
+            "URL not found. Try again later."),
+        "errorHandler_paymentRequired":
+            MessageLookupByLibrary.simpleMessage("Payment required."),
+        "errorHandler_permanentRedirect": MessageLookupByLibrary.simpleMessage(
+            "Permanent redirect. Method and body will not change."),
+        "errorHandler_receiveTimeout": MessageLookupByLibrary.simpleMessage(
+            "Receive timeout in connection with the server."),
+        "errorHandler_requestCancelled": MessageLookupByLibrary.simpleMessage(
+            "Request to the server was cancelled."),
+        "errorHandler_sendTimeout": MessageLookupByLibrary.simpleMessage(
+            "Send timeout in connection with the server."),
+        "errorHandler_serviceUnavailable": MessageLookupByLibrary.simpleMessage(
+            "Server is under maintenance."),
+        "errorHandler_somethingWentWrong":
+            MessageLookupByLibrary.simpleMessage("Something went wrong."),
+        "errorHandler_success": MessageLookupByLibrary.simpleMessage("Success"),
+        "errorHandler_timeout": MessageLookupByLibrary.simpleMessage(
+            "Request timed out. Try again later."),
+        "errorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
+            "Too many requests. Please try again later."),
+        "errorHandler_unauthorized": MessageLookupByLibrary.simpleMessage(
+            "User unauthorized. Try again later."),
+        "errorHandler_unavailableForLegalReasons":
+            MessageLookupByLibrary.simpleMessage(
+                "Access denied due to legal reasons."),
+        "errorHandler_unknownError":
+            MessageLookupByLibrary.simpleMessage("An unknown error occurred."),
+        "errorHandler_unprocessableContent":
+            MessageLookupByLibrary.simpleMessage(
+                "Unprocessable data. Check and try again."),
+        "errorWidgets_errorCode":
+            MessageLookupByLibrary.simpleMessage("Error Code"),
+        "errorWidgets_errorContext":
+            MessageLookupByLibrary.simpleMessage("Error Context"),
+        "errorWidgets_errorOccurred":
+            MessageLookupByLibrary.simpleMessage("An error occurred!"),
+        "errorWidgets_errorSummary":
+            MessageLookupByLibrary.simpleMessage("Error Summary"),
+        "errorWidgets_exception":
+            MessageLookupByLibrary.simpleMessage("Exception"),
+        "error_label": MessageLookupByLibrary.simpleMessage("Error"),
+        "estimated_compensation":
+            MessageLookupByLibrary.simpleMessage("Estimated Compensation"),
+        "estimated_compensation_label":
+            MessageLookupByLibrary.simpleMessage("Estimated Compensation"),
+        "estimated_duration":
+            MessageLookupByLibrary.simpleMessage("ESTIMATED DURATION"),
+        "estimated_duration_label":
+            MessageLookupByLibrary.simpleMessage("ESTIMATED DURATION"),
+        "evaluations": MessageLookupByLibrary.simpleMessage("Evaluations"),
+        "eventSpaces": MessageLookupByLibrary.simpleMessage("Event Spaces"),
+        "excellent": MessageLookupByLibrary.simpleMessage("Excellent"),
+        "exceptions_desc": MessageLookupByLibrary.simpleMessage(
+            "If you are unable to proceed with this visit, please select a reason below."),
+        "exceptions_label": MessageLookupByLibrary.simpleMessage("Exceptions"),
+        "exp_label": MessageLookupByLibrary.simpleMessage("EXP."),
+        "exp_stat": MessageLookupByLibrary.simpleMessage("EXP."),
+        "expiry_date": MessageLookupByLibrary.simpleMessage("Expiry Date"),
+        "facebook": MessageLookupByLibrary.simpleMessage("Facebook"),
+        "failed_load_allergies":
+            MessageLookupByLibrary.simpleMessage("Failed to load allergies"),
+        "failed_to_load_records":
+            MessageLookupByLibrary.simpleMessage("Failed to Load Records"),
+        "failed_to_select_location":
+            MessageLookupByLibrary.simpleMessage("Failed to select location"),
+        "family_members":
+            MessageLookupByLibrary.simpleMessage("Family Members"),
+        "family_members_label":
+            MessageLookupByLibrary.simpleMessage("Family Members"),
+        "featured": MessageLookupByLibrary.simpleMessage("Featured"),
+        "featuredAd": MessageLookupByLibrary.simpleMessage("Featured Ad"),
+        "feedback": MessageLookupByLibrary.simpleMessage(
+            "How was your experience with us?"),
+        "feedback_label": MessageLookupByLibrary.simpleMessage("Feedback"),
+        "feedback_submitted": MessageLookupByLibrary.simpleMessage(
+            "Feedback submitted successfully"),
+        "feedback_title": MessageLookupByLibrary.simpleMessage("Feedback"),
+        "female": MessageLookupByLibrary.simpleMessage("Female"),
+        "female_label": MessageLookupByLibrary.simpleMessage("Female"),
+        "fencedYard": MessageLookupByLibrary.simpleMessage("Fenced Yard"),
+        "fetching_clinical_records": MessageLookupByLibrary.simpleMessage(
+            "Fetching clinical records..."),
+        "field_is_required":
+            MessageLookupByLibrary.simpleMessage("This field is required"),
+        "file_required":
+            MessageLookupByLibrary.simpleMessage("File is required"),
+        "file_size_label": m6,
+        "findAHomeApartment":
+            MessageLookupByLibrary.simpleMessage("Find a Home, Apartment"),
+        "finish": MessageLookupByLibrary.simpleMessage("Finish"),
+        "fireplace": MessageLookupByLibrary.simpleMessage("Fireplace"),
+        "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
+        "first_step": MessageLookupByLibrary.simpleMessage("First Step"),
+        "flatNumber": MessageLookupByLibrary.simpleMessage("Flat Number"),
+        "follow_up_desc": MessageLookupByLibrary.simpleMessage(
+            "A follow-up visit has been automatically scheduled for 48 hours from now based on your report findings."),
+        "follow_up_needed":
+            MessageLookupByLibrary.simpleMessage("Follow-up Needed"),
+        "follow_up_needed_hint":
+            MessageLookupByLibrary.simpleMessage("Follow-up Needed"),
+        "follow_up_scheduled_desc": MessageLookupByLibrary.simpleMessage(
+            "A follow-up visit has been automatically scheduled for 48 hours from now based on your report findings."),
+        "follow_up_triggered":
+            MessageLookupByLibrary.simpleMessage("Follow-up Triggered"),
+        "follow_up_triggered_label":
+            MessageLookupByLibrary.simpleMessage("Follow-up Triggered"),
+        "forgot": MessageLookupByLibrary.simpleMessage("Forgot Password"),
+        "forgotPasswordQuestion":
+            MessageLookupByLibrary.simpleMessage("Forgot password?"),
+        "forgotPasswordWord":
+            MessageLookupByLibrary.simpleMessage("Forgot password"),
+        "forgot_password":
+            MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+        "forgot_password_desc": MessageLookupByLibrary.simpleMessage(
+            "Enter your registered email address or phone\nnumber. We\'ll send you a link to reset your\npassword."),
+        "forgot_password_q":
+            MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+        "forgot_password_title":
+            MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+        "freq_onetime": MessageLookupByLibrary.simpleMessage("One-time"),
+        "freq_recurring": MessageLookupByLibrary.simpleMessage("Recurring"),
+        "frequency": MessageLookupByLibrary.simpleMessage("Frequency"),
+        "fri_short": MessageLookupByLibrary.simpleMessage("FRI"),
+        "friends_phone":
+            MessageLookupByLibrary.simpleMessage("FRIEND\'S PHONE NUMBER"),
+        "fullName": MessageLookupByLibrary.simpleMessage("FULL NAME"),
+        "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
+        "full_name_hint":
+            MessageLookupByLibrary.simpleMessage("e.g. Jonathan Doe"),
+        "full_name_label": MessageLookupByLibrary.simpleMessage("Full Name"),
+        "fullname_hint":
+            MessageLookupByLibrary.simpleMessage("e.g. Jonathan Doe"),
+        "fullyFurnished":
+            MessageLookupByLibrary.simpleMessage("Fully Furnished"),
+        "gardenYard": MessageLookupByLibrary.simpleMessage("Garden/Yard"),
+        "gasSupply": MessageLookupByLibrary.simpleMessage("Gas Supply"),
+        "gate_code_label": MessageLookupByLibrary.simpleMessage("Gate Code"),
+        "gatedCommunity":
+            MessageLookupByLibrary.simpleMessage("Gated Community"),
+        "gender": MessageLookupByLibrary.simpleMessage("GENDER"),
+        "gender_label": MessageLookupByLibrary.simpleMessage("Gender"),
+        "general_error": m7,
+        "general_label": MessageLookupByLibrary.simpleMessage("General"),
+        "general_practitioner":
+            MessageLookupByLibrary.simpleMessage("General Practitioner"),
+        "glucose_hint": MessageLookupByLibrary.simpleMessage("e.g. 110"),
+        "gold_member": MessageLookupByLibrary.simpleMessage("GOLD MEMBER"),
+        "good": MessageLookupByLibrary.simpleMessage("Good"),
+        "grandTotal": MessageLookupByLibrary.simpleMessage("Grand Total"),
+        "grand_total":
+            MessageLookupByLibrary.simpleMessage("Grand Total (VAT included)"),
+        "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
+            "Green Building Certification (LEED, ENERGY STAR)"),
+        "gymFitnessCenter":
+            MessageLookupByLibrary.simpleMessage("Gym/Fitness Center"),
+        "health_insurance":
+            MessageLookupByLibrary.simpleMessage("Health Insurance"),
+        "health_insurance_desc": MessageLookupByLibrary.simpleMessage(
+            "Simplify your healthcare with integrated\ninsurance coverage tracking."),
+        "health_profile_description": MessageLookupByLibrary.simpleMessage(
+            "Help us provide better care by completing your health profile. This information is kept strictly confidential."),
+        "healthcare_id": MessageLookupByLibrary.simpleMessage("Healthcare ID"),
+        "healthcare_id_subtitle":
+            MessageLookupByLibrary.simpleMessage("Medical records & Insurance"),
+        "heart_disease": MessageLookupByLibrary.simpleMessage("Heart Disease"),
+        "heart_oxygen": MessageLookupByLibrary.simpleMessage("Heart & Oxygen"),
+        "heart_rate_hint": MessageLookupByLibrary.simpleMessage("e.g. 75"),
+        "heart_rate_label": MessageLookupByLibrary.simpleMessage("Heart Rate"),
+        "heating": MessageLookupByLibrary.simpleMessage("Heating"),
+        "hello": m8,
+        "helloFillInTheDetailsOfYourProperty":
+            MessageLookupByLibrary.simpleMessage(
+                "Hello, Fill in the details of your <a>property</a>"),
+        "help_us_better_care_desc": MessageLookupByLibrary.simpleMessage(
+            "Help us provide better care by completing your health profile. This information is kept strictly confidential."),
+        "highSpeedInternet":
+            MessageLookupByLibrary.simpleMessage("High-Speed Internet"),
+        "high_label": MessageLookupByLibrary.simpleMessage("High"),
+        "hipaa_secure": MessageLookupByLibrary.simpleMessage(
+            "HIPAA COMPLIANT • SECURE LOGIN"),
+        "history_coming_soon":
+            MessageLookupByLibrary.simpleMessage("History coming soon"),
+        "history_label": MessageLookupByLibrary.simpleMessage("History"),
+        "history_present_illness":
+            MessageLookupByLibrary.simpleMessage("History of Present Illness"),
+        "history_present_illness_hint":
+            MessageLookupByLibrary.simpleMessage("History of Present Illness"),
+        "history_tab": MessageLookupByLibrary.simpleMessage("History"),
+        "home": MessageLookupByLibrary.simpleMessage("Home"),
+        "homeOffice": MessageLookupByLibrary.simpleMessage("Home Office"),
+        "homeTheater": MessageLookupByLibrary.simpleMessage("Home Theater"),
+        "home_care": MessageLookupByLibrary.simpleMessage("Home Care"),
+        "home_hospitalization":
+            MessageLookupByLibrary.simpleMessage("Home hospitalization"),
+        "home_visit_label": MessageLookupByLibrary.simpleMessage("Home Visit"),
+        "hospedale_platform":
+            MessageLookupByLibrary.simpleMessage("HOSPEDALE PLATFORM"),
+        "hospedale_support":
+            MessageLookupByLibrary.simpleMessage("Hospedale Support"),
+        "house_code": MessageLookupByLibrary.simpleMessage("House Code"),
+        "house_label": MessageLookupByLibrary.simpleMessage("House"),
+        "house_number": MessageLookupByLibrary.simpleMessage("House Number"),
+        "house_number_hint": MessageLookupByLibrary.simpleMessage("House #"),
+        "how_can_we_help":
+            MessageLookupByLibrary.simpleMessage("How can we help you?"),
+        "how_was_your_experience_with_us": MessageLookupByLibrary.simpleMessage(
+            "How was your experience with us?"),
+        "how_we_use_data_content": MessageLookupByLibrary.simpleMessage(
+            "We only use your personal data when the law allows us to. Most commonly, we use your data in the following circumstances:"),
+        "how_we_use_data_title":
+            MessageLookupByLibrary.simpleMessage("How We Use Your Data"),
+        "hypertension": MessageLookupByLibrary.simpleMessage("Hypertension"),
+        "i_agree_on": MessageLookupByLibrary.simpleMessage("I agree on"),
+        "id_number": MessageLookupByLibrary.simpleMessage("ID Number"),
+        "id_prefix": MessageLookupByLibrary.simpleMessage("ID: #HOSP-"),
+        "identity_verified":
+            MessageLookupByLibrary.simpleMessage("Identity Verified"),
+        "ignore": MessageLookupByLibrary.simpleMessage("Ignore"),
+        "imaging": MessageLookupByLibrary.simpleMessage("Imaging"),
+        "in_clinic_label": MessageLookupByLibrary.simpleMessage("In-Clinic"),
+        "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
+            "Include property-related images only (optional field)"),
+        "indoorPool": MessageLookupByLibrary.simpleMessage("Indoor Pool"),
+        "instagram": MessageLookupByLibrary.simpleMessage("Instagram"),
+        "insured_badge": MessageLookupByLibrary.simpleMessage("INSURED"),
+        "internetWiFi": MessageLookupByLibrary.simpleMessage("Internet/Wi-Fi"),
+        "invitation_sent": MessageLookupByLibrary.simpleMessage(
+            "Invitation sent successfully!"),
+        "invite_friend":
+            MessageLookupByLibrary.simpleMessage("Invite a Friend"),
+        "invite_friends_desc": MessageLookupByLibrary.simpleMessage(
+            "Invite your friends to join and you both get \$10 credit when they make their first purchase."),
+        "invite_friends_title":
+            MessageLookupByLibrary.simpleMessage("Invite Friends"),
+        "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
+        "join": MessageLookupByLibrary.simpleMessage("Join"),
+        "joinNetwork": MessageLookupByLibrary.simpleMessage(
+            "Join our network of home healthcare services.\nStart by telling us a bit about yourself."),
+        "join_network": MessageLookupByLibrary.simpleMessage(
+            "Join our healthcare network and start managing your health journey today."),
+        "keep_profile_updated_desc": MessageLookupByLibrary.simpleMessage(
+            "Keep your profile updated for better care."),
+        "kitchen": MessageLookupByLibrary.simpleMessage("Kitchen"),
+        "lab_result": MessageLookupByLibrary.simpleMessage("Lab Result"),
+        "label_hint": MessageLookupByLibrary.simpleMessage(
+            "Label (e.g. Home, Work, Parents)"),
+        "label_required":
+            MessageLookupByLibrary.simpleMessage("Label is required"),
+        "lang_label": MessageLookupByLibrary.simpleMessage("LANG."),
+        "lang_stat": MessageLookupByLibrary.simpleMessage("LANG."),
+        "language": MessageLookupByLibrary.simpleMessage("Language"),
+        "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
+        "last_updated_legal": MessageLookupByLibrary.simpleMessage(
+            "Last Updated: October 24, 2023"),
+        "last_visit": MessageLookupByLibrary.simpleMessage("Last visit"),
+        "last_visit_label":
+            MessageLookupByLibrary.simpleMessage("Last visit: "),
+        "latest_measurement":
+            MessageLookupByLibrary.simpleMessage("Latest Measurement"),
+        "launch_lexicon":
+            MessageLookupByLibrary.simpleMessage("Launch Lexicon 🌐"),
+        "laundryRoom": MessageLookupByLibrary.simpleMessage("Laundry Room"),
+        "leave_your_message":
+            MessageLookupByLibrary.simpleMessage("Leave your message"),
+        "legalDivisions":
+            MessageLookupByLibrary.simpleMessage("Legal Divisions"),
+        "legal_agreements":
+            MessageLookupByLibrary.simpleMessage("Legal Agreements"),
+        "legal_rights_content": MessageLookupByLibrary.simpleMessage(
+            "Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to request access, correction, erasure, or restriction of processing."),
+        "legal_rights_title":
+            MessageLookupByLibrary.simpleMessage("Your Legal Rights"),
+        "liability_indemnity_content": MessageLookupByLibrary.simpleMessage(
+            "The platform is not liable for outcomes resulting from inaccurate information provided by the user or technical failures beyond our control."),
+        "liability_indemnity_title":
+            MessageLookupByLibrary.simpleMessage("Liability & Indemnity"),
+        "live_label": MessageLookupByLibrary.simpleMessage("LIVE"),
+        "livingRoom": MessageLookupByLibrary.simpleMessage("Living Room"),
+        "loading": MessageLookupByLibrary.simpleMessage("Loading"),
+        "loading_address":
+            MessageLookupByLibrary.simpleMessage("Loading address..."),
+        "loc_access_required":
+            MessageLookupByLibrary.simpleMessage("Location access required"),
+        "locationAndUtilities":
+            MessageLookupByLibrary.simpleMessage("Location and Utilities"),
+        "locationPermissionIsDenied": MessageLookupByLibrary.simpleMessage(
+            "Location permission is denied."),
+        "locationServiceIsDisabled": MessageLookupByLibrary.simpleMessage(
+            "Location service is disabled."),
+        "location_access_required":
+            MessageLookupByLibrary.simpleMessage("Location access required"),
+        "location_label": MessageLookupByLibrary.simpleMessage("LOCATION"),
+        "location_label_caps": MessageLookupByLibrary.simpleMessage("LOCATION"),
+        "location_saved":
+            MessageLookupByLibrary.simpleMessage("Location saved"),
+        "location_status":
+            MessageLookupByLibrary.simpleMessage("Location Status"),
+        "location_status_label":
+            MessageLookupByLibrary.simpleMessage("Location Status"),
+        "logIn": MessageLookupByLibrary.simpleMessage("Log in"),
+        "log_in": MessageLookupByLibrary.simpleMessage("Log In"),
+        "log_medical_findings_desc": MessageLookupByLibrary.simpleMessage(
+            "Log medical findings & treatment"),
+        "log_vital_signs_desc":
+            MessageLookupByLibrary.simpleMessage("Log vital signs"),
+        "login": MessageLookupByLibrary.simpleMessage("Login"),
+        "login_button": MessageLookupByLibrary.simpleMessage("Login"),
+        "logout": MessageLookupByLibrary.simpleMessage("Logout"),
+        "logout_confirm": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to logout?"),
+        "low_label": MessageLookupByLibrary.simpleMessage("Low"),
+        "maintenance_services":
+            MessageLookupByLibrary.simpleMessage("Maintenance"),
+        "male": MessageLookupByLibrary.simpleMessage("Male"),
+        "male_label": MessageLookupByLibrary.simpleMessage("Male"),
+        "manage_health_profiles": MessageLookupByLibrary.simpleMessage(
+            "Manage health profiles and appointments"),
+        "mark_all_read": MessageLookupByLibrary.simpleMessage("Mark all read"),
+        "mark_arrived": MessageLookupByLibrary.simpleMessage("Mark Arrived"),
+        "mark_arrived_button":
+            MessageLookupByLibrary.simpleMessage("Mark Arrived"),
+        "marked_as_arrived":
+            MessageLookupByLibrary.simpleMessage("Marked as arrived"),
+        "marked_as_arrived_msg":
+            MessageLookupByLibrary.simpleMessage("Marked as arrived"),
+        "medical_data": MessageLookupByLibrary.simpleMessage("Medical Data"),
+        "medical_data_title":
+            MessageLookupByLibrary.simpleMessage("Medical data"),
+        "medical_disclaimer_content": MessageLookupByLibrary.simpleMessage(
+            "The content provided is for informational purposes only. It is not intended as a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider regarding your specific medical conditions. Never disregard professional medical advice because of something you have read on this platform."),
+        "medical_disclaimer_title":
+            MessageLookupByLibrary.simpleMessage("Medical Disclaimer"),
+        "medical_emergency":
+            MessageLookupByLibrary.simpleMessage("Medical emergency"),
+        "medical_file_category":
+            MessageLookupByLibrary.simpleMessage("Category"),
+        "medical_file_description":
+            MessageLookupByLibrary.simpleMessage("Description"),
+        "medical_file_title": MessageLookupByLibrary.simpleMessage("Title"),
+        "medical_file_uploaded_success": MessageLookupByLibrary.simpleMessage(
+            "Medical file uploaded successfully!"),
+        "medical_files": MessageLookupByLibrary.simpleMessage("Medical Files"),
+        "medical_record":
+            MessageLookupByLibrary.simpleMessage("Medical Record"),
+        "medical_records":
+            MessageLookupByLibrary.simpleMessage("Medical Records"),
+        "meeting_delivery": MessageLookupByLibrary.simpleMessage(
+            "Meeting takes place between both parties to deliver the product"),
+        "member_added_success": MessageLookupByLibrary.simpleMessage(
+            "Family member added successfully"),
+        "member_details":
+            MessageLookupByLibrary.simpleMessage("Member Details"),
+        "member_removed_success": MessageLookupByLibrary.simpleMessage(
+            "Family member removed successfully"),
+        "member_since": m9,
+        "member_updated_success": MessageLookupByLibrary.simpleMessage(
+            "Family member updated successfully"),
+        "mentionAreaSize": MessageLookupByLibrary.simpleMessage(
+            "Mention details such as the area/size"),
+        "message_action": MessageLookupByLibrary.simpleMessage("MESSAGE"),
+        "message_hint_doctor": MessageLookupByLibrary.simpleMessage(
+            "Hello doctor, I need help..."),
+        "message_hint_support": MessageLookupByLibrary.simpleMessage(
+            "Hello support, I need assistance..."),
+        "message_label": MessageLookupByLibrary.simpleMessage("Message"),
+        "message_write_subtitle":
+            MessageLookupByLibrary.simpleMessage("Write your first message"),
+        "messages_label": MessageLookupByLibrary.simpleMessage("Messages"),
+        "min_label": MessageLookupByLibrary.simpleMessage("MIN"),
+        "mins_label": MessageLookupByLibrary.simpleMessage("mins"),
+        "minutes_label": MessageLookupByLibrary.simpleMessage("Minutes"),
+        "modernKitchen": MessageLookupByLibrary.simpleMessage("Modern Kitchen"),
+        "mon_short": MessageLookupByLibrary.simpleMessage("MON"),
+        "month": MessageLookupByLibrary.simpleMessage("Month"),
+        "monthly_overview":
+            MessageLookupByLibrary.simpleMessage("Monthly Overview"),
+        "more": MessageLookupByLibrary.simpleMessage("More"),
+        "multi_select": MessageLookupByLibrary.simpleMessage("MULTI-SELECT"),
+        "multi_select_label":
+            MessageLookupByLibrary.simpleMessage("MULTI-SELECT"),
+        "myAds": MessageLookupByLibrary.simpleMessage("My Ads"),
+        "my_allergies_title":
+            MessageLookupByLibrary.simpleMessage("My Allergies"),
+        "my_bookings": MessageLookupByLibrary.simpleMessage("My Bookings"),
+        "my_current_location":
+            MessageLookupByLibrary.simpleMessage("My Current Location"),
+        "my_location": MessageLookupByLibrary.simpleMessage("My Location"),
+        "my_saved_locations":
+            MessageLookupByLibrary.simpleMessage("My Saved Locations"),
+        "na_value": MessageLookupByLibrary.simpleMessage("N/A"),
+        "name": MessageLookupByLibrary.simpleMessage("Name"),
+        "national_id_number":
+            MessageLookupByLibrary.simpleMessage("National ID Number"),
+        "navigate_action": MessageLookupByLibrary.simpleMessage("Navigate"),
+        "navigate_label": MessageLookupByLibrary.simpleMessage("Navigate"),
+        "need_help_contact": MessageLookupByLibrary.simpleMessage(
+            "Need help? Contact Qospedale Support"),
+        "newAds": MessageLookupByLibrary.simpleMessage("New Ads"),
+        "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
+        "newPasswordConfirmation":
+            MessageLookupByLibrary.simpleMessage("New Password Confirmation"),
+        "new_assignment_title":
+            MessageLookupByLibrary.simpleMessage("New Assignment"),
+        "new_password":
+            MessageLookupByLibrary.simpleMessage("Enter New Password"),
+        "new_password_hint":
+            MessageLookupByLibrary.simpleMessage("HealthPass123"),
+        "new_password_label":
+            MessageLookupByLibrary.simpleMessage("New Password"),
+        "next": MessageLookupByLibrary.simpleMessage("Next"),
+        "nis_currency": MessageLookupByLibrary.simpleMessage("NIS"),
+        "nis_label": MessageLookupByLibrary.simpleMessage("NIS"),
+        "no": MessageLookupByLibrary.simpleMessage("No"),
+        "noReviews": MessageLookupByLibrary.simpleMessage("No Reviews"),
+        "noUnitsFound": MessageLookupByLibrary.simpleMessage("No units found"),
+        "no_account": MessageLookupByLibrary.simpleMessage(
+            "I don\'t have an account, create one"),
+        "no_active_assignment":
+            MessageLookupByLibrary.simpleMessage("No active assignment"),
+        "no_address_provided":
+            MessageLookupByLibrary.simpleMessage("No address provided"),
+        "no_address_selected":
+            MessageLookupByLibrary.simpleMessage("No address selected"),
+        "no_allergies_listed":
+            MessageLookupByLibrary.simpleMessage("No Allergies Listed"),
+        "no_allergies_reported":
+            MessageLookupByLibrary.simpleMessage("No allergies reported"),
+        "no_appointments":
+            MessageLookupByLibrary.simpleMessage("No appointments found"),
+        "no_available_assignments":
+            MessageLookupByLibrary.simpleMessage("No available assignments"),
+        "no_bio_available":
+            MessageLookupByLibrary.simpleMessage("No bio available."),
+        "no_bookings_found":
+            MessageLookupByLibrary.simpleMessage("No bookings found"),
+        "no_chats_found":
+            MessageLookupByLibrary.simpleMessage("No chats found"),
+        "no_clinical_notes": MessageLookupByLibrary.simpleMessage(
+            "No specific notes for this visit."),
+        "no_clinical_records_found":
+            MessageLookupByLibrary.simpleMessage("No clinical records found"),
+        "no_data": MessageLookupByLibrary.simpleMessage("N/A"),
+        "no_description":
+            MessageLookupByLibrary.simpleMessage("No description"),
+        "no_doctor_accepted": MessageLookupByLibrary.simpleMessage(
+            "No doctor has accepted this visit yet"),
+        "no_doctors_description": MessageLookupByLibrary.simpleMessage(
+            "Book an appointment first to start chatting"),
+        "no_doctors_found":
+            MessageLookupByLibrary.simpleMessage("No doctors found"),
+        "no_feedback_available":
+            MessageLookupByLibrary.simpleMessage("No feedback available."),
+        "no_feedback_yet":
+            MessageLookupByLibrary.simpleMessage("No feedback yet"),
+        "no_label": MessageLookupByLibrary.simpleMessage("No"),
+        "no_latest_vital": MessageLookupByLibrary.simpleMessage(
+            "No latest vital signs available."),
+        "no_medical_files_found":
+            MessageLookupByLibrary.simpleMessage("No medical files found."),
+        "no_members_added":
+            MessageLookupByLibrary.simpleMessage("No members added yet"),
+        "no_messages_yet":
+            MessageLookupByLibrary.simpleMessage("No messages yet"),
+        "no_notes_provided": MessageLookupByLibrary.simpleMessage(
+            "No additional notes provided."),
+        "no_notifications":
+            MessageLookupByLibrary.simpleMessage("No notifications yet"),
+        "no_patients_found":
+            MessageLookupByLibrary.simpleMessage("No patients found"),
+        "no_primary_address":
+            MessageLookupByLibrary.simpleMessage("No primary address selected"),
+        "no_recent_visits":
+            MessageLookupByLibrary.simpleMessage("No recent visits"),
+        "no_saved_locations":
+            MessageLookupByLibrary.simpleMessage("No saved locations yet."),
+        "no_saved_locations_found":
+            MessageLookupByLibrary.simpleMessage("No saved locations found"),
+        "no_services_available":
+            MessageLookupByLibrary.simpleMessage("No services available"),
+        "no_services_moment": MessageLookupByLibrary.simpleMessage(
+            "No services available at the moment"),
+        "no_slots_available": MessageLookupByLibrary.simpleMessage(
+            "No slots available for this day"),
+        "no_specific_notes": MessageLookupByLibrary.simpleMessage(
+            "No specific notes for this visit."),
+        "no_visit_details":
+            MessageLookupByLibrary.simpleMessage("No visit details available"),
+        "no_vitals_found": MessageLookupByLibrary.simpleMessage(
+            "No vital signs recorded yet."),
+        "noiseReductionFeatures":
+            MessageLookupByLibrary.simpleMessage("Noise Reduction Features"),
+        "none_label": MessageLookupByLibrary.simpleMessage("None"),
+        "normalAd": MessageLookupByLibrary.simpleMessage("Normal Ad"),
+        "normal_label": MessageLookupByLibrary.simpleMessage("Normal"),
+        "normal_priority": MessageLookupByLibrary.simpleMessage("NORMAL"),
+        "not_paid_yet":
+            MessageLookupByLibrary.simpleMessage("Patient has not paid yet"),
+        "not_scheduled": MessageLookupByLibrary.simpleMessage("Not scheduled"),
+        "not_verified":
+            MessageLookupByLibrary.simpleMessage("Identity Not Verified"),
+        "notes_hint":
+            MessageLookupByLibrary.simpleMessage("Optional clinical notes..."),
+        "notes_hint_family": MessageLookupByLibrary.simpleMessage(
+            "Mention any chronic conditions, or medications..."),
+        "notes_label": MessageLookupByLibrary.simpleMessage("Notes"),
+        "notification": MessageLookupByLibrary.simpleMessage("Notification"),
+        "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+        "nurse_away": m10,
+        "nurse_visit": MessageLookupByLibrary.simpleMessage("Nurse Visit"),
+        "officeAddress":
+            MessageLookupByLibrary.simpleMessage("Real Estate Company address"),
+        "officeName":
+            MessageLookupByLibrary.simpleMessage("Real Estate Company name"),
+        "official_doc":
+            MessageLookupByLibrary.simpleMessage("OFFICIAL DOCUMENT"),
+        "offline": MessageLookupByLibrary.simpleMessage("Offline"),
+        "oldPassword": MessageLookupByLibrary.simpleMessage("Old Password"),
+        "on_site_service":
+            MessageLookupByLibrary.simpleMessage("On-Site Service"),
+        "on_the_way": MessageLookupByLibrary.simpleMessage("ON THE WAY"),
+        "online_now": MessageLookupByLibrary.simpleMessage("Online now"),
+        "open_maps": MessageLookupByLibrary.simpleMessage("Open Maps"),
+        "open_maps_button": MessageLookupByLibrary.simpleMessage("Open Maps"),
+        "orContinueWith":
+            MessageLookupByLibrary.simpleMessage("OR CONTINUE WITH"),
+        "or_continue_with":
+            MessageLookupByLibrary.simpleMessage("OR CONTINUE WITH"),
+        "or_label": MessageLookupByLibrary.simpleMessage("OR"),
+        "order_accepted": MessageLookupByLibrary.simpleMessage(
+            "The order delivery has been accepted"),
+        "order_code": MessageLookupByLibrary.simpleMessage("order_code"),
+        "order_delivered": MessageLookupByLibrary.simpleMessage(
+            "The order has been delivered"),
+        "order_details": MessageLookupByLibrary.simpleMessage("Order Details"),
+        "order_pending":
+            MessageLookupByLibrary.simpleMessage("The order is being prepared"),
+        "order_ready": MessageLookupByLibrary.simpleMessage(
+            "Your order is ready for delivery"),
+        "orders": MessageLookupByLibrary.simpleMessage("Orders"),
+        "orthopedist": MessageLookupByLibrary.simpleMessage("Orthopedist"),
+        "other": MessageLookupByLibrary.simpleMessage("Other"),
+        "other_observations":
+            MessageLookupByLibrary.simpleMessage("Other Observations"),
+        "others": MessageLookupByLibrary.simpleMessage("Others"),
+        "otpIsSendTo": m11,
+        "otpMustBe6Digits":
+            MessageLookupByLibrary.simpleMessage("OTP must be 6 digits"),
+        "otpResentSuccessfully":
+            MessageLookupByLibrary.simpleMessage("OTP resent successfully"),
+        "otp_enter": MessageLookupByLibrary.simpleMessage("Enter OTP Code"),
+        "outdoorSeating":
+            MessageLookupByLibrary.simpleMessage("Outdoor Seating"),
+        "packages": MessageLookupByLibrary.simpleMessage("Packages"),
+        "paid": MessageLookupByLibrary.simpleMessage("Paid"),
+        "paid_status": MessageLookupByLibrary.simpleMessage("PAID"),
+        "pain_hint":
+            MessageLookupByLibrary.simpleMessage("0 (none) – 10 (worst)"),
+        "pain_label": MessageLookupByLibrary.simpleMessage("Pain Level"),
+        "pain_score_label": MessageLookupByLibrary.simpleMessage("Pain Score"),
+        "parking": MessageLookupByLibrary.simpleMessage(
+            "Parking (Garage, Driveway, Covered Parking)"),
+        "parkingLot": MessageLookupByLibrary.simpleMessage("Parking Lot"),
+        "password": MessageLookupByLibrary.simpleMessage("PASSWORD"),
+        "passwordConfirmation":
+            MessageLookupByLibrary.simpleMessage("Password Confirmation"),
+        "passwordMustBeAtLeast8Characters":
+            MessageLookupByLibrary.simpleMessage(
+                "Password must be at least 8 characters"),
+        "password_label": MessageLookupByLibrary.simpleMessage("PASSWORD"),
+        "password_must_be_at_least_8_characters":
+            MessageLookupByLibrary.simpleMessage(
+                "Password must be at least 8 characters"),
+        "password_reset_success_desc": MessageLookupByLibrary.simpleMessage(
+            "Your password has been updated. You can\nnow log in to your account with your new\ncredentials."),
+        "password_reset_success_title":
+            MessageLookupByLibrary.simpleMessage("Password Reset Successful!"),
+        "password_strength_label":
+            MessageLookupByLibrary.simpleMessage("PASSWORD STRENGTH"),
+        "password_strength_strong":
+            MessageLookupByLibrary.simpleMessage("Strong"),
+        "passwordsDoNotMatch":
+            MessageLookupByLibrary.simpleMessage("Passwords do not match"),
+        "passwordsDoesNotMatch":
+            MessageLookupByLibrary.simpleMessage("Passwords does not match"),
+        "passwordsMatch":
+            MessageLookupByLibrary.simpleMessage("Passwords match"),
+        "passwords_dont_match":
+            MessageLookupByLibrary.simpleMessage("Passwords do not match"),
+        "past": MessageLookupByLibrary.simpleMessage("Past"),
+        "past_appointments":
+            MessageLookupByLibrary.simpleMessage("Past Appointments"),
+        "past_bookings": MessageLookupByLibrary.simpleMessage("Past Bookings"),
+        "patient": MessageLookupByLibrary.simpleMessage("Patient"),
+        "patient_address_caps":
+            MessageLookupByLibrary.simpleMessage("PATIENT ADDRESS"),
+        "patient_address_label":
+            MessageLookupByLibrary.simpleMessage("PATIENT ADDRESS"),
+        "patient_assessment":
+            MessageLookupByLibrary.simpleMessage("Patient Assessment"),
+        "patient_info_label":
+            MessageLookupByLibrary.simpleMessage("Patient Info"),
+        "patient_information_label":
+            MessageLookupByLibrary.simpleMessage("Patient Information"),
+        "patient_information_title":
+            MessageLookupByLibrary.simpleMessage("Patient Information"),
+        "patient_label": MessageLookupByLibrary.simpleMessage("Patient"),
+        "patient_not_home":
+            MessageLookupByLibrary.simpleMessage("Patient not home"),
+        "patient_profile_title":
+            MessageLookupByLibrary.simpleMessage("Patient Profile"),
+        "patient_verification":
+            MessageLookupByLibrary.simpleMessage("Patient Verification"),
+        "patient_verification_title":
+            MessageLookupByLibrary.simpleMessage("Patient Verification"),
+        "patient_vitals":
+            MessageLookupByLibrary.simpleMessage("Patient Vitals"),
+        "patients": MessageLookupByLibrary.simpleMessage("Patients"),
+        "patients_label": MessageLookupByLibrary.simpleMessage("Patients"),
+        "patients_title": MessageLookupByLibrary.simpleMessage("Patients"),
+        "pay_now": MessageLookupByLibrary.simpleMessage("Pay Now"),
+        "payment_back_to_home":
+            MessageLookupByLibrary.simpleMessage("Back to Home"),
+        "payment_booked_on": m12,
+        "payment_booking_ref": m13,
+        "payment_booking_summary":
+            MessageLookupByLibrary.simpleMessage("Booking Summary"),
+        "payment_checkout":
+            MessageLookupByLibrary.simpleMessage("Payment Checkout"),
+        "payment_contact_support":
+            MessageLookupByLibrary.simpleMessage("Contact Support"),
+        "payment_details":
+            MessageLookupByLibrary.simpleMessage("Payment Details"),
+        "payment_dispatch_label":
+            MessageLookupByLibrary.simpleMessage("DISPATCH"),
+        "payment_info":
+            MessageLookupByLibrary.simpleMessage("Payment Information"),
+        "payment_label": MessageLookupByLibrary.simpleMessage("Payment"),
+        "payment_method":
+            MessageLookupByLibrary.simpleMessage("Payment Method"),
+        "payment_method_label":
+            MessageLookupByLibrary.simpleMessage("Payment Method"),
+        "payment_method_title":
+            MessageLookupByLibrary.simpleMessage("Payment Method"),
+        "payment_questions_booking": MessageLookupByLibrary.simpleMessage(
+            "Questions about your booking?"),
+        "payment_status":
+            MessageLookupByLibrary.simpleMessage("Payment Status"),
+        "payment_status_label":
+            MessageLookupByLibrary.simpleMessage("Payment Status"),
+        "payment_success": MessageLookupByLibrary.simpleMessage(
+            "Payment processed successfully"),
+        "payment_success_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Your request has been received"),
+        "payment_success_title":
+            MessageLookupByLibrary.simpleMessage("Booking Successful"),
+        "payment_total_amount_label":
+            MessageLookupByLibrary.simpleMessage("TOTAL AMOUNT"),
+        "payment_view_my_bookings":
+            MessageLookupByLibrary.simpleMessage("View My Bookings"),
+        "pending": MessageLookupByLibrary.simpleMessage("Pending"),
+        "pending_verification":
+            MessageLookupByLibrary.simpleMessage("Verification Pending"),
+        "pending_verification_desc": MessageLookupByLibrary.simpleMessage(
+            "Your document is currently being reviewed by our team. We\'ll update you soon."),
+        "perMonth": MessageLookupByLibrary.simpleMessage("Per Month"),
+        "personalAccount":
+            MessageLookupByLibrary.simpleMessage("Personal Account"),
+        "personal_details":
+            MessageLookupByLibrary.simpleMessage("Personal Details"),
+        "personal_details_description": MessageLookupByLibrary.simpleMessage(
+            "Help us provide better care by completing your health profile. This information is kept strictly confidential."),
+        "personal_details_title":
+            MessageLookupByLibrary.simpleMessage("Personal Details"),
+        "personal_info":
+            MessageLookupByLibrary.simpleMessage("Personal Information"),
+        "personal_info_subtitle":
+            MessageLookupByLibrary.simpleMessage("Name, Email, Phone"),
+        "personalization_desc": MessageLookupByLibrary.simpleMessage(
+            "To tailor content and recommendations based on your preferences."),
+        "personalization_title":
+            MessageLookupByLibrary.simpleMessage("Personalization"),
+        "petFriendlyFeatures":
+            MessageLookupByLibrary.simpleMessage("Pet-Friendly Features"),
+        "phone": MessageLookupByLibrary.simpleMessage("Phone"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("PHONE NUMBER"),
+        "phoneNumberAlreadyRegistered": MessageLookupByLibrary.simpleMessage(
+            "Phone number already registered"),
+        "phone_hint": MessageLookupByLibrary.simpleMessage("+201000000000"),
+        "phone_label": MessageLookupByLibrary.simpleMessage("Phone"),
+        "phone_number_hint":
+            MessageLookupByLibrary.simpleMessage("+201000000000"),
+        "phone_number_label":
+            MessageLookupByLibrary.simpleMessage("PHONE NUMBER"),
+        "photo_id_check":
+            MessageLookupByLibrary.simpleMessage("Photo ID Check"),
+        "photo_id_check_desc": MessageLookupByLibrary.simpleMessage(
+            "Please verify the patient\'s identity using a government-issued ID."),
+        "photo_id_check_title":
+            MessageLookupByLibrary.simpleMessage("Photo ID Check"),
+        "physical_examination":
+            MessageLookupByLibrary.simpleMessage("Physical Examination"),
+        "physical_examination_hint":
+            MessageLookupByLibrary.simpleMessage("Physical Examination"),
+        "physical_therapy":
+            MessageLookupByLibrary.simpleMessage("Physical therapy"),
+        "pinIsIncorrect":
+            MessageLookupByLibrary.simpleMessage("Pin is incorrect"),
+        "pinterest": MessageLookupByLibrary.simpleMessage("Pinterest"),
+        "platinum": MessageLookupByLibrary.simpleMessage("PLATINUM"),
+        "playground": MessageLookupByLibrary.simpleMessage("Playground"),
+        "pleaseAcceptTheTermsAndConditions":
+            MessageLookupByLibrary.simpleMessage(
+                "Please accept the terms and conditions"),
+        "pleaseConfirmYourNewPassword": MessageLookupByLibrary.simpleMessage(
+            "Please confirm your new password"),
+        "pleaseConfirmYourPassword": MessageLookupByLibrary.simpleMessage(
+            "Please confirm your password"),
+        "pleaseEnterAValidEmail":
+            MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
+        "pleaseEnterAValidPassword": MessageLookupByLibrary.simpleMessage(
+            "Please enter a valid password"),
+        "pleaseEnterAValidPhoneNumber": MessageLookupByLibrary.simpleMessage(
+            "Please enter a valid phone number"),
+        "pleaseEnterOtp":
+            MessageLookupByLibrary.simpleMessage("Please enter OTP"),
+        "pleaseEnterTheActivationCode": MessageLookupByLibrary.simpleMessage(
+            "Please enter the activation code"),
+        "pleaseEnterYourConfirmPassword": MessageLookupByLibrary.simpleMessage(
+            "Please enter your confirm password"),
+        "pleaseEnterYourEmail":
+            MessageLookupByLibrary.simpleMessage("Please enter your email"),
+        "pleaseEnterYourFirstName": MessageLookupByLibrary.simpleMessage(
+            "Please enter your first name"),
+        "pleaseEnterYourLastName":
+            MessageLookupByLibrary.simpleMessage("Please enter your last name"),
+        "pleaseEnterYourName":
+            MessageLookupByLibrary.simpleMessage("Please enter your name"),
+        "pleaseEnterYourNewPassword": MessageLookupByLibrary.simpleMessage(
+            "Please enter your new password"),
+        "pleaseEnterYourOldPassword": MessageLookupByLibrary.simpleMessage(
+            "Please enter your old password"),
+        "pleaseEnterYourPassword":
+            MessageLookupByLibrary.simpleMessage("Please enter your password"),
+        "pleaseEnterYourPhoneNumber": MessageLookupByLibrary.simpleMessage(
+            "Please enter your phone number"),
+        "pleaseSelectYourLocationFirst": MessageLookupByLibrary.simpleMessage(
+            "Please select your location first"),
+        "please_confirm_password": MessageLookupByLibrary.simpleMessage(
+            "Please confirm your password"),
+        "please_enter_email":
+            MessageLookupByLibrary.simpleMessage("Please enter your email"),
+        "please_enter_id_number":
+            MessageLookupByLibrary.simpleMessage("Please enter your ID number"),
+        "please_enter_message":
+            MessageLookupByLibrary.simpleMessage("Please enter a message"),
+        "please_enter_name":
+            MessageLookupByLibrary.simpleMessage("Please enter your name"),
+        "please_enter_password":
+            MessageLookupByLibrary.simpleMessage("Please enter your password"),
+        "please_enter_phone": MessageLookupByLibrary.simpleMessage(
+            "Please enter your phone number"),
+        "please_enter_valid_email":
+            MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
+        "please_select_doctor":
+            MessageLookupByLibrary.simpleMessage("Please select a doctor"),
+        "please_select_document": MessageLookupByLibrary.simpleMessage(
+            "Please select a document file first"),
+        "please_select_saved_location": MessageLookupByLibrary.simpleMessage(
+            "Please select a saved location to proceed"),
+        "policy_questions": MessageLookupByLibrary.simpleMessage(
+            "Questions about this policy?"),
+        "postCode": MessageLookupByLibrary.simpleMessage("Post Code"),
+        "preferences": MessageLookupByLibrary.simpleMessage("PREFERENCES"),
+        "prescribed": MessageLookupByLibrary.simpleMessage("Prescribed"),
+        "prescription": MessageLookupByLibrary.simpleMessage("Prescription"),
+        "previous_orders":
+            MessageLookupByLibrary.simpleMessage("Previous Orders"),
+        "price": MessageLookupByLibrary.simpleMessage("Price"),
+        "priceMustBeAdded":
+            MessageLookupByLibrary.simpleMessage("Price must be added"),
+        "pricePerMonth": m14,
+        "price_breakdown_header":
+            MessageLookupByLibrary.simpleMessage("PRICE BREAKDOWN"),
+        "price_label": MessageLookupByLibrary.simpleMessage("Price"),
+        "primary": MessageLookupByLibrary.simpleMessage("Primary"),
+        "primary_address":
+            MessageLookupByLibrary.simpleMessage("Primary Address"),
+        "priority_assignment_caps":
+            MessageLookupByLibrary.simpleMessage("PRIORITY ASSIGNMENT"),
+        "priority_assignment_suffix":
+            MessageLookupByLibrary.simpleMessage(" PRIORITY ASSIGNMENT"),
+        "priority_level":
+            MessageLookupByLibrary.simpleMessage("Priority Level"),
+        "privacyAndCondition":
+            MessageLookupByLibrary.simpleMessage("Our Privacy and Condition"),
+        "privacy_data": MessageLookupByLibrary.simpleMessage("Privacy & Data"),
+        "privacy_desc": MessageLookupByLibrary.simpleMessage(
+            "We value the trust you place in us when you share your personal data. This policy explains how we collect, use, and protect your information across our services."),
+        "privacy_matters":
+            MessageLookupByLibrary.simpleMessage("Your Privacy Matters"),
+        "privacy_policy":
+            MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+        "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
+            "At Taskura Provider, we respect your privacy and are committed to protecting your personal data. We only collect the information necessary to provide and improve our service, such as your name, phone number, and location. Your information will not be shared with any third parties outside of the service provision context, and it is stored using advanced security systems. By using the application, you agree to this privacy policy, and we will notify you of any future changes to this policy."),
+        "privacy_policy_title":
+            MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+        "privacy_security_content": MessageLookupByLibrary.simpleMessage(
+            "Your privacy is important to us. We use industry-standard encryption to protect your data. By using this service, you agree to our data collection practices as outlined in our Privacy Policy."),
+        "privacy_security_title":
+            MessageLookupByLibrary.simpleMessage("Privacy & Data Security"),
+        "privateBeachAccess":
+            MessageLookupByLibrary.simpleMessage("Private Beach Access"),
+        "processed_caps": MessageLookupByLibrary.simpleMessage("PROCESSED"),
+        "processed_label": MessageLookupByLibrary.simpleMessage("PROCESSED"),
+        "processed_label_caps":
+            MessageLookupByLibrary.simpleMessage("PROCESSED"),
+        "products": MessageLookupByLibrary.simpleMessage("Products"),
+        "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+        "profile_setup": MessageLookupByLibrary.simpleMessage("Profile Setup"),
+        "profile_setup_title":
+            MessageLookupByLibrary.simpleMessage("Profile Setup"),
+        "profile_updated_success": MessageLookupByLibrary.simpleMessage(
+            "Profile updated successfully!"),
+        "profile_updated_successfully": MessageLookupByLibrary.simpleMessage(
+            "Profile updated successfully!"),
+        "propertyDescription":
+            MessageLookupByLibrary.simpleMessage("Property Description"),
+        "propertyDescriptionMustBeAdded": MessageLookupByLibrary.simpleMessage(
+            "Property description must be added"),
+        "propertyDetails":
+            MessageLookupByLibrary.simpleMessage("Property Details"),
+        "propertyImages":
+            MessageLookupByLibrary.simpleMessage("Property Images"),
+        "propertyImagesMustBeAdded": MessageLookupByLibrary.simpleMessage(
+            "Property Images Must Be Added"),
+        "propertyType": MessageLookupByLibrary.simpleMessage("Property Type"),
+        "provide_reason": MessageLookupByLibrary.simpleMessage(
+            "Please provide a reason for the visit"),
+        "proximityToHospitals":
+            MessageLookupByLibrary.simpleMessage("Proximity to Hospitals"),
+        "proximityToParks":
+            MessageLookupByLibrary.simpleMessage("Proximity to Parks"),
+        "proximityToPublicTransport": MessageLookupByLibrary.simpleMessage(
+            "Proximity to Public Transport"),
+        "proximityToSchools":
+            MessageLookupByLibrary.simpleMessage("Proximity to Schools"),
+        "proximityToShoppingCenters": MessageLookupByLibrary.simpleMessage(
+            "Proximity to Shopping Centers"),
+        "publicAuctions":
+            MessageLookupByLibrary.simpleMessage("Public Auctions"),
+        "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
+        "quick_book": MessageLookupByLibrary.simpleMessage("Quick Book"),
+        "rate_experience":
+            MessageLookupByLibrary.simpleMessage("Rate Your Experience"),
+        "rating": m15,
+        "ratings": MessageLookupByLibrary.simpleMessage("Ratings"),
+        "reaction_desc_label":
+            MessageLookupByLibrary.simpleMessage("Reaction Description"),
+        "reaction_label": MessageLookupByLibrary.simpleMessage("Reaction: "),
+        "reaction_not_specified":
+            MessageLookupByLibrary.simpleMessage("Reaction not specified"),
+        "readyToExplore":
+            MessageLookupByLibrary.simpleMessage("Ready to explore?"),
+        "ready_for_check_in":
+            MessageLookupByLibrary.simpleMessage("Ready for Check-in"),
+        "realEstateOffices":
+            MessageLookupByLibrary.simpleMessage("Real Estate Offices"),
+        "realEstates": MessageLookupByLibrary.simpleMessage("Real Estates"),
+        "realStateOffices":
+            MessageLookupByLibrary.simpleMessage("Real state offices"),
+        "reason_for_visit":
+            MessageLookupByLibrary.simpleMessage("Reason for visit (Notes)"),
+        "reason_medical_emergency":
+            MessageLookupByLibrary.simpleMessage("Medical emergency"),
+        "reason_patient_not_home":
+            MessageLookupByLibrary.simpleMessage("Patient not home"),
+        "reason_safety_concern":
+            MessageLookupByLibrary.simpleMessage("Safety concern"),
+        "recent_documents":
+            MessageLookupByLibrary.simpleMessage("Recent Documents"),
+        "recent_lab_results":
+            MessageLookupByLibrary.simpleMessage("Recent Lab Results"),
+        "recent_reviews":
+            MessageLookupByLibrary.simpleMessage("Recent Reviews"),
+        "recent_reviews_label":
+            MessageLookupByLibrary.simpleMessage("Recent Reviews"),
+        "recent_visits": MessageLookupByLibrary.simpleMessage("Recent Visits"),
+        "recent_visits_label":
+            MessageLookupByLibrary.simpleMessage("Recent Visits"),
+        "receptionArea": MessageLookupByLibrary.simpleMessage("Reception Area"),
+        "record_vitals": MessageLookupByLibrary.simpleMessage("Record Vitals"),
+        "recorded_at": MessageLookupByLibrary.simpleMessage("Recorded At"),
+        "recyclingServices":
+            MessageLookupByLibrary.simpleMessage("Recycling Services"),
+        "referral_code_copied":
+            MessageLookupByLibrary.simpleMessage("Referral code copied!"),
+        "referral_code_label":
+            MessageLookupByLibrary.simpleMessage("YOUR REFERRAL CODE"),
+        "region": MessageLookupByLibrary.simpleMessage("Region"),
+        "register": MessageLookupByLibrary.simpleMessage("Register"),
+        "registerAccount":
+            MessageLookupByLibrary.simpleMessage("Register Account"),
+        "registerAsOffice":
+            MessageLookupByLibrary.simpleMessage("Real Estate Company"),
+        "registerAsUser": MessageLookupByLibrary.simpleMessage("User"),
+        "register_account":
+            MessageLookupByLibrary.simpleMessage("Register Account"),
+        "register_complete_later_hint": MessageLookupByLibrary.simpleMessage(
+            "You can complete this later from Settings → Personal info."),
+        "register_location_payment_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Help us reach you for home visits and save your preferred payment method."),
+        "register_location_payment_title":
+            MessageLookupByLibrary.simpleMessage("Address & payment"),
+        "registrationByPhoneNumber": MessageLookupByLibrary.simpleMessage(
+            "Registration by phone number"),
+        "rejected": MessageLookupByLibrary.simpleMessage("Rejected"),
+        "relationship_aunt": MessageLookupByLibrary.simpleMessage("Aunt"),
+        "relationship_brother": MessageLookupByLibrary.simpleMessage("Brother"),
+        "relationship_child": MessageLookupByLibrary.simpleMessage("Child"),
+        "relationship_cousin": MessageLookupByLibrary.simpleMessage("Cousin"),
+        "relationship_daughter":
+            MessageLookupByLibrary.simpleMessage("Daughter"),
+        "relationship_father": MessageLookupByLibrary.simpleMessage("Father"),
+        "relationship_grandchild":
+            MessageLookupByLibrary.simpleMessage("Grandchild"),
+        "relationship_granddaughter":
+            MessageLookupByLibrary.simpleMessage("Granddaughter"),
+        "relationship_grandfather":
+            MessageLookupByLibrary.simpleMessage("Grandfather"),
+        "relationship_grandmother":
+            MessageLookupByLibrary.simpleMessage("Grandmother"),
+        "relationship_grandparent":
+            MessageLookupByLibrary.simpleMessage("Grandparent"),
+        "relationship_grandson":
+            MessageLookupByLibrary.simpleMessage("Grandson"),
+        "relationship_husband": MessageLookupByLibrary.simpleMessage("Husband"),
+        "relationship_label":
+            MessageLookupByLibrary.simpleMessage("Relationship"),
+        "relationship_mother": MessageLookupByLibrary.simpleMessage("Mother"),
+        "relationship_nephew": MessageLookupByLibrary.simpleMessage("Nephew"),
+        "relationship_niece": MessageLookupByLibrary.simpleMessage("Niece"),
+        "relationship_parent": MessageLookupByLibrary.simpleMessage("Parent"),
+        "relationship_sibling": MessageLookupByLibrary.simpleMessage("Sibling"),
+        "relationship_sister": MessageLookupByLibrary.simpleMessage("Sister"),
+        "relationship_son": MessageLookupByLibrary.simpleMessage("Son"),
+        "relationship_spouse": MessageLookupByLibrary.simpleMessage("Spouse"),
+        "relationship_uncle": MessageLookupByLibrary.simpleMessage("Uncle"),
+        "relationship_wife": MessageLookupByLibrary.simpleMessage("Wife"),
+        "rememberMe": MessageLookupByLibrary.simpleMessage("Remember Me"),
+        "remember_me": MessageLookupByLibrary.simpleMessage("Remember Me"),
+        "remember_password_q":
+            MessageLookupByLibrary.simpleMessage("Remember your password? "),
+        "remove": MessageLookupByLibrary.simpleMessage("Remove"),
+        "remove_member": MessageLookupByLibrary.simpleMessage("Remove Member"),
+        "remove_member_confirm": m16,
+        "rent": MessageLookupByLibrary.simpleMessage("Rent"),
+        "rentalPrice": MessageLookupByLibrary.simpleMessage("Rental price"),
+        "report_description": MessageLookupByLibrary.simpleMessage(
+            "Document your findings and treatment plan"),
+        "report_processed_success": MessageLookupByLibrary.simpleMessage(
+            "Your patient visit report has been submitted and processed successfully."),
+        "report_submitted_success": MessageLookupByLibrary.simpleMessage(
+            "Report submitted successfully"),
+        "request": MessageLookupByLibrary.simpleMessage("request"),
+        "requestSchedule":
+            MessageLookupByLibrary.simpleMessage("Request Schedule"),
+        "request_details":
+            MessageLookupByLibrary.simpleMessage("Request Details"),
+        "request_export":
+            MessageLookupByLibrary.simpleMessage("Request Data Export"),
+        "request_visit": MessageLookupByLibrary.simpleMessage("Request Visit"),
+        "requested_status": MessageLookupByLibrary.simpleMessage("Requested"),
+        "requests": MessageLookupByLibrary.simpleMessage("Requests"),
+        "required_field": MessageLookupByLibrary.simpleMessage("Required"),
+        "resend": MessageLookupByLibrary.simpleMessage("Resend?"),
+        "resendOtp": MessageLookupByLibrary.simpleMessage("Resend OTP"),
+        "resend_code_prefix":
+            MessageLookupByLibrary.simpleMessage("Resend code in "),
+        "reset_password":
+            MessageLookupByLibrary.simpleMessage("Reset Password"),
+        "respiratory_rate":
+            MessageLookupByLibrary.simpleMessage("Respiratory Rate"),
+        "restrooms": MessageLookupByLibrary.simpleMessage("Restrooms"),
+        "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+        "return_home": MessageLookupByLibrary.simpleMessage("Return Home"),
+        "return_to_execution":
+            MessageLookupByLibrary.simpleMessage("Return to Execution"),
+        "return_to_execution_button":
+            MessageLookupByLibrary.simpleMessage("Return to Execution"),
+        "review_booking":
+            MessageLookupByLibrary.simpleMessage("Review Booking"),
+        "review_submitted": MessageLookupByLibrary.simpleMessage(
+            "Review submitted successfully"),
+        "reviews_count": m17,
+        "role": MessageLookupByLibrary.simpleMessage("Role"),
+        "rooftopDeck": MessageLookupByLibrary.simpleMessage("Rooftop Deck"),
+        "safety_concern":
+            MessageLookupByLibrary.simpleMessage("Safety concern"),
+        "saled": MessageLookupByLibrary.simpleMessage("Saled"),
+        "sat_short": MessageLookupByLibrary.simpleMessage("SAT"),
+        "saunaSteamRoom":
+            MessageLookupByLibrary.simpleMessage("Sauna/Steam Room"),
+        "save_allergy_button":
+            MessageLookupByLibrary.simpleMessage("Save Allergy"),
+        "save_changes": MessageLookupByLibrary.simpleMessage("Save Changes"),
+        "save_changes_button":
+            MessageLookupByLibrary.simpleMessage("Save Changes"),
+        "save_location_btn":
+            MessageLookupByLibrary.simpleMessage("Save Location"),
+        "save_member": MessageLookupByLibrary.simpleMessage("Save Member"),
+        "save_slot": MessageLookupByLibrary.simpleMessage("Save Slot"),
+        "save_vitals": MessageLookupByLibrary.simpleMessage("Save Vitals"),
+        "saved_locations":
+            MessageLookupByLibrary.simpleMessage("Saved Locations"),
+        "schedule": MessageLookupByLibrary.simpleMessage("Schedule"),
+        "schedule_label": MessageLookupByLibrary.simpleMessage("Schedule"),
+        "schedule_order":
+            MessageLookupByLibrary.simpleMessage("Schedule Order"),
+        "schedule_visit":
+            MessageLookupByLibrary.simpleMessage("Schedule Visit"),
+        "scheduled_caps": MessageLookupByLibrary.simpleMessage("SCHEDULED"),
+        "scheduled_for": MessageLookupByLibrary.simpleMessage("Scheduled For"),
+        "scheduled_for_label":
+            MessageLookupByLibrary.simpleMessage("Scheduled For"),
+        "scheduled_label": MessageLookupByLibrary.simpleMessage("Scheduled"),
+        "scrollForMore":
+            MessageLookupByLibrary.simpleMessage("Scroll for more"),
+        "search": MessageLookupByLibrary.simpleMessage("Search"),
+        "searchFor": MessageLookupByLibrary.simpleMessage("Search for..."),
+        "searchNow": MessageLookupByLibrary.simpleMessage("Search now"),
+        "search_location": MessageLookupByLibrary.simpleMessage("Search"),
+        "search_patients_hint": MessageLookupByLibrary.simpleMessage(
+            "Search patients by name or ID"),
+        "second_step": MessageLookupByLibrary.simpleMessage("Second Step"),
+        "seconds": MessageLookupByLibrary.simpleMessage("seconds"),
+        "secure_encrypted":
+            MessageLookupByLibrary.simpleMessage("SECURE & ENCRYPTED"),
+        "secure_encrypted_badge":
+            MessageLookupByLibrary.simpleMessage("SECURE & ENCRYPTED"),
+        "secure_pay_badge": MessageLookupByLibrary.simpleMessage("SECURE PAY"),
+        "secure_payment":
+            MessageLookupByLibrary.simpleMessage("Secure Payment"),
+        "security": MessageLookupByLibrary.simpleMessage("SECURITY"),
+        "security24_7": MessageLookupByLibrary.simpleMessage("24/7 Security"),
+        "securityServices":
+            MessageLookupByLibrary.simpleMessage("Security Services"),
+        "securitySystem":
+            MessageLookupByLibrary.simpleMessage("Security System"),
+        "security_checklist_title":
+            MessageLookupByLibrary.simpleMessage("SECURITY CHECKLIST"),
+        "see_all": MessageLookupByLibrary.simpleMessage("See all"),
+        "see_all_label": MessageLookupByLibrary.simpleMessage("See all"),
+        "see_details": MessageLookupByLibrary.simpleMessage("See Details"),
+        "selectAdType": MessageLookupByLibrary.simpleMessage("Select Ad Type"),
+        "selectArea": MessageLookupByLibrary.simpleMessage("Select area"),
+        "selectDate": MessageLookupByLibrary.simpleMessage("Select Date"),
+        "selectDetailsAccurately": MessageLookupByLibrary.simpleMessage(
+            "Select the area, purpose, type, and category accurately"),
+        "selectGender": MessageLookupByLibrary.simpleMessage("Select Gender"),
+        "selectRole": MessageLookupByLibrary.simpleMessage("Select Role"),
+        "selectTheTypeOfAdYouWantToAdd": MessageLookupByLibrary.simpleMessage(
+            "Select the type of ad you want to add"),
+        "selectType": MessageLookupByLibrary.simpleMessage("Select Type"),
+        "select_allergy_type":
+            MessageLookupByLibrary.simpleMessage("Select Allergy Type"),
+        "select_blood_type":
+            MessageLookupByLibrary.simpleMessage("Please select blood type"),
+        "select_cancel_reason": MessageLookupByLibrary.simpleMessage(
+            "Select a reason for cancellation"),
+        "select_cancellation_reason": MessageLookupByLibrary.simpleMessage(
+            "Select a reason for cancellation"),
+        "select_category":
+            MessageLookupByLibrary.simpleMessage("Select Category"),
+        "select_date": MessageLookupByLibrary.simpleMessage(
+            "Please select your date of birth"),
+        "select_dob":
+            MessageLookupByLibrary.simpleMessage("Please select date of birth"),
+        "select_doctor_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Choose from your booked doctors"),
+        "select_doctor_title":
+            MessageLookupByLibrary.simpleMessage("Select Doctor"),
+        "select_document_file":
+            MessageLookupByLibrary.simpleMessage("Select Document File"),
+        "select_hint": MessageLookupByLibrary.simpleMessage("Select"),
+        "select_location":
+            MessageLookupByLibrary.simpleMessage("Select Location"),
+        "select_payment_method":
+            MessageLookupByLibrary.simpleMessage("Select Payment Method"),
+        "select_relationship":
+            MessageLookupByLibrary.simpleMessage("Please select relationship"),
+        "select_service_first": MessageLookupByLibrary.simpleMessage(
+            "Please select a service first"),
+        "selectedLocation":
+            MessageLookupByLibrary.simpleMessage("Selected Location"),
+        "selected_address_label":
+            MessageLookupByLibrary.simpleMessage("Selected Address"),
+        "sell": MessageLookupByLibrary.simpleMessage("Sell"),
+        "seller_phone": MessageLookupByLibrary.simpleMessage("Seller Phone"),
+        "send": MessageLookupByLibrary.simpleMessage("Send"),
+        "send_reset_link":
+            MessageLookupByLibrary.simpleMessage("Send Reset Link"),
+        "sent_to_wallet":
+            MessageLookupByLibrary.simpleMessage("Sent to Wallet"),
+        "sent_to_wallet_label":
+            MessageLookupByLibrary.simpleMessage("Sent to Wallet"),
+        "serviceFee": MessageLookupByLibrary.simpleMessage("Service Fee"),
+        "service_advantages":
+            MessageLookupByLibrary.simpleMessage("Service Advantages"),
+        "service_default": MessageLookupByLibrary.simpleMessage("Service"),
+        "service_delivery_desc": MessageLookupByLibrary.simpleMessage(
+            "To manage your registration and provide the core features of our platform."),
+        "service_delivery_title":
+            MessageLookupByLibrary.simpleMessage("Service Delivery"),
+        "service_description": MessageLookupByLibrary.simpleMessage(
+            "With Cark, you no longer need to worry about tires! We offer high-quality tire replacement, wheel alignment, and wheel alignment services, delivered quickly and efficiently, whether at the center or at your location. You can choose from the best brands, and our technical teams guarantee safe installation and optimal performance for your vehicle, so you can drive with peace of mind."),
+        "service_details":
+            MessageLookupByLibrary.simpleMessage("Service Details"),
+        "service_details_assessment": MessageLookupByLibrary.simpleMessage(
+            "Service details and assessment"),
+        "service_features":
+            MessageLookupByLibrary.simpleMessage("Service Features"),
+        "service_fee": MessageLookupByLibrary.simpleMessage("Service Fee"),
+        "service_info":
+            MessageLookupByLibrary.simpleMessage("Service Information"),
+        "service_label": MessageLookupByLibrary.simpleMessage("Service"),
+        "service_price": MessageLookupByLibrary.simpleMessage("Service Price"),
+        "service_requested_label":
+            MessageLookupByLibrary.simpleMessage("Service Requested"),
+        "service_review":
+            MessageLookupByLibrary.simpleMessage("Service Review"),
+        "services": MessageLookupByLibrary.simpleMessage("Services"),
+        "set_as_primary":
+            MessageLookupByLibrary.simpleMessage("Set as primary"),
+        "set_as_primary_loc":
+            MessageLookupByLibrary.simpleMessage("Set as primary location"),
+        "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+        "severity_label": MessageLookupByLibrary.simpleMessage("Severity: "),
+        "severity_title": MessageLookupByLibrary.simpleMessage("Severity"),
+        "sewageSystem": MessageLookupByLibrary.simpleMessage("Sewage System"),
+        "share": MessageLookupByLibrary.simpleMessage("Share"),
+        "shareLink": m18,
+        "share_love":
+            MessageLookupByLibrary.simpleMessage("Share the love, get rewards"),
+        "share_medical_info_label":
+            MessageLookupByLibrary.simpleMessage("Share medical information"),
+        "sharedGym": MessageLookupByLibrary.simpleMessage("Shared Gym"),
+        "sharedPool": MessageLookupByLibrary.simpleMessage("Shared Pool"),
+        "signUpWithApple":
+            MessageLookupByLibrary.simpleMessage("Sign up with Apple"),
+        "signUpWithGoogle":
+            MessageLookupByLibrary.simpleMessage("Sign up with Google"),
+        "sign_in_desc": MessageLookupByLibrary.simpleMessage(
+            "Please sign in to access your healthcare\ndashboard."),
+        "sign_out": MessageLookupByLibrary.simpleMessage("Sign Out"),
+        "sign_up": MessageLookupByLibrary.simpleMessage("Sign Up"),
+        "sign_up_apple":
+            MessageLookupByLibrary.simpleMessage("Sign Up with Apple"),
+        "sign_up_google":
+            MessageLookupByLibrary.simpleMessage("Sign Up with Google"),
+        "signature_is_required":
+            MessageLookupByLibrary.simpleMessage("Signature is required"),
+        "signed_on": m19,
+        "skip": MessageLookupByLibrary.simpleMessage("Skip"),
+        "slots_added_success":
+            MessageLookupByLibrary.simpleMessage("Slots added successfully"),
+        "slots_count_caps": m20,
+        "slots_label_caps": MessageLookupByLibrary.simpleMessage("SLOTS"),
+        "smartHomeFeatures":
+            MessageLookupByLibrary.simpleMessage("Smart Home Features"),
+        "snapchat": MessageLookupByLibrary.simpleMessage("Snapchat"),
+        "socialMediaLinks":
+            MessageLookupByLibrary.simpleMessage("Social Media Links"),
+        "solarPower": MessageLookupByLibrary.simpleMessage("Solar Power"),
+        "sold": MessageLookupByLibrary.simpleMessage("Sold"),
+        "spare_parts": MessageLookupByLibrary.simpleMessage("Spare Parts"),
+        "special_notes_hint": MessageLookupByLibrary.simpleMessage(
+            "Any special notes or instructions?"),
+        "specialization_label":
+            MessageLookupByLibrary.simpleMessage("Specialization"),
+        "spo2_hint": MessageLookupByLibrary.simpleMessage("e.g. 98"),
+        "spo2_label": MessageLookupByLibrary.simpleMessage("SpO2"),
+        "staff_label": MessageLookupByLibrary.simpleMessage("Staff"),
+        "start_assessment":
+            MessageLookupByLibrary.simpleMessage("START ASSESSMENT"),
+        "start_assessment_button":
+            MessageLookupByLibrary.simpleMessage("START ASSESSMENT"),
+        "start_chat_doctor":
+            MessageLookupByLibrary.simpleMessage("Start Chat with Doctor"),
+        "start_date": MessageLookupByLibrary.simpleMessage("Start Date"),
+        "start_label_caps": MessageLookupByLibrary.simpleMessage("START"),
+        "start_time": MessageLookupByLibrary.simpleMessage("Start Time"),
+        "start_treatment":
+            MessageLookupByLibrary.simpleMessage("Start Treatment"),
+        "start_treatment_button":
+            MessageLookupByLibrary.simpleMessage("Start Treatment"),
+        "start_visit": MessageLookupByLibrary.simpleMessage("Start Visit"),
+        "start_visit_button":
+            MessageLookupByLibrary.simpleMessage("Start Visit"),
+        "status": MessageLookupByLibrary.simpleMessage("Status"),
+        "status_label": MessageLookupByLibrary.simpleMessage("Status"),
+        "status_label_caps": MessageLookupByLibrary.simpleMessage("STATUS"),
+        "stc_pay": MessageLookupByLibrary.simpleMessage("STC Pay"),
+        "step1":
+            MessageLookupByLibrary.simpleMessage("Step 1 - Complete Booking"),
+        "step2":
+            MessageLookupByLibrary.simpleMessage("Step 2 - Select Location"),
+        "step3":
+            MessageLookupByLibrary.simpleMessage("Step 3 - Review Information"),
+        "storageSpace": MessageLookupByLibrary.simpleMessage("Storage Space"),
+        "store": MessageLookupByLibrary.simpleMessage("Store"),
+        "street": MessageLookupByLibrary.simpleMessage("Street"),
+        "street_name": MessageLookupByLibrary.simpleMessage("Street Name"),
+        "sub_total": MessageLookupByLibrary.simpleMessage("Subtotal"),
+        "submit": MessageLookupByLibrary.simpleMessage("Submit"),
+        "submitReview": MessageLookupByLibrary.simpleMessage("Submit Review"),
+        "submit_feedback":
+            MessageLookupByLibrary.simpleMessage("Submit Feedback"),
+        "submit_report":
+            MessageLookupByLibrary.simpleMessage("Submit Clinical Report"),
+        "submit_review": MessageLookupByLibrary.simpleMessage("Submit Review"),
+        "submitting_verification":
+            MessageLookupByLibrary.simpleMessage("Submitting..."),
+        "subtotal": MessageLookupByLibrary.simpleMessage("Sub Total"),
+        "success": MessageLookupByLibrary.simpleMessage("Success"),
+        "sun_short": MessageLookupByLibrary.simpleMessage("SUN"),
+        "support": MessageLookupByLibrary.simpleMessage("Technical Support"),
+        "support_description": MessageLookupByLibrary.simpleMessage(
+            "Available 24 / 7 to assist you with any question"),
+        "support_legal":
+            MessageLookupByLibrary.simpleMessage("SUPPORT & LEGAL"),
+        "support_team_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Our team is ready to help you"),
+        "support_team_title":
+            MessageLookupByLibrary.simpleMessage("Support Team"),
+        "swimmingPool": MessageLookupByLibrary.simpleMessage("Swimming Pool"),
+        "systolic": MessageLookupByLibrary.simpleMessage("Systolic"),
+        "tax_included_label":
+            MessageLookupByLibrary.simpleMessage("Tax included"),
+        "technical_support":
+            MessageLookupByLibrary.simpleMessage("Technical Support"),
+        "technician_services":
+            MessageLookupByLibrary.simpleMessage("Technician Services"),
+        "telehealth_consent_content": MessageLookupByLibrary.simpleMessage(
+            "By using our telehealth services, you acknowledge the limitations of remote consultation and consent to receive care via electronic communication channels."),
+        "telehealth_consent_title":
+            MessageLookupByLibrary.simpleMessage("Telehealth Consent"),
+        "tell_us_more": MessageLookupByLibrary.simpleMessage("Tell us more..."),
+        "temp_bp": MessageLookupByLibrary.simpleMessage(
+            "Temperature & Blood Pressure"),
+        "temp_hint": MessageLookupByLibrary.simpleMessage("e.g. 37.5"),
+        "temperature": MessageLookupByLibrary.simpleMessage("Temperature"),
+        "tennisBasketballCourt":
+            MessageLookupByLibrary.simpleMessage("Tennis/Basketball Court"),
+        "termsOfAddition":
+            MessageLookupByLibrary.simpleMessage("Terms of addition"),
+        "terms_and_conditions":
+            MessageLookupByLibrary.simpleMessage("Terms and Conditions"),
+        "terms_apply": MessageLookupByLibrary.simpleMessage(
+            "Terms and conditions apply. Rewards are credited after your friend\'s first successful transaction of \$50 or more."),
+        "terms_conditions":
+            MessageLookupByLibrary.simpleMessage("Terms and Conditions"),
+        "terms_of_service":
+            MessageLookupByLibrary.simpleMessage("Terms of Service"),
+        "terms_of_use": MessageLookupByLibrary.simpleMessage("Terms of Use"),
+        "thank_you":
+            MessageLookupByLibrary.simpleMessage("Thank you for your time"),
+        "thanks_for_time":
+            MessageLookupByLibrary.simpleMessage("Thank you for your time"),
+        "third_step": MessageLookupByLibrary.simpleMessage("Third Step"),
+        "thu_short": MessageLookupByLibrary.simpleMessage("THU"),
+        "tiktok": MessageLookupByLibrary.simpleMessage("TikTok"),
+        "timeAgo": m21,
+        "timeAgoDay": m22,
+        "timeAgoHour": m23,
+        "timeAgoMinute": m24,
+        "time_future": MessageLookupByLibrary.simpleMessage(
+            "Selected time must be in the future"),
+        "time_label": MessageLookupByLibrary.simpleMessage("Time"),
+        "tires_and_wheels":
+            MessageLookupByLibrary.simpleMessage("Tires and wheels"),
+        "tires_wheels": MessageLookupByLibrary.simpleMessage("Tires & Wheels"),
+        "title_required":
+            MessageLookupByLibrary.simpleMessage("Title is required"),
+        "today_goal_caps":
+            MessageLookupByLibrary.simpleMessage("TODAY\'S GOAL"),
+        "today_label": MessageLookupByLibrary.simpleMessage("Today"),
+        "total": MessageLookupByLibrary.simpleMessage("Total"),
+        "totalCost": MessageLookupByLibrary.simpleMessage("Total Cost"),
+        "totalVat": MessageLookupByLibrary.simpleMessage("Total (VAT)"),
+        "total_amount_label":
+            MessageLookupByLibrary.simpleMessage("Total Amount"),
+        "total_cost": MessageLookupByLibrary.simpleMessage("Total Cost"),
+        "total_service_cost":
+            MessageLookupByLibrary.simpleMessage("Total Service Cost"),
+        "total_service_cost_with_vat": MessageLookupByLibrary.simpleMessage(
+            "Total Service Cost (with VAT)"),
+        "track_order": MessageLookupByLibrary.simpleMessage("Track Order"),
+        "trade": MessageLookupByLibrary.simpleMessage("Trade"),
+        "trashCollection":
+            MessageLookupByLibrary.simpleMessage("Trash Collection"),
+        "treating_label": MessageLookupByLibrary.simpleMessage("Treating"),
+        "treating_step": MessageLookupByLibrary.simpleMessage("Treating"),
+        "treatment_completed": MessageLookupByLibrary.simpleMessage(
+            "Treatment completed successfully"),
+        "treatment_given":
+            MessageLookupByLibrary.simpleMessage("Treatment Given"),
+        "treatment_given_hint":
+            MessageLookupByLibrary.simpleMessage("Treatment Given"),
+        "treatment_in_progress":
+            MessageLookupByLibrary.simpleMessage("Treatment in progress"),
+        "treatment_started":
+            MessageLookupByLibrary.simpleMessage("Treatment started"),
+        "treatment_started_msg":
+            MessageLookupByLibrary.simpleMessage("Treatment started"),
+        "tue_short": MessageLookupByLibrary.simpleMessage("TUE"),
+        "twitter": MessageLookupByLibrary.simpleMessage("Twitter"),
+        "type_message":
+            MessageLookupByLibrary.simpleMessage("Type a message..."),
+        "un_known": MessageLookupByLibrary.simpleMessage("Unknown"),
+        "unable_proceed_desc": MessageLookupByLibrary.simpleMessage(
+            "If you are unable to proceed with this visit, please select a reason below."),
+        "unit_label": MessageLookupByLibrary.simpleMessage("Unit"),
+        "unknown_allergy":
+            MessageLookupByLibrary.simpleMessage("Unknown Allergy"),
+        "unknown_doctor":
+            MessageLookupByLibrary.simpleMessage("Unknown Doctor"),
+        "unpaid": MessageLookupByLibrary.simpleMessage("Unpaid"),
+        "unpaid_status": MessageLookupByLibrary.simpleMessage("UNPAID"),
+        "upcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
+        "upcoming_label": MessageLookupByLibrary.simpleMessage("Upcoming"),
+        "upcoming_tab": MessageLookupByLibrary.simpleMessage("Upcoming"),
+        "upcoming_visits":
+            MessageLookupByLibrary.simpleMessage("Upcoming Visits"),
+        "update": MessageLookupByLibrary.simpleMessage("Update"),
+        "updateAd": MessageLookupByLibrary.simpleMessage("Update Ad"),
+        "update_details":
+            MessageLookupByLibrary.simpleMessage("Update Details"),
+        "update_password_button":
+            MessageLookupByLibrary.simpleMessage("Update Password"),
+        "updates": MessageLookupByLibrary.simpleMessage("Updates"),
+        "upload": MessageLookupByLibrary.simpleMessage("Upload"),
+        "upload_id_document":
+            MessageLookupByLibrary.simpleMessage("Upload ID Document"),
+        "upload_medical_file":
+            MessageLookupByLibrary.simpleMessage("Upload Medical File"),
+        "uploaded_at_label": m25,
+        "use_sms_instead":
+            MessageLookupByLibrary.simpleMessage("Use SMS instead"),
+        "used": MessageLookupByLibrary.simpleMessage("Used"),
+        "user_resp_content": MessageLookupByLibrary.simpleMessage(
+            "You are responsible for providing accurate medical history and following the guidance provided by the healthcare professionals on the platform."),
+        "user_resp_title":
+            MessageLookupByLibrary.simpleMessage("User Responsibilities"),
+        "verification_code_desc": MessageLookupByLibrary.simpleMessage(
+            "We sent a 6-digit code to your WhatsApp at\n+1 234 ••• ••01"),
+        "verification_code_title":
+            MessageLookupByLibrary.simpleMessage("Verification Code"),
+        "verification_rejected":
+            MessageLookupByLibrary.simpleMessage("Verification Rejected"),
+        "verification_rejected_desc": MessageLookupByLibrary.simpleMessage(
+            "Your document did not meet our requirements. Please submit again."),
+        "verified_desc": MessageLookupByLibrary.simpleMessage(
+            "Thank you! Your identity has been successfully verified."),
+        "verify_continue_button":
+            MessageLookupByLibrary.simpleMessage("Verify & Continue"),
+        "verify_identity_desc": MessageLookupByLibrary.simpleMessage(
+            "To access all professional medical services, please submit your National ID for verification."),
+        "verify_patient_id_desc": MessageLookupByLibrary.simpleMessage(
+            "Please verify the patient\'s identity using a government-issued ID."),
+        "very_good": MessageLookupByLibrary.simpleMessage("Very Good"),
+        "vetted_pro_badge": MessageLookupByLibrary.simpleMessage("VETTED PRO"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
+        "view_all": MessageLookupByLibrary.simpleMessage("View All"),
+        "view_details": MessageLookupByLibrary.simpleMessage("View Details"),
+        "view_live_area_map":
+            MessageLookupByLibrary.simpleMessage("View Live Area Map"),
+        "view_on_map": MessageLookupByLibrary.simpleMessage("View on Map"),
+        "view_tracking": MessageLookupByLibrary.simpleMessage("View Tracking"),
+        "visa_label": MessageLookupByLibrary.simpleMessage("Visa"),
+        "visit_completed":
+            MessageLookupByLibrary.simpleMessage("Visit Completed"),
+        "visit_completed_desc": MessageLookupByLibrary.simpleMessage(
+            "The visit has been successfully completed. Thank you for your service."),
+        "visit_completed_success": MessageLookupByLibrary.simpleMessage(
+            "Visit completed successfully!"),
+        "visit_details": MessageLookupByLibrary.simpleMessage("Visit Details"),
+        "visit_details_label":
+            MessageLookupByLibrary.simpleMessage("Visit Details"),
+        "visit_execution_title":
+            MessageLookupByLibrary.simpleMessage("Visit Execution"),
+        "visit_id_label": MessageLookupByLibrary.simpleMessage("Visit ID"),
+        "visit_in_progress":
+            MessageLookupByLibrary.simpleMessage("Visit in progress"),
+        "visit_progress":
+            MessageLookupByLibrary.simpleMessage("Visit Progress"),
+        "visit_progress_label":
+            MessageLookupByLibrary.simpleMessage("Visit Progress"),
+        "visit_report_btn":
+            MessageLookupByLibrary.simpleMessage("Visit Report"),
+        "visit_report_desc": MessageLookupByLibrary.simpleMessage(
+            "Log medical findings & treatment"),
+        "visit_report_label":
+            MessageLookupByLibrary.simpleMessage("Visit Report"),
+        "visit_report_submitted_success_desc": MessageLookupByLibrary.simpleMessage(
+            "Your patient visit report has been submitted and processed successfully."),
+        "visit_successful":
+            MessageLookupByLibrary.simpleMessage("Visit Successful"),
+        "visit_successful_title":
+            MessageLookupByLibrary.simpleMessage("Visit Successful"),
+        "visit_summary_desc": MessageLookupByLibrary.simpleMessage(
+            "Your patient visit report has been submitted and processed successfully."),
+        "visit_summary_title":
+            MessageLookupByLibrary.simpleMessage("Visit Summary"),
+        "visit_tracking_title":
+            MessageLookupByLibrary.simpleMessage("Visit Tracking"),
+        "visits_done_caps": MessageLookupByLibrary.simpleMessage("VISITS DONE"),
+        "visits_label": MessageLookupByLibrary.simpleMessage("VISITS"),
+        "visits_stat": MessageLookupByLibrary.simpleMessage("VISITS"),
+        "visits_title": MessageLookupByLibrary.simpleMessage("Visits"),
+        "vital_deleted_success":
+            MessageLookupByLibrary.simpleMessage("Vital signs record deleted."),
+        "vital_details": MessageLookupByLibrary.simpleMessage("Vital Details"),
+        "vital_recorded_success": MessageLookupByLibrary.simpleMessage(
+            "Vital signs recorded successfully!"),
+        "vital_signs": MessageLookupByLibrary.simpleMessage("Vital Signs"),
+        "vital_signs_btn": MessageLookupByLibrary.simpleMessage("Vital Signs"),
+        "vital_signs_desc":
+            MessageLookupByLibrary.simpleMessage("Log vital signs"),
+        "vital_signs_history":
+            MessageLookupByLibrary.simpleMessage("Vital Signs History"),
+        "vital_signs_label":
+            MessageLookupByLibrary.simpleMessage("Vital Signs"),
+        "vitals_description": MessageLookupByLibrary.simpleMessage(
+            "Enter current physiological measurements"),
+        "vitals_recorded_success": MessageLookupByLibrary.simpleMessage(
+            "Vitals recorded successfully"),
+        "walkInCloset": MessageLookupByLibrary.simpleMessage("Walk-in Closet"),
+        "walkingJoggingTrails":
+            MessageLookupByLibrary.simpleMessage("Walking/Jogging Trails"),
+        "warning": MessageLookupByLibrary.simpleMessage("Warning"),
+        "waterEfficientFixtures":
+            MessageLookupByLibrary.simpleMessage("Water-Efficient Fixtures"),
+        "waterSupply": MessageLookupByLibrary.simpleMessage("Water Supply"),
+        "weHaveCollectedTheMaintenanceCentersForYou":
+            MessageLookupByLibrary.simpleMessage(
+                "We have collected the maintenance centers for you \nand you are in your place"),
+        "wed_short": MessageLookupByLibrary.simpleMessage("WED"),
+        "weight_glucose":
+            MessageLookupByLibrary.simpleMessage("Weight & Glucose"),
+        "weight_hint": MessageLookupByLibrary.simpleMessage("e.g. 70.5"),
+        "weight_label": MessageLookupByLibrary.simpleMessage("Weight"),
+        "welcome": MessageLookupByLibrary.simpleMessage("Welcome to Carak"),
+        "welcomeToCarak":
+            MessageLookupByLibrary.simpleMessage("Welcome To Carak"),
+        "welcome_back": MessageLookupByLibrary.simpleMessage("Welcome Back"),
+        "welcome_legal": MessageLookupByLibrary.simpleMessage(
+            "Welcome to our medical services platform. Please read these terms and conditions carefully. By accessing our services, you acknowledge that you have read, understood, and agreed to be legally bound by the terms outlined in this agreement."),
+        "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),
+        "whatsappChat": MessageLookupByLibrary.simpleMessage("Whatsapp Chat"),
+        "whatsappMessage": m26,
+        "whatsapp_label": MessageLookupByLibrary.simpleMessage("WhatsApp"),
+        "wheelchairAccessibility":
+            MessageLookupByLibrary.simpleMessage("Wheelchair Accessibility"),
+        "whereIsTheLocation": MessageLookupByLibrary.simpleMessage(
+            "Where is the <a>location</a>?"),
+        "whyDoYouWantToDeleteThisAd": MessageLookupByLibrary.simpleMessage(
+            "Why do you want to delete this ad?"),
+        "whyNeedThis": MessageLookupByLibrary.simpleMessage(
+            "Why we need this: Your legal name and contact info are required to verify medical prescriptions and match you with licensed professionals in your area."),
+        "why_need_this": MessageLookupByLibrary.simpleMessage(
+            "We collect this information to ensure you receive the most accurate and personalized medical care possible."),
+        "willBeShipped":
+            MessageLookupByLibrary.simpleMessage("Will be Shipped?"),
+        "would_recommend": MessageLookupByLibrary.simpleMessage(
+            "Would you recommend this doctor?"),
+        "writeInSimpleArabic": MessageLookupByLibrary.simpleMessage(
+            "Please write in simple and clear Arabic language"),
+        "write_something": MessageLookupByLibrary.simpleMessage(
+            "Tell us more about your experience..."),
+        "write_your_allergy_hint":
+            MessageLookupByLibrary.simpleMessage("Write your allergy..."),
+        "years_old": MessageLookupByLibrary.simpleMessage("years old"),
+        "years_old_suffix": MessageLookupByLibrary.simpleMessage("years old"),
+        "yes": MessageLookupByLibrary.simpleMessage("Yes"),
+        "yes_label": MessageLookupByLibrary.simpleMessage("Yes"),
+        "youHaveNoNotificationsYet": MessageLookupByLibrary.simpleMessage(
+            "You have no notifications yet"),
+        "yourCarBrokeDown": MessageLookupByLibrary.simpleMessage(
+            "Your car broke down? Don\'t worry, we will take you there"),
+        "yourPropertyHasBeenSuccessfullyAdded":
+            MessageLookupByLibrary.simpleMessage(
+                "Your property has been successfully added"),
+        "your_comment": MessageLookupByLibrary.simpleMessage("Your Comment"),
+        "your_family": MessageLookupByLibrary.simpleMessage("Your Family"),
+        "youtube": MessageLookupByLibrary.simpleMessage("YouTube"),
+        "yrs_capital": MessageLookupByLibrary.simpleMessage("YRS"),
+        "yrs_label": MessageLookupByLibrary.simpleMessage("yrs"),
+        "yrs_old": MessageLookupByLibrary.simpleMessage("Years Old")
+      };
+}

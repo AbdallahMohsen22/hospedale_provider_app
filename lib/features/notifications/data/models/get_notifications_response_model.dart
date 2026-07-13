@@ -1,0 +1,99 @@
+import 'package:hospedale_app/features/main_patient/bookings/data/models/booking_model.dart';
+import 'package:json_annotation/json_annotation.dart';
+
+part 'get_notifications_response_model.g.dart';
+
+@JsonSerializable(explicitToJson: true)
+class GetNotificationsResponseModel {
+
+  GetNotificationsResponseModel({
+    this.status,
+    this.message,
+    this.data,
+    this.unreadCount,
+    this.pagination,
+  });
+
+  factory GetNotificationsResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$GetNotificationsResponseModelFromJson(json);
+  final bool? status;
+  final String? message;
+  final List<NotificationItem>? data;
+  @JsonKey(name: 'unread_count')
+  final int? unreadCount;
+  final PaginationModel? pagination;
+
+  Map<String, dynamic> toJson() =>
+      _$GetNotificationsResponseModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class NotificationItem {
+
+  NotificationItem({
+    this.id,
+    this.type,
+    this.title,
+    this.body,
+    this.notifiableType,
+    this.notifiableId,
+    this.data,
+    this.readAt,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory NotificationItem.fromJson(Map<String, dynamic> json) =>
+      _$NotificationItemFromJson(json);
+  final String? id;
+  final String? type;
+  final String? title;
+  final String? body;
+
+  @JsonKey(name: 'notifiable_type')
+  final String? notifiableType;
+
+  @JsonKey(name: 'notifiable_id')
+  final int? notifiableId;
+
+  final NotificationData? data;
+
+  @JsonKey(name: 'read_at')
+  final String? readAt;
+
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
+
+  Map<String, dynamic> toJson() =>
+      _$NotificationItemToJson(this);
+}
+
+@JsonSerializable()
+class NotificationData {
+
+  NotificationData({
+    this.title,
+    this.body,
+    this.visitId,
+    this.service,
+    this.scheduledAt,
+    this.priority,
+  });
+
+  factory NotificationData.fromJson(Map<String, dynamic> json) =>
+      _$NotificationDataFromJson(json);
+  final String? title;
+  final String? body;
+  @JsonKey(name: 'visit_id')
+  final int? visitId;
+  final String? service;
+  @JsonKey(name: 'scheduled_at')
+  final String? scheduledAt;
+  final String? priority;
+
+  Map<String, dynamic> toJson() =>
+      _$NotificationDataToJson(this);
+}

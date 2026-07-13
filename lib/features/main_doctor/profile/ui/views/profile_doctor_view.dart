@@ -1,0 +1,418 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_app/features/main_doctor/profile/data/models/doctor_profile_response_model.dart';
+import 'package:hospedale_app/features/main_doctor/profile/logic/doctor_profile_cubit.dart';
+import 'package:hospedale_app/features/main_doctor/profile/logic/doctor_profile_state.dart';
+
+class ProfileDoctorView extends StatefulWidget {
+  const ProfileDoctorView({super.key});
+
+  @override
+  State<ProfileDoctorView> createState() => _ProfileDoctorViewState();
+}
+
+class _ProfileDoctorViewState extends State<ProfileDoctorView> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<DoctorProfileCubit>().getDoctorProfile();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<DoctorProfileCubit, DoctorProfileState>(
+      builder: (context, state) {
+        return state.maybeWhen(
+          loading: () => const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          ),
+          success: (profile) => _buildProfileContent(context, profile),
+          error: (message) => Scaffold(
+            body: Center(child: Text(message)),
+          ),
+          orElse: () => const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildProfileContent(BuildContext context, DoctorProfileData profile) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFC),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        // leading: IconButton(
+        //   icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+        //   onPressed: () => Navigator.pop(context),
+        // ),
+        title: Text(
+          context.tr.profile,
+          style: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w800,
+            color: AppColors.primaryColor,
+          ),
+        ),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_outlined, color: Color(0xFF13354E)),
+            onPressed: () => context.pushNamed(settingsPageRoute),
+          ),
+          wGap8,
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildProfileCard(context, profile),
+            hGap12,
+            _buildStatsCards(profile),
+            hGap12,
+            Padding(
+              padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 80.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildSectionTitle(context.tr.about_label),
+                  hGap8,
+                  Text(
+                    profile.bio ?? context.tr.no_bio_available,
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: const Color(0xFF64748B),
+                      height: 1.5,
+                    ),
+                  ),
+                  hGap16,
+                  _buildSectionTitle(context.tr.specialization_label),
+                  hGap8,
+                  Wrap(
+                    spacing: 8.w,
+                    runSpacing: 8.h,
+                    children: [
+                      _buildSpecialtyTag(
+                        profile.specialization ?? context.tr.no_data,
+                      ),
+                    ],
+                  ),
+                  if (profile.recentReviews != null &&
+                      profile.recentReviews!.isNotEmpty) ...[
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _buildSectionTitle(context.tr.recent_reviews),
+                      ],
+                    ),
+                    hGap12,
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: profile.recentReviews!.length,
+                      separatorBuilder: (context, index) => hGap12,
+                      itemBuilder: (context, index) {
+                        return _buildReviewCard(profile.recentReviews![index]);
+                      },
+                    ),
+                  ],
+                  hGap24,
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileCard(BuildContext context, DoctorProfileData profile) {
+    return Container(
+      width: double.infinity,
+      color: Colors.white,
+      padding: EdgeInsets.only(bottom: 24.h),
+      child: Column(
+        children: [
+          //hGap16,
+          Stack(
+            children: [
+              CircleAvatar(
+                radius: 20.r,
+                backgroundColor: const Color(0xFFF1F5F9),
+                backgroundImage: profile.avatar != null
+                    ? NetworkImage(profile.avatar!)
+                    : null,
+                child: profile.avatar == null
+                    ? Icon(
+                        Icons.person,
+                        size: 24.r,
+                        color: const Color(0xFF94A3B8),
+                      )
+                    : null,
+              ),
+              Positioned(
+                bottom: 4,
+                right: 4,
+                child: Container(
+                  width: 8.r,
+                  height: 8.r,
+                  decoration: BoxDecoration(
+                    color:
+                        profile.availabilityStatus?.toLowerCase() == "available"
+                        ? const Color(0xFF10B981)
+                        : Colors.orange,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          hGap16,
+          Text(
+            profile.name ?? context.tr.doctor,
+            style: TextStyle(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w800,
+              color: AppColors.primaryColor,
+            ),
+          ),
+          Text(
+            profile.licenseNumber?.toUpperCase() ?? context.tr.doctor,
+            style: TextStyle(
+              fontSize: 9.sp,
+              color: const Color(0xFF64748B),
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.5,
+            ),
+          ),
+          hGap12,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.star, color: Colors.amber, size: 16),
+              wGap4,
+              Text(
+                "${profile.reviewsAvg ?? 0.0}",
+                style: TextStyle(
+                  fontSize: 9.sp,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.primaryColor,
+                ),
+              ),
+              wGap4,
+              Text(
+                context.tr.reviews_count(profile.reviewsCount ?? 0),
+                style: TextStyle(
+                  fontSize: 9.sp,
+                  color: const Color(0xFF94A3B8),
+                ),
+              ),
+            ],
+          ),
+          hGap10,
+          ElevatedButton(
+            onPressed: () => context.pushNamed(personalDetailsPageRoute),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primaryColor,
+              foregroundColor: Colors.white,
+              minimumSize: Size(160.w, 40.h),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              elevation: 0,
+            ),
+            child: Text(
+              context.tr.edit_profile,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 11.sp,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatsCards(DoctorProfileData profile) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _buildStatBox(
+            context.tr.exp_label,
+            "${profile.yearsOfExperience ?? 0} ${context.tr.yrs_capital}",
+          ),
+          _buildStatBox(context.tr.visits_label, "${profile.totalVisits ?? 0}"),
+          //_buildStatBox("LICENSE", profile.licenseNumber ?? "N/A"),
+          _buildStatBox(context.tr.lang_label, "EN, AR"),
+          _buildStatBox(context.tr.earnings_label, "${profile.earnings ?? 0}"),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatBox(String label, String value) {
+    return Container(
+      width: 75.w,
+      padding: EdgeInsets.symmetric(vertical: 16.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 10,
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 9.sp,
+              fontWeight: FontWeight.w800,
+              color: const Color(0xFF94A3B8),
+            ),
+          ),
+          hGap4,
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 10.sp,
+              fontWeight: FontWeight.w800,
+              color: AppColors.primaryColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Text(
+      title,
+      style: TextStyle(
+        fontSize: 13.sp,
+        fontWeight: FontWeight.w800,
+        color: AppColors.primaryColor,
+      ),
+    );
+  }
+
+  Widget _buildSpecialtyTag(String text) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF1F5F9),
+        borderRadius: BorderRadius.circular(8.r),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 9.sp,
+          fontWeight: FontWeight.w700,
+          color: AppColors.primaryColor,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildReviewCard(RecentReview review) {
+    final parsedDate = review.createdAt != null ? DateTime.tryParse(review.createdAt!) : null;
+    final timeAgoStr = parsedDate != null
+        ? parsedDate.stringFormat(DateFormatType.timeAgo)
+        : '';
+
+    return Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: const Color(0xFFF1F5F9)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 18.r,
+                backgroundColor: AppColors.primaryColor.withValues(alpha: 0.1),
+                child: Text(
+                  (review.patientName != null && review.patientName!.isNotEmpty)
+                      ? review.patientName![0].toUpperCase()
+                      : 'P',
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primaryColor,
+                  ),
+                ),
+              ),
+              wGap12,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      review.patientName ?? context.tr.patient,
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.primaryColor,
+                      ),
+                    ),
+                    if (timeAgoStr.isNotEmpty)
+                      Text(
+                        timeAgoStr,
+                        style: TextStyle(
+                          fontSize: 9.sp,
+                          color: const Color(0xFF94A3B8),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Row(
+                children: List.generate(
+                  5,
+                  (index) => Icon(
+                    Icons.star,
+                    size: 14.r,
+                    color: index < (review.rating ?? 0)
+                        ? Colors.amber
+                        : const Color(0xFFE2E8F0),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (review.comment != null && review.comment!.isNotEmpty) ...[
+            hGap12,
+            SizedBox(
+              width: double.infinity,
+              child: Text(
+                '"${review.comment}"',
+                style: TextStyle(
+                  fontSize: 10.sp,
+                  color: const Color(0xFF64748B),
+                  fontStyle: FontStyle.italic,
+                  height: 1.4,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

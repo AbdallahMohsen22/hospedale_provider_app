@@ -1,0 +1,99 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hospedale_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
+import 'package:hospedale_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
+import 'package:hospedale_app/features/main_doctor/home/data/models/visit_report_response_model.dart';
+import 'package:hospedale_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
+import 'package:hospedale_app/features/main_doctor/home/data/models/visit_vitals_response_model.dart';
+
+part 'assignments_state.freezed.dart';
+
+@freezed
+class AssignmentsState with _$AssignmentsState {
+  const factory AssignmentsState.initial() = _Initial;
+
+  const factory AssignmentsState.getAvailableAssignmentsLoading() =
+      _GetAvailableAssignmentsLoading;
+  const factory AssignmentsState.getAvailableAssignmentsSuccess(
+    List<AssignmentModel> assignments,
+  ) = _GetAvailableAssignmentsSuccess;
+  const factory AssignmentsState.getAvailableAssignmentsError(String message) =
+      _GetAvailableAssignmentsError;
+
+  const factory AssignmentsState.getActiveAssignmentLoading() =
+      _GetActiveAssignmentLoading;
+  const factory AssignmentsState.getActiveAssignmentSuccess(
+    ActiveAssignmentModel? activeAssignment,
+  ) = _GetActiveAssignmentSuccess;
+  const factory AssignmentsState.getActiveAssignmentError(String message) =
+      _GetActiveAssignmentError;
+
+  const factory AssignmentsState.acceptAssignmentLoading() =
+      _AcceptAssignmentLoading;
+  const factory AssignmentsState.acceptAssignmentSuccess(String message) =
+      _AcceptAssignmentSuccess;
+  const factory AssignmentsState.acceptAssignmentError(String message) =
+      _AcceptAssignmentError;
+
+  const factory AssignmentsState.declineAssignmentLoading() =
+      _DeclineAssignmentLoading;
+  const factory AssignmentsState.declineAssignmentSuccess(String message) =
+      _DeclineAssignmentSuccess;
+  const factory AssignmentsState.declineAssignmentError(String message) =
+      _DeclineAssignmentError;
+
+  // Visit Details
+  const factory AssignmentsState.getVisitDetailsLoading() =
+      _GetVisitDetailsLoading;
+  const factory AssignmentsState.getVisitDetailsSuccess(
+    VisitDetailsData visit,
+  ) = _GetVisitDetailsSuccess;
+  const factory AssignmentsState.getVisitDetailsError(String message) =
+      _GetVisitDetailsError;
+
+  // Arrive
+  const factory AssignmentsState.markAsArrivedLoading() = _MarkAsArrivedLoading;
+  const factory AssignmentsState.markAsArrivedSuccess(VisitArriveData data) =
+      _MarkAsArrivedSuccess;
+  const factory AssignmentsState.markAsArrivedError(String message) =
+      _MarkAsArrivedError;
+
+  // Start Treatment
+  const factory AssignmentsState.startTreatmentLoading() =
+      _StartTreatmentLoading;
+  const factory AssignmentsState.startTreatmentSuccess(VisitStartData data) =
+      _StartTreatmentSuccess;
+  const factory AssignmentsState.startTreatmentError(String message) =
+      _StartTreatmentError;
+
+  // Complete Treatment
+  const factory AssignmentsState.completeTreatmentLoading() =
+      _CompleteTreatmentLoading;
+  const factory AssignmentsState.completeTreatmentSuccess(
+    VisitCompleteData data,
+  ) = _CompleteTreatmentSuccess;
+  const factory AssignmentsState.completeTreatmentError(String message) =
+      _CompleteTreatmentError;
+
+  // Tracking
+  const factory AssignmentsState.getVisitTrackingLoading() =
+      _GetVisitTrackingLoading;
+  const factory AssignmentsState.getVisitTrackingSuccess(
+    VisitTrackingData data,
+  ) = _GetVisitTrackingSuccess;
+  const factory AssignmentsState.getVisitTrackingError(String message) =
+      _GetVisitTrackingError;
+
+  // Vitals
+  const factory AssignmentsState.recordVitalsLoading() = _RecordVitalsLoading;
+  const factory AssignmentsState.recordVitalsSuccess(VisitVitalsData data) =
+      _RecordVitalsSuccess;
+  const factory AssignmentsState.recordVitalsError(String message) =
+      _RecordVitalsError;
+
+  // Report
+  const factory AssignmentsState.submitReportLoading() = _SubmitReportLoading;
+  const factory AssignmentsState.submitReportSuccess(VisitReportData data) =
+      _SubmitReportSuccess;
+  const factory AssignmentsState.submitReportError(String message) =
+      _SubmitReportError;
+}

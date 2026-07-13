@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"hospedale","appId":"1:45322806373:android:94dfaf3bd4905e9bd2128c","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"hospedale","configurations":{"android":"1:45322806373:android:94dfaf3bd4905e9bd2128c","ios":"1:45322806373:ios:db82e0c462605049d2128c"}}}}}}

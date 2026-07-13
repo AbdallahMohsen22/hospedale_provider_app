@@ -1,0 +1,784 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_app/core/dependency_injection/injector.dart';
+import 'package:hospedale_app/core/service/location_service.dart';
+import 'package:hospedale_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
+import 'package:hospedale_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
+import 'package:hospedale_app/features/main_doctor/home/logic/assignments_cubit.dart';
+import 'package:hospedale_app/features/main_doctor/home/logic/assignments_state.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class VisitTrackingView extends StatefulWidget {
+  const VisitTrackingView({required this.visitId, super.key});
+  final int visitId;
+
+  @override
+  State<VisitTrackingView> createState() => _VisitTrackingViewState();
+}
+
+class _VisitTrackingViewState extends State<VisitTrackingView> {
+  VisitTrackingData? trackingData;
+  VisitDetailsData? visitDetails;
+  String currentStatus = 'en_route';
+  GoogleMapController? _mapController;
+  Set<Marker> _markers = {};
+
+  String _normStatus() {
+    // Use visitDetails.status as primary source (tracking API deserialization fails)
+    // Fall back to currentStatus if visitDetails is not available
+    final s = visitDetails?.status ?? currentStatus;
+    logI('DEBUG: Using status from visitDetails - visitDetails?.status=$s');
+    return s.replaceAll('_', ' ').trim().toLowerCase();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshData();
+  }
+
+  void _refreshData() {
+    context.read<AssignmentsCubit>().getVisitTracking(widget.visitId);
+    context.read<AssignmentsCubit>().getVisitDetails(widget.visitId);
+  }
+
+  Future<void> _launchMap(String lat, String lng) async {
+    final url = 'https://www.google.com/maps/search/?api=1&query=$lat,$lng';
+    if (await canLaunchUrl(Uri.parse(url))) {
+      await launchUrl(Uri.parse(url));
+    } else {
+      AppHelper.showToast(context.tr.could_not_launch_maps, isError: true);
+    }
+  }
+
+  Future<void> _markArrived() async {
+    try {
+      final locService = di<LocationService>();
+      final locData = await locService.getLocation();
+      if (locData.latitude != null && locData.longitude != null) {
+        context.read<AssignmentsCubit>().markAsArrived(
+          widget.visitId,
+          locData.latitude!,
+          locData.longitude!,
+        );
+      }
+    } catch (e) {
+      AppHelper.showToast(context.tr.loc_access_required, isError: true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<AssignmentsCubit, AssignmentsState>(
+      listener: (context, state) {
+        state.maybeWhen(
+          getVisitTrackingSuccess: (data) {
+            logI('DEBUG: getVisitTrackingSuccess - data.status=${data.status}');
+            setState(() {
+              trackingData = data;
+              _updateMarkers();
+            });
+          },
+          getVisitDetailsSuccess: (data) {
+            setState(() {
+              visitDetails = data;
+              _updateMarkers();
+            });
+          },
+          markAsArrivedSuccess: (data) {
+            AppHelper.showToast(context.tr.marked_as_arrived);
+            _refreshData();
+          },
+          startTreatmentSuccess: (data) {
+            AppHelper.showToast(context.tr.treatment_started);
+            _refreshData();
+          },
+          completeTreatmentSuccess: (data) {
+            AppHelper.showToast(context.tr.treatment_completed);
+            _refreshData();
+          },
+          markAsArrivedError: (msg) => AppHelper.showToast(msg, isError: true),
+          startTreatmentError: (msg) => AppHelper.showToast(msg, isError: true),
+          completeTreatmentError: (msg) =>
+              AppHelper.showToast(msg, isError: true),
+          orElse: () {},
+        );
+      },
+      builder: (context, state) {
+        final isLoading = state.maybeWhen(
+          getVisitTrackingLoading: () => true,
+          getVisitDetailsLoading: () => true,
+          markAsArrivedLoading: () => true,
+          startTreatmentLoading: () => true,
+          completeTreatmentLoading: () => true,
+          orElse: () => false,
+        );
+
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            elevation: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              onPressed: () => Navigator.pop(context),
+            ),
+            title: Column(
+              children: [
+                Text(
+                  context.tr.visit_tracking_title,
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
+                ),
+                Text(
+                  context.tr.hospedale_platform,
+                  style: TextStyle(
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF94A3B8),
+                    letterSpacing: 1,
+                  ),
+                ),
+              ],
+            ),
+            centerTitle: true,
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.refresh, color: Color(0xFF13354E)),
+                onPressed: _refreshData,
+              ),
+              wGap8,
+            ],
+          ),
+          body: isLoading && trackingData == null
+              ? const Center(
+                  child: CircularProgressIndicator(color: Color(0xFF13354E)),
+                )
+              : Column(
+                  children: [
+                    hGap16,
+                    _buildCurrentAppointmentCard(),
+                    hGap16,
+                    _buildMapSection(),
+                    hGap24,
+                    _buildTrackingTimeline(),
+                    const Spacer(),
+                    _buildBottomActions(isLoading),
+                    hGap32,
+                  ],
+                ),
+        );
+      },
+    );
+  }
+
+  Widget _buildCurrentAppointmentCard() {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.all(20.r),
+      decoration: BoxDecoration(
+        color: const Color(0xFF13354E),
+        borderRadius: BorderRadius.circular(24.r),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.tr.patient_info_label,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: Colors.white.withValues(alpha: 0.6),
+                  ),
+                ),
+                Text(
+                  visitDetails?.patient?.fullName ?? "---",
+                  style: TextStyle(
+                    fontSize: 22.sp,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
+                ),
+                Text(
+                  visitDetails?.service?.name ?? "---",
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: Colors.white.withValues(alpha: 0.8),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          CircleAvatar(
+            backgroundColor: Colors.white.withValues(alpha: 0.1),
+            child: const Icon(Icons.person, color: Colors.white),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _updateMarkers() {
+    final markers = <Marker>{};
+    LatLng? patientPos;
+    LatLng? providerPos;
+
+    if (visitDetails?.latitude != null && visitDetails?.longitude != null) {
+      final lat = double.tryParse(visitDetails!.latitude!) ?? 0.0;
+      final lng = double.tryParse(visitDetails!.longitude!) ?? 0.0;
+      patientPos = LatLng(lat, lng);
+      markers.add(
+        Marker(
+          markerId: const MarkerId('patient'),
+          position: patientPos,
+          infoWindow: InfoWindow(
+            title: visitDetails?.patient?.fullName ?? 'Patient',
+            snippet: _formatAddress(visitDetails?.address),
+          ),
+          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+        ),
+      );
+    }
+
+    if (trackingData?.providerLat != null &&
+        trackingData?.providerLng != null) {
+      final lat = double.tryParse(trackingData!.providerLat!) ?? 0.0;
+      final lng = double.tryParse(trackingData!.providerLng!) ?? 0.0;
+      providerPos = LatLng(lat, lng);
+      markers.add(
+        Marker(
+          markerId: const MarkerId('doctor'),
+          position: providerPos,
+          infoWindow: InfoWindow(title: context.tr.my_current_location),
+          icon: BitmapDescriptor.defaultMarkerWithHue(
+            BitmapDescriptor.hueAzure,
+          ),
+        ),
+      );
+    }
+
+    setState(() {
+      _markers = markers;
+    });
+
+    if (_mapController != null) {
+      if (providerPos != null && patientPos != null) {
+        _mapController!.animateCamera(
+          CameraUpdate.newLatLngBounds(
+            LatLngBounds(
+              southwest: LatLng(
+                providerPos.latitude < patientPos.latitude
+                    ? providerPos.latitude
+                    : patientPos.latitude,
+                providerPos.longitude < patientPos.longitude
+                    ? providerPos.longitude
+                    : patientPos.longitude,
+              ),
+              northeast: LatLng(
+                providerPos.latitude > patientPos.latitude
+                    ? providerPos.latitude
+                    : patientPos.latitude,
+                providerPos.longitude > patientPos.longitude
+                    ? providerPos.longitude
+                    : patientPos.longitude,
+              ),
+            ),
+            50,
+          ),
+        );
+      } else if (patientPos != null) {
+        _mapController!.animateCamera(CameraUpdate.newLatLng(patientPos));
+      }
+    }
+  }
+
+  String _formatAddress(AddressModel? address) {
+    if (address == null) return "---";
+    final parts = [
+      if (address.houseNumber?.isNotEmpty ?? false)
+        "House ${address.houseNumber}",
+      if (address.apartmentNumber?.isNotEmpty ?? false)
+        "Apt ${address.apartmentNumber}",
+      if (address.street?.isNotEmpty ?? false) address.street,
+      if (address.city?.isNotEmpty ?? false) address.city,
+    ];
+    return parts.join(", ");
+  }
+
+  Widget _buildMapSection() {
+    var initialPos = const LatLng(30.0444, 31.2357);
+    if (visitDetails?.latitude != null && visitDetails?.longitude != null) {
+      initialPos = LatLng(
+        double.tryParse(visitDetails!.latitude!) ?? 30.0444,
+        double.tryParse(visitDetails!.longitude!) ?? 31.2357,
+      );
+    }
+
+    return Expanded(
+      flex: 4,
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 24.w),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24.r),
+          color: const Color(0xFFF1F5F9),
+          border: Border.all(color: const Color(0xFFE2E8F0)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24.r),
+          child: Stack(
+            children: [
+              GoogleMap(
+                initialCameraPosition: CameraPosition(
+                  target: initialPos,
+                  zoom: 14,
+                ),
+                onMapCreated: (controller) {
+                  _mapController = controller;
+                  _updateMarkers();
+                },
+                markers: _markers,
+                myLocationButtonEnabled: false,
+                zoomControlsEnabled: false,
+                mapToolbarEnabled: false,
+              ),
+              Positioned(
+                top: 16.h,
+                left: 16.w,
+                right: 16.w,
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildMapInfoCard(
+                            Icons.location_on,
+                            context.tr.patient_address_caps,
+                            _formatAddress(visitDetails?.address),
+                          ),
+                        ),
+                      ],
+                    ),
+                    hGap8,
+                    Row(
+                      children: [
+                        _buildSmallStatusCard(
+                          Icons.radar,
+                          context.tr.status_label_caps,
+                          currentStatus.replaceAll('_', ' ').toUpperCase(),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                bottom: 16.h,
+                right: 16.w,
+                child: FloatingActionButton.small(
+                  onPressed: () {
+                    if (visitDetails?.latitude != null &&
+                        visitDetails?.longitude != null) {
+                      _mapController?.animateCamera(
+                        CameraUpdate.newLatLngZoom(
+                          LatLng(
+                            double.parse(visitDetails!.latitude!),
+                            double.parse(visitDetails!.longitude!),
+                          ),
+                          16,
+                        ),
+                      );
+                    }
+                  },
+                  backgroundColor: Colors.white,
+                  child: const Icon(
+                    Icons.my_location,
+                    color: Color(0xFF13354E),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSmallStatusCard(IconData icon, String label, String value) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.1),
+            blurRadius: 8,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: const Color(0xFF13354E)),
+          wGap8,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 8.sp,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF94A3B8),
+                ),
+              ),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF13354E),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMapInfoCard(IconData icon, String label, String value) {
+    return Container(
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: const Color(0xFF13354E)),
+          wGap8,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  context.tr.patient_address_caps,
+                  style: TextStyle(
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF94A3B8),
+                  ),
+                ),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTrackingTimeline() {
+    final status = _normStatus();
+    const isAssigned = true;
+    final isEnRoute =
+        status == 'en route' ||
+        status == 'arrived' ||
+        status == 'in treatment' ||
+        status == 'completed';
+    final isArrived =
+        status == 'arrived' ||
+        status == 'in treatment' ||
+        status == 'completed';
+    final isTreating = status == 'in treatment' || status == 'completed';
+    final isCompleted = status == 'completed';
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                context.tr.visit_progress,
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF13354E),
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF1F5F9),
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: Text(
+                  status.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          hGap24,
+          Row(
+            children: [
+              _buildTimelineStep(
+                Icons.check_circle,
+                context.tr.assigned_label,
+                isAssigned,
+              ),
+              _buildTimelineProgress(isEnRoute),
+              _buildTimelineStep(
+                Icons.directions_car,
+                context.tr.en_route_label,
+                isEnRoute,
+              ),
+              _buildTimelineProgress(isArrived),
+              _buildTimelineStep(
+                Icons.location_on,
+                context.tr.arrived_label,
+                isArrived,
+              ),
+              _buildTimelineProgress(isTreating),
+              _buildTimelineStep(
+                Icons.medical_services,
+                context.tr.treating_label,
+                isTreating,
+              ),
+              _buildTimelineProgress(isCompleted),
+              _buildTimelineStep(
+                Icons.check_circle_outline,
+                context.tr.completed_label,
+                isCompleted,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTimelineStep(IconData icon, String label, bool isActive) {
+    return Column(
+      children: [
+        Icon(
+          icon,
+          size: 20,
+          color: isActive ? const Color(0xFF13354E) : const Color(0xFFE2E8F0),
+        ),
+        hGap4,
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 10.sp,
+            fontWeight: FontWeight.w800,
+            color: isActive ? const Color(0xFF13354E) : const Color(0xFF94A3B8),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTimelineProgress(bool isActive) {
+    return Expanded(
+      child: Container(
+        height: 2.h,
+        color: isActive ? const Color(0xFF13354E) : const Color(0xFFE2E8F0),
+      ),
+    );
+  }
+
+  Widget _buildBottomActions(bool isLoading) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    if (visitDetails?.latitude != null &&
+                        visitDetails?.longitude != null) {
+                      _launchMap(
+                        visitDetails!.latitude!,
+                        visitDetails!.longitude!,
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.explore_outlined),
+                  label: Text(context.tr.open_maps),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 56.h),
+                    foregroundColor: const Color(0xFF13354E),
+                    side: const BorderSide(color: Color(0xFFE2E8F0)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15.r),
+                    ),
+                  ),
+                ),
+              ),
+              wGap12,
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    if (visitDetails?.patient?.phone != null) {
+                      launchUrl(
+                        Uri.parse("tel:${visitDetails!.patient!.phone}"),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.phone_outlined),
+                  label: Text(context.tr.call_patient),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 56.h),
+                    foregroundColor: const Color(0xFF13354E),
+                    side: const BorderSide(color: Color(0xFFE2E8F0)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15.r),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          hGap16,
+          if (_normStatus() == 'assigned')
+            ElevatedButton.icon(
+              onPressed: isLoading ? null : _markArrived,
+              icon: isLoading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : const Icon(Icons.person_pin_circle_outlined),
+              label: Text(context.tr.mark_arrived),
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(double.infinity, 56.h),
+                backgroundColor: const Color(0xFF13354E),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15.r),
+                ),
+                elevation: 0,
+              ),
+            ),
+          if (_normStatus() == 'arrived')
+            ElevatedButton.icon(
+              onPressed: isLoading
+                  ? null
+                  : () => context.read<AssignmentsCubit>().startTreatment(
+                      widget.visitId,
+                    ),
+              icon: isLoading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : const Icon(Icons.play_circle_outline),
+              label: Text(context.tr.start_treatment),
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(double.infinity, 56.h),
+                backgroundColor: const Color(0xFF10B981),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15.r),
+                ),
+                elevation: 0,
+              ),
+            ),
+          if (_normStatus() == 'in treatment')
+            ElevatedButton.icon(
+              onPressed: isLoading
+                  ? null
+                  : () => context.read<AssignmentsCubit>().completeTreatment(
+                      widget.visitId,
+                    ),
+              icon: isLoading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : const Icon(Icons.check_circle_outline),
+              label: Text(context.tr.complete_assessment),
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(double.infinity, 56.h),
+                backgroundColor: const Color(0xFF13354E),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15.r),
+                ),
+                elevation: 0,
+              ),
+            ),
+          if (_normStatus() == 'completed')
+            ElevatedButton.icon(
+              onPressed: () => Navigator.pop(context),
+              icon: const Icon(Icons.check_circle),
+              label: Text(context.tr.visit_completed),
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(double.infinity, 56.h),
+                backgroundColor: const Color(0xFF10B981),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15.r),
+                ),
+                elevation: 0,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
