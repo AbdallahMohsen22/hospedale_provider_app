@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_patient/chat/data/models/chat_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/chat/data/models/chat_model.dart';
 
 part 'chat_state.freezed.dart';
 

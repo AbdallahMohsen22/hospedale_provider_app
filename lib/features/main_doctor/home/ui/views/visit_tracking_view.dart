@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/dependency_injection/injector.dart';
-import 'package:hospedale_app/core/service/location_service.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/home/logic/assignments_cubit.dart';
-import 'package:hospedale_app/features/main_doctor/home/logic/assignments_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
+import 'package:hospedale_provider_app/core/service/location_service.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class VisitTrackingView extends StatefulWidget {

@@ -1,4 +1,4 @@
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 
 enum ResponseCode {
   success(200), // Success with data

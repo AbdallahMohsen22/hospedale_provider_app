@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:hospedale_app/core/service/api_client.dart';
-import 'package:hospedale_app/core/service/dio_factory.dart';
-import 'package:hospedale_app/core/service/location_service.dart';
-import 'package:hospedale_app/core/shared/cubits/user_cubit/user_cubit.dart';
-import 'package:hospedale_app/cubits/language_cubit/language_cubit.dart';
-import 'package:hospedale_app/cubits/location_cubit/location_cubit.dart';
+import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/service/dio_factory.dart';
+import 'package:hospedale_provider_app/core/service/location_service.dart';
+import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:hospedale_provider_app/cubits/language_cubit/language_cubit.dart';
+import 'package:hospedale_provider_app/cubits/location_cubit/location_cubit.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

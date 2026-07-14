@@ -1,4 +1,4 @@
-import 'package:hospedale_app/features/main_patient/home/data/models/service_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/service_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'booking_model.g.dart';

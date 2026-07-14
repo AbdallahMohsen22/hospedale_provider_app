@@ -1,9 +1,9 @@
-import 'package:hospedale_app/core/service/api_client.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/visit_report_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/visit_vitals_response_model.dart';
+import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_report_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_vitals_response_model.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton

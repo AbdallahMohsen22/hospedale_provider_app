@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/dependency_injection/injector.dart';
-import 'package:hospedale_app/features/main_patient/family/data/models/family_member_response_model.dart';
-import 'package:hospedale_app/features/main_patient/family/logic/family_cubit.dart';
-import 'package:hospedale_app/features/main_patient/family/logic/family_state.dart';
-import 'package:hospedale_app/features/main_patient/family/ui/views/add_member_view.dart';
-import 'package:hospedale_app/features/main_patient/family/ui/views/one_family_member_details_view.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/data/models/family_member_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/logic/family_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/logic/family_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/ui/views/add_member_view.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/ui/views/one_family_member_details_view.dart';
 
 class FamilyMembersView extends StatelessWidget {
   const FamilyMembersView({super.key});

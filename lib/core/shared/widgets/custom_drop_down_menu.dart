@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hospedale_app/generated/assets.dart';
+import 'package:hospedale_provider_app/generated/assets.dart';
 
 class CustomDropDownMenu extends StatelessWidget {
   const CustomDropDownMenu({

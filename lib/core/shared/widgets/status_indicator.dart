@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/utils/dimensions.dart';
+import 'package:hospedale_provider_app/core/utils/dimensions.dart';
 
 class StatusIndicator extends StatelessWidget {
   const StatusIndicator({

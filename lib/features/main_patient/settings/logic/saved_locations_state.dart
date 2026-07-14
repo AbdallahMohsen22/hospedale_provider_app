@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/saved_location_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/saved_location_model.dart';
 
 part 'saved_locations_state.freezed.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/main_doctor/schedule/data/models/add_slots_request_body.dart';
-import 'package:hospedale_app/features/main_doctor/schedule/data/repo/schedule_repo.dart';
-import 'package:hospedale_app/features/main_doctor/schedule/logic/schedule_state.dart';
+import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/add_slots_request_body.dart';
+import 'package:hospedale_provider_app/features/main_doctor/schedule/data/repo/schedule_repo.dart';
+import 'package:hospedale_provider_app/features/main_doctor/schedule/logic/schedule_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

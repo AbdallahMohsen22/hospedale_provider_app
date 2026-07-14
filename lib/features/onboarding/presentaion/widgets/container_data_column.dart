@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 import 'package:styled_text/styled_text.dart';
 
 class ContainerDataColumn extends StatelessWidget {

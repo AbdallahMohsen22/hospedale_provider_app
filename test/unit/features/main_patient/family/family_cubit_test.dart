@@ -1,9 +1,9 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
-import 'package:hospedale_app/features/main_patient/family/data/models/family_member_response_model.dart';
-import 'package:hospedale_app/features/main_patient/family/logic/family_cubit.dart';
-import 'package:hospedale_app/features/main_patient/family/logic/family_state.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/data/models/family_member_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/logic/family_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/logic/family_state.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../test_helpers.dart';

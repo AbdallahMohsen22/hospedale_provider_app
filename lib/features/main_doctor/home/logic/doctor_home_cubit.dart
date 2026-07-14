@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/doctor_home_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/repo/doctor_home_repo.dart';
-import 'package:hospedale_app/features/main_doctor/home/logic/doctor_home_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/doctor_home_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/repo/doctor_home_repo.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/doctor_home_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_patient/family/data/models/family_member_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/data/models/family_member_response_model.dart';
 
 part 'family_state.freezed.dart';
 

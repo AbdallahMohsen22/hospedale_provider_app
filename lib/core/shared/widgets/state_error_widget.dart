@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/exceptions/base/failure_class.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/exceptions/base/failure_class.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 
 class StateErrorWidget extends StatelessWidget {
   const StateErrorWidget({

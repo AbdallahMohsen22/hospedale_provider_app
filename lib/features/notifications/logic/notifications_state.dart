@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/notifications/data/models/get_notifications_response_model.dart';
+import 'package:hospedale_provider_app/features/notifications/data/models/get_notifications_response_model.dart';
 
 part 'notifications_state.freezed.dart';
 

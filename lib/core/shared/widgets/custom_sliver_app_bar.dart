@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/shared/widgets/custom_search_text_field.dart';
-import 'package:hospedale_app/cubits/location_cubit/location_cubit.dart';
-import 'package:hospedale_app/cubits/location_cubit/location_state.dart';
-import 'package:hospedale_app/generated/assets.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/shared/widgets/custom_search_text_field.dart';
+import 'package:hospedale_provider_app/cubits/location_cubit/location_cubit.dart';
+import 'package:hospedale_provider_app/cubits/location_cubit/location_state.dart';
+import 'package:hospedale_provider_app/generated/assets.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 
 class CustomSliverAppBar extends StatelessWidget {
   const CustomSliverAppBar({

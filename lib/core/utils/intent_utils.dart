@@ -1,4 +1,4 @@
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class IntentUtils {

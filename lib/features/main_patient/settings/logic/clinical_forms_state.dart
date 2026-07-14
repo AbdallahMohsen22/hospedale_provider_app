@@ -1,4 +1,4 @@
-import 'package:hospedale_app/features/main_patient/settings/data/models/clinical_forms_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/clinical_forms_response_model.dart';
 
 class ClinicalFormsState {
   const ClinicalFormsState({

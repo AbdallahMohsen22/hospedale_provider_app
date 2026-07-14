@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/main_patient/family/data/models/add_family_member_request_body.dart';
-import 'package:hospedale_app/features/main_patient/family/data/repo/family_repo.dart';
-import 'package:hospedale_app/features/main_patient/family/logic/family_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/data/models/add_family_member_request_body.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/data/repo/family_repo.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/logic/family_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

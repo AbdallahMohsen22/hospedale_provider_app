@@ -1,6 +1,6 @@
 // ignore_for_file: annotate_overrides, overridden_fields
 
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'unit_model.g.dart';

@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/auth/login/logic/login_cubit.dart';
-import 'package:hospedale_app/features/auth/login/logic/login_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
+import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 /// Google / Apple sign-in actions shared by login and register screens.

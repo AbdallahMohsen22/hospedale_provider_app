@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/theme/app_colors.dart';
-import 'package:hospedale_app/core/theme/app_text_styles.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/category_model.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/get_service_categories_response_model.dart';
-import 'package:hospedale_app/generated/assets.dart';
+import 'package:hospedale_provider_app/core/theme/app_colors.dart';
+import 'package:hospedale_provider_app/core/theme/app_text_styles.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/category_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/get_service_categories_response_model.dart';
+import 'package:hospedale_provider_app/generated/assets.dart';
 
 class CategoryItem extends StatelessWidget {
   const CategoryItem({

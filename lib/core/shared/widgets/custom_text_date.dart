@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/helpers/spacing.dart';
-import 'package:hospedale_app/core/shared/widgets/custom_form_field.dart';
+import 'package:hospedale_provider_app/core/helpers/spacing.dart';
+import 'package:hospedale_provider_app/core/shared/widgets/custom_form_field.dart';
 
 class CustomTextDate extends StatelessWidget {
   const CustomTextDate({

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
-import 'package:hospedale_app/core/service/social_auth_service.dart';
-import 'package:hospedale_app/features/auth/login/logic/login_cubit.dart';
-import 'package:hospedale_app/features/auth/login/logic/login_state.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/core/service/social_auth_service.dart';
+import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
+import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../test_helpers.dart';

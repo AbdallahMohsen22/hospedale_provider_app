@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/repo/settings_repo.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/clinical_forms_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/repo/settings_repo.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/clinical_forms_state.dart';
 
 class ClinicalFormsCubit extends Cubit<ClinicalFormsState> {
   ClinicalFormsCubit(this._settingsRepo) : super(const ClinicalFormsState());

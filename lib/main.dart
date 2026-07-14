@@ -4,17 +4,17 @@ import 'dart:ui';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/config/app_config.dart';
-import 'package:hospedale_app/core/config/app_initializer.dart';
-import 'package:hospedale_app/core/constants/cache_constants.dart';
-import 'package:hospedale_app/core/exceptions/exception_observer.dart';
-import 'package:hospedale_app/core/helpers/app_helper.dart';
-import 'package:hospedale_app/core/helpers/cache_helper.dart';
-import 'package:hospedale_app/core/service/fcm_service.dart';
-import 'package:hospedale_app/core/utils/device_utils.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
-import 'package:hospedale_app/firebase_options.dart';
-import 'package:hospedale_app/material_app.dart';
+import 'package:hospedale_provider_app/core/config/app_config.dart';
+import 'package:hospedale_provider_app/core/config/app_initializer.dart';
+import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/exceptions/exception_observer.dart';
+import 'package:hospedale_provider_app/core/helpers/app_helper.dart';
+import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/core/service/fcm_service.dart';
+import 'package:hospedale_provider_app/core/utils/device_utils.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/firebase_options.dart';
+import 'package:hospedale_provider_app/material_app.dart';
 
 void main() => runZonedGuarded(_runMyApp, _reportError);
 

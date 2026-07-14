@@ -1,8 +1,8 @@
-import 'package:hospedale_app/core/service/api_client.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/quick_booking_request_body.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/quick_booking_response_model.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/service_model.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/specialization_model.dart';
+import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/quick_booking_request_body.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/quick_booking_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/service_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/specialization_model.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton

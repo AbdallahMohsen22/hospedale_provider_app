@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/extensions/localization_extension.dart';
-import 'package:hospedale_app/generated/assets.dart';
+import 'package:hospedale_provider_app/core/extensions/localization_extension.dart';
+import 'package:hospedale_provider_app/generated/assets.dart';
 
 class CategoryModel {
   const CategoryModel({

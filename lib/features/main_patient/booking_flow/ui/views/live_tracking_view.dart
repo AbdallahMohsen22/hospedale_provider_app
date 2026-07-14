@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_patient/bookings/ui/views/visit_feedback_and_rating_view.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/ui/views/visit_feedback_and_rating_view.dart';
 
 class LiveTrackingView extends StatelessWidget {
   const LiveTrackingView({super.key});

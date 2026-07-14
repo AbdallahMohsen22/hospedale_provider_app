@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/quick_booking_request_body.dart';
-import 'package:hospedale_app/features/main_patient/home/data/repo/patient_home_repo.dart';
-import 'package:hospedale_app/features/main_patient/home/logic/patient_home_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/quick_booking_request_body.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/repo/patient_home_repo.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/logic/patient_home_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

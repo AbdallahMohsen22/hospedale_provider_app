@@ -6,10 +6,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:hospedale_app/core/config/app_navigator.dart';
-import 'package:hospedale_app/core/constants/cache_constants.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/core/config/app_navigator.dart';
+import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
 
 // Background message handler - extracted to top level
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {

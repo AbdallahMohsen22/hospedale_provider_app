@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:45322806373:android:4ca3cb79e3ddf413d2128c",
         "android_client_info": {
-          "package_name": "com.coddive.hospedale_app"
+          "package_name": "com.coddive.hospedale_provider_app"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "45322806373-obc5978dsepcpvge24b3eq19bd94rp4p.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.coddive.hospedale_app",
+            "package_name": "com.coddive.hospedale_provider_app",
             "certificate_hash": "3d0d130efb29327673f4d68c88a056558db3db77"
           }
         },

@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/core/helpers/cache_helper.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/saved_location_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/repo/settings_repo.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/saved_locations_state.dart';
+import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/saved_location_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/repo/settings_repo.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/saved_locations_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

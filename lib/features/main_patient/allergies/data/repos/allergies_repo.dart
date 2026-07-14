@@ -1,7 +1,7 @@
-import 'package:hospedale_app/core/resources/api/error_handler.dart';
-import 'package:hospedale_app/core/service/api_client.dart';
-import 'package:hospedale_app/core/utils/result.dart';
-import 'package:hospedale_app/features/main_patient/allergies/data/models/allergy_model.dart';
+import 'package:hospedale_provider_app/core/resources/api/error_handler.dart';
+import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/utils/result.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/data/models/allergy_model.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton

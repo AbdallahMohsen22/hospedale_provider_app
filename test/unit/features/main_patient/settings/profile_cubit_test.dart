@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/profile_cubit.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/profile_state.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/profile_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/profile_state.dart';
 
 import '../../../../test_helpers.dart';
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/home/logic/assignments_cubit.dart';
-import 'package:hospedale_app/features/main_doctor/home/logic/assignments_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 

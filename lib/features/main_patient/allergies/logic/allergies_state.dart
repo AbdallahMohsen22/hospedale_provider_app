@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_patient/allergies/data/models/allergy_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/data/models/allergy_model.dart';
 
 part 'allergies_state.freezed.dart';
 

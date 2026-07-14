@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/notifications/data/models/get_notifications_response_model.dart';
-import 'package:hospedale_app/features/notifications/data/repo/notifications_repo.dart';
-import 'package:hospedale_app/features/notifications/logic/notifications_state.dart';
+import 'package:hospedale_provider_app/features/notifications/data/models/get_notifications_response_model.dart';
+import 'package:hospedale_provider_app/features/notifications/data/repo/notifications_repo.dart';
+import 'package:hospedale_provider_app/features/notifications/logic/notifications_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/helpers/spacing.dart';
-import 'package:hospedale_app/core/shared/widgets/custom_btn.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/service_request_data.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/helpers/spacing.dart';
+import 'package:hospedale_provider_app/core/shared/widgets/custom_btn.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/service_request_data.dart';
 import 'package:toastification/toastification.dart';
 
 class ServiceNotesDialog extends StatefulWidget {

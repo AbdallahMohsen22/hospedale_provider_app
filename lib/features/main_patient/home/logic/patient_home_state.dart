@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/quick_booking_response_model.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/service_model.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/specialization_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/quick_booking_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/service_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/specialization_model.dart';
 
 part 'patient_home_state.freezed.dart';
 

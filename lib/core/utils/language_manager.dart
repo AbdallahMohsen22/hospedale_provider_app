@@ -1,7 +1,7 @@
 // ignore_for_file: constant_identifier_names
 
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 
 enum LanguageType {
   ENGLISH,

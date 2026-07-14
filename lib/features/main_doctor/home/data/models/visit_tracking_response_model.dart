@@ -1,4 +1,4 @@
-import 'package:hospedale_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'visit_tracking_response_model.g.dart';

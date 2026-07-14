@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:hospedale_app/core/constants/cache_constants.dart';
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CacheHelper {

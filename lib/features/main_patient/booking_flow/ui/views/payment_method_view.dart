@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/service/location_service.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/quick_booking_request_body.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/service_model.dart';
-import 'package:hospedale_app/features/main_patient/home/logic/patient_home_cubit.dart';
-import 'package:hospedale_app/features/main_patient/home/logic/patient_home_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/service/location_service.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/quick_booking_request_body.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/service_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/logic/patient_home_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/logic/patient_home_state.dart';
 
 class PaymentMethodView extends StatefulWidget {
   const PaymentMethodView({super.key, this.bookingData});

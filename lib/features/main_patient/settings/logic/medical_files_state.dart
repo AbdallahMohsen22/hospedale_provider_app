@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/medical_files_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/medical_files_response_model.dart';
 
 part 'medical_files_state.freezed.dart';
 

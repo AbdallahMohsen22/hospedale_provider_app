@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/core/constants/cache_constants.dart';
-import 'package:hospedale_app/core/helpers/cache_helper.dart';
-import 'package:hospedale_app/core/resources/api/error_handler.dart';
-import 'package:hospedale_app/core/service/fcm_service.dart';
-import 'package:hospedale_app/features/auth/register/data/models/register_request_body.dart';
-import 'package:hospedale_app/features/auth/register/data/repo/register_repo.dart';
-import 'package:hospedale_app/features/auth/register/logic/register_state.dart';
+import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/core/resources/api/error_handler.dart';
+import 'package:hospedale_provider_app/core/service/fcm_service.dart';
+import 'package:hospedale_provider_app/features/auth/register/data/models/register_request_body.dart';
+import 'package:hospedale_provider_app/features/auth/register/data/repo/register_repo.dart';
+import 'package:hospedale_provider_app/features/auth/register/logic/register_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
@@ -28,13 +28,7 @@ class RegisterCubit extends Cubit<RegisterState> {
         passwordConfirmation: registerRequestBody.passwordConfirmation,
         role: registerRequestBody.role,
         idNumber: registerRequestBody.idNumber,
-        dateOfBirth: registerRequestBody.dateOfBirth,
-        gender: registerRequestBody.gender,
         fcmToken: fcmToken,
-        address: registerRequestBody.address,
-        latitude: registerRequestBody.latitude,
-        longitude: registerRequestBody.longitude,
-        paymentMethod: registerRequestBody.paymentMethod,
       );
       final response = await _registerRepo.register(updatedBody);
 

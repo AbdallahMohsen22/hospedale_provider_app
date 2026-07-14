@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 import 'package:intl/intl.dart';
 
 enum DateFormatType {

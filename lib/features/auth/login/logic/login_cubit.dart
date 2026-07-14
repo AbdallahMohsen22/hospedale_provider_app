@@ -1,12 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/core/helpers/auth_session_helper.dart';
-import 'package:hospedale_app/core/resources/api/error_handler.dart';
-import 'package:hospedale_app/core/service/fcm_service.dart';
-import 'package:hospedale_app/core/service/social_auth_service.dart';
-import 'package:hospedale_app/features/auth/login/data/models/login_request_body.dart';
-import 'package:hospedale_app/features/auth/login/data/models/login_response_model.dart';
-import 'package:hospedale_app/features/auth/login/data/repo/login_repo.dart';
-import 'package:hospedale_app/features/auth/login/logic/login_state.dart';
+import 'package:hospedale_provider_app/core/helpers/auth_session_helper.dart';
+import 'package:hospedale_provider_app/core/resources/api/error_handler.dart';
+import 'package:hospedale_provider_app/core/service/fcm_service.dart';
+import 'package:hospedale_provider_app/core/service/social_auth_service.dart';
+import 'package:hospedale_provider_app/features/auth/login/data/models/login_request_body.dart';
+import 'package:hospedale_provider_app/features/auth/login/data/models/login_response_model.dart';
+import 'package:hospedale_provider_app/features/auth/login/data/repo/login_repo.dart';
+import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

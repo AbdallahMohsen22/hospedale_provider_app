@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 
 class NetworkImageProgress extends StatelessWidget {
   const NetworkImageProgress({required this.downloadProgress, super.key});

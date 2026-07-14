@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:hospedale_app/core/constants/cache_constants.dart';
-import 'package:hospedale_app/core/helpers/cache_helper.dart';
-import 'package:hospedale_app/core/service/dio_factory.dart';
-import 'package:hospedale_app/features/auth/login/data/models/login_response_model.dart';
+import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/core/service/dio_factory.dart';
+import 'package:hospedale_provider_app/features/auth/login/data/models/login_response_model.dart';
 
 class AuthSessionHelper {
   AuthSessionHelper._();

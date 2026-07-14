@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_doctor/patients/data/models/doctor_patients_response_model.dart';
-import 'package:hospedale_app/features/main_doctor/patients/logic/doctor_patients_cubit.dart';
-import 'package:hospedale_app/features/main_doctor/patients/logic/doctor_patients_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_doctor/patients/data/models/doctor_patients_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/patients/logic/doctor_patients_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/patients/logic/doctor_patients_state.dart';
 
 class PatientsView extends StatefulWidget {
   const PatientsView({super.key});

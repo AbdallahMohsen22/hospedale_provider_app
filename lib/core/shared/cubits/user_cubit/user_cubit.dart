@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/core/database/user_cache_service.dart';
-import 'package:hospedale_app/core/shared/cubits/user_cubit/user_state.dart';
-import 'package:hospedale_app/core/shared/models/user_model.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/core/database/user_cache_service.dart';
+import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_state.dart';
+import 'package:hospedale_provider_app/core/shared/models/user_model.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
 
 class UserCubit extends Cubit<UserState> {
   UserCubit() : super(const UserState.initial()) {

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/saved_location_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/saved_locations_cubit.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/saved_locations_state.dart';
-import 'package:hospedale_app/features/main_patient/settings/presentation/views/location_picker_map.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/saved_location_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/saved_locations_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/saved_locations_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/presentation/views/location_picker_map.dart';
 
 class SavedLocationsView extends StatefulWidget {
   const SavedLocationsView({super.key});

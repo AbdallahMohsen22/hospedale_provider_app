@@ -1,4 +1,4 @@
-import 'package:hospedale_app/core/config/config.dart';
+import 'package:hospedale_provider_app/core/config/config.dart';
 
 abstract class ApplicationConfig extends Config {}
 

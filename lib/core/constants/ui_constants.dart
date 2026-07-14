@@ -1,10 +1,10 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:hospedale_app/gen/fonts.gen.dart';
+import 'package:hospedale_provider_app/gen/fonts.gen.dart';
 
 class UiConstants {
   UiConstants._();
 
-  static String appName = "Hospedale";
+  static String appName = "Hospedale Provider";
   static const mainFontFamily = FontFamily.inter;
   static const alexandriaFontFamily = FontFamily.alexandria;
   static const subFontFamily = "";

@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/gen/assets.gen.dart';
+import 'package:hospedale_provider_app/gen/assets.gen.dart';
 
 class CachedNetworkImageWrapper extends StatelessWidget {
   const CachedNetworkImageWrapper({

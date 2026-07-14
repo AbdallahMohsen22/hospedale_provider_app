@@ -1,4 +1,4 @@
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 
 /// HiveFactory is a factory class that creates and initializes the HiveService
 /// It ensures that Hive is only initialized once throughout the app's lifecycle.

@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'package:hospedale_app/core/constants/cache_constants.dart';
-import 'package:hospedale_app/core/helpers/cache_helper.dart';
-import 'package:hospedale_app/core/shared/models/user_model.dart';
+import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/core/shared/models/user_model.dart';
 
 class UserCacheService {
   static Future<void> saveUser(UserModel user) async {

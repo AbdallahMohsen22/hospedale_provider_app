@@ -1,16 +1,16 @@
 import 'dart:io';
-import 'package:hospedale_app/core/service/api_client.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/clinical_forms_response_model.dart';
-import 'package:hospedale_app/features/main_patient/family/data/models/family_member_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/contact_us_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/emr_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/feedback_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/invite_friend_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/medical_data_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/medical_files_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/profile_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/vitals_response_model.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/saved_location_model.dart';
+import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/clinical_forms_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/data/models/family_member_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/contact_us_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/emr_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/feedback_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/invite_friend_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/medical_data_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/medical_files_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/profile_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/vitals_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/saved_location_model.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton

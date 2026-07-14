@@ -2,8 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/service/location_service.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/service/location_service.dart';
 
 class LocationPickerResult {
   LocationPickerResult({required this.latLng, required this.address});

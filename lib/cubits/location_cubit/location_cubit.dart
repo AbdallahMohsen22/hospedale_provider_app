@@ -1,9 +1,9 @@
 import 'package:bloc/bloc.dart';
-import 'package:hospedale_app/core/constants/cache_constants.dart';
-import 'package:hospedale_app/core/dependency_injection/injector.dart';
-import 'package:hospedale_app/core/helpers/cache_helper.dart';
-import 'package:hospedale_app/core/service/location_service.dart';
-import 'package:hospedale_app/cubits/location_cubit/location_state.dart';
+import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
+import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/core/service/location_service.dart';
+import 'package:hospedale_provider_app/cubits/location_cubit/location_state.dart';
 
 class LocationCubit extends Cubit<LocationState> {
   LocationCubit() : super(const LocationInitial());

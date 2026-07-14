@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/exceptions/base/failure_class.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/exceptions/base/failure_class.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 
 class ErrorHandler implements Exception {
   ErrorHandler.handle(error, {String? identifier}) {

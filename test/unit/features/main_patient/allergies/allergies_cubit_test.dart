@@ -1,10 +1,10 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
-import 'package:hospedale_app/core/utils/result.dart';
-import 'package:hospedale_app/features/main_patient/allergies/data/models/allergy_model.dart';
-import 'package:hospedale_app/features/main_patient/allergies/logic/allergies_cubit.dart';
-import 'package:hospedale_app/features/main_patient/allergies/logic/allergies_state.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/core/utils/result.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/data/models/allergy_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/logic/allergies_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/logic/allergies_state.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../test_helpers.dart';

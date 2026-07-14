@@ -4,11 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
-import 'package:hospedale_app/features/main_patient/allergies/logic/allergies_cubit.dart';
-import 'package:hospedale_app/features/main_patient/allergies/logic/allergies_state.dart';
-import 'package:hospedale_app/features/main_patient/allergies/presentation/views/allergies_view.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/logic/allergies_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/logic/allergies_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/presentation/views/allergies_view.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockAllergiesCubit extends MockCubit<AllergiesState> implements AllergiesCubit {}

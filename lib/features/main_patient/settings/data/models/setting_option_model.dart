@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
-import 'package:hospedale_app/core/constants/cache_constants.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/database/user_cache_service.dart';
-import 'package:hospedale_app/core/helpers/cache_helper.dart';
-import 'package:hospedale_app/cubits/language_cubit/language_cubit.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/delete_account_cubit.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/delete_account_state.dart';
+import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/database/user_cache_service.dart';
+import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/cubits/language_cubit/language_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/delete_account_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/delete_account_state.dart';
 
 class SettingOption {
   const SettingOption({

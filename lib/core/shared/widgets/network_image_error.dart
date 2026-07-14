@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 // import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 import 'package:iconify_flutter_plus/iconify_flutter_plus.dart';
 import 'package:iconify_flutter_plus/icons/mdi.dart';
 

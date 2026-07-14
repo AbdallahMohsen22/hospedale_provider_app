@@ -2,11 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/service_model.dart';
-import 'package:hospedale_app/features/main_patient/home/data/models/specialization_model.dart';
-import 'package:hospedale_app/features/main_patient/home/logic/patient_home_cubit.dart';
-import 'package:hospedale_app/features/main_patient/home/logic/patient_home_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/service_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/data/models/specialization_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/logic/patient_home_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/home/logic/patient_home_state.dart';
 
 class SpecializationServicesView extends StatefulWidget {
   final SpecializationModel specialization;

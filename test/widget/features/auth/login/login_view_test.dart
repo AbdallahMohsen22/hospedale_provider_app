@@ -4,13 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hospedale_app/core/shared/cubits/user_cubit/user_cubit.dart';
-import 'package:hospedale_app/core/shared/cubits/user_cubit/user_state.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
-import 'package:hospedale_app/features/auth/login/logic/login_cubit.dart';
-import 'package:hospedale_app/features/auth/login/logic/login_state.dart';
-import 'package:hospedale_app/features/auth/login/ui/views/login_view.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_state.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
+import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dart';
+import 'package:hospedale_provider_app/features/auth/login/ui/views/login_view.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockLoginCubit extends MockCubit<LoginState> implements LoginCubit {}

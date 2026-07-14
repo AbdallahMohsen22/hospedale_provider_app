@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_patient/chat/data/models/chat_model.dart';
-import 'package:hospedale_app/features/main_patient/chat/logic/chat_cubit.dart';
-import 'package:hospedale_app/features/main_patient/chat/logic/chat_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_patient/chat/data/models/chat_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/chat/logic/chat_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/chat/logic/chat_state.dart';
 import 'package:toastification/toastification.dart';
 
 class ChatView extends StatefulWidget {

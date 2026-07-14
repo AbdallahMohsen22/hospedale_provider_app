@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/auth/login/data/models/login_response_model.dart';
+import 'package:hospedale_provider_app/features/auth/login/data/models/login_response_model.dart';
 
 part 'login_state.freezed.dart';
 

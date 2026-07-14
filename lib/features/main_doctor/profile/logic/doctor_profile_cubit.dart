@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/main_doctor/profile/data/repo/doctor_profile_repo.dart';
-import 'package:hospedale_app/features/main_doctor/profile/logic/doctor_profile_state.dart';
+import 'package:hospedale_provider_app/features/main_doctor/profile/data/repo/doctor_profile_repo.dart';
+import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

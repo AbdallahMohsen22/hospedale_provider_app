@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/theme/app_colors.dart';
+import 'package:hospedale_provider_app/core/theme/app_colors.dart';
 
 class CustomStepper extends StatelessWidget {
   const CustomStepper({

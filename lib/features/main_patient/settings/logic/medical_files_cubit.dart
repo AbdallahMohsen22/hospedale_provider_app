@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/repo/settings_repo.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/medical_files_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/repo/settings_repo.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/medical_files_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

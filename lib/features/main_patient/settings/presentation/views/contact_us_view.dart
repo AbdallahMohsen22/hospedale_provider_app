@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/contact_us_cubit.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/contact_us_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/contact_us_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/contact_us_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ContactUsView extends StatelessWidget {

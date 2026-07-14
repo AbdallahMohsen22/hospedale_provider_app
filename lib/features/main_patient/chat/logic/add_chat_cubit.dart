@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/main_patient/chat/data/repos/chat_repo.dart';
-import 'package:hospedale_app/features/main_patient/chat/logic/add_chat_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/chat/data/repos/chat_repo.dart';
+import 'package:hospedale_provider_app/features/main_patient/chat/logic/add_chat_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

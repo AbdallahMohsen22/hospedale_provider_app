@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 
 class UnitEntity extends Equatable {
   const UnitEntity({

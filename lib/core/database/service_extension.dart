@@ -1,4 +1,4 @@
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 
 /// AppHiveService is an extension on HiveService that provides additional methods
 /// to interact with Hive specifically for project-related needs.

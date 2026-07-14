@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_patient/bookings/data/models/get_orders_response_model.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/data/models/get_orders_response_model.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 class OrderItemWidget extends StatelessWidget {

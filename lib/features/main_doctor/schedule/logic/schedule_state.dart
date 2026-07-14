@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_doctor/schedule/data/models/add_slots_request_body.dart';
-import 'package:hospedale_app/features/main_doctor/schedule/data/models/schedule_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/add_slots_request_body.dart';
+import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/schedule_response_model.dart';
 
 part 'schedule_state.freezed.dart';
 

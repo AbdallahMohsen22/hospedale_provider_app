@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/theme/app_colors.dart';
-import 'package:hospedale_app/core/theme/app_text_styles.dart';
+import 'package:hospedale_provider_app/core/theme/app_colors.dart';
+import 'package:hospedale_provider_app/core/theme/app_text_styles.dart';
 
 class CheckBoxItem extends StatefulWidget {
   const CheckBoxItem({

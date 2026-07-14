@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/dependency_injection/injector.dart';
-import 'package:hospedale_app/core/shared/cubits/user_cubit/user_cubit.dart';
-import 'package:hospedale_app/cubits/language_cubit/language_cubit.dart';
-import 'package:hospedale_app/cubits/language_cubit/language_state.dart';
-import 'package:hospedale_app/cubits/location_cubit/location_cubit.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
+import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:hospedale_provider_app/cubits/language_cubit/language_cubit.dart';
+import 'package:hospedale_provider_app/cubits/language_cubit/language_state.dart';
+import 'package:hospedale_provider_app/cubits/location_cubit/location_cubit.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
 class MyApp extends StatefulWidget {

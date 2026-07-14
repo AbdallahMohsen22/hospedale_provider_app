@@ -1,5 +1,5 @@
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/exceptions/base/failure_class.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/exceptions/base/failure_class.dart';
 
 enum DataSource {
   success,

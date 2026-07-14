@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/extensions/custom_colors_extension.dart';
+import 'package:hospedale_provider_app/core/extensions/custom_colors_extension.dart';
 
 extension ThemeContextExtensions on BuildContext {
   bool get isDarkMode {

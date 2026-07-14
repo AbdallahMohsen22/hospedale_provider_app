@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/core/resources/api/error_handler.dart';
-import 'package:hospedale_app/core/utils/result.dart';
-import 'package:hospedale_app/features/main_patient/allergies/data/repos/allergies_repo.dart';
-import 'package:hospedale_app/features/main_patient/allergies/logic/allergies_state.dart';
+import 'package:hospedale_provider_app/core/resources/api/error_handler.dart';
+import 'package:hospedale_provider_app/core/utils/result.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/data/repos/allergies_repo.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/logic/allergies_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

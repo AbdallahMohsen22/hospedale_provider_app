@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/gen/assets.gen.dart';
+import 'package:hospedale_provider_app/gen/assets.gen.dart';
 
 class MainView extends StatefulWidget {
   const MainView({super.key});

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hospedale_app/core/core.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 
 class CustomButtonWhite extends StatelessWidget {
   const CustomButtonWhite({

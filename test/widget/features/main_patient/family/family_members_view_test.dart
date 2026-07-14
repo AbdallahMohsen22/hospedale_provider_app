@@ -4,11 +4,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:hospedale_app/core/utils/logger.dart';
-import 'package:hospedale_app/features/main_patient/family/logic/family_cubit.dart';
-import 'package:hospedale_app/features/main_patient/family/logic/family_state.dart';
-import 'package:hospedale_app/features/main_patient/family/ui/views/family_members_view.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/utils/logger.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/logic/family_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/logic/family_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/ui/views/family_members_view.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockFamilyCubit extends MockCubit<FamilyState> implements FamilyCubit {}

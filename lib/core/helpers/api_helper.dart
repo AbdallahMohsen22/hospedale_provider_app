@@ -2,8 +2,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/exceptions/base/failure_class.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/exceptions/base/failure_class.dart';
 
 /// Executes a provided asynchronous function while checking for internet connectivity.
 ///

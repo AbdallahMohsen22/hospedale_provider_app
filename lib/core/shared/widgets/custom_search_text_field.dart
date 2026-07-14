@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hospedale_app/core/theme/app_colors.dart';
-import 'package:hospedale_app/core/utils/dimensions.dart';
-import 'package:hospedale_app/generated/assets.dart';
-import 'package:hospedale_app/generated/l10n.dart';
+import 'package:hospedale_provider_app/core/theme/app_colors.dart';
+import 'package:hospedale_provider_app/core/utils/dimensions.dart';
+import 'package:hospedale_provider_app/generated/assets.dart';
+import 'package:hospedale_provider_app/generated/l10n.dart';
 
 class CustomSearchTextField extends StatelessWidget
     implements PreferredSizeWidget {

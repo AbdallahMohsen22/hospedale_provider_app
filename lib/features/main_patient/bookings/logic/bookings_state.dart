@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_patient/bookings/data/models/booking_model.dart';
-import 'package:hospedale_app/features/main_patient/bookings/data/models/checkout_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/data/models/booking_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/data/models/checkout_response_model.dart';
 
 part 'bookings_state.freezed.dart';
 

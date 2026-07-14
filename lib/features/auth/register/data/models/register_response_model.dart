@@ -1,4 +1,4 @@
-import 'package:hospedale_app/core/shared/models/user_model.dart';
+import 'package:hospedale_provider_app/core/shared/models/user_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'register_response_model.g.dart';

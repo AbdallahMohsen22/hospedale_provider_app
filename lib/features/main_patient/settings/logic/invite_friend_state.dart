@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hospedale_app/features/main_patient/settings/data/models/invite_friend_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/data/models/invite_friend_response_model.dart';
 
 part 'invite_friend_state.freezed.dart';
 

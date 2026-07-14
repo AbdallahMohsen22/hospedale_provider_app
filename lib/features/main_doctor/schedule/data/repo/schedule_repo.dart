@@ -1,7 +1,7 @@
-import 'package:hospedale_app/core/service/api_client.dart';
-import 'package:hospedale_app/features/main_doctor/schedule/data/models/add_slots_request_body.dart';
-import 'package:hospedale_app/features/main_doctor/schedule/data/models/schedule_response_model.dart';
-import 'package:hospedale_app/features/main_patient/family/data/models/family_member_response_model.dart';
+import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/add_slots_request_body.dart';
+import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/schedule_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/family/data/models/family_member_response_model.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton

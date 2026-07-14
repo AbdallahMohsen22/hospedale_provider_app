@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_patient/bookings/data/models/booking_model.dart';
-import 'package:hospedale_app/features/main_patient/bookings/data/models/checkout_response_model.dart';
-import 'package:hospedale_app/features/main_patient/bookings/logic/bookings_cubit.dart';
-import 'package:hospedale_app/features/main_patient/bookings/logic/bookings_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/data/models/booking_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/data/models/checkout_response_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/logic/bookings_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/logic/bookings_state.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 

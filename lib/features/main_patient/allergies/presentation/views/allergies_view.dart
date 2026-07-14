@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/features/main_patient/allergies/data/models/allergy_model.dart';
-import 'package:hospedale_app/features/main_patient/allergies/logic/allergies_cubit.dart';
-import 'package:hospedale_app/features/main_patient/allergies/logic/allergies_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/data/models/allergy_model.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/logic/allergies_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/allergies/logic/allergies_state.dart';
 import 'package:toastification/toastification.dart';
 
 class AllergiesView extends StatefulWidget {

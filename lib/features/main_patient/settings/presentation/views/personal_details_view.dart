@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hospedale_app/core/core.dart';
-import 'package:hospedale_app/core/service/fcm_service.dart';
-import 'package:hospedale_app/core/service/location_service.dart';
-import 'package:hospedale_app/core/shared/cubits/user_cubit/user_cubit.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/profile_cubit.dart';
-import 'package:hospedale_app/features/main_patient/settings/logic/profile_state.dart';
+import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/service/fcm_service.dart';
+import 'package:hospedale_provider_app/core/service/location_service.dart';
+import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/profile_cubit.dart';
+import 'package:hospedale_provider_app/features/main_patient/settings/logic/profile_state.dart';
 import 'package:intl/intl.dart';
 
 class PersonalDetailsView extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hospedale_app/features/main_patient/bookings/data/repo/bookings_repo.dart';
-import 'package:hospedale_app/features/main_patient/bookings/logic/bookings_state.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/data/repo/bookings_repo.dart';
+import 'package:hospedale_provider_app/features/main_patient/bookings/logic/bookings_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
