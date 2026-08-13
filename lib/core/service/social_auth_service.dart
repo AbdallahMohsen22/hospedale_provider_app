@@ -65,7 +65,9 @@ class SocialAuthService {
       final googleId = account.id.trim().isNotEmpty
           ? account.id
           : (jwtClaims?['sub'] as String? ?? '');
-      final email = (account.email ?? jwtClaims?['email'] as String? ?? '')
+      final email = (account.email.isNotEmpty
+              ? account.email
+              : (jwtClaims?['email'] as String? ?? ''))
           .trim();
       final name = (account.displayName ?? jwtClaims?['name'] as String? ?? '')
           .trim();
@@ -84,7 +86,7 @@ class SocialAuthService {
       );
     } on SocialAuthException {
       rethrow;
-    } catch (e, st) {
+    } on Object catch (e, st) {
       debugPrint('Google sign-in error: $e\n$st');
       throw SocialAuthException('Google sign-in failed. Please try again.');
     }
@@ -211,7 +213,7 @@ class SocialAuthService {
       );
     } on SocialAuthException {
       rethrow;
-    } catch (e, st) {
+    } on Object catch (e, st) {
       debugPrint('Apple sign-in error: $e\n$st');
       throw SocialAuthException('Apple sign-in failed. Please try again.');
     }
@@ -224,7 +226,7 @@ class SocialAuthService {
       final normalized = base64Url.normalize(parts[1]);
       final decoded = utf8.decode(base64Url.decode(normalized));
       return jsonDecode(decoded) as Map<String, dynamic>;
-    } catch (_) {
+    } on Object catch (_) {
       return null;
     }
   }

@@ -249,7 +249,6 @@ Future<TimeOfDay?> pickTime({
     },
   );
   if (picked != null) {
-    selectedTime = picked;
     timeController.text = formatTimeOfDay(picked);
     return picked;
   }

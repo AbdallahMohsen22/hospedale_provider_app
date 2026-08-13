@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/database/user_cache_service.dart';
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dart';
 import 'package:hospedale_provider_app/features/auth/ui/widgets/social_auth_buttons.dart';
-import 'package:hospedale_provider_app/core/database/user_cache_service.dart';
-import 'package:hospedale_provider_app/features/nav_bar/nav_bar.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});

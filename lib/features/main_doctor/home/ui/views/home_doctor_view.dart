@@ -891,52 +891,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     );
   }
 
-  Widget _buildLiveMapCard() {
-    return Container(
-      width: double.infinity,
-      height: 120.h,
-      decoration: BoxDecoration(
-        color: const Color(0xFFE2E8F0),
-        borderRadius: BorderRadius.circular(20.r),
-        image: const DecorationImage(
-          image: AssetImage(
-            "assets/images/map_bg.png",
-          ), // Needs to be generated or replaced
-          fit: BoxFit.cover,
-        ),
-      ),
-      child: Center(
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24.r),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.1),
-                blurRadius: 10,
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.explore_outlined, color: Color(0xFF13354E)),
-              wGap8,
-              Text(
-                context.tr.view_live_area_map,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xFF13354E),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+
 
   Future<void> _launchMap(String lat, String lng) async {
     final url = Uri.parse(

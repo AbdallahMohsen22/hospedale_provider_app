@@ -60,7 +60,7 @@ class _ProfileViewState extends State<ProfileView> {
           _currentAvatarUrl = null; // Clear URL when new image is selected
         });
       }
-    } catch (e) {
+    } on Object catch (e) {
       if (mounted) {
         context.defaultSnackBar(
           title: context.tr.error,
@@ -69,18 +69,6 @@ class _ProfileViewState extends State<ProfileView> {
         );
       }
     }
-  }
-
-  void _loadUserData(UserCubit userCubit) {
-    userCubit.state.whenOrNull(
-      loaded: (user) {
-        _nameController.text = user.name;
-        _emailController.text = user.email;
-        _phoneController.text = user.phone ?? '';
-        _addressController.text = user.address ?? '';
-        _currentAvatarUrl = user.avatar;
-      },
-    );
   }
 
   /*Future<void> _updateProfile(UpdateProfileCubit cubit) async {
@@ -123,7 +111,7 @@ class _ProfileViewState extends State<ProfileView> {
           // This ensures SettingsView shows updated data
           try {
             await context.read<UserCubit>().loadUser();
-          } catch (e) {
+          } on Object catch (_) {
             // Silently handle errors
           }
         }

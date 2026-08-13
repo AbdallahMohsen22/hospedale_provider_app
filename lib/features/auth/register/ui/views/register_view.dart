@@ -2,9 +2,8 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hospedale_provider_app/core/core.dart';
-import 'package:hospedale_provider_app/core/service/location_service.dart';
+import 'package:hospedale_provider_app/core/database/user_cache_service.dart';
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dart'
@@ -13,8 +12,6 @@ import 'package:hospedale_provider_app/features/auth/register/data/models/regist
 import 'package:hospedale_provider_app/features/auth/register/logic/register_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/register/logic/register_state.dart';
 import 'package:hospedale_provider_app/features/auth/ui/widgets/social_auth_buttons.dart';
-import 'package:hospedale_provider_app/core/database/user_cache_service.dart';
-import 'package:intl/intl.dart' hide TextDirection;
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -291,8 +288,9 @@ class _RegisterViewState extends State<RegisterView> {
           size: 20.sp,
         ),
         validator: (value) {
-          if (value == null || value.isEmpty)
+          if (value == null || value.isEmpty) {
             return context.tr.please_enter_name;
+          }
           return null;
         },
       ),
@@ -308,10 +306,12 @@ class _RegisterViewState extends State<RegisterView> {
           size: 20.sp,
         ),
         validator: (value) {
-          if (value == null || value.isEmpty)
+          if (value == null || value.isEmpty) {
             return context.tr.please_enter_email;
-          if (!AppRegExp.emailRegExp.hasMatch(value))
+          }
+          if (!AppRegExp.emailRegExp.hasMatch(value)) {
             return context.tr.please_enter_valid_email;
+          }
           return null;
         },
       ),
@@ -383,8 +383,9 @@ class _RegisterViewState extends State<RegisterView> {
                 ? "الرجاء اختيار كود الدولة"
                 : "Please select country code";
           }
-          if (value == null || value.isEmpty)
+          if (value == null || value.isEmpty) {
             return context.tr.please_enter_phone;
+          }
           return null;
         },
       ),
@@ -428,10 +429,12 @@ class _RegisterViewState extends State<RegisterView> {
           onPressed: () => setState(() => _passwordVisible = !_passwordVisible),
         ),
         validator: (value) {
-          if (value == null || value.isEmpty)
+          if (value == null || value.isEmpty) {
             return context.tr.please_enter_password;
-          if (value.length < 8)
+          }
+          if (value.length < 8) {
             return context.tr.password_must_be_at_least_8_characters;
+          }
           return null;
         },
       ),
@@ -459,10 +462,12 @@ class _RegisterViewState extends State<RegisterView> {
           ),
         ),
         validator: (value) {
-          if (value == null || value.isEmpty)
+          if (value == null || value.isEmpty) {
             return context.tr.please_confirm_password;
-          if (value != _passwordController.text)
+          }
+          if (value != _passwordController.text) {
             return context.tr.passwords_dont_match;
+          }
           return null;
         },
       ),

@@ -83,23 +83,20 @@ class MedicalDataView extends StatelessWidget {
 
   Widget _buildMedicalDataCard(BuildContext context, MedicalData data) {
     final mapping = _getMapping(data.name ?? "");
-    final String status = data.status ?? 'normal';
+    final status = data.status ?? 'normal';
     final Color badgeColor;
     final String badgeText;
     switch (status.toLowerCase()) {
       case 'low':
         badgeColor = const Color(0xFF3B82F6);
         badgeText = context.tr.low_label;
-        break;
       case 'high':
         badgeColor = const Color(0xFFEF4444);
         badgeText = context.tr.high_label;
-        break;
       case 'normal':
       default:
         badgeColor = const Color(0xFF10B981);
         badgeText = context.tr.normal_label;
-        break;
     }
 
     return Container(
@@ -262,40 +259,40 @@ class MedicalDataView extends StatelessWidget {
   }
 
   _MedicalDataMapping _getMapping(String name) {
-    name = name.toLowerCase();
-    if (name.contains("pressure")) {
+    final lowerName = name.toLowerCase();
+    if (lowerName.contains("pressure")) {
       return _MedicalDataMapping(
         icon: Icons.favorite_border,
         iconColor: AppColors.primaryColor,
         backgroundColor: const Color(0xFFF1F5F9),
       );
-    } else if (name.contains("sugar") || name.contains("glucose")) {
+    } else if (lowerName.contains("sugar") || lowerName.contains("glucose")) {
       return _MedicalDataMapping(
         icon: Icons.bloodtype_outlined,
         iconColor: const Color(0xFFEF4444),
         backgroundColor: const Color(0xFFFEF2F2),
       );
-    } else if (name.contains("oxygen") || name.contains("spo2")) {
+    } else if (lowerName.contains("oxygen") || lowerName.contains("spo2")) {
       return _MedicalDataMapping(
         icon: Icons.bolt,
         iconColor: AppColors.primaryColor,
         backgroundColor: const Color(0xFFF1F5F9),
       );
-    } else if (name.contains("heart") || name.contains("bpm")) {
+    } else if (lowerName.contains("heart") || lowerName.contains("bpm")) {
       return _MedicalDataMapping(
         icon: Icons.music_note_outlined,
         iconColor: AppColors.primaryColor,
         backgroundColor: const Color(0xFFF1F5F9),
       );
-    } else if (name.contains("temp")) {
+    } else if (lowerName.contains("temp")) {
       return _MedicalDataMapping(
         icon: Icons.thermostat,
         iconColor: const Color(0xFFF59E0B),
         backgroundColor: const Color(0xFFFFFBEB),
       );
-    } else if (name.contains("bmi") ||
-        name.contains("weight") ||
-        name.contains("height")) {
+    } else if (lowerName.contains("bmi") ||
+        lowerName.contains("weight") ||
+        lowerName.contains("height")) {
       return _MedicalDataMapping(
         icon: Icons.monitor_weight_outlined,
         iconColor: const Color(0xFF8B5CF6),
@@ -306,81 +303,6 @@ class MedicalDataView extends StatelessWidget {
       icon: Icons.analytics_outlined,
       iconColor: AppColors.primaryColor,
       backgroundColor: const Color(0xFFF1F5F9),
-    );
-  }
-
-  Widget _buildDoctorNote() {
-    return Container(
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                radius: 24.r,
-                backgroundColor: const Color(0xFFE2E8F0),
-                child: Icon(
-                  Icons.person,
-                  color: const Color(0xFF64748B),
-                  size: 24.sp,
-                ),
-              ),
-              wGap12,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Dr Yahya",
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryColor,
-                      ),
-                    ),
-                    Text(
-                      "Senior Endocrinologist",
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        color: const Color(0xFF64748B),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                icon: const Icon(
-                  Icons.chat_bubble_outline,
-                  color: Color(0xFF13354E),
-                ),
-                onPressed: () {},
-              ),
-            ],
-          ),
-          hGap16,
-          Container(
-            padding: EdgeInsets.all(16.r),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            child: Text(
-              "\"Don't worry about the blood sugar reading being slightly elevated (180). We'll adjust your evening medication. Keep monitoring and stay hydrated.\"",
-              style: TextStyle(
-                fontSize: 12.sp,
-                color: const Color(0xFF64748B),
-                fontStyle: FontStyle.italic,
-                height: 1.5,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

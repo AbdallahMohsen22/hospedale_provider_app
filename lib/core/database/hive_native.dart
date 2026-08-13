@@ -1,6 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
-import 'package:hospedale_provider_app/core/core.dart' hide UserModel;
+import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/core/shared/models/user_model.dart';
 
 /// NativeHiveService is a concrete implementation of the HiveService abstract class.
@@ -28,8 +28,9 @@ class NativeHiveService extends HiveService {
   /// Registers custom adapters for Hive, such as the DBTestModelAdapter.
   /// Adapters allow Hive to handle custom objects.
   static Future<void> _registerAdapters() async {
-    Hive.registerAdapter(DBTestModelAdapter());
-    Hive.registerAdapter(UserModelAdapter());
+    Hive
+      ..registerAdapter(DBTestModelAdapter())
+      ..registerAdapter(UserModelAdapter());
     // You can register more adapters here if needed
   }
 

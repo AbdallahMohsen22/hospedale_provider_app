@@ -447,7 +447,7 @@ class _MedicalRecordsViewState extends State<MedicalRecordsView>
       valueText = context.tr.prescribed;
     }
 
-    String formattedDate = '';
+    var formattedDate = '';
     if (record.createdAt != null) {
       try {
         final date = DateTime.parse(record.createdAt!);
@@ -455,7 +455,7 @@ class _MedicalRecordsViewState extends State<MedicalRecordsView>
         final dateStr = DateFormat.yMMMd(locale).format(date);
         final timeStr = DateFormat.jm(locale).format(date);
         formattedDate = "$dateStr • $timeStr";
-      } catch (_) {
+      } on Object catch (_) {
         formattedDate = record.createdAt!;
       }
     }
@@ -716,7 +716,7 @@ class _MedicalRecordsViewState extends State<MedicalRecordsView>
                   ),
                 ],
               ),
-              if (record.isSigned ?? false && record.signedAt != null)
+              if ((record.isSigned ?? false) && record.signedAt != null)
                 Text(
                   context.tr.signed_on(
                     DateFormat.yMMMd(Localizations.localeOf(context).languageCode)
@@ -729,154 +729,6 @@ class _MedicalRecordsViewState extends State<MedicalRecordsView>
                 ),
             ],
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDocumentsTab() {
-    return ListView(
-      padding: EdgeInsets.all(24.w),
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              context.tr.recent_documents,
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
-              ),
-            ),
-            TextButton.icon(
-              onPressed: () {},
-              icon: const Icon(Icons.upload_file_outlined, size: 18),
-              label: Text(context.tr.upload),
-              style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFF13354E),
-              ),
-            ),
-          ],
-        ),
-        hGap16,
-        _buildFileItem(
-          icon: Icons.description_outlined,
-          name: "Annual_Physical_2023.pdf",
-          date: "Nov 12, 2023",
-          size: "2.4 MB",
-        ),
-        _buildFileItem(
-          icon: Icons.medical_services_outlined,
-          name: "Immunization_Record.pdf",
-          date: "Oct 28, 2023",
-          size: "1.1 MB",
-        ),
-        _buildFileItem(
-          icon: Icons.local_hospital_outlined,
-          name: "Specialist_Referral.pdf",
-          date: "Sep 15, 2023",
-          size: "840 KB",
-        ),
-        _buildFileItem(
-          icon: Icons.badge_outlined,
-          name: "Insurance_Card_Front.jpg",
-          date: "Aug 02, 2023",
-          size: "3.2 MB",
-        ),
-        hGap24,
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              context.tr.recent_lab_results,
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
-              ),
-            ),
-            TextButton(
-              onPressed: () {},
-              child: Text(
-                context.tr.viewAll,
-                style: const TextStyle(color: Color(0xFF13354E)),
-              ),
-            ),
-          ],
-        ),
-        hGap16,
-        _buildFileItem(
-          icon: Icons.biotech_outlined,
-          name: "Blood_Work_Full_Panel.pdf",
-          date: "Dec 01, 2023",
-          size: "LabCorp",
-          trailing: const Icon(
-            Icons.download_outlined,
-            color: Color(0xFF94A3B8),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildFileItem({
-    required IconData icon,
-    required String name,
-    required String date,
-    required String size,
-    Widget? trailing,
-  }) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 16.h),
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(10.r),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
-              borderRadius: BorderRadius.circular(12.r),
-            ),
-            child: Icon(icon, color: const Color(0xFF13354E), size: 24.sp),
-          ),
-          wGap16,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF13354E),
-                  ),
-                ),
-                hGap4,
-                Text(
-                  "$date • $size",
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: const Color(0xFF94A3B8),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          trailing ?? const Icon(Icons.more_vert, color: Color(0xFF94A3B8)),
         ],
       ),
     );

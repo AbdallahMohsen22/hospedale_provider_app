@@ -82,11 +82,11 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                       children: [
                         _buildStatusHeader(),
                         hGap24,
-                        /*if (!isArrived) ...[
+                        if (!isArrived) ...[
                           _buildPatientVerification(),
                         ] else ...[
                           _buildTreatmentInfo(),
-                        ],*/
+                        ],
                       ],
                     ),
                   ),
@@ -169,6 +169,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       ),
     );
   }
+
 
   Widget _buildPatientVerification() {
     return Column(
@@ -381,6 +382,8 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       ],
     );
   }
+
+
 
   Widget _buildPatientSummaryCard() {
     final patient = visitDetails?.patient;

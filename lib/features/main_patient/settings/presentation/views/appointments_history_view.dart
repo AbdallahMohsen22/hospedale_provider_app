@@ -101,37 +101,7 @@ class _AppointmentsHistoryViewState extends State<AppointmentsHistoryView>
     );
   }
 
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: EdgeInsets.all(24.w),
-      child: Container(
-        height: 52.h,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        decoration: BoxDecoration(
-          color: const Color(0xFFF1F5F9),
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        child: Row(
-          children: [
-            const Icon(Icons.search, color: Color(0xFF94A3B8)),
-            wGap12,
-            Expanded(
-              child: TextField(
-                decoration: InputDecoration(
-                  hintText: "Search appointments, doctors...",
-                  hintStyle: TextStyle(
-                    color: const Color(0xFF94A3B8),
-                    fontSize: 14.sp,
-                  ),
-                  border: InputBorder.none,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+
 
   Widget _buildTabBar() {
     return Container(

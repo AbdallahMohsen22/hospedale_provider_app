@@ -297,34 +297,7 @@ class _PaymentMethodViewState extends State<PaymentMethodView> {
     );
   }
 
-  Widget _buildAddCardButton() {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: 16.h),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: const Color(0xFFCBD5E1),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.add_circle_outline, color: Color(0xFF13354E)),
-          wGap12,
-          Text(
-            context.tr.add_new_card,
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFF13354E),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
 
   Widget _buildEncryptionBadge() {
     return Center(

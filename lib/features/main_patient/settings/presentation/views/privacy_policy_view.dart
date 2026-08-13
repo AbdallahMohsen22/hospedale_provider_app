@@ -98,73 +98,7 @@ class PrivacyPolicyView extends StatelessWidget {
     );
   }
 
-  Widget _buildOfficialBadge(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                context.tr.official_doc,
-                style: TextStyle(
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w800,
-                  color: const Color(0xFF64748B),
-                  letterSpacing: 0.5,
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFDCFCE7),
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                child: Text(
-                  context.tr.active_label,
-                  style: TextStyle(
-                    fontSize: 9.sp,
-                    fontWeight: FontWeight.w900,
-                    color: const Color(0xFF166534),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          hGap16,
-          Container(
-            height: 6.h,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: const Color(0xFFE2E8F0),
-              borderRadius: BorderRadius.circular(3.r),
-            ),
-            child: FractionallySizedBox(
-              alignment: Alignment.centerLeft,
-              widthFactor: 0.7,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.primaryColor,
-                  borderRadius: BorderRadius.circular(3.r),
-                ),
-              ),
-            ),
-          ),
-          hGap16,
-          Text(
-            context.tr.compliance_version,
-            style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8)),
-          ),
-        ],
-      ),
-    );
-  }
+
 
   Widget _buildHeader(BuildContext context) {
     return Column(
@@ -306,34 +240,7 @@ class PrivacyPolicyView extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButtons(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton.icon(
-        onPressed: () {},
-        icon: const Icon(
-          Icons.file_download_outlined,
-          color: Colors.white,
-          size: 18,
-        ),
-        label: Text(
-          context.tr.request_export,
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w800,
-            color: Colors.white,
-          ),
-        ),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryColor,
-          padding: EdgeInsets.symmetric(vertical: 16.h),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12.r),
-          ),
-        ),
-      ),
-    );
-  }
+
 
   Widget _buildFooter(BuildContext context) {
     return Center(

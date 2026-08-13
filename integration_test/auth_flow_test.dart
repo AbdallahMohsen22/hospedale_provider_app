@@ -1,15 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../test/test_helpers.dart';
-
 void main() {
   group('Auth Flow Integration Test', () {
-    late MockLoginRepo mockLoginRepo;
-
     setUpAll(() async {
       // Initialize app and injector
       // In a real integration test, we might need to handle GetIt resets
-      mockLoginRepo = MockLoginRepo();
     });
 
     testWidgets('Login Flow Test', (tester) async {

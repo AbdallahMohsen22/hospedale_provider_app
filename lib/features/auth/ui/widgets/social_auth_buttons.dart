@@ -8,7 +8,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 /// Google / Apple sign-in actions shared by login and register screens.
 class SocialAuthButtons extends StatelessWidget {
@@ -32,7 +31,7 @@ class SocialAuthButtons extends StatelessWidget {
 
         final appleButton = _SocialAuthButton(
           label: appleLabel,
-          icon: Icons.apple,
+          icon: Icon(Icons.apple, size: 24.sp),
           onPressed: isLoading
               ? null
               : () => context.read<LoginCubit>().loginWithApple(),
@@ -42,7 +41,7 @@ class SocialAuthButtons extends StatelessWidget {
 
         final googleButton = _SocialAuthButton(
           label: googleLabel,
-          icon: FontAwesomeIcons.google,
+          icon: FaIcon(FontAwesomeIcons.google, size: 24.sp),
           onPressed: isLoading
               ? null
               : () => context.read<LoginCubit>().loginWithGoogle(),
@@ -82,7 +81,7 @@ class _SocialAuthButton extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Widget icon;
   final VoidCallback? onPressed;
   final Color backgroundColor;
   final Color foregroundColor;
@@ -109,7 +108,7 @@ class _SocialAuthButton extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 24.sp),
+          icon,
           wGap12,
           Text(
             label,
@@ -124,3 +123,4 @@ class _SocialAuthButton extends StatelessWidget {
     );
   }
 }
+

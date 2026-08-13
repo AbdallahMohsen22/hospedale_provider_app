@@ -7,9 +7,9 @@ import 'package:hospedale_provider_app/features/main_patient/home/logic/patient_
 import 'package:hospedale_provider_app/features/main_patient/home/logic/patient_home_state.dart';
 
 class OneServiceDetailsView extends StatefulWidget {
-  final int serviceId;
+  const OneServiceDetailsView({required this.serviceId, super.key});
 
-  const OneServiceDetailsView({super.key, required this.serviceId});
+  final int serviceId;
 
   @override
   State<OneServiceDetailsView> createState() => _OneServiceDetailsViewState();
@@ -180,7 +180,6 @@ class _OneServiceDetailsViewState extends State<OneServiceDetailsView> {
   SliverAppBar _buildSliverAppBar(ServiceModel service) {
     return SliverAppBar(
       expandedHeight: 200.h,
-      floating: false,
       pinned: true,
       backgroundColor: AppColors.primaryColor,
       leading: IconButton(
@@ -534,45 +533,7 @@ class _OneServiceDetailsViewState extends State<OneServiceDetailsView> {
     );
   }
 
-  Widget _buildBookButton(BuildContext context, ServiceModel service) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: () {
-          Navigator.pushNamed(
-            context,
-            firstBookingPageRoute,
-            arguments: service.localizedName ?? '',
-          );
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryColor,
-          foregroundColor: Colors.white,
-          padding: EdgeInsets.symmetric(vertical: 16.h),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          elevation: 4,
-          shadowColor: AppColors.primaryColor.withValues(alpha: 0.4),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.calendar_today_rounded, size: 18),
-            wGap10,
-            Text(
-              context.tr.book_now,
-              style: TextStyle(
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.3,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+
 
   Widget _buildInfoChip({
     required IconData icon,

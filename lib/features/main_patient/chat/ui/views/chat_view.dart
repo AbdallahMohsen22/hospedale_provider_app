@@ -101,15 +101,14 @@ class _ChatViewState extends State<ChatView> {
                             listItems.add(_buildDateSeparator(dateOnly));
                             lastDate = dateOnly;
                           }
-                        } catch (_) {}
+                        } on Object catch (_) {}
                       }
 
                       final isMe = message.isMine ??
                           (message.sender?.id != null
                               ? message.sender!.id != widget.chat.otherUser?.id
-                              : (message.senderId != null
-                                  ? message.senderId != widget.chat.otherUser?.id
-                                  : false));
+                              : (message.senderId != null &&
+                                  message.senderId != widget.chat.otherUser?.id));
 
                       listItems.add(
                         Padding(
@@ -289,7 +288,6 @@ class _ChatViewState extends State<ChatView> {
   Widget _buildDoctorMessage(String message, String time) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
-      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         CircleAvatar(
           radius: 14.r,
@@ -441,7 +439,7 @@ class _ChatViewState extends State<ChatView> {
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8FAFC),
                   borderRadius: BorderRadius.circular(24.r),
-                  border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
                 child: TextField(
                   controller: _messageController,
@@ -500,23 +498,11 @@ class _ChatViewState extends State<ChatView> {
     );
   }
 
-  Widget _buildIconButton(IconData icon) {
-    return Container(
-      width: 40.w,
-      height: 40.h,
-      decoration: const BoxDecoration(
-        color: Color(0xFFF1F5F9),
-        shape: BoxShape.circle,
-      ),
-      child: Icon(icon, color: AppColors.primaryColor, size: 20),
-    );
-  }
-
   String _formatTime(String sentAt) {
     try {
       final dateTime = DateTime.parse(sentAt).toLocal();
       return "${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}";
-    } catch (e) {
+    } on Object catch (_) {
       return "";
     }
   }

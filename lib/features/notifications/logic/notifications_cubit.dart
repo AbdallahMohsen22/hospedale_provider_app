@@ -44,7 +44,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         return response.pagination?.currentPage == response.pagination?.lastPage;
       }
       return true; // Stop fetching
-    } on Object catch (e) {
+    } on Object catch (_) {
       return true; // Stop fetching on error
     }
   }

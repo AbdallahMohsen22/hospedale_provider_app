@@ -14,7 +14,6 @@ class PatientsView extends StatefulWidget {
 }
 
 class _PatientsViewState extends State<PatientsView> {
-  String _selectedTab = "All";
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -124,50 +123,7 @@ class _PatientsViewState extends State<PatientsView> {
     );
   }
 
-  Widget _buildTabs() {
-    final tabs = ["All", "Recent", "Critical", "Stable"];
-    return Container(
-      height: 40.h,
-      margin: EdgeInsets.only(bottom: 16.h),
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        itemCount: tabs.length,
-        itemBuilder: (context, index) {
-          final tab = tabs[index];
-          final isSelected = _selectedTab == tab;
-          return GestureDetector(
-            onTap: () => setState(() => _selectedTab = tab),
-            child: Container(
-              margin: EdgeInsets.only(right: 12.w),
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFF13354E) : Colors.white,
-                borderRadius: BorderRadius.circular(10.r),
-                border: Border.all(
-                  color: isSelected
-                      ? Colors.transparent
-                      : const Color(0xFFE2E8F0),
-                ),
-              ),
-              child: Center(
-                child: Text(
-                  tab == "Critical"
-                      ? "Critical !"
-                      : (tab == "All" ? "All \u{25BE}" : tab),
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
-                    color: isSelected ? Colors.white : const Color(0xFF13354E),
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
+
 
   Widget _buildPatientListItem(DoctorPatientListItem patient) {
     return Container(

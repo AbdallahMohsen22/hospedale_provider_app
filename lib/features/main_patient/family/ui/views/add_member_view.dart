@@ -65,7 +65,6 @@ class _AddMemberViewState extends State<AddMemberView> {
     "O+",
     "O-",
   ];
-  final List<String> _allergiesOptions = ["Yes", "None"];
 
   @override
   void initState() {
@@ -88,7 +87,7 @@ class _AddMemberViewState extends State<AddMemberView> {
             "yyyy-MM-dd",
             "en",
           ).parse(widget.member!.dateOfBirth!);
-        } catch (_) {}
+        } on Object catch (_) {}
       }
     }
   }
