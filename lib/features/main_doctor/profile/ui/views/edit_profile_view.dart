@@ -1,9 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_state.dart';
 
-class EditProfileView extends StatelessWidget {
+class EditProfileView extends StatefulWidget {
   const EditProfileView({super.key});
+
+  @override
+  State<EditProfileView> createState() => _EditProfileViewState();
+}
+
+class _EditProfileViewState extends State<EditProfileView> {
+  final _nameController = TextEditingController();
+  final _specializationController = TextEditingController();
+  final _bioController = TextEditingController();
+  bool _acceptingNewPatients = true;
+  bool _isSaving = false;
+  bool _hydrated = false;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<DoctorProfileCubit>().getDoctorProfile();
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _specializationController.dispose();
+    _bioController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    setState(() => _isSaving = true);
+    final ok = await context.read<DoctorProfileCubit>().updateDoctorProfile({
+      'name': _nameController.text.trim(),
+      'specialization': _specializationController.text.trim(),
+      'bio': _bioController.text.trim(),
+      'accepting_new_patients': _acceptingNewPatients,
+    });
+    if (!mounted) return;
+    setState(() => _isSaving = false);
+    if (ok) Navigator.pop(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +59,7 @@ class EditProfileView extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Edit Profile",
+          context.tr.edit_profile,
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w800,
@@ -26,39 +68,80 @@ class EditProfileView extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildPhotoSection(),
-            hGap32,
-            _buildInputField("Full Name", "Sarah Smith"),
-            hGap24,
-            _buildInputField("Medical Credentials", "MD, PhD"),
-            hGap24,
-            _buildInputField("Bio / About", "Board-certified physician with over 10 years of experience in internal medicine and family care.", maxLines: 4),
-            hGap24,
-            _buildInputField("Languages Spoken", "English, Spanish, French"),
-            hGap24,
-            _buildSpecializationsSection(),
-            hGap24,
-            _buildAcceptingPatientsSwitch(),
-            hGap40,
-            ElevatedButton.icon(
-              onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.save_alt_outlined),
-              label: const Text("Save Changes"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF13354E),
-                foregroundColor: Colors.white,
-                minimumSize: Size(double.infinity, 60.h),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.r)),
+      body: BlocConsumer<DoctorProfileCubit, DoctorProfileState>(
+        listener: (context, state) {
+          state.whenOrNull(
+            success: (data) {
+              if (!_hydrated) {
+                _hydrated = true;
+                _nameController.text = data.name ?? '';
+                _specializationController.text = data.specialization ?? '';
+                _bioController.text = data.bio ?? '';
+              }
+            },
+          );
+        },
+        builder: (context, state) {
+          final isLoading = state.maybeWhen(
+            loading: () => true,
+            orElse: () => false,
+          );
+          if (isLoading && !_hydrated) {
+            return const Center(
+              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            );
+          }
+          return ResponsiveScaffoldBody(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildPhotoSection(),
+                  hGap32,
+                  _buildInputField(context.tr.full_name, _nameController),
+                  hGap24,
+                  _buildInputField(
+                    context.tr.medical_credentials,
+                    _specializationController,
+                  ),
+                  hGap24,
+                  _buildInputField(
+                    context.tr.bio_about,
+                    _bioController,
+                    maxLines: 4,
+                  ),
+                  hGap24,
+                  _buildAcceptingPatientsSwitch(),
+                  hGap40,
+                  ElevatedButton.icon(
+                    onPressed: _isSaving ? null : _save,
+                    icon: _isSaving
+                        ? SizedBox(
+                            width: 18.r,
+                            height: 18.r,
+                            child: const CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : const Icon(Icons.save_alt_outlined),
+                    label: Text(context.tr.save_changes),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF13354E),
+                      foregroundColor: Colors.white,
+                      minimumSize: Size(double.infinity, 60.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.r),
+                      ),
+                    ),
+                  ),
+                  hGap40,
+                ],
               ),
             ),
-            hGap40,
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -72,14 +155,10 @@ class EditProfileView extends StatelessWidget {
               CircleAvatar(
                 radius: 60.r,
                 backgroundColor: const Color(0xFFF1F5F9),
-                child: ClipOval(
-                   child: Image.asset(
-                     "assets/images/dr_sarah_mitchell.png",
-                     fit: BoxFit.cover,
-                     width: 120.r,
-                     height: 120.r,
-                     errorBuilder: (context, error, stackTrace) => Icon(Icons.person, size: 60.r, color: const Color(0xFF94A3B8)),
-                   ),
+                child: Icon(
+                  Icons.person,
+                  size: 60.r,
+                  color: const Color(0xFF94A3B8),
                 ),
               ),
               Positioned(
@@ -87,47 +166,46 @@ class EditProfileView extends StatelessWidget {
                 right: 4,
                 child: Container(
                   padding: EdgeInsets.all(8.r),
-                  decoration: const BoxDecoration(color: Color(0xFF13354E), shape: BoxShape.circle),
-                  child: const Icon(Icons.camera_alt_outlined, color: Colors.white, size: 20),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF13354E),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.camera_alt_outlined,
+                    color: Colors.white,
+                    size: 20,
+                  ),
                 ),
               ),
             ],
-          ),
-          hGap12,
-          Text(
-            "Dr. Sarah Smith",
-            style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
-          ),
-          Text(
-            "Medical Practitioner",
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF64748B), fontWeight: FontWeight.w600),
-          ),
-          hGap16,
-          TextButton(
-            onPressed: () {},
-            style: TextButton.styleFrom(
-               backgroundColor: const Color(0xFFF1F5F9),
-               padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
-               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-            ),
-            child: Text("Change Photo", style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildInputField(String label, String value, {int maxLines = 1}) {
+  Widget _buildInputField(
+    String label,
+    TextEditingController controller, {
+    int maxLines = 1,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+          style: TextStyle(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w800,
+            color: const Color(0xFF13354E),
+          ),
         ),
         hGap8,
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: maxLines > 1 ? 12.h : 0),
+          padding: EdgeInsets.symmetric(
+            horizontal: 16.w,
+            vertical: maxLines > 1 ? 12.h : 0,
+          ),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12.r),
@@ -135,7 +213,7 @@ class EditProfileView extends StatelessWidget {
           ),
           child: TextField(
             maxLines: maxLines,
-            controller: TextEditingController(text: value),
+            controller: controller,
             decoration: const InputDecoration(border: InputBorder.none),
             style: TextStyle(fontSize: 15.sp, color: const Color(0xFF1E293B)),
           ),
@@ -144,72 +222,46 @@ class EditProfileView extends StatelessWidget {
     );
   }
 
-  Widget _buildSpecializationsSection() {
-     return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-           Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                 Text("Specializations", style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-                 Text("+ ADD", style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-              ],
-           ),
-           hGap12,
-           Wrap(
-              spacing: 8.w,
-              runSpacing: 8.h,
-              children: [
-                 _buildDeletableTag("Elder Care"),
-                 _buildDeletableTag("Pediatrics"),
-                 _buildDeletableTag("Internal Medicine"),
-              ],
-           ),
-        ],
-     );
-  }
-
-  Widget _buildDeletableTag(String text) {
-     return Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-        decoration: BoxDecoration(
-           color: const Color(0xFFECF2F6),
-           borderRadius: BorderRadius.circular(10.r),
-        ),
-        child: Row(
-           mainAxisSize: MainAxisSize.min,
-           children: [
-              Text(text, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-              wGap8,
-              const Icon(Icons.close, size: 14, color: Color(0xFF13354E)),
-           ],
-        ),
-     );
-  }
-
   Widget _buildAcceptingPatientsSwitch() {
-     return Container(
-        padding: EdgeInsets.all(16.r),
-        decoration: BoxDecoration(
-           color: const Color(0xFFF8FAFC),
-           borderRadius: BorderRadius.circular(16.r),
-           border: Border.all(color: const Color(0xFFF1F5F9)),
-        ),
-        child: Row(
-           children: [
-              Expanded(
-                child: Column(
-                   crossAxisAlignment: CrossAxisAlignment.start,
-                   children: [
-                      Text("Accepting New Patients", style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-                      hGap4,
-                      Text("Show your profile in discovery results", style: TextStyle(fontSize: 12.sp, color: const Color(0xFF94A3B8))),
-                   ],
+    return Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: const Color(0xFFF1F5F9)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.tr.accepting_new_patients,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
                 ),
-              ),
-              Switch(value: true, onChanged: (v){}, activeThumbColor: const Color(0xFF13354E)),
-           ],
-        ),
-     );
+                hGap4,
+                Text(
+                  context.tr.show_profile_in_discovery,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: const Color(0xFF94A3B8),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Switch(
+            value: _acceptingNewPatients,
+            onChanged: (v) => setState(() => _acceptingNewPatients = v),
+            activeThumbColor: const Color(0xFF13354E),
+          ),
+        ],
+      ),
+    );
   }
 }

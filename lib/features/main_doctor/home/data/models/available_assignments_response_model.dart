@@ -5,11 +5,11 @@ part 'available_assignments_response_model.g.dart';
 
 @JsonSerializable()
 class AvailableAssignmentsResponseModel {
-
   AvailableAssignmentsResponseModel({this.status, this.message, this.data});
 
-  factory AvailableAssignmentsResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$AvailableAssignmentsResponseModelFromJson(json);
+  factory AvailableAssignmentsResponseModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$AvailableAssignmentsResponseModelFromJson(json);
   final bool? status;
   final String? message;
   final List<AssignmentModel>? data;
@@ -17,7 +17,6 @@ class AvailableAssignmentsResponseModel {
 
 @JsonSerializable()
 class ActiveAssignmentResponseModel {
-
   ActiveAssignmentResponseModel({this.status, this.message, this.data});
 
   factory ActiveAssignmentResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -29,12 +28,12 @@ class ActiveAssignmentResponseModel {
 
 @JsonSerializable()
 class AssignmentModel {
-
   AssignmentModel({
     this.assignmentId,
     this.roleAssigned,
     this.assignedAt,
     this.visit,
+    this.expiresAt,
   });
 
   factory AssignmentModel.fromJson(Map<String, dynamic> json) =>
@@ -46,11 +45,16 @@ class AssignmentModel {
   @JsonKey(name: 'assigned_at')
   final String? assignedAt;
   final VisitModel? visit;
+
+  /// Not present in any live response seen so far - kept optional so the
+  /// "Expiring Soon" countdown only renders once/if the backend adds an
+  /// expiry timestamp, rather than showing a fabricated countdown.
+  @JsonKey(name: 'expires_at')
+  final String? expiresAt;
 }
 
 @JsonSerializable()
 class ActiveAssignmentModel {
-
   ActiveAssignmentModel({
     this.assignmentId,
     this.assignmentStatus,
@@ -71,13 +75,12 @@ class ActiveAssignmentModel {
   @JsonKey(name: 'assigned_at')
   final String? assignedAt;
   final VisitModel? visit;
-  @JsonKey(name: 'estimated_compensation')
+  @JsonKey(name: 'estimated_compensation', fromJson: servicePriceFromJson)
   final String? estimatedCompensation;
 }
 
 @JsonSerializable()
 class VisitModel {
-
   VisitModel({
     this.id,
     this.status,
@@ -109,7 +112,6 @@ class VisitModel {
 
 @JsonSerializable()
 class AddressModel {
-
   AddressModel({
     this.city,
     this.street,
@@ -129,20 +131,24 @@ class AddressModel {
 
 @JsonSerializable()
 class ServiceModel {
-
   ServiceModel({this.name, this.price, this.durationMinutes});
 
   factory ServiceModel.fromJson(Map<String, dynamic> json) =>
       _$ServiceModelFromJson(json);
   final String? name;
+  @JsonKey(fromJson: servicePriceFromJson)
   final String? price;
   @JsonKey(name: 'duration_minutes')
   final int? durationMinutes;
 }
 
+/// The backend returns `price` as either a JSON number or a string
+/// depending on the endpoint - normalize to String to match the UI's
+/// expected type while keeping null-safety.
+String? servicePriceFromJson(dynamic json) => json?.toString();
+
 @JsonSerializable()
 class PatientModel {
-
   PatientModel({
     this.id,
     this.fullName,
@@ -168,7 +174,6 @@ class PatientModel {
 
 @JsonSerializable()
 class AcceptAssignmentResponseModel {
-
   AcceptAssignmentResponseModel({this.status, this.message, this.data});
 
   factory AcceptAssignmentResponseModel.fromJson(Map<String, dynamic> json) =>

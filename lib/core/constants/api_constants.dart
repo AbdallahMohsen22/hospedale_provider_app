@@ -20,76 +20,32 @@ class ApiConstants {
   static const logoutApi = "logout";
   static const deleteAccountApi = "delete-account";
   static const verifyIdentityApi = "verify-identity";
-  // Patient
-  static const patientBookingListApi = "my-bookings"; // GET
-  static const patientBookingHistoryListApi = "patient/history"; // GET
-  static const patientBookingDetailsApi = "my-bookings/{id}"; // GET
-  static const patientCancleBookingApi = "bookings/{id}/cancel"; // PATCH
-  static const patientReviewBookingApi = "bookings/{id}/review"; // POST
-  static const patientQuickBookingApi = "quick-booking"; // POST
-  static const patientBookNurseVisitApi = "book-nurse-visit"; // POST
-  static const patientBookImagingVisitApi = "book-imagining-visit"; // POST
-  static const patientBookOrthopedistVisitApi =
-      "book-orthopedist-visit"; // POST
-  static const patientBookHomeCareApi = "book-home-care"; // POST
-  static const patientBookWithDoctorApi = "bookings"; // POST
 
-  static const patientFamilyMembersApi = "patient/family"; // GET
-  static const patientAddFamilyMembersApi = "patient/family"; // POST
-  static const patientEditFamilyMembersApi = "patient/family/{id}"; // PUT
-  static const patientDeleteFamilyMembersApi = "patient/family/{id}"; // DELETE
-
+  // Chat / messaging
   static const chatListApi = "chats"; // GET
   static const chatMessagesApi = "chats/{id}/msgs"; // GET
   static const chatSendMessageApi = "chats/send"; // POST
   static const patientMyDoctorsApi =
-      "patient/my-doctors"; // GET  get all doctors that patient has booked with and can chat with them
+      "patient/my-doctors"; // GET  contacts a provider can start a chat with
   static const addChatApi =
-      "add/chat"; // POST  send doctor_id , message in request body to chat with doctor
+      "add/chat"; // POST  send receiver_id, message in request body to start a chat
   static const addSupportChatApi =
       "add/chat"; // POST  send chat_type = support , message in request body to chat with support
 
-  static const feedbackApi = "feedback"; // POST
-  static const getFeedbackListApi = "feedback"; // GET
-
-  static const allAllergiesApi = "allergies"; // GET
-  static const patientAllergiesApi = "patient/allergies"; // GET
-  static const patientAddAllergiesApi = "patient/allergies"; // POST
-  static const patientDeleteAllergiesApi = "patient/allergies/{id}"; // DELETE
-  static const getEmrApi = "patient/emr"; // GET patient medical records
-  static const getSavedLocationsApi = "saved-locations"; // GET
-  static const addSavedLocationApi = "saved-locations"; // POST
-  static const addMedicalFilesApi = "medical-files"; // POST
-  static const getMedicalFilesApi = "medical-files"; // GET
-
-  // Settings
-  static const patientMedicalDataApi = "medical-data"; // GET
-  static const patientAddMedicalDataApi = "medical-data"; // POST
-  static const privacyPolicyApi = "privacy-policy"; // GET
-  static const termsAndConditionsApi = "terms-and-conditions"; // GET
-  static const contactUsApi = "contact-us"; // GET
-  static const socialLinksApi = "social-links"; // GET
-  static const offersApi = "offers"; // GET
-
-  // Payments
-  static const getPaymentsApi = "payments"; // GET
-  static const checkoutPaymentApi = "payments/checkout"; // POST
-  static const paymentDetailsApi = "payments/{id}"; // GET
+  // Account
+  static const getProfileApi = "get-profile"; // GET
+  static const updateProfileApi = "update-profile"; // PUT
 
   //Notifications
   static const getNotificationsApi = "notifications"; // GET
   static const deleteNotificationsApi = "notification/{id}"; // DELETE
   static const readNotificationsApi = "notifications/read"; // PATCH
 
-  // Public
-  static const patientSpecializationsApi = "specializations"; // GET
-  static const patientServicesApi = "services"; // GET
-  static const patientOneServiceDetailsApi = "services/{serviceId}"; // GET
-  static const getProfileApi = "get-profile"; // GET
-  static const updateProfileApi = "update-profile"; // PUT
-  static const inviteFriendApi = "invite-friend"; // POST
+  // Static content
+  static const privacyPolicyApi = "privacy-policy"; // GET
+  static const termsAndConditionsApi = "terms-and-conditions"; // GET
 
-  // Doctor
+  // Doctor / Nurse (provider)
   static const doctorSlotsApi = "doctors/{id}/slots"; // GET
   static const doctorStatusApi = "doctor/status"; // GET
   static const updateDoctorStatusApi = "doctor/status"; // PUT
@@ -116,13 +72,6 @@ class ApiConstants {
   static const doctorVisitVitalsApi = "doctor/visits/{id}/vitals"; // POST
   static const doctorVisitReportApi = "doctor/visits/{id}/report"; // POST
 
-  // VitalSigns
-  static const getPatientVitalsApi = "patient/vitals"; // GET
-  static const addPatientVitalsApi = "patient/vitals"; // POST
-  static const getLatestVitalsApi = "patient/vitals/latest"; // GET
-  static const onePatientVitalDetailsApi = "patient/vitals/{id}"; // GET
-  static const deletePatientVitalApi = "patient/vitals/{id}"; // DELETE
-
   // ClinicalForms
   static const getClinicalFormsApi = "clinical-forms"; // GET
   static const getOneClinicalFormsApi = "clinical-forms/{formId}"; // GET
@@ -136,4 +85,174 @@ class ApiConstants {
       "clinical-forms/my-submissions/{submissionId}"; // PUT
   static const deleteSubmissionApi =
       "clinical-forms/my-submissions/{submissionId}"; // DELETE
+
+  // Doctor Home dashboard
+  static const doctorActiveCaseApi = "doctor/active-case"; // GET
+  static const doctorAiInsightsApi = "doctor/ai-insights"; // GET
+  static const doctorLiveAreaApi = "doctor/live-area"; // GET
+  //static const doctorWellnessApi = "doctor/wellness"; // GET
+  static const doctorRewardsApi = "doctor/rewards"; // GET
+  static const doctorRedeemRewardApi = "doctor/rewards/redeem"; // POST
+  static const doctorPriorityAlertsApi = "doctor/priority-alerts"; // GET
+  static const doctorPriorityAlertsMarkAllReadApi =
+      "doctor/priority-alerts/mark-all-read"; // PATCH
+  static const doctorPriorityAlertDismissApi =
+      "doctor/priority-alerts/{id}/dismiss"; // PATCH
+  static const emergencyDispatchApi = "emergency/dispatch"; // POST
+  static const notificationsUnreadCountApi =
+      "notifications/unread-count"; // GET
+  static const notificationReadApi = "notifications/{id}/read"; // POST
+  static const doctorNotificationsApi = "doctor/notifications"; // GET
+
+  // Earnings & Payouts
+  static const doctorEarningsApi = "doctor/earnings"; // GET
+  static const doctorEarningsWeeklyChartApi =
+      "doctor/earnings/weekly-chart"; // GET
+  static const doctorPayoutMethodsApi = "doctor/payout-methods"; // GET/POST
+  static const doctorDeletePayoutMethodApi =
+      "doctor/payout-methods/{id}"; // DELETE
+  static const doctorPayoutRequestsApi = "doctor/payout-requests"; // POST
+  static const doctorTransactionsApi = "doctor/transactions"; // GET
+  static const doctorPendingPaymentsApi = "doctor/pending-payments"; // GET
+
+  // Professional Credentials
+  static const doctorCredentialsApi = "doctor/credentials"; // GET/POST
+  static const doctorDeleteCredentialApi = "doctor/credentials/{id}"; // DELETE
+  static const doctorCredentialsHistoryApi =
+      "doctor/credentials/history"; // GET
+  static const doctorCredentialsReportApi = "doctor/credentials/report"; // GET
+
+  // Quality Score
+  static const doctorQualityScoreApi = "doctor/quality-score"; // GET
+  static const doctorWeeklyGoalsApi = "doctor/weekly-goals"; // GET/PUT
+  static const doctorReviewsApi = "doctor/reviews"; // GET
+  static const doctorPerformanceTrendApi = "doctor/performance-trend"; // GET
+
+  // Availability
+  static const doctorAvailabilityApi = "doctor/availability"; // GET/POST
+  static const doctorBreaksApi = "doctor/breaks"; // GET/POST
+  static const doctorUpdateBreakApi = "doctor/breaks/{id}"; // PUT
+  static const doctorDeleteBreakApi = "doctor/breaks/{id}"; // DELETE
+  static const doctorTimeOffApi = "doctor/time-off"; // GET/POST
+  static const doctorDeleteTimeOffApi = "doctor/time-off/{id}"; // DELETE
+  static const doctorCoverageApi = "doctor/coverage"; // GET/PUT
+  static const doctorDaySummaryApi = "doctor/day-summary"; // GET
+
+  // Patient profile (extended EMR)
+  static const doctorPatientConditionsApi =
+      "doctor/patients/{id}/conditions"; // GET/POST
+  static const doctorDeletePatientConditionApi =
+      "doctor/patients/{id}/conditions/{conditionId}"; // DELETE
+  static const doctorPatientMedicationsApi =
+      "doctor/patients/{id}/medications"; // GET
+  static const doctorPatientEmergencyContactApi =
+      "doctor/patients/{id}/emergency-contact"; // GET
+  static const doctorPatientConsentsApi =
+      "doctor/patients/{id}/consents"; // GET
+  static const doctorPatientVitalsHistoryApi =
+      "doctor/patients/{id}/vitals-history"; // GET
+  static const doctorPatientAiFlagsApi = "doctor/patients/{id}/ai-flags"; // GET
+  static const doctorPatientSharedFilesApi =
+      "doctor/patients/{id}/shared-files"; // GET
+  static const doctorPatientNotesApi = "doctor/patients/{id}/notes"; // GET/POST
+  static const doctorUpdatePatientNoteApi =
+      "doctor/patients/{id}/notes/{noteId}"; // PUT
+  static const doctorDeletePatientNoteApi =
+      "doctor/patients/{id}/notes/{noteId}"; // DELETE
+  static const doctorMarkMedicationTakenApi =
+      "doctor/patients/{id}/medications/{medicationId}/mark-taken"; // POST
+  static const doctorSkipMedicationApi =
+      "doctor/patients/{id}/medications/{medicationId}/skip"; // POST
+
+  // Unified Health Feed / Care Plan (EMR)
+  static const emrPatientTimelineApi = "emr/patients/{id}/timeline"; // GET
+  static const emrPatientCarePlansApi =
+      "emr/patients/{id}/care-plans"; // GET/POST
+
+  // Service requests (visit-scoped)
+  static const doctorVisitLabRequestsApi =
+      "doctor/visits/{id}/lab-requests"; // GET/POST
+  static const doctorVisitRadiologyRequestsApi =
+      "doctor/visits/{id}/radiology-requests"; // GET/POST
+  static const labTestsCatalogueApi = "lab-tests/catalogue"; // GET
+  static const radiologyScanTypesApi = "radiology/scan-types"; // GET
+  static const radiologyAnatomicalRegionsApi =
+      "radiology/anatomical-regions"; // GET
+
+  // AI SOAP note
+  static const aiSoapNoteGenerateApi = "ai/soap-note/generate"; // POST
+  static const doctorVisitSoapNoteApi =
+      "doctor/visits/{id}/soap-note"; // GET/PUT
+  static const doctorVisitSoapNoteFinalizeApi =
+      "doctor/visits/{id}/soap-note/finalize"; // POST
+  static const doctorVisitDdxSuggestionsApi =
+      "doctor/visits/{id}/ddx-suggestions"; // GET
+
+  // Medication administration (visit-scoped)
+  static const doctorVisitMedicationsApi =
+      "doctor/visits/{id}/medications"; // GET/POST
+  static const doctorVisitMedicationsAdministerApi =
+      "doctor/visits/{id}/medications/administer"; // POST
+  static const doctorVisitUpdateMedicationApi =
+      "doctor/visits/{id}/medications/{medicationId}"; // PUT
+  static const medicationsSearchApi = "medications/search"; // GET
+
+  // Patient documentation
+  static const doctorPatientDocumentationApi =
+      "doctor/patients/{id}/documentation"; // GET/POST/PUT/DELETE
+  static const doctorPatientDocumentationAttachmentsApi =
+      "doctor/patients/{id}/documentation/{documentationId}/attachments"; // POST
+  static const doctorVisitPhotosApi =
+      "doctor/visits/{id}/photos"; // GET/POST/DELETE
+  static const doctorVisitVitalsUpdateApi =
+      "doctor/visits/{id}/vitals/{vitalsId}"; // PATCH
+
+  // Visit execution
+  static const doctorVisitVerifyPatientApi =
+      "doctor/visits/{id}/verify-patient"; // POST
+  static const doctorVisitCancellationReasonsApi =
+      "doctor/visits/cancellation-reasons"; // GET
+  static const doctorVisitCannotProceedApi =
+      "doctor/visits/{id}/cannot-proceed"; // POST
+  static const doctorVisitVitalInstructionsApi =
+      "doctor/visits/{id}/vital-instructions"; // GET
+  static const doctorVisitEnRouteApi = "doctor/visits/{id}/en-route"; // PATCH
+  static const doctorVisitLocationApi = "doctor/visits/{id}/location"; // POST
+
+  // Visit completion
+  static const doctorVisitOutcomeReasonsApi =
+      "doctor/visit-outcome-reasons"; // GET
+  static const doctorVisitCompletionReportApi =
+      "doctor/visits/{id}/completion-report"; // POST/PUT
+  static const doctorVisitEscalationApi =
+      "doctor/visits/{id}/escalation"; // POST
+  static const doctorVisitCompletionStatusApi =
+      "doctor/visits/{id}/completion-status"; // GET
+
+  // IV treatment
+  static const ivFluidsCatalogueApi = "iv-fluids"; // GET
+  static const doctorVisitIvReportApi = "doctor/visits/{id}/iv-report"; // POST
+
+  // Procedures & Tasks (visit-scoped checklist)
+  static const doctorVisitProceduresApi =
+      "doctor/visits/{id}/procedures"; // GET
+  static const doctorVisitUpdateProcedureApi =
+      "doctor/visits/{id}/procedures/{procedureId}"; // PATCH
+  static const doctorVisitTasksApi = "doctor/visits/{id}/tasks"; // GET
+  static const doctorVisitCompleteTaskApi =
+      "doctor/visits/{id}/tasks/{taskId}/complete"; // PATCH
+
+  // Trip routing & GPS tracking
+  static const doctorRouteApi = "doctor/route"; // GET
+  static const doctorRouteReorderApi = "doctor/route/reorder"; // POST
+  static const trackingSessionStartApi = "tracking/session/start"; // POST
+  static const trackingSessionUpdateApi = "tracking/session/update"; // POST
+  static const trackingSessionEndApi = "tracking/session/end"; // POST
+
+  // Profile (extended)
+  static const doctorUpdateProfileApi = "doctor/profile"; // PUT
+  static const doctorProfileAvatarApi = "doctor/profile/avatar"; // POST
+  static const doctorSpecializationsApi = "doctor/specializations"; // POST
+  static const doctorDeleteSpecializationApi =
+      "doctor/specializations/{id}"; // DELETE
 }

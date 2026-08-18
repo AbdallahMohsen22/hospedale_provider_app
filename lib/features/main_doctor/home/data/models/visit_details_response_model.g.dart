@@ -97,7 +97,7 @@ ServiceDetailsModel _$ServiceDetailsModelFromJson(Map<String, dynamic> json) =>
     ServiceDetailsModel(
       id: (json['id'] as num?)?.toInt(),
       name: json['name'] as String?,
-      price: json['price'] as String?,
+      price: _servicePriceFromJson(json['price']),
       durationMinutes: (json['duration_minutes'] as num?)?.toInt(),
       icon: json['icon'] as String?,
     );

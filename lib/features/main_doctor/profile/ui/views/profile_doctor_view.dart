@@ -67,13 +67,16 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
           wGap8,
         ],
       ),
-      body: SingleChildScrollView(
+      body: ResponsiveScaffoldBody(
+        child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildProfileCard(context, profile),
             hGap12,
             _buildStatsCards(profile),
+            hGap12,
+            _buildProviderToolsSection(context),
             hGap12,
             Padding(
               padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 80.h),
@@ -126,6 +129,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
               ),
             ),
           ],
+        ),
         ),
       ),
     );
@@ -217,7 +221,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
           ),
           hGap10,
           ElevatedButton(
-            onPressed: () => context.pushNamed(personalDetailsPageRoute),
+            onPressed: () => context.pushNamed(editProfilePageRoute),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primaryColor,
               foregroundColor: Colors.white,
@@ -293,6 +297,86 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildProviderToolsSection(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 4.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: const Color(0xFFF1F5F9)),
+        ),
+        child: Column(
+          children: [
+            _buildToolRow(
+              context,
+              icon: Icons.account_balance_wallet_outlined,
+              label: context.tr.earnings_title,
+              onTap: () => context.pushNamed(earningsPageRoute),
+            ),
+            _divider(),
+            _buildToolRow(
+              context,
+              icon: Icons.badge_outlined,
+              label: context.tr.professional_credentials,
+              onTap: () => context.pushNamed(credentialsPageRoute),
+            ),
+            _divider(),
+            _buildToolRow(
+              context,
+              icon: Icons.workspace_premium_outlined,
+              label: context.tr.provider_quality_score,
+              onTap: () => context.pushNamed(qualityScorePageRoute),
+            ),
+            _divider(),
+            _buildToolRow(
+              context,
+              icon: Icons.event_available_outlined,
+              label: context.tr.availability_title,
+              onTap: () => context.pushNamed(availabilityPageRoute),
+              isLast: true,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _divider() => Divider(height: 1, color: const Color(0xFFF1F5F9), indent: 16.w, endIndent: 16.w);
+
+  Widget _buildToolRow(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    bool isLast = false,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: AppColors.primaryColor),
+            wGap12,
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primaryColor,
+                ),
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Color(0xFF94A3B8)),
+          ],
+        ),
       ),
     );
   }

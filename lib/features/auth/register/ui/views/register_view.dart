@@ -32,6 +32,7 @@ class _RegisterViewState extends State<RegisterView> {
   bool _passwordVisible = false;
   bool _confirmPasswordVisible = false;
   String? _countryCode;
+  String _selectedRole = 'doctor';
 
   @override
   void dispose() {
@@ -51,7 +52,7 @@ class _RegisterViewState extends State<RegisterView> {
       phone: "${_countryCode ?? ''}${_phoneController.text.trim()}",
       password: _passwordController.text,
       passwordConfirmation: _confirmPasswordController.text,
-      role: 'doctor', // _selectedRole is always doctor in this app
+      role: _selectedRole,
       idNumber: _idNumberController.text.trim(),
     );
   }
@@ -97,12 +98,14 @@ class _RegisterViewState extends State<RegisterView> {
               success: (response) {
                 final user = response.data?.user;
                 if (user != null) {
-                  if (user.role?.toLowerCase() != 'doctor') {
+                  if (!kAllowedProviderRoles.contains(
+                    user.role?.toLowerCase(),
+                  )) {
                     final isAr =
                         Localizations.localeOf(context).languageCode == 'ar';
                     final msg = isAr
-                        ? "هذا التطبيق مخصص للأطباء فقط."
-                        : "This app is only for doctors.";
+                        ? "هذا التطبيق مخصص للأطباء والممرضين فقط."
+                        : "This app is only for doctors and nurses.";
                     AppHelper.showToast(msg, isError: true);
                     UserCacheService.deleteUser();
                     return;
@@ -278,6 +281,29 @@ class _RegisterViewState extends State<RegisterView> {
 
   List<Widget> _buildAccountStepFields(BuildContext context) {
     return [
+      _FieldLabel(label: context.tr.i_am_a),
+      Row(
+        children: [
+          Expanded(
+            child: _RoleOption(
+              label: context.tr.doctor,
+              icon: Icons.medical_services_outlined,
+              isSelected: _selectedRole == 'doctor',
+              onTap: () => setState(() => _selectedRole = 'doctor'),
+            ),
+          ),
+          wGap12,
+          Expanded(
+            child: _RoleOption(
+              label: context.tr.nurse,
+              icon: Icons.local_hospital_outlined,
+              isSelected: _selectedRole == 'nurse',
+              onTap: () => setState(() => _selectedRole = 'nurse'),
+            ),
+          ),
+        ],
+      ),
+      hGap16,
       _FieldLabel(label: context.tr.full_name),
       CustomFormField(
         controller: _nameController,
@@ -489,6 +515,60 @@ class _FieldLabel extends StatelessWidget {
           fontSize: 11.sp,
           fontWeight: FontWeight.w600,
           color: AppColors.primaryColor,
+        ),
+      ),
+    );
+  }
+}
+
+class _RoleOption extends StatelessWidget {
+  const _RoleOption({
+    required this.label,
+    required this.icon,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12.r),
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 14.h),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? AppColors.primaryColor
+              : const Color(0xFFF0F4F7),
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isSelected
+                ? AppColors.primaryColor
+                : Colors.transparent,
+          ),
+        ),
+        child: Column(
+          children: [
+            Icon(
+              icon,
+              size: 22.sp,
+              color: isSelected ? Colors.white : AppColors.primaryColor,
+            ),
+            hGap4,
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+                color: isSelected ? Colors.white : AppColors.primaryColor,
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -65,13 +65,16 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
+      body: ResponsiveScaffoldBody(
+        child: SingleChildScrollView(
         padding: EdgeInsets.all(16.w),
         child: Column(
           children: [
             _buildProfileHeader(patient),
             hGap16,
             _buildPatientInfo(patient),
+            hGap16,
+            _buildCareTools(context),
             hGap16,
             _buildVisitsList(profile.visits),
             hGap16,
@@ -88,6 +91,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
             //_buildConsentsAndLegal(),
             //hGap60,
           ],
+        ),
         ),
       ),
     );
@@ -156,6 +160,61 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           ],
         ),
       ],
+    );
+  }
+
+  Widget _buildCareTools(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _careToolButton(
+            context,
+            icon: Icons.timeline_outlined,
+            label: context.tr.health_feed_label,
+            onTap: () => context.pushNamed(healthFeedPageRoute, arguments: widget.patientId),
+          ),
+        ),
+        wGap12,
+        Expanded(
+          child: _careToolButton(
+            context,
+            icon: Icons.flag_outlined,
+            label: context.tr.care_plan_label,
+            onTap: () => context.pushNamed(carePlanPageRoute, arguments: widget.patientId),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _careToolButton(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14.r),
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 14.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: const Color(0xFFE2E8F0)),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, color: AppColors.primaryColor, size: 20),
+            hGap6,
+            Text(
+              label,
+              style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: AppColors.primaryColor),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
     );
   }
 

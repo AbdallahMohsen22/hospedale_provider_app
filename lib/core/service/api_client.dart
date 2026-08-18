@@ -1,38 +1,22 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:hospedale_provider_app/core/constants/api_constants.dart';
+import 'package:hospedale_provider_app/core/shared/models/base_response_model.dart';
 import 'package:hospedale_provider_app/features/auth/login/data/models/login_response_model.dart';
+import 'package:hospedale_provider_app/features/auth/profile/data/models/profile_response_model.dart';
 import 'package:hospedale_provider_app/features/auth/register/data/models/register_response_model.dart';
+import 'package:hospedale_provider_app/features/chat/data/models/chat_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/doctor_home_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_report_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_vitals_response_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/patients/clinical_forms/data/models/clinical_forms_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/data/models/doctor_patients_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/data/models/doctor_profile_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/add_slots_request_body.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/schedule_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/allergies/data/models/allergy_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/bookings/data/models/booking_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/bookings/data/models/checkout_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/chat/data/models/chat_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/family/data/models/add_family_member_request_body.dart';
-import 'package:hospedale_provider_app/features/main_patient/family/data/models/family_member_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/home/data/models/quick_booking_request_body.dart';
-import 'package:hospedale_provider_app/features/main_patient/home/data/models/quick_booking_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/home/data/models/service_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/home/data/models/specialization_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/contact_us_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/clinical_forms_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/feedback_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/invite_friend_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/medical_data_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/medical_files_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/profile_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/emr_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/vitals_response_model.dart';
-import 'package:hospedale_provider_app/features/main_patient/settings/data/models/saved_location_model.dart';
 import 'package:hospedale_provider_app/features/notifications/data/models/get_notifications_response_model.dart';
 import 'package:hospedale_provider_app/features/notifications/data/models/notifications_marked_as_read_response_model.dart';
 import 'package:retrofit/retrofit.dart';
@@ -77,88 +61,6 @@ abstract class ApiClient {
     @Body() Map<String, dynamic> body,
   );
 
-  @GET(ApiConstants.patientSpecializationsApi)
-  Future<SpecializationResponse> getSpecializations();
-
-  @GET(ApiConstants.patientServicesApi)
-  Future<ServiceResponse> getServices({@Query('category_id') int? categoryId});
-
-  @GET(ApiConstants.patientOneServiceDetailsApi)
-  Future<OneServiceDetailsResponse> getServiceDetails(
-    @Path('serviceId') int serviceId,
-  );
-
-  @POST(ApiConstants.patientQuickBookingApi)
-  Future<QuickBookingResponseModel> quickBooking(
-    @Body() QuickBookingRequestBody body,
-  );
-
-  @POST(ApiConstants.patientBookWithDoctorApi)
-  Future<QuickBookingResponseModel> bookWithDoctor(
-    @Body() QuickBookingRequestBody body,
-  );
-
-  @POST(ApiConstants.patientBookNurseVisitApi)
-  Future<QuickBookingResponseModel> bookNurseVisit(
-    @Body() QuickBookingRequestBody body,
-  );
-
-  @POST(ApiConstants.patientBookImagingVisitApi)
-  Future<QuickBookingResponseModel> bookImagingVisit(
-    @Body() QuickBookingRequestBody body,
-  );
-
-  @POST(ApiConstants.patientBookOrthopedistVisitApi)
-  Future<QuickBookingResponseModel> bookOrthopedistVisit(
-    @Body() QuickBookingRequestBody body,
-  );
-
-  @GET(ApiConstants.patientFamilyMembersApi)
-  Future<FamilyMemberResponseModel> getFamilyMembers();
-
-  @POST(ApiConstants.patientAddFamilyMembersApi)
-  Future<AddFamilyMemberResponseModel> addFamilyMember(
-    @Body() AddFamilyMemberRequestBody body,
-  );
-
-  @PUT(ApiConstants.patientEditFamilyMembersApi)
-  Future<AddFamilyMemberResponseModel> updateFamilyMember(
-    @Path("id") int id,
-    @Body() AddFamilyMemberRequestBody body,
-  );
-
-  @DELETE(ApiConstants.patientDeleteFamilyMembersApi)
-  Future<BaseResponseModel> deleteFamilyMember(
-    @Path("id") int id,
-  );
-
-  @POST(ApiConstants.patientBookHomeCareApi)
-  Future<QuickBookingResponseModel> bookHomeCare(
-    @Body() QuickBookingRequestBody body,
-  );
-
-  @GET(ApiConstants.patientBookingListApi)
-  Future<BookingResponse> getBookings(@Query("type") String type);
-
-  @GET(ApiConstants.patientBookingHistoryListApi)
-  Future<BookingResponse> getBookingHistory();
-
-  @GET(ApiConstants.patientBookingDetailsApi)
-  Future<BookingDetailsResponse> getBookingDetails(
-    @Path("id") int id,
-  );
-
-  @PATCH(ApiConstants.patientCancleBookingApi)
-  Future<CancelBookingResponseModel> cancelBooking(
-    @Path("id") int id,
-  );
-
-  @POST(ApiConstants.patientReviewBookingApi)
-  Future<BaseResponseModel> reviewBooking(
-    @Path("id") int id,
-    @Body() Map<String, dynamic> body,
-  );
-
   @GET(ApiConstants.chatListApi)
   Future<ChatListResponse> getChats();
 
@@ -178,65 +80,6 @@ abstract class ApiClient {
   @POST(ApiConstants.addChatApi)
   Future<AddChatResponse> startChat(
     @Body() Map<String, dynamic> body,
-  );
-
-  @GET(ApiConstants.allAllergiesApi)
-  Future<AllergyResponse> getAllAllergies();
-
-  @GET(ApiConstants.patientAllergiesApi)
-  Future<AllergyResponse> getPatientAllergies();
-
-  @POST(ApiConstants.patientAddAllergiesApi)
-  Future<GeneralAllergyResponse> addPatientAllergy(
-    @Body() Map<String, dynamic> body,
-  );
-
-  @DELETE(ApiConstants.patientDeleteAllergiesApi)
-  Future<GeneralAllergyResponse> deletePatientAllergy(
-    @Path("id") int id,
-  );
-
-  @GET(ApiConstants.patientMedicalDataApi)
-  Future<MedicalDataResponseModel> getMedicalData();
-
-  @POST(ApiConstants.patientAddMedicalDataApi)
-  Future<BaseResponseModel> addMedicalData(
-    @Body() Map<String, dynamic> body,
-  );
-
-  @GET(ApiConstants.getEmrApi)
-  Future<EmrResponseModel> getEmr();
-
-  @GET(ApiConstants.getPatientVitalsApi)
-  Future<PatientVitalsResponseModel> getPatientVitals(
-    @Query('page') int page,
-  );
-
-  @POST(ApiConstants.addPatientVitalsApi)
-  @FormUrlEncoded()
-  Future<SingleVitalResponseModel> addPatientVitals(
-    @Field('temp_c') double tempC,
-    @Field('bp_systolic') int? bpSystolic,
-    @Field('bp_diastolic') int? bpDiastolic,
-    @Field('heart_rate') int? heartRate,
-    @Field('spo2') int? spo2,
-    @Field('weight_kg') double? weightKg,
-    @Field('glucose_mgdl') int? glucoseMgdl,
-    @Field('pain_score') int? painScore,
-    @Field('clinical_notes') String? clinicalNotes,
-  );
-
-  @GET(ApiConstants.getLatestVitalsApi)
-  Future<SingleVitalResponseModel> getLatestVitals();
-
-  @GET(ApiConstants.onePatientVitalDetailsApi)
-  Future<SingleVitalResponseModel> getPatientVitalDetails(
-    @Path('id') int id,
-  );
-
-  @DELETE(ApiConstants.deletePatientVitalApi)
-  Future<BaseResponseModel> deletePatientVital(
-    @Path('id') int id,
   );
 
   @GET(ApiConstants.getClinicalFormsApi)
@@ -276,9 +119,6 @@ abstract class ApiClient {
     @Path('submissionId') int submissionId,
   );
 
-  @GET(ApiConstants.contactUsApi)
-  Future<ContactUsResponseModel> getContactUs();
-
   @GET(ApiConstants.getProfileApi)
   Future<ProfileResponseModel> getProfile();
 
@@ -292,32 +132,6 @@ abstract class ApiClient {
   Future<ProfileResponseModel> verifyIdentity(
     @Part(name: "id_number") String idNumber,
     @Part(name: "attachment") File attachment,
-  );
-
-  @GET(ApiConstants.getSavedLocationsApi)
-  Future<SavedLocationsResponseModel> getSavedLocations();
-
-  @POST(ApiConstants.addSavedLocationApi)
-  @FormUrlEncoded()
-  Future<AddSavedLocationResponseModel> addSavedLocation(
-    @Field('label') String label,
-    @Field('address') String address,
-    @Field('latitude') String? latitude,
-    @Field('longitude') String? longitude,
-    @Field('is_default') int isDefault,
-  );
-
-  @GET(ApiConstants.getFeedbackListApi)
-  Future<FeedbackResponseModel> getFeedbackList();
-
-  @POST(ApiConstants.feedbackApi)
-  Future<SubmitFeedbackResponseModel> submitFeedback(
-    @Body() Map<String, dynamic> body,
-  );
-
-  @POST(ApiConstants.inviteFriendApi)
-  Future<InviteFriendResponseModel> inviteFriend(
-    @Body() Map<String, dynamic> body,
   );
 
   @GET(ApiConstants.doctorStatusApi)
@@ -428,26 +242,529 @@ abstract class ApiClient {
     @Body() Map<String, dynamic> body,
   );
 
-  @POST(ApiConstants.checkoutPaymentApi)
-  @FormUrlEncoded()
-  Future<CheckoutResponseModel> checkoutPayment(
-    @Field("visit_id") int visitId,
-    @Field("method") String method,
-    @Field("amount") String amount,
-  );
-
   @POST(ApiConstants.deleteAccountApi)
   Future<BaseResponseModel> deleteAccount();
 
-  @GET(ApiConstants.getMedicalFilesApi)
-  Future<MedicalFilesResponseModel> getMedicalFiles();
+  @POST(ApiConstants.logoutApi)
+  Future<BaseResponseModel> logout();
 
-  @POST(ApiConstants.addMedicalFilesApi)
+  // ── Doctor Home dashboard ──────────────────────────────────────────
+  @GET(ApiConstants.doctorActiveCaseApi)
+  Future<Map<String, dynamic>> getActiveCase();
+
+  @GET(ApiConstants.doctorAiInsightsApi)
+  Future<Map<String, dynamic>> getAiInsights();
+
+  @GET(ApiConstants.doctorLiveAreaApi)
+  Future<Map<String, dynamic>> getLiveArea();
+
+  @GET(ApiConstants.doctorRewardsApi)
+  Future<Map<String, dynamic>> getRewards();
+
+  @POST(ApiConstants.doctorRedeemRewardApi)
+  Future<Map<String, dynamic>> redeemReward(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorPriorityAlertsApi)
+  Future<Map<String, dynamic>> getPriorityAlerts();
+
+  @PATCH(ApiConstants.doctorPriorityAlertsMarkAllReadApi)
+  Future<BaseResponseModel> markAllAlertsRead();
+
+  @PATCH(ApiConstants.doctorPriorityAlertDismissApi)
+  Future<BaseResponseModel> dismissAlert(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.emergencyDispatchApi)
+  Future<BaseResponseModel> dispatchEmergency(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.notificationsUnreadCountApi)
+  Future<Map<String, dynamic>> getUnreadNotificationsCount();
+
+  @POST(ApiConstants.notificationReadApi)
+  Future<BaseResponseModel> markNotificationAsRead(
+    @Path("id") String id,
+  );
+
+  // ── Earnings & Payouts ─────────────────────────────────────────────
+  @GET(ApiConstants.doctorEarningsApi)
+  Future<Map<String, dynamic>> getEarnings();
+
+  @GET(ApiConstants.doctorEarningsWeeklyChartApi)
+  Future<Map<String, dynamic>> getEarningsWeeklyChart();
+
+  @GET(ApiConstants.doctorPayoutMethodsApi)
+  Future<Map<String, dynamic>> getPayoutMethods();
+
+  @POST(ApiConstants.doctorPayoutMethodsApi)
+  Future<Map<String, dynamic>> addPayoutMethod(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE(ApiConstants.doctorDeletePayoutMethodApi)
+  Future<BaseResponseModel> deletePayoutMethod(
+    @Path("id") String id,
+  );
+
+  @POST(ApiConstants.doctorPayoutRequestsApi)
+  Future<Map<String, dynamic>> requestPayout(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorTransactionsApi)
+  Future<Map<String, dynamic>> getTransactions();
+
+  @GET(ApiConstants.doctorPendingPaymentsApi)
+  Future<Map<String, dynamic>> getPendingPayments();
+
+  // ── Professional Credentials ───────────────────────────────────────
+  @GET(ApiConstants.doctorCredentialsApi)
+  Future<Map<String, dynamic>> getCredentials();
+
+  @POST(ApiConstants.doctorCredentialsApi)
   @MultiPart()
-  Future<SingleMedicalFileResponseModel> addMedicalFile(
-    @Part(name: "file") File file,
-    @Part(name: "title") String title,
-    @Part(name: "category") String category,
-    @Part(name: "description") String description,
+  Future<Map<String, dynamic>> addCredential(
+    @Part(name: "type") String type,
+    @Part(name: "name") String name,
+    @Part(name: "expiry_date") String? expiryDate,
+    @Part(name: "attachment") File attachment,
+  );
+
+  @DELETE(ApiConstants.doctorDeleteCredentialApi)
+  Future<BaseResponseModel> deleteCredential(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorCredentialsHistoryApi)
+  Future<Map<String, dynamic>> getCredentialsHistory();
+
+  @GET(ApiConstants.doctorCredentialsReportApi)
+  Future<Map<String, dynamic>> getCredentialsReport();
+
+  // ── Quality Score ───────────────────────────────────────────────────
+  @GET(ApiConstants.doctorQualityScoreApi)
+  Future<Map<String, dynamic>> getQualityScore();
+
+  @GET(ApiConstants.doctorWeeklyGoalsApi)
+  Future<Map<String, dynamic>> getWeeklyGoals();
+
+  @PUT(ApiConstants.doctorWeeklyGoalsApi)
+  Future<Map<String, dynamic>> updateWeeklyGoals(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorReviewsApi)
+  Future<Map<String, dynamic>> getReviews();
+
+  @GET(ApiConstants.doctorPerformanceTrendApi)
+  Future<Map<String, dynamic>> getPerformanceTrend();
+
+  // ── Availability ─────────────────────────────────────────────────────
+  @GET(ApiConstants.doctorAvailabilityApi)
+  Future<Map<String, dynamic>> getAvailability();
+
+  @POST(ApiConstants.doctorAvailabilityApi)
+  Future<Map<String, dynamic>> updateAvailability(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorBreaksApi)
+  Future<Map<String, dynamic>> getBreaks();
+
+  @POST(ApiConstants.doctorBreaksApi)
+  Future<Map<String, dynamic>> addBreak(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @PUT(ApiConstants.doctorUpdateBreakApi)
+  Future<Map<String, dynamic>> updateBreak(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE(ApiConstants.doctorDeleteBreakApi)
+  Future<BaseResponseModel> deleteBreak(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorTimeOffApi)
+  Future<Map<String, dynamic>> getTimeOff();
+
+  @POST(ApiConstants.doctorTimeOffApi)
+  Future<Map<String, dynamic>> addTimeOff(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE(ApiConstants.doctorDeleteTimeOffApi)
+  Future<BaseResponseModel> deleteTimeOff(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorCoverageApi)
+  Future<Map<String, dynamic>> getCoverage();
+
+  @PUT(ApiConstants.doctorCoverageApi)
+  Future<Map<String, dynamic>> updateCoverage(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorDaySummaryApi)
+  Future<Map<String, dynamic>> getDaySummary();
+
+  // ── Patient profile (extended EMR) ──────────────────────────────────
+  @GET(ApiConstants.doctorPatientConditionsApi)
+  Future<Map<String, dynamic>> getPatientConditions(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.doctorPatientConditionsApi)
+  Future<Map<String, dynamic>> addPatientCondition(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE(ApiConstants.doctorDeletePatientConditionApi)
+  Future<BaseResponseModel> deletePatientCondition(
+    @Path("id") int id,
+    @Path("conditionId") int conditionId,
+  );
+
+  @GET(ApiConstants.doctorPatientMedicationsApi)
+  Future<Map<String, dynamic>> getPatientMedications(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorPatientEmergencyContactApi)
+  Future<Map<String, dynamic>> getPatientEmergencyContact(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorPatientConsentsApi)
+  Future<Map<String, dynamic>> getPatientConsents(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorPatientVitalsHistoryApi)
+  Future<Map<String, dynamic>> getPatientVitalsHistory(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorPatientAiFlagsApi)
+  Future<Map<String, dynamic>> getPatientAiFlags(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorPatientSharedFilesApi)
+  Future<Map<String, dynamic>> getPatientSharedFiles(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorPatientNotesApi)
+  Future<Map<String, dynamic>> getPatientNotes(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.doctorPatientNotesApi)
+  Future<Map<String, dynamic>> addPatientNote(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @PUT(ApiConstants.doctorUpdatePatientNoteApi)
+  Future<Map<String, dynamic>> updatePatientNote(
+    @Path("id") int id,
+    @Path("noteId") int noteId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE(ApiConstants.doctorDeletePatientNoteApi)
+  Future<BaseResponseModel> deletePatientNote(
+    @Path("id") int id,
+    @Path("noteId") int noteId,
+  );
+
+  @POST(ApiConstants.doctorMarkMedicationTakenApi)
+  Future<BaseResponseModel> markMedicationTaken(
+    @Path("id") int id,
+    @Path("medicationId") int medicationId,
+  );
+
+  @POST(ApiConstants.doctorSkipMedicationApi)
+  Future<BaseResponseModel> skipMedication(
+    @Path("id") int id,
+    @Path("medicationId") int medicationId,
+  );
+
+  // ── Unified Health Feed / Care Plan ─────────────────────────────────
+  @GET(ApiConstants.emrPatientTimelineApi)
+  Future<Map<String, dynamic>> getPatientTimeline(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.emrPatientCarePlansApi)
+  Future<Map<String, dynamic>> getPatientCarePlans(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.emrPatientCarePlansApi)
+  Future<Map<String, dynamic>> addPatientCarePlan(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Service requests (visit-scoped) ─────────────────────────────────
+  @GET(ApiConstants.doctorVisitLabRequestsApi)
+  Future<Map<String, dynamic>> getVisitLabRequests(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.doctorVisitLabRequestsApi)
+  Future<Map<String, dynamic>> submitVisitLabRequest(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorVisitRadiologyRequestsApi)
+  Future<Map<String, dynamic>> getVisitRadiologyRequests(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.doctorVisitRadiologyRequestsApi)
+  Future<Map<String, dynamic>> submitVisitRadiologyRequest(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.labTestsCatalogueApi)
+  Future<Map<String, dynamic>> getLabTestsCatalogue();
+
+  @GET(ApiConstants.radiologyScanTypesApi)
+  Future<Map<String, dynamic>> getRadiologyScanTypes();
+
+  @GET(ApiConstants.radiologyAnatomicalRegionsApi)
+  Future<Map<String, dynamic>> getRadiologyAnatomicalRegions();
+
+  // ── AI SOAP note ──────────────────────────────────────────────────────
+  @POST(ApiConstants.aiSoapNoteGenerateApi)
+  Future<Map<String, dynamic>> generateSoapNote(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorVisitSoapNoteApi)
+  Future<Map<String, dynamic>> getVisitSoapNote(
+    @Path("id") int id,
+  );
+
+  @PUT(ApiConstants.doctorVisitSoapNoteApi)
+  Future<Map<String, dynamic>> updateVisitSoapNote(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.doctorVisitSoapNoteFinalizeApi)
+  Future<Map<String, dynamic>> finalizeVisitSoapNote(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.doctorVisitDdxSuggestionsApi)
+  Future<Map<String, dynamic>> getDdxSuggestions(
+    @Path("id") int id,
+  );
+
+  // ── Medication administration (visit-scoped) ────────────────────────
+  @GET(ApiConstants.doctorVisitMedicationsApi)
+  Future<Map<String, dynamic>> getVisitMedications(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.doctorVisitMedicationsApi)
+  Future<Map<String, dynamic>> addVisitMedication(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.doctorVisitMedicationsAdministerApi)
+  Future<Map<String, dynamic>> administerVisitMedication(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @PUT(ApiConstants.doctorVisitUpdateMedicationApi)
+  Future<Map<String, dynamic>> updateVisitMedication(
+    @Path("id") int id,
+    @Path("medicationId") int medicationId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.medicationsSearchApi)
+  Future<Map<String, dynamic>> searchMedications(
+    @Query("q") String query,
+  );
+
+  // ── Patient documentation ────────────────────────────────────────────
+  @GET(ApiConstants.doctorPatientDocumentationApi)
+  Future<Map<String, dynamic>> getPatientDocumentation(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.doctorPatientDocumentationApi)
+  Future<Map<String, dynamic>> addPatientDocumentation(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.doctorPatientDocumentationAttachmentsApi)
+  @MultiPart()
+  Future<Map<String, dynamic>> addDocumentationAttachment(
+    @Path("id") int id,
+    @Path("documentationId") int documentationId,
+    @Part(name: "attachment") File attachment,
+  );
+
+  @GET(ApiConstants.doctorVisitPhotosApi)
+  Future<Map<String, dynamic>> getVisitPhotos(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.doctorVisitPhotosApi)
+  @MultiPart()
+  Future<Map<String, dynamic>> addVisitPhoto(
+    @Path("id") int id,
+    @Part(name: "photo") File photo,
+  );
+
+  @PATCH(ApiConstants.doctorVisitVitalsUpdateApi)
+  Future<Map<String, dynamic>> updateVisitVitals(
+    @Path("id") int id,
+    @Path("vitalsId") int vitalsId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Visit execution ──────────────────────────────────────────────────
+  @POST(ApiConstants.doctorVisitVerifyPatientApi)
+  Future<Map<String, dynamic>> verifyPatient(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorVisitCancellationReasonsApi)
+  Future<Map<String, dynamic>> getCancellationReasons();
+
+  @POST(ApiConstants.doctorVisitCannotProceedApi)
+  Future<BaseResponseModel> cannotProceedWithVisit(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorVisitVitalInstructionsApi)
+  Future<Map<String, dynamic>> getVitalInstructions(
+    @Path("id") int id,
+  );
+
+  @PATCH(ApiConstants.doctorVisitEnRouteApi)
+  Future<BaseResponseModel> markEnRoute(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.doctorVisitLocationApi)
+  Future<BaseResponseModel> updateVisitLocation(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Visit completion ─────────────────────────────────────────────────
+  @GET(ApiConstants.doctorVisitOutcomeReasonsApi)
+  Future<Map<String, dynamic>> getVisitOutcomeReasons();
+
+  @POST(ApiConstants.doctorVisitCompletionReportApi)
+  Future<Map<String, dynamic>> submitCompletionReport(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @PUT(ApiConstants.doctorVisitCompletionReportApi)
+  Future<Map<String, dynamic>> updateCompletionReport(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.doctorVisitEscalationApi)
+  Future<Map<String, dynamic>> escalateVisit(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorVisitCompletionStatusApi)
+  Future<Map<String, dynamic>> getCompletionStatus(
+    @Path("id") int id,
+  );
+
+  // ── IV treatment ──────────────────────────────────────────────────────
+  @GET(ApiConstants.ivFluidsCatalogueApi)
+  Future<Map<String, dynamic>> getIvFluidsCatalogue();
+
+  @POST(ApiConstants.doctorVisitIvReportApi)
+  Future<Map<String, dynamic>> submitIvReport(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Procedures & Tasks ───────────────────────────────────────────────
+  @GET(ApiConstants.doctorVisitProceduresApi)
+  Future<Map<String, dynamic>> getVisitProcedures(
+    @Path("id") int id,
+  );
+
+  @PATCH(ApiConstants.doctorVisitUpdateProcedureApi)
+  Future<Map<String, dynamic>> updateVisitProcedure(
+    @Path("id") int id,
+    @Path("procedureId") int procedureId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.doctorVisitTasksApi)
+  Future<Map<String, dynamic>> getVisitTasks(
+    @Path("id") int id,
+  );
+
+  @PATCH(ApiConstants.doctorVisitCompleteTaskApi)
+  Future<Map<String, dynamic>> completeVisitTask(
+    @Path("id") int id,
+    @Path("taskId") int taskId,
+  );
+
+  // ── Trip routing & GPS tracking ─────────────────────────────────────
+  @GET(ApiConstants.doctorRouteApi)
+  Future<Map<String, dynamic>> getRoute();
+
+  @POST(ApiConstants.doctorRouteReorderApi)
+  Future<Map<String, dynamic>> reorderRoute(
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Profile (extended) ───────────────────────────────────────────────
+  @PUT(ApiConstants.doctorUpdateProfileApi)
+  Future<Map<String, dynamic>> updateDoctorProfile(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.doctorProfileAvatarApi)
+  @MultiPart()
+  Future<Map<String, dynamic>> updateDoctorAvatar(
+    @Part(name: "avatar") File avatar,
+  );
+
+  @POST(ApiConstants.doctorSpecializationsApi)
+  Future<Map<String, dynamic>> addSpecialization(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE(ApiConstants.doctorDeleteSpecializationApi)
+  Future<BaseResponseModel> deleteSpecialization(
+    @Path("id") int id,
   );
 }

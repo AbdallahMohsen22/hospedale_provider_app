@@ -127,7 +127,8 @@ class _ScheduleViewState extends State<ScheduleView> {
                 final selectedSlots = _getSlotsForDay(_selectedDay);
                 final highlightedDays = _getHighlightedDays();
 
-                return SingleChildScrollView(
+                return ResponsiveScaffoldBody(
+                  child: SingleChildScrollView(
                   padding: EdgeInsets.all(16.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,6 +198,7 @@ class _ScheduleViewState extends State<ScheduleView> {
                         ),
                       hGap100,
                     ],
+                  ),
                   ),
                 );
               },

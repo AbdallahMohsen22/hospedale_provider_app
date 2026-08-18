@@ -10,6 +10,14 @@ import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignmen
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/doctor_home_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/doctor_home_state.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/home_extras_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/home_extras_state.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/recent_activity_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/recent_activity_state.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/data/models/recent_activity_model.dart';
+import 'package:hospedale_provider_app/features/notifications/data/models/get_notifications_response_model.dart';
+import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart';
+import 'package:hospedale_provider_app/features/notifications/logic/notifications_state.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -25,6 +33,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
   void initState() {
     super.initState();
     context.read<DoctorHomeCubit>().getDoctorHomeData();
+    context.read<HomeExtrasCubit>().loadAll();
   }
 
   Future<void> _handleRefresh() async {
@@ -32,6 +41,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       context.read<DoctorHomeCubit>().getDoctorHomeData(),
       context.read<AssignmentsCubit>().getAvailableAssignments(),
       context.read<AssignmentsCubit>().getActiveAssignment(),
+      context.read<HomeExtrasCubit>().loadAll(),
     ]);
   }
 
@@ -55,144 +65,157 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
           child: RefreshIndicator(
             onRefresh: _handleRefresh,
             color: const Color(0xFF13354E),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  hGap12,
-                  _buildHeader(context),
-                  hGap16,
-                  BlocBuilder<DoctorHomeCubit, DoctorHomeState>(
-                    builder: (context, state) {
-                      final status = state.maybeWhen(
-                        success: (statusData, _) =>
-                            statusData?.availabilityStatus ??
-                            context.tr.offline,
-                        orElse: () => context.tr.offline,
-                      );
-                      return _buildAvailabilityToggle(status);
-                    },
-                  ),
-                  hGap16,
-                  BlocBuilder<DoctorHomeCubit, DoctorHomeState>(
-                    builder: (context, state) {
-                      final stats = state.maybeWhen(
-                        success: (_, statsData) => statsData,
-                        orElse: () => null,
-                      );
-                      return _buildStatsRow(stats);
-                    },
-                  ),
-                  hGap24,
-                  Text(
-                    context.tr.active_assignment_caps,
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w800,
-                      color: const Color(0xFF94A3B8),
-                      letterSpacing: 1,
+            child: ResponsiveScaffoldBody(
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    hGap12,
+                    _buildHeader(context),
+                    hGap16,
+                    BlocBuilder<DoctorHomeCubit, DoctorHomeState>(
+                      builder: (context, state) {
+                        final status = state.maybeWhen(
+                          success: (statusData, _) =>
+                              statusData?.availabilityStatus ?? "",
+                          orElse: () => "",
+                        );
+                        return _buildAvailabilityToggle(status);
+                      },
                     ),
-                  ),
-                  hGap16,
+                    hGap16,
+                    BlocBuilder<DoctorHomeCubit, DoctorHomeState>(
+                      builder: (context, state) {
+                        final stats = state.maybeWhen(
+                          success: (_, statsData) => statsData,
+                          orElse: () => null,
+                        );
+                        return _buildStatsRow(stats);
+                      },
+                    ),
+                    hGap24,
+                    Text(
+                      context.tr.active_assignment_caps,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF94A3B8),
+                        letterSpacing: 1,
+                      ),
+                    ),
+                    hGap16,
 
-                  // ActiveAssignment
-                  BlocBuilder<AssignmentsCubit, AssignmentsState>(
-                    buildWhen: (previous, current) => current.maybeMap(
-                      getActiveAssignmentLoading: (_) => true,
-                      getActiveAssignmentSuccess: (_) => true,
-                      getActiveAssignmentError: (_) => true,
-                      orElse: () => false,
-                    ),
-                    builder: (context, state) {
-                      return state.maybeWhen(
-                        getActiveAssignmentLoading: () => const Center(
-                          child: CircularProgressIndicator(
-                            color: Color(0xFF13354E),
+                    // ActiveAssignment
+                    BlocBuilder<AssignmentsCubit, AssignmentsState>(
+                      buildWhen: (previous, current) => current.maybeMap(
+                        getActiveAssignmentLoading: (_) => true,
+                        getActiveAssignmentSuccess: (_) => true,
+                        getActiveAssignmentError: (_) => true,
+                        orElse: () => false,
+                      ),
+                      builder: (context, state) {
+                        return state.maybeWhen(
+                          getActiveAssignmentLoading: () => const Center(
+                            child: CircularProgressIndicator(
+                              color: Color(0xFF13354E),
+                            ),
                           ),
-                        ),
-                        getActiveAssignmentSuccess: (activeAssignment) {
-                          if (activeAssignment == null) {
-                            return Container(
-                              width: double.infinity,
-                              padding: EdgeInsets.all(20.r),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(24.r),
-                                border: Border.all(
-                                  color: const Color(0xFFF1F5F9),
+                          getActiveAssignmentSuccess: (activeAssignment) {
+                            if (activeAssignment == null) {
+                              return Container(
+                                width: double.infinity,
+                                padding: EdgeInsets.all(20.r),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(24.r),
+                                  border: Border.all(
+                                    color: const Color(0xFFF1F5F9),
+                                  ),
                                 ),
-                              ),
-                              child: Column(
-                                children: [
-                                  Icon(
-                                    Icons.assignment_outlined,
-                                    size: 40.sp,
-                                    color: const Color(0xFFCBD5E1),
-                                  ),
-                                  hGap12,
-                                  Text(
-                                    context.tr.no_active_assignment,
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF94A3B8),
+                                child: Column(
+                                  children: [
+                                    Icon(
+                                      Icons.assignment_outlined,
+                                      size: 40.sp,
+                                      color: const Color(0xFFCBD5E1),
                                     ),
-                                  ),
-                                ],
-                              ),
+                                    hGap12,
+                                    Text(
+                                      context.tr.no_active_assignment,
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: const Color(0xFF94A3B8),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+                            return _buildActiveAssignmentCard(
+                              context,
+                              activeAssignment,
                             );
-                          }
-                          return _buildActiveAssignmentCard(
-                            context,
-                            activeAssignment,
-                          );
-                        },
-                        getActiveAssignmentError: (message) => Center(
-                          child: Text(
-                            message,
-                            style: const TextStyle(color: Colors.red),
+                          },
+                          getActiveAssignmentError: (message) => Center(
+                            child: Text(
+                              message,
+                              style: const TextStyle(color: Colors.red),
+                            ),
                           ),
-                        ),
-                        orElse: () => const SizedBox.shrink(),
-                      );
-                    },
-                  ),
-                  hGap24,
+                          orElse: () => const SizedBox.shrink(),
+                        );
+                      },
+                    ),
+                    hGap24,
+                    _buildActiveCaseSection(context),
+                    hGap24,
 
-                  // AVAILABLE ASSIGNMENTS
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        context.tr.available_assignments_caps,
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFF13354E),
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          context.pushNamed(availableAssignmentsPageRoute);
-                        },
-                        child: Text(
-                          context.tr.view_all,
+                    // AVAILABLE ASSIGNMENTS
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.tr.available_assignments_caps,
                           style: TextStyle(
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w800,
                             color: const Color(0xFF13354E),
-                            fontSize: 12.sp,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  hGap16,
-                  _buildAvailableAssignmentsList(),
-                  hGap24,
-                  //_buildLiveMapCard(),
-                  hGap100, // Bottom navigation space
-                ],
+                        TextButton(
+                          onPressed: () {
+                            context.pushNamed(availableAssignmentsPageRoute);
+                          },
+                          child: Text(
+                            context.tr.view_all,
+                            style: TextStyle(
+                              color: const Color(0xFF13354E),
+                              fontSize: 12.sp,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    hGap16,
+                    _buildAvailableAssignmentsList(),
+                    hGap24,
+                    _buildUrgentAlertsSection(context),
+                    hGap24,
+                    _buildRecentActivitySection(context),
+                    hGap24,
+                    _buildAiInsightSection(context),
+                    hGap24,
+                    _buildWellnessRewardsRow(context),
+                    hGap24,
+                    _buildLiveMapCard(context),
+                    hGap16,
+                    _buildEmergencySosButton(context),
+                    hGap100, // Bottom navigation space
+                  ],
+                ),
               ),
             ),
           ),
@@ -697,18 +720,51 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 ),
               );
             }
-            final displayList = assignments.take(5).toList();
+            final displayList = assignments.take(3).toList();
             return Column(
-              children: displayList
-                  .map(
-                    _buildAvailableAssignmentsItem,
-                  )
-                  .toList(),
+              children: [
+                ...displayList.map(_buildAvailableAssignmentsItem),
+                _buildSeeMoreAssignmentsButton(context),
+              ],
             );
           },
           orElse: () => const SizedBox.shrink(),
         );
       },
+    );
+  }
+
+  Widget _buildSeeMoreAssignmentsButton(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.pushNamed(availableAssignmentsPageRoute),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(vertical: 14.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: const Color(0xFFF1F5F9)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              context.tr.view_all,
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w700,
+                color: const Color(0xFF13354E),
+              ),
+            ),
+            wGap4,
+            Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 12.sp,
+              color: const Color(0xFF13354E),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -723,10 +779,16 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     }
 
     return GestureDetector(
-      onTap: () => context.pushNamed(
-        newAssignmentPageRoute,
-        arguments: assignment,
-      ),
+      onTap: () async {
+        final changed = await context.pushNamed<bool>(
+          newAssignmentPageRoute,
+          arguments: assignment,
+        );
+        if (changed == true && context.mounted) {
+          context.read<AssignmentsCubit>().getAvailableAssignments();
+          context.read<AssignmentsCubit>().getActiveAssignment();
+        }
+      },
       child: Container(
         margin: EdgeInsets.only(bottom: 12.h),
         padding: EdgeInsets.all(16.r),
@@ -891,7 +953,586 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     );
   }
 
+  bool _isUrgent(NotificationItem n) {
+    final title = (n.title ?? n.data?.title ?? '').toLowerCase();
+    final priority = (n.data?.priority ?? '').toLowerCase();
+    return title.contains('sos') ||
+        title.contains('emergency') ||
+        title.contains('urgent') ||
+        title.contains('missing') ||
+        priority == 'sos' ||
+        priority == 'urgent';
+  }
 
+  Widget _buildUrgentAlertsSection(BuildContext context) {
+    return BlocBuilder<NotificationsCubit, NotificationsState>(
+      builder: (context, state) {
+        final urgent = state.maybeWhen(
+          getNotificationsSuccess: (notifications) =>
+              notifications.where(_isUrgent).take(2).toList(),
+          orElse: () => const <NotificationItem>[],
+        );
+        if (urgent.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  context.tr.urgent_alerts_caps,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF94A3B8),
+                    letterSpacing: 1,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => context.pushNamed(notificationsPageRoute),
+                  child: Text(
+                    context.tr.view_all,
+                    style: TextStyle(
+                      color: const Color(0xFF13354E),
+                      fontSize: 12.sp,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            hGap8,
+            Row(
+              children: [
+                for (var i = 0; i < urgent.length; i++) ...[
+                  if (i > 0) wGap12,
+                  Expanded(child: _buildUrgentAlertChip(context, urgent[i])),
+                ],
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildUrgentAlertChip(BuildContext context, NotificationItem n) {
+    final title = n.title ?? n.data?.title ?? context.tr.notification;
+    return GestureDetector(
+      onTap: () => context.pushNamed(notificationsPageRoute),
+      child: Container(
+        padding: EdgeInsets.all(12.r),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFEF2F2),
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: const Color(0xFFFECACA)),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.error_outline, color: Color(0xFFDC2626), size: 16),
+            wGap8,
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFFB91C1C),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRecentActivitySection(BuildContext context) {
+    return BlocBuilder<RecentActivityCubit, RecentActivityState>(
+      builder: (context, state) {
+        if (state.items.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  context.tr.recent_activity_caps,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF94A3B8),
+                    letterSpacing: 1,
+                  ),
+                ),
+                Text(
+                  context.tr.view_all,
+                  style: TextStyle(
+                    color: const Color(0xFF13354E),
+                    fontSize: 12.sp,
+                  ),
+                ),
+              ],
+            ),
+            hGap12,
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.r),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16.r),
+                border: Border.all(color: const Color(0xFFF1F5F9)),
+              ),
+              child: Column(
+                children: [
+                  for (var i = 0; i < state.items.length; i++)
+                    _buildRecentActivityRow(
+                      state.items[i],
+                      isLast: i == state.items.length - 1,
+                    ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildRecentActivityRow(
+    RecentActivityItem item, {
+    required bool isLast,
+  }) {
+    final (icon, color) = switch (item.type) {
+      RecentActivityType.prescription => (
+        Icons.medication_outlined,
+        const Color(0xFF2563EB),
+      ),
+      RecentActivityType.labResult => (
+        Icons.biotech_outlined,
+        const Color(0xFF16A34A),
+      ),
+      RecentActivityType.message => (
+        Icons.chat_bubble_outline,
+        const Color(0xFFA855F7),
+      ),
+      RecentActivityType.payment => (
+        Icons.account_balance_wallet_outlined,
+        const Color(0xFFD97706),
+      ),
+    };
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 12.h),
+      decoration: BoxDecoration(
+        border: isLast
+            ? null
+            : const Border(bottom: BorderSide(color: Color(0xFFF1F5F9))),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          wGap12,
+          Icon(icon, size: 16, color: color),
+          wGap10,
+          Expanded(
+            child: Text(
+              item.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF13354E),
+              ),
+            ),
+          ),
+          Text(
+            item.timeAgo,
+            style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActiveCaseSection(BuildContext context) {
+    return BlocBuilder<HomeExtrasCubit, HomeExtrasState>(
+      builder: (context, state) {
+        final activeCase = state.activeCase;
+        if (activeCase == null) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.tr.active_case_caps,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF94A3B8),
+                letterSpacing: 1,
+              ),
+            ),
+            hGap12,
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(16.r),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(18.r),
+                border: Border.all(color: const Color(0xFFF1F5F9)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 20.r,
+                        backgroundColor: const Color(0xFFEFF6FF),
+                        child: Icon(
+                          Icons.folder_shared_outlined,
+                          color: const Color(0xFF2563EB),
+                          size: 20.sp,
+                        ),
+                      ),
+                      wGap12,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              activeCase.patientName,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w800,
+                                color: const Color(0xFF13354E),
+                              ),
+                            ),
+                            if (activeCase.caseId != null ||
+                                activeCase.visitType != null)
+                              Text(
+                                [
+                                  if (activeCase.caseId != null)
+                                    activeCase.caseId,
+                                  if (activeCase.visitType != null)
+                                    activeCase.visitType,
+                                ].join(' • '),
+                                style: TextStyle(
+                                  fontSize: 11.sp,
+                                  color: const Color(0xFF64748B),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (activeCase.dateLabel != null)
+                        Text(
+                          activeCase.dateLabel!,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF94A3B8),
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (activeCase.wellnessPercent != null) ...[
+                    hGap12,
+                    Row(
+                      children: [
+                        Text(
+                          context.tr.wellness_score,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF64748B),
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '${activeCase.wellnessPercent}%',
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w800,
+                            color: const Color(0xFF16A34A),
+                          ),
+                        ),
+                      ],
+                    ),
+                    hGap6,
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(3.r),
+                      child: LinearProgressIndicator(
+                        value: (activeCase.wellnessPercent! / 100).clamp(
+                          0,
+                          1,
+                        ),
+                        minHeight: 6.h,
+                        backgroundColor: const Color(0xFFE2E8F0),
+                        color: const Color(0xFF16A34A),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildAiInsightSection(BuildContext context) {
+    return BlocBuilder<HomeExtrasCubit, HomeExtrasState>(
+      builder: (context, state) {
+        final insight = state.aiInsight;
+        if (insight == null) return const SizedBox.shrink();
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(16.r),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF5F3FF),
+            borderRadius: BorderRadius.circular(18.r),
+            border: Border.all(color: const Color(0xFFDDD6FE)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.auto_awesome,
+                    color: const Color(0xFF7C3AED),
+                    size: 18.sp,
+                  ),
+                  wGap8,
+                  Expanded(
+                    child: Text(
+                      context.tr.ai_health_insight,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF5B21B6),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '${context.tr.ai_score_label}: ${insight.score}/${insight.scoreMax}',
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF7C3AED),
+                    ),
+                  ),
+                ],
+              ),
+              if (insight.currentValue != null &&
+                  insight.rangeLow != null &&
+                  insight.rangeHigh != null) ...[
+                hGap10,
+                Text(
+                  '${insight.testCategory ?? ''}${insight.testLabel != null ? ' • ${insight.testLabel}' : ''}',
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    color: const Color(0xFF6D28D9),
+                  ),
+                ),
+                hGap4,
+                Text(
+                  '${insight.currentValue} (${context.tr.view_label}: ${insight.rangeLow}-${insight.rangeHigh})',
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF4C1D95),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildWellnessRewardsRow(BuildContext context) {
+    return BlocBuilder<HomeExtrasCubit, HomeExtrasState>(
+      builder: (context, state) {
+        final wellness = state.wellness;
+        final rewards = state.rewards;
+        if (wellness == null && rewards == null) {
+          return const SizedBox.shrink();
+        }
+        return Row(
+          children: [
+            if (wellness != null)
+              Expanded(
+                child: Container(
+                  padding: EdgeInsets.all(14.r),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(color: const Color(0xFFF1F5F9)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.favorite,
+                        color: Color(0xFFDC2626),
+                        size: 18,
+                      ),
+                      hGap8,
+                      Text(
+                        context.tr.heart_health,
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w800,
+                          color: const Color(0xFF13354E),
+                        ),
+                      ),
+                      Text(
+                        wellness.timeLabel ?? context.tr.read_latest_article,
+                        style: TextStyle(
+                          fontSize: 10.sp,
+                          color: const Color(0xFF94A3B8),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            if (wellness != null && rewards != null) wGap12,
+            if (rewards != null)
+              Expanded(
+                child: Container(
+                  padding: EdgeInsets.all(14.r),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(color: const Color(0xFFF1F5F9)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.emoji_events_outlined,
+                        color: Color(0xFFD97706),
+                        size: 18,
+                      ),
+                      hGap8,
+                      Text(
+                        '${rewards.points}',
+                        style: TextStyle(
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.w800,
+                          color: const Color(0xFF13354E),
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              context.tr.loyalty_points,
+                              style: TextStyle(
+                                fontSize: 10.sp,
+                                color: const Color(0xFF94A3B8),
+                              ),
+                            ),
+                          ),
+                          Text(
+                            context.tr.redeem_label,
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w800,
+                              color: const Color(0xFF2563EB),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildLiveMapCard(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.pushNamed(schedulePageRoute),
+      child: Container(
+        height: 100.h,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20.r),
+          gradient: const LinearGradient(
+            colors: [Color(0xFFCBD5E1), Color(0xFF94A3B8)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Icon(
+              Icons.map_outlined,
+              size: 32.sp,
+              color: Colors.white.withValues(alpha: 0.7),
+            ),
+            Positioned(
+              bottom: 12.h,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20.r),
+                ),
+                child: Text(
+                  context.tr.view_live_area_map,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF13354E),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmergencySosButton(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: () => context.pushNamed(notificationsPageRoute),
+      icon: const Icon(Icons.emergency_outlined, color: Color(0xFFDC2626)),
+      label: Text(
+        context.tr.emergency_sos,
+        style: TextStyle(
+          fontSize: 13.sp,
+          fontWeight: FontWeight.w800,
+          color: const Color(0xFFDC2626),
+        ),
+      ),
+      style: OutlinedButton.styleFrom(
+        minimumSize: Size(double.infinity, 48.h),
+        side: const BorderSide(color: Color(0xFFFECACA)),
+        backgroundColor: const Color(0xFFFEF2F2),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+      ),
+    );
+  }
 
   Future<void> _launchMap(String lat, String lng) async {
     final url = Uri.parse(

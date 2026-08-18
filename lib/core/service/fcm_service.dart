@@ -322,12 +322,17 @@ class FcmService {
   static int _generateNotificationId() =>
       DateTime.now().millisecondsSinceEpoch.remainder(100000);
 
-  /// Navigate to order details
+  /// Navigate to the notifications list.
+  ///
+  /// Provider push payloads still carry an `order_id` key from the shared
+  /// backend, but this app has no order-details screen (patient-only
+  /// concept) - route to the notifications list instead until the
+  /// provider-specific alert deep-link is defined (see Priority Alerts
+  /// Center in the backend integration report).
   static void _navigateToOrderDetails(int orderId) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       AppNavigator.navigatorKey.currentState?.pushNamed(
-        orderDetailsPageRoute,
-        arguments: orderId,
+        notificationsPageRoute,
       );
     });
   }

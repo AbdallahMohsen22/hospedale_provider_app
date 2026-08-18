@@ -6,6 +6,8 @@ import 'package:hospedale_provider_app/features/notifications/data/models/get_no
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart';
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_state.dart';
 
+enum _AlertKind { sos, urgent, late, missing, general }
+
 class NotificationsView extends StatefulWidget {
   const NotificationsView({super.key});
 
@@ -16,6 +18,7 @@ class NotificationsView extends StatefulWidget {
 class _NotificationsViewState extends State<NotificationsView> {
   final PaginationScrollController _paginationController =
       PaginationScrollController();
+  bool _unreadOnly = false;
 
   @override
   void initState() {
@@ -29,6 +32,25 @@ class _NotificationsViewState extends State<NotificationsView> {
   void dispose() {
     _paginationController.dispose();
     super.dispose();
+  }
+
+  _AlertKind _kindOf(NotificationItem n) {
+    final type = (n.type ?? '').toLowerCase();
+    final title = (n.title ?? n.data?.title ?? '').toLowerCase();
+    final priority = (n.data?.priority ?? '').toLowerCase();
+    if (title.contains('sos') || title.contains('emergency') || priority == 'sos') {
+      return _AlertKind.sos;
+    }
+    if (title.contains('urgent') || priority == 'urgent' || type.contains('visit')) {
+      return _AlertKind.urgent;
+    }
+    if (title.contains('late') || title.contains('closing') || title.contains('overdue')) {
+      return _AlertKind.late;
+    }
+    if (title.contains('missing') || title.contains('report')) {
+      return _AlertKind.missing;
+    }
+    return _AlertKind.general;
   }
 
   @override
@@ -46,7 +68,7 @@ class _NotificationsViewState extends State<NotificationsView> {
         );
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF8FAFC),
         appBar: _buildAppBar(context),
         body: BlocBuilder<NotificationsCubit, NotificationsState>(
           buildWhen: (previous, current) => current.maybeMap(
@@ -57,41 +79,71 @@ class _NotificationsViewState extends State<NotificationsView> {
           ),
           builder: (context, state) {
             return state.maybeWhen(
-              getNotificationsLoading: () =>
-                  const Center(child: CircularProgressIndicator()),
+              getNotificationsLoading: () => const Center(
+                child: CircularProgressIndicator(color: Color(0xFF13354E)),
+              ),
               getNotificationsError: (message) => Center(child: Text(message)),
               getNotificationsSuccess: (notifications) {
-                if (notifications.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.notifications_off_outlined,
-                            size: 64.sp, color: const Color(0xFFCBD5E1)),
-                        hGap16,
-                        Text(
-                          context.tr.no_notifications,
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFF94A3B8),
-                          ),
+                final visible = _unreadOnly
+                    ? notifications.where((n) => n.readAt == null).toList()
+                    : notifications;
+                final counts = {
+                  for (final kind in _AlertKind.values)
+                    kind: notifications.where((n) => _kindOf(n) == kind).length,
+                };
+                return ResponsiveScaffoldBody(
+                  child: ListView(
+                    controller: _paginationController.scrollController,
+                    padding: EdgeInsets.all(16.r),
+                    children: [
+                      Text(
+                        context.tr.priority_alerts_center,
+                        style: TextStyle(
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w800,
+                          color: const Color(0xFF13354E),
                         ),
-                      ],
-                    ),
-                  );
-                }
-                return ListView.builder(
-                  controller: _paginationController.scrollController,
-                  padding: EdgeInsets.zero,
-                  itemCount: notifications.length,
-                  itemBuilder: (context, index) {
-                    final notification = notifications[index];
-                    return _buildNotificationItem(
-                      context: context,
-                      notification: notification,
-                    );
-                  },
+                      ),
+                      hGap4,
+                      Text(
+                        context.tr.priority_alerts_desc,
+                        style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B)),
+                      ),
+                      hGap16,
+                      GridView.count(
+                        crossAxisCount: 2,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        crossAxisSpacing: 12.w,
+                        mainAxisSpacing: 12.h,
+                        childAspectRatio: 2.4,
+                        children: [
+                          _statTile(context.tr.emergency_sos, counts[_AlertKind.sos]!, const Color(0xFFDC2626), Icons.warning_amber_rounded),
+                          _statTile(context.tr.urgent_visits, counts[_AlertKind.urgent]!, const Color(0xFFEF4444), Icons.medical_services_outlined),
+                          _statTile(context.tr.late_warnings, counts[_AlertKind.late]!, const Color(0xFFD97706), Icons.schedule),
+                          _statTile(context.tr.missing_reports, counts[_AlertKind.missing]!, const Color(0xFFD97706), Icons.description_outlined),
+                        ],
+                      ),
+                      hGap16,
+                      if (visible.isEmpty)
+                        Padding(
+                          padding: EdgeInsets.symmetric(vertical: 60.h),
+                          child: Column(
+                            children: [
+                              Icon(Icons.notifications_off_outlined, size: 56.sp, color: const Color(0xFFCBD5E1)),
+                              hGap12,
+                              Text(
+                                context.tr.no_notifications,
+                                style: TextStyle(fontSize: 14.sp, color: const Color(0xFF94A3B8)),
+                              ),
+                            ],
+                          ),
+                        )
+                      else
+                        ...visible.map((n) => _buildAlertCard(context, n)),
+                      hGap40,
+                    ],
+                  ),
                 );
               },
               orElse: () => const SizedBox.shrink(),
@@ -102,179 +154,185 @@ class _NotificationsViewState extends State<NotificationsView> {
     );
   }
 
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(
-      backgroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
-        onPressed: () => Navigator.pop(context),
+  Widget _statTile(String label, int count, Color color, IconData icon) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border(left: BorderSide(color: color, width: 3.w)),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 6)],
       ),
-      title: Text(
-        context.tr.notifications,
-        style: TextStyle(
-          fontSize: 18.sp,
-          fontWeight: FontWeight.w700,
-          color: const Color(0xFF13354E),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () =>
-              context.read<NotificationsCubit>().markNotificationsAsRead(),
-          child: Text(
-            context.tr.mark_all_read,
-            style: TextStyle(
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFF3B82F6),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label.toUpperCase(),
+                  style: TextStyle(fontSize: 9.sp, fontWeight: FontWeight.w800, color: const Color(0xFF64748B)),
+                  maxLines: 2,
+                ),
+                Text(
+                  count.toString().padLeft(2, '0'),
+                  style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+                ),
+              ],
             ),
           ),
-        ),
-        wGap8,
-      ],
-      bottom: PreferredSize(
-        preferredSize: const Size.fromHeight(1),
-        child: Container(color: const Color(0xFFF1F5F9), height: 1),
+          Icon(icon, color: color, size: 18),
+        ],
       ),
     );
   }
 
-  Widget _buildNotificationItem({
-    required BuildContext context,
-    required NotificationItem notification,
-  }) {
-    final isUnread = notification.readAt == null;
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
+    return AppBar(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+        onPressed: () => Navigator.pop(context),
+      ),
+      title: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            icon: Icon(
+              _unreadOnly ? Icons.filter_alt : Icons.filter_alt_outlined,
+              color: const Color(0xFF13354E),
+              size: 20,
+            ),
+            onPressed: () => setState(() => _unreadOnly = !_unreadOnly),
+            tooltip: context.tr.unread_only,
+          ),
+          Text(
+            context.tr.unread_only,
+            style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B)),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => context.read<NotificationsCubit>().markNotificationsAsRead(),
+          child: Text(
+            context.tr.mark_all_read,
+            style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700, color: const Color(0xFF13354E)),
+          ),
+        ),
+        wGap8,
+      ],
+    );
+  }
+
+  Widget _buildAlertCard(BuildContext context, NotificationItem notification) {
+    final kind = _kindOf(notification);
     final title = notification.title ?? notification.data?.title ?? context.tr.notification;
-    final subtitle = notification.body ?? notification.data?.body ?? "";
+    final body = notification.body ?? notification.data?.body ?? '';
     final time = notification.createdAt != null
-        ? DateTime.parse(notification.createdAt!)
-            .stringFormat(DateFormatType.timeAgo)
-        : "";
+        ? DateTime.parse(notification.createdAt!).stringFormat(DateFormatType.timeAgo)
+        : '';
+    final visitId = notification.data?.visitId;
 
-    // Determine icon and colors based on type or title
-    var icon = Icons.notifications_outlined;
-    var iconBgColor = const Color(0xFFF1F5F9);
-    var iconColor = const Color(0xFF64748B);
-
-    final type = notification.type?.toLowerCase() ?? "";
-    final lowTitle = title.toLowerCase();
-
-    if (type.contains("visit") || lowTitle.contains("assignment") || lowTitle.contains("visit")) {
-      icon = Icons.medical_services_outlined;
-      iconBgColor = const Color(0xFFDBEAFE);
-      iconColor = const Color(0xFF3B82F6);
-    } else if (lowTitle.contains("payment") || lowTitle.contains("earnings")) {
-      icon = Icons.account_balance_wallet_outlined;
-      iconBgColor = const Color(0xFFDCFCE7);
-      iconColor = const Color(0xFF22C55E);
-    } else if (lowTitle.contains("message")) {
-      icon = Icons.message_outlined;
-      iconBgColor = const Color(0xFFF3E8FF);
-      iconColor = const Color(0xFFA855F7);
-    } else if (lowTitle.contains("urgent") || lowTitle.contains("error")) {
-      icon = Icons.error_outline;
-      iconBgColor = const Color(0xFFFFE4E6);
-      iconColor = const Color(0xFFEF4444);
-    }
+    final (color, bg, label, buttonLabel) = switch (kind) {
+      _AlertKind.sos => (const Color(0xFFDC2626), const Color(0xFFFEF2F2), context.tr.emergency_sos, context.tr.dispatch_help),
+      _AlertKind.urgent => (const Color(0xFFEF4444), Colors.white, context.tr.urgent_visit_label, context.tr.accept_visit),
+      _AlertKind.late => (const Color(0xFFD97706), Colors.white, context.tr.late_warning_label, context.tr.contact_provider),
+      _AlertKind.missing => (const Color(0xFFD97706), Colors.white, context.tr.missing_report_label, context.tr.start_report),
+      _AlertKind.general => (const Color(0xFF64748B), Colors.white, context.tr.notification, ''),
+    };
 
     return Dismissible(
       key: Key(notification.id ?? UniqueKey().toString()),
       direction: DismissDirection.endToStart,
       background: Container(
+        margin: EdgeInsets.only(bottom: 12.h),
         alignment: Alignment.centerRight,
         padding: EdgeInsets.symmetric(horizontal: 20.w),
-        color: const Color(0xFFEF4444),
+        decoration: BoxDecoration(color: const Color(0xFFEF4444), borderRadius: BorderRadius.circular(16.r)),
         child: const Icon(Icons.delete_outline, color: Colors.white),
       ),
-      onDismissed: (direction) {
+      onDismissed: (_) {
         if (notification.id != null) {
           context.read<NotificationsCubit>().deleteNotification(notification.id!);
         }
       },
       child: Container(
-        padding: EdgeInsets.all(20.r),
+        margin: EdgeInsets.only(bottom: 12.h),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: isUnread ? const Color(0xFFF8FAFC) : Colors.white,
-          border: const Border(bottom: BorderSide(color: Color(0xFFF1F5F9))),
+          color: bg,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: kind == _AlertKind.sos ? const Color(0xFFFECACA) : const Color(0xFFF1F5F9)),
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 8)],
         ),
-        child: Row(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Stack(
+            Row(
               children: [
                 Container(
-                  padding: EdgeInsets.all(12.r),
-                  decoration: BoxDecoration(
-                    color: iconBgColor,
-                    borderRadius: BorderRadius.circular(12.r),
+                  padding: EdgeInsets.all(6.r),
+                  decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20.r)),
+                  child: Text(
+                    label.toUpperCase(),
+                    style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white),
                   ),
-                  child: Icon(icon, color: iconColor, size: 24.sp),
                 ),
-                if (isUnread)
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    child: Container(
-                      width: 8.r,
-                      height: 8.r,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF3B82F6),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 1.5),
-                      ),
-                    ),
-                  ),
+                const Spacer(),
+                Text(time, style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8))),
               ],
             ),
-            wGap12,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          title,
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: isUnread ? FontWeight.w800 : FontWeight.w700,
-                            color: const Color(0xFF13354E),
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      wGap12,
-                      Text(
-                        time,
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: const Color(0xFF94A3B8),
-                        ),
-                      ),
-                    ],
-                  ),
-                  hGap4,
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      color: const Color(0xFF64748B),
-                      height: 1.4,
-                    ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
+            hGap10,
+            Text(
+              title,
+              style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
             ),
+            if (body.isNotEmpty) ...[
+              hGap4,
+              Text(
+                body,
+                style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B), height: 1.4),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+            if (buttonLabel.isNotEmpty) ...[
+              hGap12,
+              ElevatedButton(
+                onPressed: () => _handleAction(context, kind, visitId),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: kind == _AlertKind.sos ? const Color(0xFFDC2626) : const Color(0xFF13354E),
+                  foregroundColor: Colors.white,
+                  minimumSize: Size(double.infinity, 44.h),
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+                ),
+                child: Text(buttonLabel, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
+              ),
+            ],
           ],
         ),
       ),
     );
+  }
+
+  void _handleAction(BuildContext context, _AlertKind kind, int? visitId) {
+    switch (kind) {
+      case _AlertKind.urgent:
+      case _AlertKind.late:
+        if (visitId != null) {
+          context.pushNamed(visitTrackingPageRoute, arguments: visitId);
+        }
+      case _AlertKind.missing:
+        if (visitId != null) {
+          context.pushNamed(vitalSignsEntryPageRoute, arguments: visitId);
+        }
+      case _AlertKind.sos:
+      case _AlertKind.general:
+        break;
+    }
   }
 }

@@ -1,18 +1,121 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
+import 'package:hospedale_provider_app/core/service/location_service.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-class NewAssignmentView extends StatelessWidget {
+class NewAssignmentView extends StatefulWidget {
   const NewAssignmentView({required this.assignment, super.key});
   final AssignmentModel assignment;
 
   @override
+  State<NewAssignmentView> createState() => _NewAssignmentViewState();
+}
+
+class _NewAssignmentViewState extends State<NewAssignmentView> {
+  Timer? _countdownTimer;
+  Duration? _remaining;
+  double? _distanceMiles;
+  bool _locating = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initCountdown();
+    _computeDistance();
+  }
+
+  @override
+  void dispose() {
+    _countdownTimer?.cancel();
+    super.dispose();
+  }
+
+  void _initCountdown() {
+    final expiresAt = widget.assignment.expiresAt;
+    if (expiresAt == null) return;
+    final expiry = DateTime.tryParse(expiresAt);
+    if (expiry == null) return;
+
+    void tick() {
+      final remaining = expiry.difference(DateTime.now());
+      if (!mounted) return;
+      setState(
+        () => _remaining = remaining.isNegative ? Duration.zero : remaining,
+      );
+    }
+
+    tick();
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) => tick());
+  }
+
+  Future<void> _computeDistance() async {
+    final visit = widget.assignment.visit;
+    final lat = double.tryParse(visit?.latitude ?? '');
+    final lng = double.tryParse(visit?.longitude ?? '');
+    if (lat == null || lng == null) return;
+
+    setState(() => _locating = true);
+    try {
+      final position = await di<LocationService>().getLocation();
+      final myLat = position.latitude;
+      final myLng = position.longitude;
+      if (myLat == null || myLng == null) return;
+      final miles = _haversineMiles(myLat, myLng, lat, lng);
+      if (!mounted) return;
+      setState(() => _distanceMiles = miles);
+    } catch (_) {
+      // Location unavailable/denied - distance row just stays hidden.
+    } finally {
+      if (mounted) setState(() => _locating = false);
+    }
+  }
+
+  double _haversineMiles(
+    double lat1,
+    double lon1,
+    double lat2,
+    double lon2,
+  ) {
+    const earthRadiusMiles = 3958.8;
+    final dLat = _degToRad(lat2 - lat1);
+    final dLon = _degToRad(lon2 - lon1);
+    final a =
+        math.sin(dLat / 2) * math.sin(dLat / 2) +
+        math.cos(_degToRad(lat1)) *
+            math.cos(_degToRad(lat2)) *
+            math.sin(dLon / 2) *
+            math.sin(dLon / 2);
+    final c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
+    return earthRadiusMiles * c;
+  }
+
+  double _degToRad(double deg) => deg * (math.pi / 180);
+
+  Future<void> _launchMap(String lat, String lng) async {
+    final url = Uri.parse(
+      'https://www.google.com/maps/search/?api=1&query=$lat,$lng',
+    );
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      if (mounted) {
+        AppHelper.showToast(context.tr.could_not_launch_maps, isError: true);
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final assignment = widget.assignment;
     final visit = assignment.visit;
     final patient = visit?.patient;
     final service = visit?.service;
@@ -28,11 +131,11 @@ class NewAssignmentView extends StatelessWidget {
         state.maybeWhen(
           acceptAssignmentSuccess: (message) {
             AppHelper.showToast(message);
-            Navigator.pop(context);
+            Navigator.pop(context, true);
           },
           declineAssignmentSuccess: (message) {
             AppHelper.showToast(message);
-            Navigator.pop(context);
+            Navigator.pop(context, true);
           },
           acceptAssignmentError: (message) =>
               AppHelper.showToast(message, isError: true),
@@ -64,6 +167,7 @@ class NewAssignmentView extends StatelessWidget {
           padding: EdgeInsets.all(24.w),
           child: Column(
             children: [
+              _buildExpiryBanner(context),
               _buildScheduledTime(context, scheduledAt),
               hGap20,
               _buildPriorityBadge(context, visit?.priority),
@@ -82,7 +186,7 @@ class NewAssignmentView extends StatelessWidget {
                 context.tr.location_label_caps,
               ),
               hGap16,
-              _buildLocationCard(context, address),
+              _buildLocationCard(context, visit, address),
               if (visit?.notes != null && visit!.notes!.isNotEmpty) ...[
                 hGap32,
                 _buildSectionHeader(Icons.notes, context.tr.clinical_notes),
@@ -94,6 +198,61 @@ class NewAssignmentView extends StatelessWidget {
           ),
         ),
         bottomNavigationBar: _buildBottomActions(context),
+      ),
+    );
+  }
+
+  Widget _buildExpiryBanner(BuildContext context) {
+    final remaining = _remaining;
+    if (remaining == null) return const SizedBox.shrink();
+    final minutes = remaining.inMinutes
+        .remainder(60)
+        .toString()
+        .padLeft(2, '0');
+    final seconds = remaining.inSeconds
+        .remainder(60)
+        .toString()
+        .padLeft(2, '0');
+    final isCritical = remaining.inSeconds <= 60;
+    final color = isCritical
+        ? const Color(0xFFDC2626)
+        : const Color(0xFFD97706);
+    final bg = isCritical ? const Color(0xFFFEF2F2) : const Color(0xFFFFFBEB);
+    return Padding(
+      padding: EdgeInsets.only(bottom: 20.h),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.timer_outlined, color: color, size: 16),
+            wGap8,
+            Text(
+              context.tr.expiring_soon_caps,
+              style: TextStyle(
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w800,
+                color: color,
+                letterSpacing: 0.5,
+              ),
+            ),
+            wGap8,
+            Text(
+              '$minutes:$seconds',
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w800,
+                color: color,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -157,20 +316,53 @@ class NewAssignmentView extends StatelessWidget {
 
   Widget _buildPriorityBadge(BuildContext context, String? priority) {
     if (priority == null) return const SizedBox.shrink();
-    return Row(
-      children: [
-        const Icon(Icons.priority_high, color: Color(0xFF13354E), size: 16),
-        wGap8,
-        Text(
-          "${priority.toUpperCase()} ${context.tr.priority_assignment_caps}",
-          style: TextStyle(
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
-            letterSpacing: 0.5,
+    final isHigh =
+        priority.toLowerCase() == 'high' || priority.toLowerCase() == 'urgent';
+    if (!isHigh) {
+      return Row(
+        children: [
+          const Icon(Icons.priority_high, color: Color(0xFF13354E), size: 16),
+          wGap8,
+          Text(
+            "${priority.toUpperCase()} ${context.tr.priority_assignment_caps}",
+            style: TextStyle(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w800,
+              color: const Color(0xFF13354E),
+              letterSpacing: 0.5,
+            ),
           ),
-        ),
-      ],
+        ],
+      );
+    }
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFEF2F2),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: const Color(0xFFFECACA)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            Icons.warning_amber_rounded,
+            color: Color(0xFFDC2626),
+            size: 18,
+          ),
+          wGap8,
+          Text(
+            "${priority.toUpperCase()} ${context.tr.priority_assignment_caps}",
+            style: TextStyle(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w800,
+              color: const Color(0xFFB91C1C),
+              letterSpacing: 0.5,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -289,6 +481,16 @@ class NewAssignmentView extends StatelessWidget {
               "${service!.durationMinutes} ${context.tr.minutes_label}",
             ),
           ],
+          if (_locating || _distanceMiles != null) ...[
+            hGap16,
+            _buildPatientDetailRow(
+              Icons.social_distance_outlined,
+              context.tr.distance_label,
+              _locating
+                  ? context.tr.locating_you
+                  : "${_distanceMiles!.toStringAsFixed(1)} ${context.tr.miles_away}",
+            ),
+          ],
         ],
       ),
     );
@@ -332,7 +534,14 @@ class NewAssignmentView extends StatelessWidget {
     );
   }
 
-  Widget _buildLocationCard(BuildContext context, AddressModel? address) {
+  Widget _buildLocationCard(
+    BuildContext context,
+    VisitModel? visit,
+    AddressModel? address,
+  ) {
+    final lat = double.tryParse(visit?.latitude ?? '');
+    final lng = double.tryParse(visit?.longitude ?? '');
+    final hasCoords = lat != null && lng != null;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -347,17 +556,100 @@ class NewAssignmentView extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            height: 200.h,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-              image: const DecorationImage(
-                image: AssetImage("assets/images/map_bg.png"),
-                fit: BoxFit.cover,
-              ),
-            ),
-            child: const Center(
-              child: Icon(Icons.location_pin, color: Colors.red, size: 48),
+          ClipRRect(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+            child: SizedBox(
+              height: 200.h,
+              child: hasCoords
+                  ? Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        GoogleMap(
+                          initialCameraPosition: CameraPosition(
+                            target: LatLng(lat, lng),
+                            zoom: 15,
+                          ),
+                          markers: {
+                            Marker(
+                              markerId: const MarkerId('visit_location'),
+                              position: LatLng(lat, lng),
+                              icon: BitmapDescriptor.defaultMarkerWithHue(
+                                BitmapDescriptor.hueRed,
+                              ),
+                            ),
+                          },
+                          zoomControlsEnabled: false,
+                          zoomGesturesEnabled: false,
+                          scrollGesturesEnabled: false,
+                          rotateGesturesEnabled: false,
+                          tiltGesturesEnabled: false,
+                          myLocationButtonEnabled: false,
+                          mapToolbarEnabled: false,
+                          liteModeEnabled: true,
+                        ),
+                        // Transparent tap target on top of the (gesture-
+                        // disabled) preview map - opens full navigation
+                        // in the Google Maps app.
+                        Positioned.fill(
+                          child: Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: () => _launchMap(
+                                visit!.latitude!,
+                                visit.longitude!,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          bottom: 12.h,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 14.w,
+                              vertical: 8.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(20.r),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.1),
+                                  blurRadius: 6,
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.near_me_outlined,
+                                  size: 14,
+                                  color: Color(0xFF13354E),
+                                ),
+                                wGap5,
+                                Text(
+                                  context.tr.tap_for_directions,
+                                  style: TextStyle(
+                                    fontSize: 11.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: const Color(0xFF13354E),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : Container(
+                      color: const Color(0xFFF1F5F9),
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.location_off_outlined,
+                        size: 32.sp,
+                        color: const Color(0xFFCBD5E1),
+                      ),
+                    ),
             ),
           ),
           Padding(
@@ -427,9 +719,9 @@ class NewAssignmentView extends StatelessWidget {
                 onPressed: isLoading
                     ? null
                     : () {
-                        if (assignment.assignmentId != null) {
+                        if (widget.assignment.assignmentId != null) {
                           context.read<AssignmentsCubit>().acceptAssignment(
-                            assignment.assignmentId!,
+                            widget.assignment.assignmentId!,
                           );
                         }
                       },
@@ -459,9 +751,9 @@ class NewAssignmentView extends StatelessWidget {
                 onPressed: isLoading
                     ? null
                     : () {
-                        if (assignment.assignmentId != null) {
+                        if (widget.assignment.assignmentId != null) {
                           context.read<AssignmentsCubit>().declineAssignment(
-                            assignment.assignmentId!,
+                            widget.assignment.assignmentId!,
                           );
                         }
                       },

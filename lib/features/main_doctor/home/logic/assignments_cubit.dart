@@ -56,7 +56,10 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
             response.message ?? "Assignment accepted successfully",
           ),
         );
-        getAvailableAssignments(); // Refresh the list
+        // Refresh both the available list and the active-assignment card
+        // so the newly accepted assignment shows up immediately.
+        await getAvailableAssignments();
+        await getActiveAssignment();
       } else {
         emit(
           AssignmentsState.acceptAssignmentError(

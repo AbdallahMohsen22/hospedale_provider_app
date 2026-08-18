@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/data/repo/doctor_profile_repo.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_state.dart';
 import 'package:injectable/injectable.dart';
@@ -20,6 +21,18 @@ class DoctorProfileCubit extends Cubit<DoctorProfileState> {
       }
     } catch (e) {
       emit(DoctorProfileState.error(message: e.toString()));
+    }
+  }
+
+  Future<bool> updateDoctorProfile(Map<String, dynamic> body) async {
+    try {
+      await _doctorProfileRepo.updateDoctorProfile(body);
+      AppHelper.showToast("Profile updated successfully.");
+      await getDoctorProfile();
+      return true;
+    } catch (e) {
+      AppHelper.showToast(e.toString(), isError: true);
+      return false;
     }
   }
 }

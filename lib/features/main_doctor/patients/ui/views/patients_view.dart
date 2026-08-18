@@ -64,7 +64,8 @@ class _PatientsViewState extends State<PatientsView> {
           ),
         ],*/
       ),
-      body: Column(
+      body: ResponsiveScaffoldBody(
+        child: Column(
         children: [
           _buildSearchBar(),
           //_buildTabs(),
@@ -97,6 +98,7 @@ class _PatientsViewState extends State<PatientsView> {
             ),
           ),
         ],
+        ),
       ),
     );
   }

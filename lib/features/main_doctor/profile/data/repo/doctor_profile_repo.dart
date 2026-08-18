@@ -11,4 +11,10 @@ class DoctorProfileRepo {
   Future<DoctorProfileResponseModel> getDoctorProfile() async {
     return _apiClient.getDoctorProfile();
   }
+
+  Future<Map<String, dynamic>> updateDoctorProfile(
+    Map<String, dynamic> body,
+  ) async {
+    return _apiClient.updateDoctorProfile(body);
+  }
 }

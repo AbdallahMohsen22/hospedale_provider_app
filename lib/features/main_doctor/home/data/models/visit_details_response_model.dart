@@ -111,6 +111,7 @@ class ServiceDetailsModel {
       _$ServiceDetailsModelFromJson(json);
   final int? id;
   final String? name;
+  @JsonKey(fromJson: _servicePriceFromJson)
   final String? price;
   @JsonKey(name: 'duration_minutes')
   final int? durationMinutes;
@@ -118,6 +119,11 @@ class ServiceDetailsModel {
 
   Map<String, dynamic> toJson() => _$ServiceDetailsModelToJson(this);
 }
+
+/// The backend returns `price` as either a JSON number or a string
+/// depending on the endpoint - normalize to String to match the UI's
+/// expected type while keeping null-safety.
+String? _servicePriceFromJson(dynamic json) => json?.toString();
 
 @JsonSerializable()
 class PatientDetailsModel {

@@ -9,14 +9,18 @@ import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/doctor_home_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/home_extras_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/recent_activity_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/ui/views/home_doctor_view.dart';
+import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/logic/doctor_patients_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/ui/views/patients_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/ui/views/profile_doctor_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/logic/schedule_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/schedule_view.dart';
-import 'package:hospedale_provider_app/features/main_patient/chat/ui/views/chat_list_view.dart';
+import 'package:hospedale_provider_app/features/chat/logic/chat_cubit.dart';
+import 'package:hospedale_provider_app/features/chat/ui/views/chat_list_view.dart';
 import 'package:hospedale_provider_app/generated/assets.dart';
 import 'package:hospedale_provider_app/generated/l10n.dart';
 
@@ -97,6 +101,17 @@ class _NavBarState extends State<NavBar> {
                             ..getAvailableAssignments()
                             ..getActiveAssignment(),
                         ),
+                        BlocProvider(
+                          create: (context) =>
+                              di<NotificationsCubit>()..getNotifications(),
+                        ),
+                        BlocProvider(
+                          create: (context) =>
+                              di<RecentActivityCubit>()..getRecentActivity(),
+                        ),
+                        BlocProvider(
+                          create: (context) => di<HomeExtrasCubit>(),
+                        ),
                       ],
                       child: const HomeDoctorView(),
                     ),
@@ -104,7 +119,10 @@ class _NavBarState extends State<NavBar> {
                       create: (context) => di<ScheduleCubit>(),
                       child: const ScheduleView(),
                     ),
-                    const ChatListView(),
+                    BlocProvider(
+                      create: (context) => di<ChatCubit>(),
+                      child: const ChatListView(),
+                    ),
                     BlocProvider(
                       create: (context) => di<DoctorPatientsCubit>(),
                       child: const PatientsView(),

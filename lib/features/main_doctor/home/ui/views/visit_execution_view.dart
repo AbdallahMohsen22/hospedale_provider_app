@@ -376,6 +376,10 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
         hGap24,
         _buildVitalsButton(),
         hGap16,
+        _buildMedicationAdminButton(),
+        hGap16,
+        _buildSoapNoteButton(),
+        hGap16,
         _buildReportButton(),
         hGap16,
         _buildLocationVerifiedBadge(),
@@ -676,6 +680,117 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     );
   }
 
+  Widget _buildMedicationAdminButton() {
+    return InkWell(
+      onTap: () {
+        context.pushNamed(
+          medicationAdministrationPageRoute,
+          arguments: widget.visitId,
+        );
+      },
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: const Color(0xFFF1F5F9)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(10.r),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF1F5F9),
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: const Icon(
+                Icons.medication_outlined,
+                color: Color(0xFF13354E),
+              ),
+            ),
+            wGap16,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr.medication_administration,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF13354E),
+                    ),
+                  ),
+                  Text(
+                    context.tr.log_medication_desc,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: const Color(0xFF94A3B8),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSoapNoteButton() {
+    return InkWell(
+      onTap: () {
+        context.pushNamed(
+          soapNoteViewPageRoute,
+          arguments: {
+            'visitId': widget.visitId,
+            'patientName': visitDetails?.patient?.fullName ?? context.tr.patient,
+          },
+        );
+      },
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: const Color(0xFFF1F5F9)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(10.r),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF1F5F9),
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: const Icon(
+                Icons.auto_awesome_outlined,
+                color: Color(0xFF13354E),
+              ),
+            ),
+            wGap16,
+            Expanded(
+              child: Text(
+                context.tr.soap_note_draft,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF13354E),
+                ),
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildLocationVerifiedBadge() {
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -724,10 +839,17 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       child: SafeArea(
         child: ElevatedButton(
           onPressed: () {
-            context.pushNamed(
-              visitTrackingPageRoute,
-              arguments: widget.visitId,
-            );
+            if (isArrived) {
+              context.pushNamed(
+                patientDocumentationPageRoute,
+                arguments: widget.visitId,
+              );
+            } else {
+              context.pushNamed(
+                visitTrackingPageRoute,
+                arguments: widget.visitId,
+              );
+            }
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF13354E),

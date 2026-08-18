@@ -50,12 +50,12 @@ class _LoginViewState extends State<LoginView> {
           success: (response) {
             final user = response.data?.user;
             if (user != null) {
-              if (user.role?.toLowerCase() != 'doctor') {
+              if (!kAllowedProviderRoles.contains(user.role?.toLowerCase())) {
                 final isAr =
                     Localizations.localeOf(context).languageCode == 'ar';
                 final msg = isAr
-                    ? "هذا التطبيق مخصص للأطباء فقط."
-                    : "This app is only for doctors.";
+                    ? "هذا التطبيق مخصص للأطباء والممرضين فقط."
+                    : "This app is only for doctors and nurses.";
                 AppHelper.showToast(msg, isError: true);
                 UserCacheService.deleteUser();
                 return;
