@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
+import 'package:signature/signature.dart';
 
 class VisitReportView extends StatefulWidget {
   const VisitReportView({required this.visitId, super.key});
@@ -23,7 +26,25 @@ class _VisitReportViewState extends State<VisitReportView> {
   final _assessmentController = TextEditingController();
   final _treatmentGivenController = TextEditingController();
   final _followUpNeededController = TextEditingController();
-  final _signatureController = TextEditingController();
+  final SignatureController _signatureController = SignatureController(
+    penStrokeWidth: 3,
+    penColor: const Color(0xFF13354E),
+  );
+  bool _signatureMissing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Repaint the pad's empty-state hint and clear any validation error as
+    // soon as the doctor starts/stops drawing.
+    _signatureController.addListener(() {
+      if (_signatureMissing && _signatureController.isNotEmpty) {
+        setState(() => _signatureMissing = false);
+      } else {
+        setState(() {});
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -38,22 +59,28 @@ class _VisitReportViewState extends State<VisitReportView> {
     super.dispose();
   }
 
-  void _submit() {
-    if (_formKey.currentState!.validate()) {
-      context.read<AssignmentsCubit>().submitReport(
-        widget.visitId,
-        {
-          'chief_complaint': _chiefComplaintController.text,
-          'history': _historyController.text,
-          'physical_exam': _physicalExamController.text,
-          'findings': _findingsController.text,
-          'assessment': _assessmentController.text,
-          'treatment_given': _treatmentGivenController.text,
-          'follow_up_needed': _followUpNeededController.text,
-          'signature': _signatureController.text,
-        },
-      );
-    }
+  Future<void> _submit() async {
+    final formValid = _formKey.currentState!.validate();
+    final hasSignature = _signatureController.isNotEmpty;
+    setState(() => _signatureMissing = !hasSignature);
+    if (!formValid || !hasSignature) return;
+
+    final pngBytes = await _signatureController.toPngBytes();
+    if (!mounted) return;
+
+    context.read<AssignmentsCubit>().submitReport(
+      widget.visitId,
+      {
+        'chief_complaint': _chiefComplaintController.text,
+        'history': _historyController.text,
+        'physical_exam': _physicalExamController.text,
+        'findings': _findingsController.text,
+        'assessment': _assessmentController.text,
+        'treatment_given': _treatmentGivenController.text,
+        'follow_up_needed': _followUpNeededController.text,
+        'signature': pngBytes != null ? base64Encode(pngBytes) : '',
+      },
+    );
   }
 
   @override
@@ -173,13 +200,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                   hGap24,
                   const Divider(),
                   hGap24,
-                  _buildTextField(
-                    controller: _signatureController,
-                    label: context.tr.doctor_signature,
-                    hint: context.tr.doctor_signature_hint,
-                    icon: Icons.draw_outlined,
-                    validator: (v) => v?.isEmpty ?? true ? context.tr.signature_is_required : null,
-                  ),
+                  _buildSignaturePad(),
                   hGap32,
                   ElevatedButton(
                     onPressed: isLoading ? null : _submit,
@@ -235,25 +256,181 @@ class _VisitReportViewState extends State<VisitReportView> {
           controller: controller,
           maxLines: maxLines,
           style: TextStyle(fontSize: 14.sp, color: const Color(0xFF13354E)),
-          validator: validator ?? (value) {
-            if (value == null || value.isEmpty) {
-              return context.tr.field_is_required;
-            }
-            return null;
-          },
+          validator:
+              validator ??
+              (value) {
+                if (value == null || value.isEmpty) {
+                  return context.tr.field_is_required;
+                }
+                return null;
+              },
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: TextStyle(color: const Color(0xFF94A3B8), fontSize: 14.sp),
-            prefixIcon: icon != null ? Icon(icon, color: const Color(0xFF94A3B8), size: 20) : null,
+            hintStyle: TextStyle(
+              color: const Color(0xFF94A3B8),
+              fontSize: 14.sp,
+            ),
+            prefixIcon: icon != null
+                ? Icon(icon, color: const Color(0xFF94A3B8), size: 20)
+                : null,
             filled: true,
             fillColor: const Color(0xFFF8FAFC),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide.none,
             ),
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 16.h,
+            ),
           ),
         ),
+      ],
+    );
+  }
+
+  Widget _buildSignaturePad() {
+    final isEmpty = _signatureController.isEmpty;
+    final borderColor = _signatureMissing
+        ? const Color(0xFFEF4444)
+        : (isEmpty ? const Color(0xFFE2E8F0) : const Color(0xFF13354E));
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.draw_outlined,
+                  size: 16.sp,
+                  color: const Color(0xFF13354E),
+                ),
+                wGap5,
+                Text(
+                  context.tr.doctor_signature,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF13354E),
+                  ),
+                ),
+              ],
+            ),
+            AnimatedOpacity(
+              opacity: isEmpty ? 0 : 1,
+              duration: const Duration(milliseconds: 150),
+              child: TextButton.icon(
+                onPressed: isEmpty
+                    ? null
+                    : () => setState(_signatureController.clear),
+                icon: const Icon(Icons.replay_outlined, size: 16),
+                label: Text(
+                  context.tr.clear_pad,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFF2563EB),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ),
+            ),
+          ],
+        ),
+        hGap8,
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          height: 180.h,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFFFFFFF), Color(0xFFF8FAFC)],
+            ),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(color: borderColor, width: isEmpty ? 1 : 1.5),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16.r),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                // Guide baseline, like a physical signature line.
+                Positioned(
+                  left: 20.w,
+                  right: 20.w,
+                  bottom: 36.h,
+                  child: Container(height: 1, color: const Color(0xFFE2E8F0)),
+                ),
+                Positioned(
+                  left: 16.w,
+                  bottom: 14.h,
+                  child: Icon(
+                    Icons.close,
+                    size: 14.sp,
+                    color: const Color(0xFFCBD5E1),
+                  ),
+                ),
+                IgnorePointer(
+                  ignoring: true,
+                  child: AnimatedOpacity(
+                    opacity: isEmpty ? 1 : 0,
+                    duration: const Duration(milliseconds: 150),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.gesture,
+                          size: 28.sp,
+                          color: const Color(0xFFCBD5E1),
+                        ),
+                        hGap6,
+                        Text(
+                          context.tr.sign_here_hint,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF94A3B8),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Signature(
+                  controller: _signatureController,
+                  backgroundColor: Colors.transparent,
+                ),
+              ],
+            ),
+          ),
+        ),
+        hGap6,
+        if (_signatureMissing)
+          Text(
+            context.tr.signature_is_required,
+            style: TextStyle(fontSize: 11.sp, color: const Color(0xFFEF4444)),
+          )
+        else
+          Text(
+            context.tr.doctor_signature_hint,
+            style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+          ),
       ],
     );
   }

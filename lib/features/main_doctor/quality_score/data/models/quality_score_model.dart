@@ -1,3 +1,5 @@
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
+
 double _asDouble(dynamic v) => (v as num?)?.toDouble() ?? 0;
 int _asInt(dynamic v) => (v as num?)?.toInt() ?? 0;
 String _asString(dynamic v) => v?.toString() ?? '';
@@ -88,23 +90,24 @@ class QualityScoreData {
       lateVisits30d: _asInt(data['late_visits_30d'] ?? data['late_visits']),
       lateVisitsPrevious: _asInt(data['late_visits_previous']),
       weeklyGoals:
-          (data['weekly_goals'] as List?)
-              ?.map((e) => WeeklyGoal.fromJson(e as Map<String, dynamic>))
-              .toList() ??
+          extractJsonList(
+            data,
+            keys: const ['weekly_goals'],
+          )?.map(WeeklyGoal.fromJson).toList() ??
           const [],
       feedback:
           reviewsOverride ??
-          (data['feedback'] as List?)
-              ?.map((e) => PatientFeedback.fromJson(e as Map<String, dynamic>))
-              .toList() ??
+          extractJsonList(
+            data,
+            keys: const ['feedback'],
+          )?.map(PatientFeedback.fromJson).toList() ??
           const [],
       trend:
           trendOverride ??
-          (data['trend'] as List?)
-              ?.map(
-                (e) => MonthlyTrendPoint.fromJson(e as Map<String, dynamic>),
-              )
-              .toList() ??
+          extractJsonList(
+            data,
+            keys: const ['trend'],
+          )?.map(MonthlyTrendPoint.fromJson).toList() ??
           const [],
     );
   }

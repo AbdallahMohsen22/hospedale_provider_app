@@ -11,17 +11,24 @@ class MedicationAdministrationView extends StatefulWidget {
   final int visitId;
 
   @override
-  State<MedicationAdministrationView> createState() => _MedicationAdministrationViewState();
+  State<MedicationAdministrationView> createState() =>
+      _MedicationAdministrationViewState();
 }
 
-class _MedicationAdministrationViewState extends State<MedicationAdministrationView> {
+class _MedicationAdministrationViewState
+    extends State<MedicationAdministrationView> {
   String? _selectedMedication;
   String? _selectedRoute;
   final _doseController = TextEditingController();
   final _notesController = TextEditingController();
   final Set<String> _reactions = {};
 
-  static const _reactionOptions = ['No reaction', 'Dizziness', 'Nausea', 'Itching'];
+  static const _reactionOptions = [
+    'No reaction',
+    'Dizziness',
+    'Nausea',
+    'Itching',
+  ];
 
   @override
   void initState() {
@@ -49,12 +56,18 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
         if (state.isLoading && ctx == null) {
           return const Scaffold(
             backgroundColor: Color(0xFFF8FAFC),
-            body: Center(child: CircularProgressIndicator(color: Color(0xFF13354E))),
+            body: Center(
+              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            ),
           );
         }
         if (ctx == null) return const SizedBox.shrink();
-        _selectedMedication ??= ctx.medicationOptions.first;
-        _selectedRoute ??= ctx.routeOptions.first;
+        if (_selectedMedication == null && ctx.medicationOptions.isNotEmpty) {
+          _selectedMedication = ctx.medicationOptions.first;
+        }
+        if (_selectedRoute == null && ctx.routeOptions.isNotEmpty) {
+          _selectedRoute = ctx.routeOptions.first;
+        }
 
         return Scaffold(
           backgroundColor: const Color(0xFFF8FAFC),
@@ -67,14 +80,24 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
             ),
             title: Text(
               context.tr.medication_administration,
-              style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF13354E),
+              ),
             ),
           ),
           body: ResponsiveScaffoldBody(
             child: ListView(
               padding: EdgeInsets.all(16.r),
               children: [
-                Text(context.tr.log_medication_desc, style: TextStyle(fontSize: 13.sp, color: const Color(0xFF64748B))),
+                Text(
+                  context.tr.log_medication_desc,
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    color: const Color(0xFF64748B),
+                  ),
+                ),
                 hGap20,
                 _buildFormCard(context, state),
                 hGap16,
@@ -106,12 +129,23 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
             children: [
               const Icon(Icons.medication_outlined, color: Color(0xFF13354E)),
               wGap8,
-              Text(context.tr.administration_details, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+              Text(
+                context.tr.administration_details,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF13354E),
+                ),
+              ),
             ],
           ),
           const Divider(height: 24),
           _label(context.tr.medication_name),
-          _dropdown(_selectedMedication!, ctx.medicationOptions, (v) => setState(() => _selectedMedication = v)),
+          _dropdown(
+            _selectedMedication,
+            ctx.medicationOptions,
+            (v) => setState(() => _selectedMedication = v),
+          ),
           hGap16,
           _label(context.tr.dose_administered),
           TextField(
@@ -120,7 +154,11 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
           ),
           hGap16,
           _label(context.tr.route_label),
-          _dropdown(_selectedRoute!, ctx.routeOptions, (v) => setState(() => _selectedRoute = v)),
+          _dropdown(
+            _selectedRoute,
+            ctx.routeOptions,
+            (v) => setState(() => _selectedRoute = v),
+          ),
           hGap16,
           _label(context.tr.patient_reaction_log),
           hGap8,
@@ -130,17 +168,32 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
             children: _reactionOptions.map((r) {
               final selected = _reactions.contains(r);
               return GestureDetector(
-                onTap: () => setState(() => selected ? _reactions.remove(r) : _reactions.add(r)),
+                onTap: () => setState(
+                  () => selected ? _reactions.remove(r) : _reactions.add(r),
+                ),
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 14.w,
+                    vertical: 10.h,
+                  ),
                   decoration: BoxDecoration(
-                    color: selected ? const Color(0xFF13354E) : const Color(0xFFF8FAFC),
+                    color: selected
+                        ? const Color(0xFF13354E)
+                        : const Color(0xFFF8FAFC),
                     borderRadius: BorderRadius.circular(20.r),
-                    border: Border.all(color: selected ? const Color(0xFF13354E) : const Color(0xFFE2E8F0)),
+                    border: Border.all(
+                      color: selected
+                          ? const Color(0xFF13354E)
+                          : const Color(0xFFE2E8F0),
+                    ),
                   ),
                   child: Text(
                     r,
-                    style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700, color: selected ? Colors.white : const Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
+                      color: selected ? Colors.white : const Color(0xFF64748B),
+                    ),
                   ),
                 ),
               );
@@ -154,18 +207,30 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
           ),
           hGap20,
           ElevatedButton.icon(
-            onPressed: state.isSubmitting
+            onPressed:
+                (state.isSubmitting ||
+                    _selectedMedication == null ||
+                    _selectedRoute == null)
                 ? null
-                : () => context.read<MedicationAdminCubit>().confirmAdministration(
-                      visitId: widget.visitId,
-                      medication: _selectedMedication!,
-                      dose: _doseController.text,
-                      route: _selectedRoute!,
-                      reactions: _reactions.toList(),
-                      notes: _notesController.text,
-                    ),
+                : () => context
+                      .read<MedicationAdminCubit>()
+                      .confirmAdministration(
+                        visitId: widget.visitId,
+                        medication: _selectedMedication!,
+                        dose: _doseController.text,
+                        route: _selectedRoute!,
+                        reactions: _reactions.toList(),
+                        notes: _notesController.text,
+                      ),
             icon: state.isSubmitting
-                ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
                 : const Icon(Icons.check_circle_outline),
             label: Text(context.tr.confirm_administration),
             style: ElevatedButton.styleFrom(
@@ -173,7 +238,9 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
               foregroundColor: Colors.white,
               minimumSize: Size(double.infinity, 52.h),
               elevation: 0,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.r),
+              ),
             ),
           ),
           hGap10,
@@ -183,7 +250,9 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
               minimumSize: Size(double.infinity, 48.h),
               foregroundColor: const Color(0xFF64748B),
               side: const BorderSide(color: Color(0xFFE2E8F0)),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.r),
+              ),
             ),
             child: Text(context.tr.cancel),
           ),
@@ -193,27 +262,64 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
   }
 
   Widget _label(String text) => Padding(
-        padding: EdgeInsets.only(bottom: 8.h),
-        child: Text(text, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700, color: const Color(0xFF13354E))),
-      );
+    padding: EdgeInsets.only(bottom: 8.h),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 12.sp,
+        fontWeight: FontWeight.w700,
+        color: const Color(0xFF13354E),
+      ),
+    ),
+  );
 
   InputDecoration _inputDecoration(String hint) => InputDecoration(
-        hintText: hint,
-        filled: true,
-        fillColor: const Color(0xFFF8FAFC),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r), borderSide: BorderSide.none),
-        contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
-      );
+    hintText: hint,
+    filled: true,
+    fillColor: const Color(0xFFF8FAFC),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide.none,
+    ),
+    contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+  );
 
-  Widget _dropdown(String value, List<String> options, ValueChanged<String?> onChanged) {
+  Widget _dropdown(
+    String? value,
+    List<String> options,
+    ValueChanged<String?> onChanged,
+  ) {
+    if (options.isEmpty) {
+      return Container(
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF8FAFC),
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Text(
+          context.tr.no_options_available,
+          style: TextStyle(fontSize: 13.sp, color: const Color(0xFF94A3B8)),
+        ),
+      );
+    }
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w),
-      decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(12.r)),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(12.r),
+      ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: value,
           isExpanded: true,
-          items: options.map((o) => DropdownMenuItem(value: o, child: Text(o, style: TextStyle(fontSize: 13.sp)))).toList(),
+          items: options
+              .map(
+                (o) => DropdownMenuItem(
+                  value: o,
+                  child: Text(o, style: TextStyle(fontSize: 13.sp)),
+                ),
+              )
+              .toList(),
           onChanged: onChanged,
         ),
       ),
@@ -241,14 +347,29 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(ctx.patientName, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                Text(
+                  ctx.patientName,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
+                ),
                 hGap8,
                 Row(
                   children: [
-                    _pill(ctx.allergyLabel, const Color(0xFFFEE2E2), const Color(0xFFDC2626)),
+                    _pill(
+                      ctx.allergyLabel,
+                      const Color(0xFFFEE2E2),
+                      const Color(0xFFDC2626),
+                    ),
                     if (ctx.isFallRisk) ...[
                       wGap8,
-                      _pill(context.tr.fall_risk_caps, const Color(0xFFEFF6FF), const Color(0xFF2563EB)),
+                      _pill(
+                        context.tr.fall_risk_caps,
+                        const Color(0xFFEFF6FF),
+                        const Color(0xFF2563EB),
+                      ),
                     ],
                   ],
                 ),
@@ -256,9 +377,18 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _vitalStat(context.tr.heart_rate_label, '${ctx.heartRate} BPM'),
-                    _vitalStat(context.tr.blood_pressure_label, ctx.bloodPressure),
-                    _vitalStat(context.tr.oxygen_sat_label, '${ctx.oxygenSat}%'),
+                    _vitalStat(
+                      context.tr.heart_rate_label,
+                      '${ctx.heartRate} BPM',
+                    ),
+                    _vitalStat(
+                      context.tr.blood_pressure_label,
+                      ctx.bloodPressure,
+                    ),
+                    _vitalStat(
+                      context.tr.oxygen_sat_label,
+                      '${ctx.oxygenSat}%',
+                    ),
                   ],
                 ),
               ],
@@ -270,20 +400,39 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
   }
 
   Widget _pill(String text, Color bg, Color fg) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20.r)),
-        child: Text(text, style: TextStyle(fontSize: 9.sp, fontWeight: FontWeight.w800, color: fg)),
-      );
+    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+    decoration: BoxDecoration(
+      color: bg,
+      borderRadius: BorderRadius.circular(20.r),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(fontSize: 9.sp, fontWeight: FontWeight.w800, color: fg),
+    ),
+  );
 
   Widget _vitalStat(String label, String value) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8))),
-          Text(value, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        label,
+        style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8)),
+      ),
+      Text(
+        value,
+        style: TextStyle(
+          fontSize: 13.sp,
+          fontWeight: FontWeight.w800,
+          color: const Color(0xFF13354E),
+        ),
+      ),
+    ],
+  );
 
-  Widget _buildHistoryCard(BuildContext context, List<MedicationHistoryEntry> history) {
+  Widget _buildHistoryCard(
+    BuildContext context,
+    List<MedicationHistoryEntry> history,
+  ) {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -298,7 +447,14 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
             children: [
               const Icon(Icons.history, size: 18, color: Color(0xFF13354E)),
               wGap8,
-              Text(context.tr.recent_history, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+              Text(
+                context.tr.recent_history,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF13354E),
+                ),
+              ),
             ],
           ),
           hGap12,
@@ -312,19 +468,39 @@ class _MedicationAdministrationViewState extends State<MedicationAdministrationV
                     margin: EdgeInsets.only(top: 5.h),
                     width: 8,
                     height: 8,
-                    decoration: BoxDecoration(color: const Color(0xFF2563EB), shape: BoxShape.circle),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF2563EB),
+                      shape: BoxShape.circle,
+                    ),
                   ),
                   wGap12,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(h.name, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-                        Text(h.doseAndTime, style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8))),
+                        Text(
+                          h.name,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w800,
+                            color: const Color(0xFF13354E),
+                          ),
+                        ),
+                        Text(
+                          h.doseAndTime,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            color: const Color(0xFF94A3B8),
+                          ),
+                        ),
                         if (h.loggedBy != null)
                           Text(
                             '${context.tr.logged_by} ${h.loggedBy}',
-                            style: TextStyle(fontSize: 10.sp, color: const Color(0xFF16A34A), fontWeight: FontWeight.w700),
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              color: const Color(0xFF16A34A),
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                       ],
                     ),

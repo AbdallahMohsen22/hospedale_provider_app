@@ -5,6 +5,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/data/models/doctor_patients_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/logic/patient_profile_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/logic/patient_profile_state.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class PatientProfileView extends StatefulWidget {
   const PatientProfileView({required this.patientId, super.key});
@@ -29,7 +30,8 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           loading: () => const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           ),
-          success: (profile) => _buildProfileContent(context, profile),
+          success: (profile, extras) =>
+              _buildProfileContent(context, profile, extras),
           error: (message) => Scaffold(
             body: Center(child: Text(message)),
           ),
@@ -44,6 +46,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
   Widget _buildProfileContent(
     BuildContext context,
     DoctorPatientProfileData profile,
+    PatientProfileExtras extras,
   ) {
     final patient = profile.patient;
     return Scaffold(
@@ -67,31 +70,40 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       ),
       body: ResponsiveScaffoldBody(
         child: SingleChildScrollView(
-        padding: EdgeInsets.all(16.w),
-        child: Column(
-          children: [
-            _buildProfileHeader(patient),
-            hGap16,
-            _buildPatientInfo(patient),
-            hGap16,
-            _buildCareTools(context),
-            hGap16,
-            _buildVisitsList(profile.visits),
-            hGap16,
-            //_buildChronicConditions(),
-            //hGap16,
-            _buildAllergies(patient?.allergies),
-            hGap16,
-            _buildClinicalForms(),
-            hGap16,
-            //_buildCurrentMedications(),
-            //hGap16,
-            //_buildEmergencyContact(),
-            //hGap16,
-            //_buildConsentsAndLegal(),
-            //hGap60,
-          ],
-        ),
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            children: [
+              _buildProfileHeader(patient),
+              hGap16,
+              _buildPatientInfo(patient),
+              hGap16,
+              _buildCareTools(context),
+              hGap16,
+              _buildVisitsList(profile.visits),
+              hGap16,
+              if (extras.conditions.isNotEmpty) ...[
+                _buildChronicConditions(extras.conditions),
+                hGap16,
+              ],
+              _buildAllergies(patient?.allergies),
+              hGap16,
+              if (extras.medications.isNotEmpty) ...[
+                _buildCurrentMedications(extras.medications),
+                hGap16,
+              ],
+              if (extras.emergencyContact != null) ...[
+                _buildEmergencyContact(extras.emergencyContact!),
+                hGap16,
+              ],
+              _buildClinicalForms(),
+              hGap16,
+              if (extras.consents.isNotEmpty) ...[
+                _buildConsentsAndLegal(extras.consents),
+                hGap16,
+              ],
+              hGap60,
+            ],
+          ),
         ),
       ),
     );
@@ -171,7 +183,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
             context,
             icon: Icons.timeline_outlined,
             label: context.tr.health_feed_label,
-            onTap: () => context.pushNamed(healthFeedPageRoute, arguments: widget.patientId),
+            onTap: () => context.pushNamed(
+              healthFeedPageRoute,
+              arguments: widget.patientId,
+            ),
           ),
         ),
         wGap12,
@@ -180,7 +195,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
             context,
             icon: Icons.flag_outlined,
             label: context.tr.care_plan_label,
-            onTap: () => context.pushNamed(carePlanPageRoute, arguments: widget.patientId),
+            onTap: () => context.pushNamed(
+              carePlanPageRoute,
+              arguments: widget.patientId,
+            ),
           ),
         ),
       ],
@@ -209,7 +227,11 @@ class _PatientProfileViewState extends State<PatientProfileView> {
             hGap6,
             Text(
               label,
-              style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: AppColors.primaryColor),
+              style: TextStyle(
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primaryColor,
+              ),
               textAlign: TextAlign.center,
             ),
           ],
@@ -364,9 +386,289 @@ class _PatientProfileViewState extends State<PatientProfileView> {
     );
   }
 
+  Widget _buildChronicConditions(List<Map<String, dynamic>> conditions) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(
+              Icons.monitor_heart_outlined,
+              size: 20,
+              color: AppColors.primaryColor,
+            ),
+            wGap8,
+            Text(
+              context.tr.chronic_conditions_label,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w800,
+                color: AppColors.primaryColor,
+              ),
+            ),
+          ],
+        ),
+        hGap12,
+        Wrap(
+          spacing: 8.w,
+          runSpacing: 8.h,
+          children: conditions
+              .map(
+                (c) => Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 8.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEFF6FF),
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  child: Text(
+                    (c['name'] ?? c['condition_name'] ?? '').toString(),
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF2563EB),
+                    ),
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+      ],
+    );
+  }
 
+  Widget _buildCurrentMedications(List<Map<String, dynamic>> medications) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(
+              Icons.medication_outlined,
+              size: 20,
+              color: AppColors.primaryColor,
+            ),
+            wGap8,
+            Text(
+              context.tr.current_medications_label,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w800,
+                color: AppColors.primaryColor,
+              ),
+            ),
+          ],
+        ),
+        hGap12,
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(color: const Color(0xFFE2E8F0)),
+          ),
+          child: Column(
+            children: [
+              for (var i = 0; i < medications.length; i++)
+                Container(
+                  padding: EdgeInsets.all(16.r),
+                  decoration: BoxDecoration(
+                    border: i == medications.length - 1
+                        ? null
+                        : const Border(
+                            bottom: BorderSide(color: Color(0xFFF1F5F9)),
+                          ),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              (medications[i]['name'] ??
+                                      medications[i]['medication_name'] ??
+                                      '')
+                                  .toString(),
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
+                            Text(
+                              [
+                                medications[i]['dosage'],
+                                medications[i]['frequency'],
+                              ].where((e) => e != null).join(' • '),
+                              style: TextStyle(
+                                fontSize: 11.sp,
+                                color: const Color(0xFF94A3B8),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 
+  Widget _buildEmergencyContact(Map<String, dynamic> contact) {
+    final phone = (contact['phone'] ?? '').toString();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(
+              Icons.contact_emergency_outlined,
+              size: 20,
+              color: AppColors.primaryColor,
+            ),
+            wGap8,
+            Text(
+              context.tr.emergency_contact_label,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w800,
+                color: AppColors.primaryColor,
+              ),
+            ),
+          ],
+        ),
+        hGap12,
+        Container(
+          padding: EdgeInsets.all(16.r),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF8FAFC),
+            borderRadius: BorderRadius.circular(16.r),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      (contact['name'] ?? context.tr.no_data).toString(),
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.primaryColor,
+                      ),
+                    ),
+                    Text(
+                      (contact['relationship'] ?? '').toString(),
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: const Color(0xFF64748B),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (phone.isNotEmpty)
+                IconButton(
+                  onPressed: () => launchUrl(Uri.parse('tel:$phone')),
+                  icon: const Icon(Icons.phone, color: AppColors.primaryColor),
+                  style: IconButton.styleFrom(
+                    backgroundColor: const Color(0xFF13354E),
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 
+  Widget _buildConsentsAndLegal(List<Map<String, dynamic>> consents) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(
+              Icons.gavel_outlined,
+              size: 20,
+              color: AppColors.primaryColor,
+            ),
+            wGap8,
+            Text(
+              context.tr.consents_legal_label,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w800,
+                color: AppColors.primaryColor,
+              ),
+            ),
+          ],
+        ),
+        hGap12,
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(color: const Color(0xFFE2E8F0)),
+          ),
+          child: Column(
+            children: [
+              for (var i = 0; i < consents.length; i++)
+                Container(
+                  padding: EdgeInsets.all(16.r),
+                  decoration: BoxDecoration(
+                    border: i == consents.length - 1
+                        ? null
+                        : const Border(
+                            bottom: BorderSide(color: Color(0xFFF1F5F9)),
+                          ),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          (consents[i]['title'] ??
+                                  consents[i]['name'] ??
+                                  consents[i]['type'] ??
+                                  '')
+                              .toString(),
+                          style: TextStyle(
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primaryColor,
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        (consents[i]['granted'] == true ||
+                                consents[i]['status'] == 'granted')
+                            ? Icons.check_circle
+                            : Icons.remove_circle_outline,
+                        color:
+                            (consents[i]['granted'] == true ||
+                                consents[i]['status'] == 'granted')
+                            ? const Color(0xFF10B981)
+                            : const Color(0xFFCBD5E1),
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _buildAllergies(List<dynamic>? allergies) {
     return Column(
@@ -462,10 +764,6 @@ class _PatientProfileViewState extends State<PatientProfileView> {
     );
   }
 
-
-
-
-
   Widget _buildClinicalForms() {
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
     return Column(
@@ -535,7 +833,9 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                       ),
                       hGap4,
                       Text(
-                        isAr ? "اضغط لعرض أو تعبئة النماذج الطبية" : "Tap to view or fill clinical forms",
+                        isAr
+                            ? "اضغط لعرض أو تعبئة النماذج الطبية"
+                            : "Tap to view or fill clinical forms",
                         style: TextStyle(
                           fontSize: 11.sp,
                           color: const Color(0xFF94A3B8),

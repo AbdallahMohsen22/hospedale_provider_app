@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/patient_documentation/data/models/patient_documentation_model.dart';
 import 'package:injectable/injectable.dart';
 
@@ -10,13 +13,30 @@ class PatientDocumentationRepo {
   Future<PatientDocumentationContext> getContext(int visitId) async {
     final visitDetails = await _apiClient.getVisitDetails(visitId);
     final patient = visitDetails.data?.patient;
-    final documentationJson = patient?.id != null
-        ? await _apiClient.getPatientDocumentation(patient!.id!)
-        : <String, dynamic>{};
+    final results = await Future.wait([
+      patient?.id != null
+          ? _apiClient.getPatientDocumentation(patient!.id!)
+          : Future.value(<String, dynamic>{}),
+      getPhotos(visitId),
+    ]);
     return PatientDocumentationContext.fromJson(
       patientName: patient?.fullName ?? '',
-      documentationJson: documentationJson,
+      documentationJson: results[0] as Map<String, dynamic>,
+      photos: results[1] as List<VisitPhoto>,
     );
+  }
+
+  Future<List<VisitPhoto>> getPhotos(int visitId) async {
+    final json = await _apiClient.getVisitPhotos(visitId);
+    return extractJsonList(
+          json,
+          keys: const ['photos'],
+        )?.map(VisitPhoto.fromJson).toList() ??
+        const [];
+  }
+
+  Future<void> uploadPhoto(int visitId, File photo) async {
+    await _apiClient.addVisitPhoto(visitId, photo);
   }
 
   Future<void> submitDocumentation({

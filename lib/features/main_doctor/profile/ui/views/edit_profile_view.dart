@@ -18,9 +18,11 @@ class EditProfileView extends StatefulWidget {
 
 class _EditProfileViewState extends State<EditProfileView> {
   final _nameController = TextEditingController();
-  final _specializationController = TextEditingController();
+  final _credentialsController = TextEditingController();
   final _bioController = TextEditingController();
+  final _languagesController = TextEditingController();
   final _imagePicker = ImagePicker();
+  final List<String> _specializations = [];
   bool _acceptingNewPatients = true;
   bool _isSaving = false;
   bool _isUploadingAvatar = false;
@@ -55,17 +57,34 @@ class _EditProfileViewState extends State<EditProfileView> {
   @override
   void dispose() {
     _nameController.dispose();
-    _specializationController.dispose();
+    _credentialsController.dispose();
     _bioController.dispose();
+    _languagesController.dispose();
     super.dispose();
+  }
+
+  Future<void> _addSpecialization() async {
+    final controller = TextEditingController();
+    final value = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) =>
+          _AddSpecializationSheet(controller: controller),
+    );
+    if (value != null && value.isNotEmpty) {
+      setState(() => _specializations.add(value));
+    }
   }
 
   Future<void> _save() async {
     setState(() => _isSaving = true);
     final ok = await context.read<DoctorProfileCubit>().updateDoctorProfile({
       'name': _nameController.text.trim(),
-      'specialization': _specializationController.text.trim(),
+      'specialization': _credentialsController.text.trim(),
       'bio': _bioController.text.trim(),
+      'languages': _languagesController.text.trim(),
+      'specializations': _specializations,
       'accepting_new_patients': _acceptingNewPatients,
     });
     if (!mounted) return;
@@ -87,7 +106,7 @@ class _EditProfileViewState extends State<EditProfileView> {
         title: Text(
           context.tr.edit_profile,
           style: TextStyle(
-            fontSize: 18.sp,
+            fontSize: 17.sp,
             fontWeight: FontWeight.w800,
             color: const Color(0xFF13354E),
           ),
@@ -101,7 +120,7 @@ class _EditProfileViewState extends State<EditProfileView> {
               if (!_hydrated) {
                 _hydrated = true;
                 _nameController.text = data.name ?? '';
-                _specializationController.text = data.specialization ?? '';
+                _credentialsController.text = data.specialization ?? '';
                 _bioController.text = data.bio ?? '';
               }
             },
@@ -123,27 +142,35 @@ class _EditProfileViewState extends State<EditProfileView> {
           );
           return ResponsiveScaffoldBody(
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  hGap8,
                   _buildPhotoSection(data),
-                  hGap32,
+                  hGap20,
                   _buildInputField(context.tr.full_name, _nameController),
-                  hGap24,
+                  hGap12,
                   _buildInputField(
                     context.tr.medical_credentials,
-                    _specializationController,
+                    _credentialsController,
                   ),
-                  hGap24,
+                  hGap12,
                   _buildInputField(
                     context.tr.bio_about,
                     _bioController,
-                    maxLines: 4,
+                    maxLines: 3,
                   ),
-                  hGap24,
+                  hGap12,
+                  _buildInputField(
+                    context.tr.languages_spoken,
+                    _languagesController,
+                  ),
+                  hGap12,
+                  _buildSpecializationsSection(),
+                  hGap12,
                   _buildAcceptingPatientsSwitch(),
-                  hGap40,
+                  hGap20,
                   ElevatedButton.icon(
                     onPressed: _isSaving ? null : _save,
                     icon: _isSaving
@@ -155,18 +182,18 @@ class _EditProfileViewState extends State<EditProfileView> {
                               strokeWidth: 2,
                             ),
                           )
-                        : const Icon(Icons.save_alt_outlined),
+                        : const Icon(Icons.save_alt_outlined, size: 18),
                     label: Text(context.tr.save_changes),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF13354E),
                       foregroundColor: Colors.white,
-                      minimumSize: Size(double.infinity, 60.h),
+                      minimumSize: Size(double.infinity, 52.h),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.r),
+                        borderRadius: BorderRadius.circular(14.r),
                       ),
                     ),
                   ),
-                  hGap40,
+                  hGap20,
                 ],
               ),
             ),
@@ -190,13 +217,13 @@ class _EditProfileViewState extends State<EditProfileView> {
           Stack(
             children: [
               CircleAvatar(
-                radius: 60.r,
+                radius: 44.r,
                 backgroundColor: const Color(0xFFF1F5F9),
                 backgroundImage: avatarImage,
                 child: avatarImage == null
                     ? Icon(
                         Icons.person,
-                        size: 60.r,
+                        size: 44.r,
                         color: const Color(0xFF94A3B8),
                       )
                     : null,
@@ -204,7 +231,7 @@ class _EditProfileViewState extends State<EditProfileView> {
               if (_isUploadingAvatar)
                 Positioned.fill(
                   child: CircleAvatar(
-                    radius: 60.r,
+                    radius: 44.r,
                     backgroundColor: Colors.black.withValues(alpha: 0.35),
                     child: const CircularProgressIndicator(
                       color: Colors.white,
@@ -213,31 +240,32 @@ class _EditProfileViewState extends State<EditProfileView> {
                   ),
                 ),
               Positioned(
-                bottom: 4,
-                right: 4,
+                bottom: 0,
+                right: 0,
                 child: GestureDetector(
                   onTap: _isUploadingAvatar ? null : _pickAndUploadAvatar,
                   child: Container(
-                    padding: EdgeInsets.all(8.r),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF13354E),
+                    padding: EdgeInsets.all(6.r),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF13354E),
                       shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 2),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.camera_alt_outlined,
                       color: Colors.white,
-                      size: 20,
+                      size: 14.sp,
                     ),
                   ),
                 ),
               ),
             ],
           ),
-          hGap12,
+          hGap8,
           Text(
             data?.name ?? context.tr.doctor,
             style: TextStyle(
-              fontSize: 18.sp,
+              fontSize: 16.sp,
               fontWeight: FontWeight.w800,
               color: const Color(0xFF13354E),
             ),
@@ -245,16 +273,18 @@ class _EditProfileViewState extends State<EditProfileView> {
           Text(
             data?.specialization ?? context.tr.medical_practitioner,
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 12.sp,
               color: const Color(0xFF64748B),
             ),
           ),
-          hGap12,
+          hGap8,
           TextButton(
             onPressed: _isUploadingAvatar ? null : _pickAndUploadAvatar,
             style: TextButton.styleFrom(
               backgroundColor: const Color(0xFFF1F5F9),
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
               ),
@@ -262,7 +292,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             child: Text(
               context.tr.change_photo,
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
                 color: const Color(0xFF13354E),
               ),
@@ -284,34 +314,86 @@ class _EditProfileViewState extends State<EditProfileView> {
         Text(
           label,
           style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w800,
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w700,
             color: const Color(0xFF13354E),
           ),
         ),
-        hGap8,
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: 5.w,
-            vertical: maxLines > 1 ? 12.h : 0,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12.r),
-            //border: Border.all(color: const Color(0xFFE2E8F0)),
-          ),
-          child: TextField(
-            maxLines: maxLines,
-            controller: controller,
-            decoration: const InputDecoration(
-              border: InputBorder.none,
-              filled: false,
-              fillColor: Colors.transparent,
-              hoverColor: Colors.transparent,
-              focusColor: Colors.transparent,
+        hGap6,
+        TextField(
+          maxLines: maxLines,
+          controller: controller,
+          style: TextStyle(fontSize: 14.sp, color: const Color(0xFF1E293B)),
+          decoration: InputDecoration(
+            isDense: true,
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 12.w,
+              vertical: maxLines > 1 ? 10.h : 12.h,
             ),
-            style: TextStyle(fontSize: 15.sp, color: const Color(0xFF1E293B)),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10.r),
+              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10.r),
+              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10.r),
+              borderSide: const BorderSide(color: Color(0xFF13354E)),
+            ),
           ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSpecializationsSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              context.tr.specializations_label,
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+                color: const Color(0xFF13354E),
+              ),
+            ),
+            GestureDetector(
+              onTap: _addSpecialization,
+              child: Text(
+                '+ ${context.tr.add_label}',
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF13354E),
+                ),
+              ),
+            ),
+          ],
+        ),
+        hGap8,
+        Wrap(
+          spacing: 8.w,
+          runSpacing: 8.h,
+          children: _specializations
+              .map(
+                (s) => Chip(
+                  label: Text(s, style: TextStyle(fontSize: 12.sp)),
+                  backgroundColor: const Color(0xFFF1F5F9),
+                  deleteIcon: const Icon(Icons.close, size: 16),
+                  onDeleted: () => setState(() => _specializations.remove(s)),
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  visualDensity: VisualDensity.compact,
+                  side: BorderSide.none,
+                  padding: EdgeInsets.symmetric(horizontal: 4.w),
+                ),
+              )
+              .toList(),
         ),
       ],
     );
@@ -319,10 +401,10 @@ class _EditProfileViewState extends State<EditProfileView> {
 
   Widget _buildAcceptingPatientsSwitch() {
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
       decoration: BoxDecoration(
         color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: const Color(0xFFF1F5F9)),
       ),
       child: Row(
@@ -334,28 +416,213 @@ class _EditProfileViewState extends State<EditProfileView> {
                 Text(
                   context.tr.accepting_new_patients,
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
                     color: const Color(0xFF13354E),
                   ),
                 ),
-                hGap4,
                 Text(
                   context.tr.show_profile_in_discovery,
                   style: TextStyle(
-                    fontSize: 12.sp,
+                    fontSize: 11.sp,
                     color: const Color(0xFF94A3B8),
                   ),
                 ),
               ],
             ),
           ),
-          Switch(
-            value: _acceptingNewPatients,
-            onChanged: (v) => setState(() => _acceptingNewPatients = v),
-            activeThumbColor: const Color(0xFF13354E),
+          Transform.scale(
+            scale: 0.85,
+            child: Switch(
+              value: _acceptingNewPatients,
+              onChanged: (v) => setState(() => _acceptingNewPatients = v),
+              activeThumbColor: const Color(0xFF13354E),
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AddSpecializationSheet extends StatefulWidget {
+  const _AddSpecializationSheet({required this.controller});
+  final TextEditingController controller;
+
+  @override
+  State<_AddSpecializationSheet> createState() =>
+      _AddSpecializationSheetState();
+}
+
+class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
+  static const _suggestions = [
+    'Internal Medicine',
+    'Pediatrics',
+    'Cardiology',
+    'Geriatrics',
+    'Elder Care',
+    'Dermatology',
+    'Orthopedics',
+    'Psychiatry',
+  ];
+
+  void _submit([String? preset]) {
+    final value = (preset ?? widget.controller.text).trim();
+    if (value.isEmpty) return;
+    Navigator.pop(context, value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: Container(
+        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40.w,
+                  height: 4.h,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE2E8F0),
+                    borderRadius: BorderRadius.circular(4.r),
+                  ),
+                ),
+              ),
+              hGap16,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.tr.specializations_label,
+                    style: TextStyle(
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF13354E),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: Container(
+                      padding: EdgeInsets.all(6.r),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFF1F5F9),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.close,
+                        size: 16.sp,
+                        color: const Color(0xFF64748B),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              hGap16,
+              TextField(
+                controller: widget.controller,
+                autofocus: true,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _submit(),
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: const Color(0xFF1E293B),
+                ),
+                decoration: InputDecoration(
+                  hintText: context.tr.add_specialization_hint,
+                  isDense: true,
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 14.w,
+                    vertical: 14.h,
+                  ),
+                  prefixIcon: const Icon(
+                    Icons.medical_information_outlined,
+                    color: Color(0xFF94A3B8),
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                    borderSide: const BorderSide(color: Color(0xFF13354E)),
+                  ),
+                ),
+              ),
+              hGap16,
+              Text(
+                context.tr.suggestions_label,
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF94A3B8),
+                  letterSpacing: 0.5,
+                ),
+              ),
+              hGap8,
+              Wrap(
+                spacing: 8.w,
+                runSpacing: 8.h,
+                children: _suggestions
+                    .map(
+                      (s) => GestureDetector(
+                        onTap: () => _submit(s),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 12.w,
+                            vertical: 8.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF8FAFC),
+                            borderRadius: BorderRadius.circular(20.r),
+                            border: Border.all(color: const Color(0xFFF1F5F9)),
+                          ),
+                          child: Text(
+                            s,
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFF13354E),
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+              hGap20,
+              ElevatedButton.icon(
+                onPressed: () => _submit(),
+                icon: const Icon(Icons.add, size: 18),
+                label: Text(context.tr.add_label),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF13354E),
+                  foregroundColor: Colors.white,
+                  minimumSize: Size(double.infinity, 52.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                  elevation: 0,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

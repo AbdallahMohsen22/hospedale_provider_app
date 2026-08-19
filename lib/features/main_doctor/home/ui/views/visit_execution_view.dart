@@ -17,12 +17,17 @@ class VisitExecutionView extends StatefulWidget {
 class _VisitExecutionViewState extends State<VisitExecutionView> {
   bool isArrived = false;
   bool isTreatmentStarted = false;
+  bool _patientVerified = false;
+  bool _consentConfirmed = true;
+  int? _selectedCancellationReasonId;
+  List<Map<String, dynamic>> _cancellationReasons = [];
   VisitDetailsData? visitDetails;
 
   @override
   void initState() {
     super.initState();
     context.read<AssignmentsCubit>().getVisitDetails(widget.visitId);
+    context.read<AssignmentsCubit>().getCancellationReasons();
   }
 
   @override
@@ -35,16 +40,61 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               visitDetails = details;
               isArrived =
                   details.status == 'arrived' ||
-                  details.status == 'in_treatment';
-              isTreatmentStarted = details.status == 'in_treatment';
+                  details.status == 'in_treatment' ||
+                  details.status == 'completed';
+              isTreatmentStarted =
+                  details.status == 'in_treatment' ||
+                  details.status == 'completed';
+              // A visit already past "arrived" server-side was verified in
+              // an earlier session (or verification isn't required by the
+              // backend for this visit) - don't re-block on it.
+              if (isTreatmentStarted) _patientVerified = true;
             });
           },
           getVisitDetailsError: (message) =>
+              AppHelper.showToast(message, isError: true),
+          getCancellationReasonsSuccess: (reasons) {
+            setState(() => _cancellationReasons = reasons);
+          },
+          verifyPatientSuccess: () {
+            setState(() => _patientVerified = true);
+            AppHelper.showToast(context.tr.patient_verified_success);
+          },
+          verifyPatientError: (message) =>
+              AppHelper.showToast(message, isError: true),
+          startTreatmentSuccess: (_) {
+            setState(() => isTreatmentStarted = true);
+            AppHelper.showToast(context.tr.treatment_started);
+          },
+          startTreatmentError: (message) =>
+              AppHelper.showToast(message, isError: true),
+          completeTreatmentSuccess: (_) {
+            AppHelper.showToast(context.tr.treatment_completed);
+            Navigator.pushReplacementNamed(
+              context,
+              visitCompletionPageRoute,
+              arguments: widget.visitId,
+            );
+          },
+          completeTreatmentError: (message) =>
+              AppHelper.showToast(message, isError: true),
+          cannotProceedSuccess: (message) {
+            AppHelper.showToast(message);
+            Navigator.pop(context);
+          },
+          cannotProceedError: (message) =>
               AppHelper.showToast(message, isError: true),
           orElse: () {},
         );
       },
       builder: (context, state) {
+        final isBusy = state.maybeWhen(
+          verifyPatientLoading: () => true,
+          startTreatmentLoading: () => true,
+          completeTreatmentLoading: () => true,
+          cannotProceedLoading: () => true,
+          orElse: () => false,
+        );
         return Scaffold(
           backgroundColor: Colors.white,
           appBar: AppBar(
@@ -62,13 +112,6 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 color: const Color(0xFF13354E),
               ),
             ),
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.info_outline, color: Color(0xFF13354E)),
-                onPressed: () {},
-              ),
-              wGap8,
-            ],
           ),
           body: state.maybeWhen(
             getVisitDetailsLoading: () => const Center(
@@ -80,26 +123,26 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                     padding: EdgeInsets.all(24.w),
                     child: Column(
                       children: [
-                        _buildStatusHeader(),
+                        _buildStatusHeader(isBusy),
                         hGap24,
-                        if (!isArrived) ...[
-                          _buildPatientVerification(),
+                        if (!_patientVerified) ...[
+                          _buildPatientVerification(isBusy),
                         ] else ...[
-                          _buildTreatmentInfo(),
+                          _buildTreatmentInfo(isBusy),
                         ],
                       ],
                     ),
                   ),
           ),
           bottomNavigationBar: visitDetails != null
-              ? _buildBottomButton()
+              ? _buildBottomButton(isBusy)
               : null,
         );
       },
     );
   }
 
-  Widget _buildStatusHeader() {
+  Widget _buildStatusHeader(bool isBusy) {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
@@ -126,7 +169,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 Text(
                   isTreatmentStarted
                       ? context.tr.visit_in_progress
-                      : (isArrived
+                      : (_patientVerified
                             ? context.tr.ready_for_check_in
                             : context.tr.awaiting_check_in),
                   style: TextStyle(
@@ -138,15 +181,12 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               ],
             ),
           ),
-          if (!isArrived) ...[
+          if (!_patientVerified) ...[
             wGap16,
             SizedBox(
               width: 120.w,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  // This is just UI state for now, arrival is usually done in tracking
-                  setState(() => isArrived = true);
-                },
+                onPressed: isBusy ? null : () => _verifyPatient(),
                 icon: Icon(Icons.location_on, size: 20.sp),
                 label: Text(
                   context.tr.arrived_label,
@@ -170,8 +210,14 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     );
   }
 
+  void _verifyPatient() {
+    context.read<AssignmentsCubit>().verifyPatient(
+      widget.visitId,
+      consentConfirmed: _consentConfirmed,
+    );
+  }
 
-  Widget _buildPatientVerification() {
+  Widget _buildPatientVerification(bool isBusy) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -262,7 +308,11 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             SizedBox(
               height: 24.h,
               width: 24.w,
-              child: Checkbox(value: true, onChanged: (v) {}),
+              child: Checkbox(
+                value: _consentConfirmed,
+                onChanged: (v) =>
+                    setState(() => _consentConfirmed = v ?? false),
+              ),
             ),
             wGap8,
             Expanded(
@@ -278,12 +328,12 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
           ],
         ),
         hGap32,
-        _buildExceptionSection(),
+        _buildExceptionSection(isBusy),
       ],
     );
   }
 
-  Widget _buildExceptionSection() {
+  Widget _buildExceptionSection(bool isBusy) {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
@@ -325,30 +375,44 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               border: Border.all(color: const Color(0xFFFEE2E2)),
             ),
             child: DropdownButtonHideUnderline(
-              child: DropdownButton<String>(
+              child: DropdownButton<int>(
                 isExpanded: true,
+                value: _selectedCancellationReasonId,
                 hint: Text(context.tr.select_cancel_reason),
-                items: [
-                  DropdownMenuItem(
-                    value: "1",
-                    child: Text(context.tr.reason_patient_not_home),
-                  ),
-                  DropdownMenuItem(
-                    value: "2",
-                    child: Text(context.tr.reason_safety_concern),
-                  ),
-                  DropdownMenuItem(
-                    value: "3",
-                    child: Text(context.tr.reason_medical_emergency),
-                  ),
-                ],
-                onChanged: (v) {},
+                items: _cancellationReasons.isNotEmpty
+                    ? _cancellationReasons
+                          .map(
+                            (r) => DropdownMenuItem<int>(
+                              value: (r['id'] as num?)?.toInt(),
+                              child: Text(
+                                (r['reason'] ?? r['name'] ?? r['label'] ?? '')
+                                    .toString(),
+                              ),
+                            ),
+                          )
+                          .toList()
+                    : [
+                        DropdownMenuItem(
+                          value: 1,
+                          child: Text(context.tr.reason_patient_not_home),
+                        ),
+                        DropdownMenuItem(
+                          value: 2,
+                          child: Text(context.tr.reason_safety_concern),
+                        ),
+                        DropdownMenuItem(
+                          value: 3,
+                          child: Text(context.tr.reason_medical_emergency),
+                        ),
+                      ],
+                onChanged: (v) =>
+                    setState(() => _selectedCancellationReasonId = v),
               ),
             ),
           ),
           hGap16,
           OutlinedButton.icon(
-            onPressed: () {},
+            onPressed: isBusy ? null : () => _handleCannotProceed(),
             icon: const Icon(Icons.cancel_outlined, color: Color(0xFFEF4444)),
             label: Text(context.tr.cannot_proceed),
             style: OutlinedButton.styleFrom(
@@ -365,7 +429,18 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     );
   }
 
-  Widget _buildTreatmentInfo() {
+  void _handleCannotProceed() {
+    if (_selectedCancellationReasonId == null) {
+      AppHelper.showToast(context.tr.select_cancel_reason, isError: true);
+      return;
+    }
+    context.read<AssignmentsCubit>().cannotProceedWithVisit(
+      widget.visitId,
+      reasonId: _selectedCancellationReasonId!,
+    );
+  }
+
+  Widget _buildTreatmentInfo(bool isBusy) {
     return Column(
       children: [
         _buildPatientSummaryCard(),
@@ -374,20 +449,86 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
         hGap24,
         _buildVitalInstructionsCard(),
         hGap24,
-        _buildVitalsButton(),
-        hGap16,
-        _buildMedicationAdminButton(),
-        hGap16,
-        _buildSoapNoteButton(),
-        hGap16,
-        _buildReportButton(),
+        if (!isTreatmentStarted) ...[
+          _buildStartTreatmentPrompt(isBusy),
+        ] else ...[
+          _buildVitalsButton(),
+          hGap16,
+          _buildMedicationAdminButton(),
+          hGap16,
+          _buildSoapNoteButton(),
+          hGap16,
+          _buildIvReportButton(),
+          hGap16,
+          _buildReportButton(),
+          hGap16,
+          _buildCompleteVisitButton(isBusy),
+        ],
         hGap16,
         _buildLocationVerifiedBadge(),
       ],
     );
   }
 
+  Widget _buildStartTreatmentPrompt(bool isBusy) {
+    return ElevatedButton.icon(
+      onPressed: isBusy
+          ? null
+          : () => context.read<AssignmentsCubit>().startTreatment(
+              widget.visitId,
+            ),
+      icon: isBusy
+          ? SizedBox(
+              width: 20.w,
+              height: 20.h,
+              child: const CircularProgressIndicator(
+                color: Colors.white,
+                strokeWidth: 2,
+              ),
+            )
+          : const Icon(Icons.play_circle_outline),
+      label: Text(context.tr.start_treatment),
+      style: ElevatedButton.styleFrom(
+        minimumSize: Size(double.infinity, 56.h),
+        backgroundColor: const Color(0xFF10B981),
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15.r),
+        ),
+        elevation: 0,
+      ),
+    );
+  }
 
+  Widget _buildCompleteVisitButton(bool isBusy) {
+    return ElevatedButton.icon(
+      onPressed: isBusy
+          ? null
+          : () => context.read<AssignmentsCubit>().completeTreatment(
+              widget.visitId,
+            ),
+      icon: isBusy
+          ? SizedBox(
+              width: 20.w,
+              height: 20.h,
+              child: const CircularProgressIndicator(
+                color: Colors.white,
+                strokeWidth: 2,
+              ),
+            )
+          : const Icon(Icons.check_circle_outline),
+      label: Text(context.tr.complete_visit_btn),
+      style: ElevatedButton.styleFrom(
+        minimumSize: Size(double.infinity, 56.h),
+        backgroundColor: const Color(0xFF13354E),
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15.r),
+        ),
+        elevation: 0,
+      ),
+    );
+  }
 
   Widget _buildPatientSummaryCard() {
     final patient = visitDetails?.patient;
@@ -748,7 +889,8 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
           soapNoteViewPageRoute,
           arguments: {
             'visitId': widget.visitId,
-            'patientName': visitDetails?.patient?.fullName ?? context.tr.patient,
+            'patientName':
+                visitDetails?.patient?.fullName ?? context.tr.patient,
           },
         );
       },
@@ -777,6 +919,53 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             Expanded(
               child: Text(
                 context.tr.soap_note_draft,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF13354E),
+                ),
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildIvReportButton() {
+    return InkWell(
+      onTap: () {
+        context.pushNamed(
+          ivTreatmentReportPageRoute,
+          arguments: widget.visitId,
+        );
+      },
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: const Color(0xFFF1F5F9)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(10.r),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF1F5F9),
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: const Icon(
+                Icons.opacity_outlined,
+                color: Color(0xFF13354E),
+              ),
+            ),
+            wGap16,
+            Expanded(
+              child: Text(
+                context.tr.iv_treatment_report_link,
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
@@ -830,7 +1019,29 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     );
   }
 
-  Widget _buildBottomButton() {
+  Widget _buildBottomButton(bool isBusy) {
+    String label;
+    VoidCallback? onPressed;
+    if (!_patientVerified) {
+      label = context.tr.continue_to_assessment;
+      onPressed = isBusy ? null : _verifyPatient;
+    } else if (!isTreatmentStarted) {
+      label = context.tr.start_treatment;
+      onPressed = isBusy
+          ? null
+          : () => context.read<AssignmentsCubit>().startTreatment(
+              widget.visitId,
+            );
+    } else {
+      label = context.tr.start_assessment;
+      onPressed = () {
+        context.pushNamed(
+          patientDocumentationPageRoute,
+          arguments: widget.visitId,
+        );
+      };
+    }
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
       decoration: const BoxDecoration(
@@ -838,19 +1049,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       ),
       child: SafeArea(
         child: ElevatedButton(
-          onPressed: () {
-            if (isArrived) {
-              context.pushNamed(
-                patientDocumentationPageRoute,
-                arguments: widget.visitId,
-              );
-            } else {
-              context.pushNamed(
-                visitTrackingPageRoute,
-                arguments: widget.visitId,
-              );
-            }
-          },
+          onPressed: onPressed,
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF13354E),
             foregroundColor: Colors.white,
@@ -860,15 +1059,22 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             ),
             elevation: 0,
           ),
-          child: Text(
-            isArrived
-                ? context.tr.start_assessment
-                : context.tr.continue_to_assessment,
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          child: isBusy
+              ? SizedBox(
+                  width: 24.w,
+                  height: 24.h,
+                  child: const CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2,
+                  ),
+                )
+              : Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
         ),
       ),
     );

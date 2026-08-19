@@ -1,3 +1,5 @@
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
+
 double _asDouble(dynamic v) => (v as num?)?.toDouble() ?? 0;
 String _asString(dynamic v) => v?.toString() ?? '';
 
@@ -97,26 +99,28 @@ class EarningsSummary {
         data['mtd_change_percent'] ?? data['change_percent'],
       ),
       weeklyPerformance:
-          ((data['weekly_performance'] ?? data['weekly_chart']) as List?)
-              ?.map((e) => DayEarning.fromJson(e as Map<String, dynamic>))
-              .toList() ??
+          extractJsonList(
+            data,
+            keys: const ['weekly_performance', 'weekly_chart'],
+          )?.map(DayEarning.fromJson).toList() ??
           const [],
       payoutMethods:
-          (data['payout_methods'] as List?)
-              ?.map((e) => PayoutMethod.fromJson(e as Map<String, dynamic>))
-              .toList() ??
+          extractJsonList(
+            data,
+            keys: const ['payout_methods'],
+          )?.map(PayoutMethod.fromJson).toList() ??
           const [],
       recentPayouts:
-          (data['recent_payouts'] as List?)
-              ?.map((e) => RecentPayout.fromJson(e as Map<String, dynamic>))
-              .toList() ??
+          extractJsonList(
+            data,
+            keys: const ['recent_payouts'],
+          )?.map(RecentPayout.fromJson).toList() ??
           const [],
       recentVisits:
-          (data['recent_visits'] as List?)
-              ?.map(
-                (e) => RecentVisitEarning.fromJson(e as Map<String, dynamic>),
-              )
-              .toList() ??
+          extractJsonList(
+            data,
+            keys: const ['recent_visits'],
+          )?.map(RecentVisitEarning.fromJson).toList() ??
           const [],
     );
   }
@@ -143,10 +147,13 @@ class PayoutRequestResult {
   }) {
     final data = (json['data'] as Map<String, dynamic>?) ?? json;
     return PayoutRequestResult(
-      amount: data['amount'] != null ? _asDouble(data['amount']) : fallbackAmount,
-      destinationLabel: _asString(
-        data['destination_label'] ?? data['destination'],
-      ).isEmpty
+      amount: data['amount'] != null
+          ? _asDouble(data['amount'])
+          : fallbackAmount,
+      destinationLabel:
+          _asString(
+            data['destination_label'] ?? data['destination'],
+          ).isEmpty
           ? fallbackDestinationLabel
           : _asString(data['destination_label'] ?? data['destination']),
       estimatedArrival: _asString(

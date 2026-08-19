@@ -55,7 +55,7 @@ extension AssignmentsStatePatterns on AssignmentsState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _GetAvailableAssignmentsLoading value)?  getAvailableAssignmentsLoading,TResult Function( _GetAvailableAssignmentsSuccess value)?  getAvailableAssignmentsSuccess,TResult Function( _GetAvailableAssignmentsError value)?  getAvailableAssignmentsError,TResult Function( _GetActiveAssignmentLoading value)?  getActiveAssignmentLoading,TResult Function( _GetActiveAssignmentSuccess value)?  getActiveAssignmentSuccess,TResult Function( _GetActiveAssignmentError value)?  getActiveAssignmentError,TResult Function( _AcceptAssignmentLoading value)?  acceptAssignmentLoading,TResult Function( _AcceptAssignmentSuccess value)?  acceptAssignmentSuccess,TResult Function( _AcceptAssignmentError value)?  acceptAssignmentError,TResult Function( _DeclineAssignmentLoading value)?  declineAssignmentLoading,TResult Function( _DeclineAssignmentSuccess value)?  declineAssignmentSuccess,TResult Function( _DeclineAssignmentError value)?  declineAssignmentError,TResult Function( _GetVisitDetailsLoading value)?  getVisitDetailsLoading,TResult Function( _GetVisitDetailsSuccess value)?  getVisitDetailsSuccess,TResult Function( _GetVisitDetailsError value)?  getVisitDetailsError,TResult Function( _MarkAsArrivedLoading value)?  markAsArrivedLoading,TResult Function( _MarkAsArrivedSuccess value)?  markAsArrivedSuccess,TResult Function( _MarkAsArrivedError value)?  markAsArrivedError,TResult Function( _StartTreatmentLoading value)?  startTreatmentLoading,TResult Function( _StartTreatmentSuccess value)?  startTreatmentSuccess,TResult Function( _StartTreatmentError value)?  startTreatmentError,TResult Function( _CompleteTreatmentLoading value)?  completeTreatmentLoading,TResult Function( _CompleteTreatmentSuccess value)?  completeTreatmentSuccess,TResult Function( _CompleteTreatmentError value)?  completeTreatmentError,TResult Function( _GetVisitTrackingLoading value)?  getVisitTrackingLoading,TResult Function( _GetVisitTrackingSuccess value)?  getVisitTrackingSuccess,TResult Function( _GetVisitTrackingError value)?  getVisitTrackingError,TResult Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult Function( _RecordVitalsError value)?  recordVitalsError,TResult Function( _SubmitReportLoading value)?  submitReportLoading,TResult Function( _SubmitReportSuccess value)?  submitReportSuccess,TResult Function( _SubmitReportError value)?  submitReportError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _GetAvailableAssignmentsLoading value)?  getAvailableAssignmentsLoading,TResult Function( _GetAvailableAssignmentsSuccess value)?  getAvailableAssignmentsSuccess,TResult Function( _GetAvailableAssignmentsError value)?  getAvailableAssignmentsError,TResult Function( _GetActiveAssignmentLoading value)?  getActiveAssignmentLoading,TResult Function( _GetActiveAssignmentSuccess value)?  getActiveAssignmentSuccess,TResult Function( _GetActiveAssignmentError value)?  getActiveAssignmentError,TResult Function( _AcceptAssignmentLoading value)?  acceptAssignmentLoading,TResult Function( _AcceptAssignmentSuccess value)?  acceptAssignmentSuccess,TResult Function( _AcceptAssignmentError value)?  acceptAssignmentError,TResult Function( _DeclineAssignmentLoading value)?  declineAssignmentLoading,TResult Function( _DeclineAssignmentSuccess value)?  declineAssignmentSuccess,TResult Function( _DeclineAssignmentError value)?  declineAssignmentError,TResult Function( _GetVisitDetailsLoading value)?  getVisitDetailsLoading,TResult Function( _GetVisitDetailsSuccess value)?  getVisitDetailsSuccess,TResult Function( _GetVisitDetailsError value)?  getVisitDetailsError,TResult Function( _MarkAsArrivedLoading value)?  markAsArrivedLoading,TResult Function( _MarkAsArrivedSuccess value)?  markAsArrivedSuccess,TResult Function( _MarkAsArrivedError value)?  markAsArrivedError,TResult Function( _StartTreatmentLoading value)?  startTreatmentLoading,TResult Function( _StartTreatmentSuccess value)?  startTreatmentSuccess,TResult Function( _StartTreatmentError value)?  startTreatmentError,TResult Function( _CompleteTreatmentLoading value)?  completeTreatmentLoading,TResult Function( _CompleteTreatmentSuccess value)?  completeTreatmentSuccess,TResult Function( _CompleteTreatmentError value)?  completeTreatmentError,TResult Function( _GetVisitTrackingLoading value)?  getVisitTrackingLoading,TResult Function( _GetVisitTrackingSuccess value)?  getVisitTrackingSuccess,TResult Function( _GetVisitTrackingError value)?  getVisitTrackingError,TResult Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult Function( _RecordVitalsError value)?  recordVitalsError,TResult Function( _SubmitReportLoading value)?  submitReportLoading,TResult Function( _SubmitReportSuccess value)?  submitReportSuccess,TResult Function( _SubmitReportError value)?  submitReportError,TResult Function( _VerifyPatientLoading value)?  verifyPatientLoading,TResult Function( _VerifyPatientSuccess value)?  verifyPatientSuccess,TResult Function( _VerifyPatientError value)?  verifyPatientError,TResult Function( _GetCancellationReasonsLoading value)?  getCancellationReasonsLoading,TResult Function( _GetCancellationReasonsSuccess value)?  getCancellationReasonsSuccess,TResult Function( _GetCancellationReasonsError value)?  getCancellationReasonsError,TResult Function( _CannotProceedLoading value)?  cannotProceedLoading,TResult Function( _CannotProceedSuccess value)?  cannotProceedSuccess,TResult Function( _CannotProceedError value)?  cannotProceedError,TResult Function( _GetIvFluidsLoading value)?  getIvFluidsLoading,TResult Function( _GetIvFluidsSuccess value)?  getIvFluidsSuccess,TResult Function( _GetIvFluidsError value)?  getIvFluidsError,TResult Function( _SubmitIvReportLoading value)?  submitIvReportLoading,TResult Function( _SubmitIvReportSuccess value)?  submitIvReportSuccess,TResult Function( _SubmitIvReportError value)?  submitIvReportError,TResult Function( _GetOutcomeReasonsLoading value)?  getOutcomeReasonsLoading,TResult Function( _GetOutcomeReasonsSuccess value)?  getOutcomeReasonsSuccess,TResult Function( _GetOutcomeReasonsError value)?  getOutcomeReasonsError,TResult Function( _SubmitCompletionLoading value)?  submitCompletionLoading,TResult Function( _SubmitCompletionSuccess value)?  submitCompletionSuccess,TResult Function( _SubmitCompletionError value)?  submitCompletionError,TResult Function( _EscalateVisitLoading value)?  escalateVisitLoading,TResult Function( _EscalateVisitSuccess value)?  escalateVisitSuccess,TResult Function( _EscalateVisitError value)?  escalateVisitError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -92,7 +92,31 @@ return recordVitalsSuccess(_that);case _RecordVitalsError() when recordVitalsErr
 return recordVitalsError(_that);case _SubmitReportLoading() when submitReportLoading != null:
 return submitReportLoading(_that);case _SubmitReportSuccess() when submitReportSuccess != null:
 return submitReportSuccess(_that);case _SubmitReportError() when submitReportError != null:
-return submitReportError(_that);case _:
+return submitReportError(_that);case _VerifyPatientLoading() when verifyPatientLoading != null:
+return verifyPatientLoading(_that);case _VerifyPatientSuccess() when verifyPatientSuccess != null:
+return verifyPatientSuccess(_that);case _VerifyPatientError() when verifyPatientError != null:
+return verifyPatientError(_that);case _GetCancellationReasonsLoading() when getCancellationReasonsLoading != null:
+return getCancellationReasonsLoading(_that);case _GetCancellationReasonsSuccess() when getCancellationReasonsSuccess != null:
+return getCancellationReasonsSuccess(_that);case _GetCancellationReasonsError() when getCancellationReasonsError != null:
+return getCancellationReasonsError(_that);case _CannotProceedLoading() when cannotProceedLoading != null:
+return cannotProceedLoading(_that);case _CannotProceedSuccess() when cannotProceedSuccess != null:
+return cannotProceedSuccess(_that);case _CannotProceedError() when cannotProceedError != null:
+return cannotProceedError(_that);case _GetIvFluidsLoading() when getIvFluidsLoading != null:
+return getIvFluidsLoading(_that);case _GetIvFluidsSuccess() when getIvFluidsSuccess != null:
+return getIvFluidsSuccess(_that);case _GetIvFluidsError() when getIvFluidsError != null:
+return getIvFluidsError(_that);case _SubmitIvReportLoading() when submitIvReportLoading != null:
+return submitIvReportLoading(_that);case _SubmitIvReportSuccess() when submitIvReportSuccess != null:
+return submitIvReportSuccess(_that);case _SubmitIvReportError() when submitIvReportError != null:
+return submitIvReportError(_that);case _GetOutcomeReasonsLoading() when getOutcomeReasonsLoading != null:
+return getOutcomeReasonsLoading(_that);case _GetOutcomeReasonsSuccess() when getOutcomeReasonsSuccess != null:
+return getOutcomeReasonsSuccess(_that);case _GetOutcomeReasonsError() when getOutcomeReasonsError != null:
+return getOutcomeReasonsError(_that);case _SubmitCompletionLoading() when submitCompletionLoading != null:
+return submitCompletionLoading(_that);case _SubmitCompletionSuccess() when submitCompletionSuccess != null:
+return submitCompletionSuccess(_that);case _SubmitCompletionError() when submitCompletionError != null:
+return submitCompletionError(_that);case _EscalateVisitLoading() when escalateVisitLoading != null:
+return escalateVisitLoading(_that);case _EscalateVisitSuccess() when escalateVisitSuccess != null:
+return escalateVisitSuccess(_that);case _EscalateVisitError() when escalateVisitError != null:
+return escalateVisitError(_that);case _:
   return orElse();
 
 }
@@ -110,7 +134,7 @@ return submitReportError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _GetAvailableAssignmentsLoading value)  getAvailableAssignmentsLoading,required TResult Function( _GetAvailableAssignmentsSuccess value)  getAvailableAssignmentsSuccess,required TResult Function( _GetAvailableAssignmentsError value)  getAvailableAssignmentsError,required TResult Function( _GetActiveAssignmentLoading value)  getActiveAssignmentLoading,required TResult Function( _GetActiveAssignmentSuccess value)  getActiveAssignmentSuccess,required TResult Function( _GetActiveAssignmentError value)  getActiveAssignmentError,required TResult Function( _AcceptAssignmentLoading value)  acceptAssignmentLoading,required TResult Function( _AcceptAssignmentSuccess value)  acceptAssignmentSuccess,required TResult Function( _AcceptAssignmentError value)  acceptAssignmentError,required TResult Function( _DeclineAssignmentLoading value)  declineAssignmentLoading,required TResult Function( _DeclineAssignmentSuccess value)  declineAssignmentSuccess,required TResult Function( _DeclineAssignmentError value)  declineAssignmentError,required TResult Function( _GetVisitDetailsLoading value)  getVisitDetailsLoading,required TResult Function( _GetVisitDetailsSuccess value)  getVisitDetailsSuccess,required TResult Function( _GetVisitDetailsError value)  getVisitDetailsError,required TResult Function( _MarkAsArrivedLoading value)  markAsArrivedLoading,required TResult Function( _MarkAsArrivedSuccess value)  markAsArrivedSuccess,required TResult Function( _MarkAsArrivedError value)  markAsArrivedError,required TResult Function( _StartTreatmentLoading value)  startTreatmentLoading,required TResult Function( _StartTreatmentSuccess value)  startTreatmentSuccess,required TResult Function( _StartTreatmentError value)  startTreatmentError,required TResult Function( _CompleteTreatmentLoading value)  completeTreatmentLoading,required TResult Function( _CompleteTreatmentSuccess value)  completeTreatmentSuccess,required TResult Function( _CompleteTreatmentError value)  completeTreatmentError,required TResult Function( _GetVisitTrackingLoading value)  getVisitTrackingLoading,required TResult Function( _GetVisitTrackingSuccess value)  getVisitTrackingSuccess,required TResult Function( _GetVisitTrackingError value)  getVisitTrackingError,required TResult Function( _RecordVitalsLoading value)  recordVitalsLoading,required TResult Function( _RecordVitalsSuccess value)  recordVitalsSuccess,required TResult Function( _RecordVitalsError value)  recordVitalsError,required TResult Function( _SubmitReportLoading value)  submitReportLoading,required TResult Function( _SubmitReportSuccess value)  submitReportSuccess,required TResult Function( _SubmitReportError value)  submitReportError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _GetAvailableAssignmentsLoading value)  getAvailableAssignmentsLoading,required TResult Function( _GetAvailableAssignmentsSuccess value)  getAvailableAssignmentsSuccess,required TResult Function( _GetAvailableAssignmentsError value)  getAvailableAssignmentsError,required TResult Function( _GetActiveAssignmentLoading value)  getActiveAssignmentLoading,required TResult Function( _GetActiveAssignmentSuccess value)  getActiveAssignmentSuccess,required TResult Function( _GetActiveAssignmentError value)  getActiveAssignmentError,required TResult Function( _AcceptAssignmentLoading value)  acceptAssignmentLoading,required TResult Function( _AcceptAssignmentSuccess value)  acceptAssignmentSuccess,required TResult Function( _AcceptAssignmentError value)  acceptAssignmentError,required TResult Function( _DeclineAssignmentLoading value)  declineAssignmentLoading,required TResult Function( _DeclineAssignmentSuccess value)  declineAssignmentSuccess,required TResult Function( _DeclineAssignmentError value)  declineAssignmentError,required TResult Function( _GetVisitDetailsLoading value)  getVisitDetailsLoading,required TResult Function( _GetVisitDetailsSuccess value)  getVisitDetailsSuccess,required TResult Function( _GetVisitDetailsError value)  getVisitDetailsError,required TResult Function( _MarkAsArrivedLoading value)  markAsArrivedLoading,required TResult Function( _MarkAsArrivedSuccess value)  markAsArrivedSuccess,required TResult Function( _MarkAsArrivedError value)  markAsArrivedError,required TResult Function( _StartTreatmentLoading value)  startTreatmentLoading,required TResult Function( _StartTreatmentSuccess value)  startTreatmentSuccess,required TResult Function( _StartTreatmentError value)  startTreatmentError,required TResult Function( _CompleteTreatmentLoading value)  completeTreatmentLoading,required TResult Function( _CompleteTreatmentSuccess value)  completeTreatmentSuccess,required TResult Function( _CompleteTreatmentError value)  completeTreatmentError,required TResult Function( _GetVisitTrackingLoading value)  getVisitTrackingLoading,required TResult Function( _GetVisitTrackingSuccess value)  getVisitTrackingSuccess,required TResult Function( _GetVisitTrackingError value)  getVisitTrackingError,required TResult Function( _RecordVitalsLoading value)  recordVitalsLoading,required TResult Function( _RecordVitalsSuccess value)  recordVitalsSuccess,required TResult Function( _RecordVitalsError value)  recordVitalsError,required TResult Function( _SubmitReportLoading value)  submitReportLoading,required TResult Function( _SubmitReportSuccess value)  submitReportSuccess,required TResult Function( _SubmitReportError value)  submitReportError,required TResult Function( _VerifyPatientLoading value)  verifyPatientLoading,required TResult Function( _VerifyPatientSuccess value)  verifyPatientSuccess,required TResult Function( _VerifyPatientError value)  verifyPatientError,required TResult Function( _GetCancellationReasonsLoading value)  getCancellationReasonsLoading,required TResult Function( _GetCancellationReasonsSuccess value)  getCancellationReasonsSuccess,required TResult Function( _GetCancellationReasonsError value)  getCancellationReasonsError,required TResult Function( _CannotProceedLoading value)  cannotProceedLoading,required TResult Function( _CannotProceedSuccess value)  cannotProceedSuccess,required TResult Function( _CannotProceedError value)  cannotProceedError,required TResult Function( _GetIvFluidsLoading value)  getIvFluidsLoading,required TResult Function( _GetIvFluidsSuccess value)  getIvFluidsSuccess,required TResult Function( _GetIvFluidsError value)  getIvFluidsError,required TResult Function( _SubmitIvReportLoading value)  submitIvReportLoading,required TResult Function( _SubmitIvReportSuccess value)  submitIvReportSuccess,required TResult Function( _SubmitIvReportError value)  submitIvReportError,required TResult Function( _GetOutcomeReasonsLoading value)  getOutcomeReasonsLoading,required TResult Function( _GetOutcomeReasonsSuccess value)  getOutcomeReasonsSuccess,required TResult Function( _GetOutcomeReasonsError value)  getOutcomeReasonsError,required TResult Function( _SubmitCompletionLoading value)  submitCompletionLoading,required TResult Function( _SubmitCompletionSuccess value)  submitCompletionSuccess,required TResult Function( _SubmitCompletionError value)  submitCompletionError,required TResult Function( _EscalateVisitLoading value)  escalateVisitLoading,required TResult Function( _EscalateVisitSuccess value)  escalateVisitSuccess,required TResult Function( _EscalateVisitError value)  escalateVisitError,}){
 final _that = this;
 switch (_that) {
 case _Initial():
@@ -147,7 +171,31 @@ return recordVitalsSuccess(_that);case _RecordVitalsError():
 return recordVitalsError(_that);case _SubmitReportLoading():
 return submitReportLoading(_that);case _SubmitReportSuccess():
 return submitReportSuccess(_that);case _SubmitReportError():
-return submitReportError(_that);case _:
+return submitReportError(_that);case _VerifyPatientLoading():
+return verifyPatientLoading(_that);case _VerifyPatientSuccess():
+return verifyPatientSuccess(_that);case _VerifyPatientError():
+return verifyPatientError(_that);case _GetCancellationReasonsLoading():
+return getCancellationReasonsLoading(_that);case _GetCancellationReasonsSuccess():
+return getCancellationReasonsSuccess(_that);case _GetCancellationReasonsError():
+return getCancellationReasonsError(_that);case _CannotProceedLoading():
+return cannotProceedLoading(_that);case _CannotProceedSuccess():
+return cannotProceedSuccess(_that);case _CannotProceedError():
+return cannotProceedError(_that);case _GetIvFluidsLoading():
+return getIvFluidsLoading(_that);case _GetIvFluidsSuccess():
+return getIvFluidsSuccess(_that);case _GetIvFluidsError():
+return getIvFluidsError(_that);case _SubmitIvReportLoading():
+return submitIvReportLoading(_that);case _SubmitIvReportSuccess():
+return submitIvReportSuccess(_that);case _SubmitIvReportError():
+return submitIvReportError(_that);case _GetOutcomeReasonsLoading():
+return getOutcomeReasonsLoading(_that);case _GetOutcomeReasonsSuccess():
+return getOutcomeReasonsSuccess(_that);case _GetOutcomeReasonsError():
+return getOutcomeReasonsError(_that);case _SubmitCompletionLoading():
+return submitCompletionLoading(_that);case _SubmitCompletionSuccess():
+return submitCompletionSuccess(_that);case _SubmitCompletionError():
+return submitCompletionError(_that);case _EscalateVisitLoading():
+return escalateVisitLoading(_that);case _EscalateVisitSuccess():
+return escalateVisitSuccess(_that);case _EscalateVisitError():
+return escalateVisitError(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -164,7 +212,7 @@ return submitReportError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _GetAvailableAssignmentsLoading value)?  getAvailableAssignmentsLoading,TResult? Function( _GetAvailableAssignmentsSuccess value)?  getAvailableAssignmentsSuccess,TResult? Function( _GetAvailableAssignmentsError value)?  getAvailableAssignmentsError,TResult? Function( _GetActiveAssignmentLoading value)?  getActiveAssignmentLoading,TResult? Function( _GetActiveAssignmentSuccess value)?  getActiveAssignmentSuccess,TResult? Function( _GetActiveAssignmentError value)?  getActiveAssignmentError,TResult? Function( _AcceptAssignmentLoading value)?  acceptAssignmentLoading,TResult? Function( _AcceptAssignmentSuccess value)?  acceptAssignmentSuccess,TResult? Function( _AcceptAssignmentError value)?  acceptAssignmentError,TResult? Function( _DeclineAssignmentLoading value)?  declineAssignmentLoading,TResult? Function( _DeclineAssignmentSuccess value)?  declineAssignmentSuccess,TResult? Function( _DeclineAssignmentError value)?  declineAssignmentError,TResult? Function( _GetVisitDetailsLoading value)?  getVisitDetailsLoading,TResult? Function( _GetVisitDetailsSuccess value)?  getVisitDetailsSuccess,TResult? Function( _GetVisitDetailsError value)?  getVisitDetailsError,TResult? Function( _MarkAsArrivedLoading value)?  markAsArrivedLoading,TResult? Function( _MarkAsArrivedSuccess value)?  markAsArrivedSuccess,TResult? Function( _MarkAsArrivedError value)?  markAsArrivedError,TResult? Function( _StartTreatmentLoading value)?  startTreatmentLoading,TResult? Function( _StartTreatmentSuccess value)?  startTreatmentSuccess,TResult? Function( _StartTreatmentError value)?  startTreatmentError,TResult? Function( _CompleteTreatmentLoading value)?  completeTreatmentLoading,TResult? Function( _CompleteTreatmentSuccess value)?  completeTreatmentSuccess,TResult? Function( _CompleteTreatmentError value)?  completeTreatmentError,TResult? Function( _GetVisitTrackingLoading value)?  getVisitTrackingLoading,TResult? Function( _GetVisitTrackingSuccess value)?  getVisitTrackingSuccess,TResult? Function( _GetVisitTrackingError value)?  getVisitTrackingError,TResult? Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult? Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult? Function( _RecordVitalsError value)?  recordVitalsError,TResult? Function( _SubmitReportLoading value)?  submitReportLoading,TResult? Function( _SubmitReportSuccess value)?  submitReportSuccess,TResult? Function( _SubmitReportError value)?  submitReportError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _GetAvailableAssignmentsLoading value)?  getAvailableAssignmentsLoading,TResult? Function( _GetAvailableAssignmentsSuccess value)?  getAvailableAssignmentsSuccess,TResult? Function( _GetAvailableAssignmentsError value)?  getAvailableAssignmentsError,TResult? Function( _GetActiveAssignmentLoading value)?  getActiveAssignmentLoading,TResult? Function( _GetActiveAssignmentSuccess value)?  getActiveAssignmentSuccess,TResult? Function( _GetActiveAssignmentError value)?  getActiveAssignmentError,TResult? Function( _AcceptAssignmentLoading value)?  acceptAssignmentLoading,TResult? Function( _AcceptAssignmentSuccess value)?  acceptAssignmentSuccess,TResult? Function( _AcceptAssignmentError value)?  acceptAssignmentError,TResult? Function( _DeclineAssignmentLoading value)?  declineAssignmentLoading,TResult? Function( _DeclineAssignmentSuccess value)?  declineAssignmentSuccess,TResult? Function( _DeclineAssignmentError value)?  declineAssignmentError,TResult? Function( _GetVisitDetailsLoading value)?  getVisitDetailsLoading,TResult? Function( _GetVisitDetailsSuccess value)?  getVisitDetailsSuccess,TResult? Function( _GetVisitDetailsError value)?  getVisitDetailsError,TResult? Function( _MarkAsArrivedLoading value)?  markAsArrivedLoading,TResult? Function( _MarkAsArrivedSuccess value)?  markAsArrivedSuccess,TResult? Function( _MarkAsArrivedError value)?  markAsArrivedError,TResult? Function( _StartTreatmentLoading value)?  startTreatmentLoading,TResult? Function( _StartTreatmentSuccess value)?  startTreatmentSuccess,TResult? Function( _StartTreatmentError value)?  startTreatmentError,TResult? Function( _CompleteTreatmentLoading value)?  completeTreatmentLoading,TResult? Function( _CompleteTreatmentSuccess value)?  completeTreatmentSuccess,TResult? Function( _CompleteTreatmentError value)?  completeTreatmentError,TResult? Function( _GetVisitTrackingLoading value)?  getVisitTrackingLoading,TResult? Function( _GetVisitTrackingSuccess value)?  getVisitTrackingSuccess,TResult? Function( _GetVisitTrackingError value)?  getVisitTrackingError,TResult? Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult? Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult? Function( _RecordVitalsError value)?  recordVitalsError,TResult? Function( _SubmitReportLoading value)?  submitReportLoading,TResult? Function( _SubmitReportSuccess value)?  submitReportSuccess,TResult? Function( _SubmitReportError value)?  submitReportError,TResult? Function( _VerifyPatientLoading value)?  verifyPatientLoading,TResult? Function( _VerifyPatientSuccess value)?  verifyPatientSuccess,TResult? Function( _VerifyPatientError value)?  verifyPatientError,TResult? Function( _GetCancellationReasonsLoading value)?  getCancellationReasonsLoading,TResult? Function( _GetCancellationReasonsSuccess value)?  getCancellationReasonsSuccess,TResult? Function( _GetCancellationReasonsError value)?  getCancellationReasonsError,TResult? Function( _CannotProceedLoading value)?  cannotProceedLoading,TResult? Function( _CannotProceedSuccess value)?  cannotProceedSuccess,TResult? Function( _CannotProceedError value)?  cannotProceedError,TResult? Function( _GetIvFluidsLoading value)?  getIvFluidsLoading,TResult? Function( _GetIvFluidsSuccess value)?  getIvFluidsSuccess,TResult? Function( _GetIvFluidsError value)?  getIvFluidsError,TResult? Function( _SubmitIvReportLoading value)?  submitIvReportLoading,TResult? Function( _SubmitIvReportSuccess value)?  submitIvReportSuccess,TResult? Function( _SubmitIvReportError value)?  submitIvReportError,TResult? Function( _GetOutcomeReasonsLoading value)?  getOutcomeReasonsLoading,TResult? Function( _GetOutcomeReasonsSuccess value)?  getOutcomeReasonsSuccess,TResult? Function( _GetOutcomeReasonsError value)?  getOutcomeReasonsError,TResult? Function( _SubmitCompletionLoading value)?  submitCompletionLoading,TResult? Function( _SubmitCompletionSuccess value)?  submitCompletionSuccess,TResult? Function( _SubmitCompletionError value)?  submitCompletionError,TResult? Function( _EscalateVisitLoading value)?  escalateVisitLoading,TResult? Function( _EscalateVisitSuccess value)?  escalateVisitSuccess,TResult? Function( _EscalateVisitError value)?  escalateVisitError,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -201,7 +249,31 @@ return recordVitalsSuccess(_that);case _RecordVitalsError() when recordVitalsErr
 return recordVitalsError(_that);case _SubmitReportLoading() when submitReportLoading != null:
 return submitReportLoading(_that);case _SubmitReportSuccess() when submitReportSuccess != null:
 return submitReportSuccess(_that);case _SubmitReportError() when submitReportError != null:
-return submitReportError(_that);case _:
+return submitReportError(_that);case _VerifyPatientLoading() when verifyPatientLoading != null:
+return verifyPatientLoading(_that);case _VerifyPatientSuccess() when verifyPatientSuccess != null:
+return verifyPatientSuccess(_that);case _VerifyPatientError() when verifyPatientError != null:
+return verifyPatientError(_that);case _GetCancellationReasonsLoading() when getCancellationReasonsLoading != null:
+return getCancellationReasonsLoading(_that);case _GetCancellationReasonsSuccess() when getCancellationReasonsSuccess != null:
+return getCancellationReasonsSuccess(_that);case _GetCancellationReasonsError() when getCancellationReasonsError != null:
+return getCancellationReasonsError(_that);case _CannotProceedLoading() when cannotProceedLoading != null:
+return cannotProceedLoading(_that);case _CannotProceedSuccess() when cannotProceedSuccess != null:
+return cannotProceedSuccess(_that);case _CannotProceedError() when cannotProceedError != null:
+return cannotProceedError(_that);case _GetIvFluidsLoading() when getIvFluidsLoading != null:
+return getIvFluidsLoading(_that);case _GetIvFluidsSuccess() when getIvFluidsSuccess != null:
+return getIvFluidsSuccess(_that);case _GetIvFluidsError() when getIvFluidsError != null:
+return getIvFluidsError(_that);case _SubmitIvReportLoading() when submitIvReportLoading != null:
+return submitIvReportLoading(_that);case _SubmitIvReportSuccess() when submitIvReportSuccess != null:
+return submitIvReportSuccess(_that);case _SubmitIvReportError() when submitIvReportError != null:
+return submitIvReportError(_that);case _GetOutcomeReasonsLoading() when getOutcomeReasonsLoading != null:
+return getOutcomeReasonsLoading(_that);case _GetOutcomeReasonsSuccess() when getOutcomeReasonsSuccess != null:
+return getOutcomeReasonsSuccess(_that);case _GetOutcomeReasonsError() when getOutcomeReasonsError != null:
+return getOutcomeReasonsError(_that);case _SubmitCompletionLoading() when submitCompletionLoading != null:
+return submitCompletionLoading(_that);case _SubmitCompletionSuccess() when submitCompletionSuccess != null:
+return submitCompletionSuccess(_that);case _SubmitCompletionError() when submitCompletionError != null:
+return submitCompletionError(_that);case _EscalateVisitLoading() when escalateVisitLoading != null:
+return escalateVisitLoading(_that);case _EscalateVisitSuccess() when escalateVisitSuccess != null:
+return escalateVisitSuccess(_that);case _EscalateVisitError() when escalateVisitError != null:
+return escalateVisitError(_that);case _:
   return null;
 
 }
@@ -218,7 +290,7 @@ return submitReportError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  getAvailableAssignmentsLoading,TResult Function( List<AssignmentModel> assignments)?  getAvailableAssignmentsSuccess,TResult Function( String message)?  getAvailableAssignmentsError,TResult Function()?  getActiveAssignmentLoading,TResult Function( ActiveAssignmentModel? activeAssignment)?  getActiveAssignmentSuccess,TResult Function( String message)?  getActiveAssignmentError,TResult Function()?  acceptAssignmentLoading,TResult Function( String message)?  acceptAssignmentSuccess,TResult Function( String message)?  acceptAssignmentError,TResult Function()?  declineAssignmentLoading,TResult Function( String message)?  declineAssignmentSuccess,TResult Function( String message)?  declineAssignmentError,TResult Function()?  getVisitDetailsLoading,TResult Function( VisitDetailsData visit)?  getVisitDetailsSuccess,TResult Function( String message)?  getVisitDetailsError,TResult Function()?  markAsArrivedLoading,TResult Function( VisitArriveData data)?  markAsArrivedSuccess,TResult Function( String message)?  markAsArrivedError,TResult Function()?  startTreatmentLoading,TResult Function( VisitStartData data)?  startTreatmentSuccess,TResult Function( String message)?  startTreatmentError,TResult Function()?  completeTreatmentLoading,TResult Function( VisitCompleteData data)?  completeTreatmentSuccess,TResult Function( String message)?  completeTreatmentError,TResult Function()?  getVisitTrackingLoading,TResult Function( VisitTrackingData data)?  getVisitTrackingSuccess,TResult Function( String message)?  getVisitTrackingError,TResult Function()?  recordVitalsLoading,TResult Function( VisitVitalsData data)?  recordVitalsSuccess,TResult Function( String message)?  recordVitalsError,TResult Function()?  submitReportLoading,TResult Function( VisitReportData data)?  submitReportSuccess,TResult Function( String message)?  submitReportError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  getAvailableAssignmentsLoading,TResult Function( List<AssignmentModel> assignments)?  getAvailableAssignmentsSuccess,TResult Function( String message)?  getAvailableAssignmentsError,TResult Function()?  getActiveAssignmentLoading,TResult Function( ActiveAssignmentModel? activeAssignment)?  getActiveAssignmentSuccess,TResult Function( String message)?  getActiveAssignmentError,TResult Function()?  acceptAssignmentLoading,TResult Function( String message)?  acceptAssignmentSuccess,TResult Function( String message)?  acceptAssignmentError,TResult Function()?  declineAssignmentLoading,TResult Function( String message)?  declineAssignmentSuccess,TResult Function( String message)?  declineAssignmentError,TResult Function()?  getVisitDetailsLoading,TResult Function( VisitDetailsData visit)?  getVisitDetailsSuccess,TResult Function( String message)?  getVisitDetailsError,TResult Function()?  markAsArrivedLoading,TResult Function( VisitArriveData data)?  markAsArrivedSuccess,TResult Function( String message)?  markAsArrivedError,TResult Function()?  startTreatmentLoading,TResult Function( VisitStartData data)?  startTreatmentSuccess,TResult Function( String message)?  startTreatmentError,TResult Function()?  completeTreatmentLoading,TResult Function( VisitCompleteData data)?  completeTreatmentSuccess,TResult Function( String message)?  completeTreatmentError,TResult Function()?  getVisitTrackingLoading,TResult Function( VisitTrackingData data)?  getVisitTrackingSuccess,TResult Function( String message)?  getVisitTrackingError,TResult Function()?  recordVitalsLoading,TResult Function( VisitVitalsData data)?  recordVitalsSuccess,TResult Function( String message)?  recordVitalsError,TResult Function()?  submitReportLoading,TResult Function( VisitReportData data)?  submitReportSuccess,TResult Function( String message)?  submitReportError,TResult Function()?  verifyPatientLoading,TResult Function()?  verifyPatientSuccess,TResult Function( String message)?  verifyPatientError,TResult Function()?  getCancellationReasonsLoading,TResult Function( List<Map<String, dynamic>> reasons)?  getCancellationReasonsSuccess,TResult Function( String message)?  getCancellationReasonsError,TResult Function()?  cannotProceedLoading,TResult Function( String message)?  cannotProceedSuccess,TResult Function( String message)?  cannotProceedError,TResult Function()?  getIvFluidsLoading,TResult Function( List<Map<String, dynamic>> fluids)?  getIvFluidsSuccess,TResult Function( String message)?  getIvFluidsError,TResult Function()?  submitIvReportLoading,TResult Function()?  submitIvReportSuccess,TResult Function( String message)?  submitIvReportError,TResult Function()?  getOutcomeReasonsLoading,TResult Function( List<Map<String, dynamic>> reasons)?  getOutcomeReasonsSuccess,TResult Function( String message)?  getOutcomeReasonsError,TResult Function()?  submitCompletionLoading,TResult Function( Map<String, dynamic> data)?  submitCompletionSuccess,TResult Function( String message)?  submitCompletionError,TResult Function()?  escalateVisitLoading,TResult Function()?  escalateVisitSuccess,TResult Function( String message)?  escalateVisitError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _GetAvailableAssignmentsLoading() when getAvailableAssignmentsLoading != null:
@@ -254,7 +326,31 @@ return recordVitalsSuccess(_that.data);case _RecordVitalsError() when recordVita
 return recordVitalsError(_that.message);case _SubmitReportLoading() when submitReportLoading != null:
 return submitReportLoading();case _SubmitReportSuccess() when submitReportSuccess != null:
 return submitReportSuccess(_that.data);case _SubmitReportError() when submitReportError != null:
-return submitReportError(_that.message);case _:
+return submitReportError(_that.message);case _VerifyPatientLoading() when verifyPatientLoading != null:
+return verifyPatientLoading();case _VerifyPatientSuccess() when verifyPatientSuccess != null:
+return verifyPatientSuccess();case _VerifyPatientError() when verifyPatientError != null:
+return verifyPatientError(_that.message);case _GetCancellationReasonsLoading() when getCancellationReasonsLoading != null:
+return getCancellationReasonsLoading();case _GetCancellationReasonsSuccess() when getCancellationReasonsSuccess != null:
+return getCancellationReasonsSuccess(_that.reasons);case _GetCancellationReasonsError() when getCancellationReasonsError != null:
+return getCancellationReasonsError(_that.message);case _CannotProceedLoading() when cannotProceedLoading != null:
+return cannotProceedLoading();case _CannotProceedSuccess() when cannotProceedSuccess != null:
+return cannotProceedSuccess(_that.message);case _CannotProceedError() when cannotProceedError != null:
+return cannotProceedError(_that.message);case _GetIvFluidsLoading() when getIvFluidsLoading != null:
+return getIvFluidsLoading();case _GetIvFluidsSuccess() when getIvFluidsSuccess != null:
+return getIvFluidsSuccess(_that.fluids);case _GetIvFluidsError() when getIvFluidsError != null:
+return getIvFluidsError(_that.message);case _SubmitIvReportLoading() when submitIvReportLoading != null:
+return submitIvReportLoading();case _SubmitIvReportSuccess() when submitIvReportSuccess != null:
+return submitIvReportSuccess();case _SubmitIvReportError() when submitIvReportError != null:
+return submitIvReportError(_that.message);case _GetOutcomeReasonsLoading() when getOutcomeReasonsLoading != null:
+return getOutcomeReasonsLoading();case _GetOutcomeReasonsSuccess() when getOutcomeReasonsSuccess != null:
+return getOutcomeReasonsSuccess(_that.reasons);case _GetOutcomeReasonsError() when getOutcomeReasonsError != null:
+return getOutcomeReasonsError(_that.message);case _SubmitCompletionLoading() when submitCompletionLoading != null:
+return submitCompletionLoading();case _SubmitCompletionSuccess() when submitCompletionSuccess != null:
+return submitCompletionSuccess(_that.data);case _SubmitCompletionError() when submitCompletionError != null:
+return submitCompletionError(_that.message);case _EscalateVisitLoading() when escalateVisitLoading != null:
+return escalateVisitLoading();case _EscalateVisitSuccess() when escalateVisitSuccess != null:
+return escalateVisitSuccess();case _EscalateVisitError() when escalateVisitError != null:
+return escalateVisitError(_that.message);case _:
   return orElse();
 
 }
@@ -272,7 +368,7 @@ return submitReportError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  getAvailableAssignmentsLoading,required TResult Function( List<AssignmentModel> assignments)  getAvailableAssignmentsSuccess,required TResult Function( String message)  getAvailableAssignmentsError,required TResult Function()  getActiveAssignmentLoading,required TResult Function( ActiveAssignmentModel? activeAssignment)  getActiveAssignmentSuccess,required TResult Function( String message)  getActiveAssignmentError,required TResult Function()  acceptAssignmentLoading,required TResult Function( String message)  acceptAssignmentSuccess,required TResult Function( String message)  acceptAssignmentError,required TResult Function()  declineAssignmentLoading,required TResult Function( String message)  declineAssignmentSuccess,required TResult Function( String message)  declineAssignmentError,required TResult Function()  getVisitDetailsLoading,required TResult Function( VisitDetailsData visit)  getVisitDetailsSuccess,required TResult Function( String message)  getVisitDetailsError,required TResult Function()  markAsArrivedLoading,required TResult Function( VisitArriveData data)  markAsArrivedSuccess,required TResult Function( String message)  markAsArrivedError,required TResult Function()  startTreatmentLoading,required TResult Function( VisitStartData data)  startTreatmentSuccess,required TResult Function( String message)  startTreatmentError,required TResult Function()  completeTreatmentLoading,required TResult Function( VisitCompleteData data)  completeTreatmentSuccess,required TResult Function( String message)  completeTreatmentError,required TResult Function()  getVisitTrackingLoading,required TResult Function( VisitTrackingData data)  getVisitTrackingSuccess,required TResult Function( String message)  getVisitTrackingError,required TResult Function()  recordVitalsLoading,required TResult Function( VisitVitalsData data)  recordVitalsSuccess,required TResult Function( String message)  recordVitalsError,required TResult Function()  submitReportLoading,required TResult Function( VisitReportData data)  submitReportSuccess,required TResult Function( String message)  submitReportError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  getAvailableAssignmentsLoading,required TResult Function( List<AssignmentModel> assignments)  getAvailableAssignmentsSuccess,required TResult Function( String message)  getAvailableAssignmentsError,required TResult Function()  getActiveAssignmentLoading,required TResult Function( ActiveAssignmentModel? activeAssignment)  getActiveAssignmentSuccess,required TResult Function( String message)  getActiveAssignmentError,required TResult Function()  acceptAssignmentLoading,required TResult Function( String message)  acceptAssignmentSuccess,required TResult Function( String message)  acceptAssignmentError,required TResult Function()  declineAssignmentLoading,required TResult Function( String message)  declineAssignmentSuccess,required TResult Function( String message)  declineAssignmentError,required TResult Function()  getVisitDetailsLoading,required TResult Function( VisitDetailsData visit)  getVisitDetailsSuccess,required TResult Function( String message)  getVisitDetailsError,required TResult Function()  markAsArrivedLoading,required TResult Function( VisitArriveData data)  markAsArrivedSuccess,required TResult Function( String message)  markAsArrivedError,required TResult Function()  startTreatmentLoading,required TResult Function( VisitStartData data)  startTreatmentSuccess,required TResult Function( String message)  startTreatmentError,required TResult Function()  completeTreatmentLoading,required TResult Function( VisitCompleteData data)  completeTreatmentSuccess,required TResult Function( String message)  completeTreatmentError,required TResult Function()  getVisitTrackingLoading,required TResult Function( VisitTrackingData data)  getVisitTrackingSuccess,required TResult Function( String message)  getVisitTrackingError,required TResult Function()  recordVitalsLoading,required TResult Function( VisitVitalsData data)  recordVitalsSuccess,required TResult Function( String message)  recordVitalsError,required TResult Function()  submitReportLoading,required TResult Function( VisitReportData data)  submitReportSuccess,required TResult Function( String message)  submitReportError,required TResult Function()  verifyPatientLoading,required TResult Function()  verifyPatientSuccess,required TResult Function( String message)  verifyPatientError,required TResult Function()  getCancellationReasonsLoading,required TResult Function( List<Map<String, dynamic>> reasons)  getCancellationReasonsSuccess,required TResult Function( String message)  getCancellationReasonsError,required TResult Function()  cannotProceedLoading,required TResult Function( String message)  cannotProceedSuccess,required TResult Function( String message)  cannotProceedError,required TResult Function()  getIvFluidsLoading,required TResult Function( List<Map<String, dynamic>> fluids)  getIvFluidsSuccess,required TResult Function( String message)  getIvFluidsError,required TResult Function()  submitIvReportLoading,required TResult Function()  submitIvReportSuccess,required TResult Function( String message)  submitIvReportError,required TResult Function()  getOutcomeReasonsLoading,required TResult Function( List<Map<String, dynamic>> reasons)  getOutcomeReasonsSuccess,required TResult Function( String message)  getOutcomeReasonsError,required TResult Function()  submitCompletionLoading,required TResult Function( Map<String, dynamic> data)  submitCompletionSuccess,required TResult Function( String message)  submitCompletionError,required TResult Function()  escalateVisitLoading,required TResult Function()  escalateVisitSuccess,required TResult Function( String message)  escalateVisitError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _GetAvailableAssignmentsLoading():
@@ -308,7 +404,31 @@ return recordVitalsSuccess(_that.data);case _RecordVitalsError():
 return recordVitalsError(_that.message);case _SubmitReportLoading():
 return submitReportLoading();case _SubmitReportSuccess():
 return submitReportSuccess(_that.data);case _SubmitReportError():
-return submitReportError(_that.message);case _:
+return submitReportError(_that.message);case _VerifyPatientLoading():
+return verifyPatientLoading();case _VerifyPatientSuccess():
+return verifyPatientSuccess();case _VerifyPatientError():
+return verifyPatientError(_that.message);case _GetCancellationReasonsLoading():
+return getCancellationReasonsLoading();case _GetCancellationReasonsSuccess():
+return getCancellationReasonsSuccess(_that.reasons);case _GetCancellationReasonsError():
+return getCancellationReasonsError(_that.message);case _CannotProceedLoading():
+return cannotProceedLoading();case _CannotProceedSuccess():
+return cannotProceedSuccess(_that.message);case _CannotProceedError():
+return cannotProceedError(_that.message);case _GetIvFluidsLoading():
+return getIvFluidsLoading();case _GetIvFluidsSuccess():
+return getIvFluidsSuccess(_that.fluids);case _GetIvFluidsError():
+return getIvFluidsError(_that.message);case _SubmitIvReportLoading():
+return submitIvReportLoading();case _SubmitIvReportSuccess():
+return submitIvReportSuccess();case _SubmitIvReportError():
+return submitIvReportError(_that.message);case _GetOutcomeReasonsLoading():
+return getOutcomeReasonsLoading();case _GetOutcomeReasonsSuccess():
+return getOutcomeReasonsSuccess(_that.reasons);case _GetOutcomeReasonsError():
+return getOutcomeReasonsError(_that.message);case _SubmitCompletionLoading():
+return submitCompletionLoading();case _SubmitCompletionSuccess():
+return submitCompletionSuccess(_that.data);case _SubmitCompletionError():
+return submitCompletionError(_that.message);case _EscalateVisitLoading():
+return escalateVisitLoading();case _EscalateVisitSuccess():
+return escalateVisitSuccess();case _EscalateVisitError():
+return escalateVisitError(_that.message);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -325,7 +445,7 @@ return submitReportError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  getAvailableAssignmentsLoading,TResult? Function( List<AssignmentModel> assignments)?  getAvailableAssignmentsSuccess,TResult? Function( String message)?  getAvailableAssignmentsError,TResult? Function()?  getActiveAssignmentLoading,TResult? Function( ActiveAssignmentModel? activeAssignment)?  getActiveAssignmentSuccess,TResult? Function( String message)?  getActiveAssignmentError,TResult? Function()?  acceptAssignmentLoading,TResult? Function( String message)?  acceptAssignmentSuccess,TResult? Function( String message)?  acceptAssignmentError,TResult? Function()?  declineAssignmentLoading,TResult? Function( String message)?  declineAssignmentSuccess,TResult? Function( String message)?  declineAssignmentError,TResult? Function()?  getVisitDetailsLoading,TResult? Function( VisitDetailsData visit)?  getVisitDetailsSuccess,TResult? Function( String message)?  getVisitDetailsError,TResult? Function()?  markAsArrivedLoading,TResult? Function( VisitArriveData data)?  markAsArrivedSuccess,TResult? Function( String message)?  markAsArrivedError,TResult? Function()?  startTreatmentLoading,TResult? Function( VisitStartData data)?  startTreatmentSuccess,TResult? Function( String message)?  startTreatmentError,TResult? Function()?  completeTreatmentLoading,TResult? Function( VisitCompleteData data)?  completeTreatmentSuccess,TResult? Function( String message)?  completeTreatmentError,TResult? Function()?  getVisitTrackingLoading,TResult? Function( VisitTrackingData data)?  getVisitTrackingSuccess,TResult? Function( String message)?  getVisitTrackingError,TResult? Function()?  recordVitalsLoading,TResult? Function( VisitVitalsData data)?  recordVitalsSuccess,TResult? Function( String message)?  recordVitalsError,TResult? Function()?  submitReportLoading,TResult? Function( VisitReportData data)?  submitReportSuccess,TResult? Function( String message)?  submitReportError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  getAvailableAssignmentsLoading,TResult? Function( List<AssignmentModel> assignments)?  getAvailableAssignmentsSuccess,TResult? Function( String message)?  getAvailableAssignmentsError,TResult? Function()?  getActiveAssignmentLoading,TResult? Function( ActiveAssignmentModel? activeAssignment)?  getActiveAssignmentSuccess,TResult? Function( String message)?  getActiveAssignmentError,TResult? Function()?  acceptAssignmentLoading,TResult? Function( String message)?  acceptAssignmentSuccess,TResult? Function( String message)?  acceptAssignmentError,TResult? Function()?  declineAssignmentLoading,TResult? Function( String message)?  declineAssignmentSuccess,TResult? Function( String message)?  declineAssignmentError,TResult? Function()?  getVisitDetailsLoading,TResult? Function( VisitDetailsData visit)?  getVisitDetailsSuccess,TResult? Function( String message)?  getVisitDetailsError,TResult? Function()?  markAsArrivedLoading,TResult? Function( VisitArriveData data)?  markAsArrivedSuccess,TResult? Function( String message)?  markAsArrivedError,TResult? Function()?  startTreatmentLoading,TResult? Function( VisitStartData data)?  startTreatmentSuccess,TResult? Function( String message)?  startTreatmentError,TResult? Function()?  completeTreatmentLoading,TResult? Function( VisitCompleteData data)?  completeTreatmentSuccess,TResult? Function( String message)?  completeTreatmentError,TResult? Function()?  getVisitTrackingLoading,TResult? Function( VisitTrackingData data)?  getVisitTrackingSuccess,TResult? Function( String message)?  getVisitTrackingError,TResult? Function()?  recordVitalsLoading,TResult? Function( VisitVitalsData data)?  recordVitalsSuccess,TResult? Function( String message)?  recordVitalsError,TResult? Function()?  submitReportLoading,TResult? Function( VisitReportData data)?  submitReportSuccess,TResult? Function( String message)?  submitReportError,TResult? Function()?  verifyPatientLoading,TResult? Function()?  verifyPatientSuccess,TResult? Function( String message)?  verifyPatientError,TResult? Function()?  getCancellationReasonsLoading,TResult? Function( List<Map<String, dynamic>> reasons)?  getCancellationReasonsSuccess,TResult? Function( String message)?  getCancellationReasonsError,TResult? Function()?  cannotProceedLoading,TResult? Function( String message)?  cannotProceedSuccess,TResult? Function( String message)?  cannotProceedError,TResult? Function()?  getIvFluidsLoading,TResult? Function( List<Map<String, dynamic>> fluids)?  getIvFluidsSuccess,TResult? Function( String message)?  getIvFluidsError,TResult? Function()?  submitIvReportLoading,TResult? Function()?  submitIvReportSuccess,TResult? Function( String message)?  submitIvReportError,TResult? Function()?  getOutcomeReasonsLoading,TResult? Function( List<Map<String, dynamic>> reasons)?  getOutcomeReasonsSuccess,TResult? Function( String message)?  getOutcomeReasonsError,TResult? Function()?  submitCompletionLoading,TResult? Function( Map<String, dynamic> data)?  submitCompletionSuccess,TResult? Function( String message)?  submitCompletionError,TResult? Function()?  escalateVisitLoading,TResult? Function()?  escalateVisitSuccess,TResult? Function( String message)?  escalateVisitError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _GetAvailableAssignmentsLoading() when getAvailableAssignmentsLoading != null:
@@ -361,7 +481,31 @@ return recordVitalsSuccess(_that.data);case _RecordVitalsError() when recordVita
 return recordVitalsError(_that.message);case _SubmitReportLoading() when submitReportLoading != null:
 return submitReportLoading();case _SubmitReportSuccess() when submitReportSuccess != null:
 return submitReportSuccess(_that.data);case _SubmitReportError() when submitReportError != null:
-return submitReportError(_that.message);case _:
+return submitReportError(_that.message);case _VerifyPatientLoading() when verifyPatientLoading != null:
+return verifyPatientLoading();case _VerifyPatientSuccess() when verifyPatientSuccess != null:
+return verifyPatientSuccess();case _VerifyPatientError() when verifyPatientError != null:
+return verifyPatientError(_that.message);case _GetCancellationReasonsLoading() when getCancellationReasonsLoading != null:
+return getCancellationReasonsLoading();case _GetCancellationReasonsSuccess() when getCancellationReasonsSuccess != null:
+return getCancellationReasonsSuccess(_that.reasons);case _GetCancellationReasonsError() when getCancellationReasonsError != null:
+return getCancellationReasonsError(_that.message);case _CannotProceedLoading() when cannotProceedLoading != null:
+return cannotProceedLoading();case _CannotProceedSuccess() when cannotProceedSuccess != null:
+return cannotProceedSuccess(_that.message);case _CannotProceedError() when cannotProceedError != null:
+return cannotProceedError(_that.message);case _GetIvFluidsLoading() when getIvFluidsLoading != null:
+return getIvFluidsLoading();case _GetIvFluidsSuccess() when getIvFluidsSuccess != null:
+return getIvFluidsSuccess(_that.fluids);case _GetIvFluidsError() when getIvFluidsError != null:
+return getIvFluidsError(_that.message);case _SubmitIvReportLoading() when submitIvReportLoading != null:
+return submitIvReportLoading();case _SubmitIvReportSuccess() when submitIvReportSuccess != null:
+return submitIvReportSuccess();case _SubmitIvReportError() when submitIvReportError != null:
+return submitIvReportError(_that.message);case _GetOutcomeReasonsLoading() when getOutcomeReasonsLoading != null:
+return getOutcomeReasonsLoading();case _GetOutcomeReasonsSuccess() when getOutcomeReasonsSuccess != null:
+return getOutcomeReasonsSuccess(_that.reasons);case _GetOutcomeReasonsError() when getOutcomeReasonsError != null:
+return getOutcomeReasonsError(_that.message);case _SubmitCompletionLoading() when submitCompletionLoading != null:
+return submitCompletionLoading();case _SubmitCompletionSuccess() when submitCompletionSuccess != null:
+return submitCompletionSuccess(_that.data);case _SubmitCompletionError() when submitCompletionError != null:
+return submitCompletionError(_that.message);case _EscalateVisitLoading() when escalateVisitLoading != null:
+return escalateVisitLoading();case _EscalateVisitSuccess() when escalateVisitSuccess != null:
+return escalateVisitSuccess();case _EscalateVisitError() when escalateVisitError != null:
+return escalateVisitError(_that.message);case _:
   return null;
 
 }
@@ -2203,6 +2347,1240 @@ class __$SubmitReportErrorCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_SubmitReportError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _VerifyPatientLoading implements AssignmentsState {
+  const _VerifyPatientLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyPatientLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.verifyPatientLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _VerifyPatientSuccess implements AssignmentsState {
+  const _VerifyPatientSuccess();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyPatientSuccess);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.verifyPatientSuccess()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _VerifyPatientError implements AssignmentsState {
+  const _VerifyPatientError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$VerifyPatientErrorCopyWith<_VerifyPatientError> get copyWith => __$VerifyPatientErrorCopyWithImpl<_VerifyPatientError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyPatientError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.verifyPatientError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$VerifyPatientErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$VerifyPatientErrorCopyWith(_VerifyPatientError value, $Res Function(_VerifyPatientError) _then) = __$VerifyPatientErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$VerifyPatientErrorCopyWithImpl<$Res>
+    implements _$VerifyPatientErrorCopyWith<$Res> {
+  __$VerifyPatientErrorCopyWithImpl(this._self, this._then);
+
+  final _VerifyPatientError _self;
+  final $Res Function(_VerifyPatientError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_VerifyPatientError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetCancellationReasonsLoading implements AssignmentsState {
+  const _GetCancellationReasonsLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetCancellationReasonsLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.getCancellationReasonsLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _GetCancellationReasonsSuccess implements AssignmentsState {
+  const _GetCancellationReasonsSuccess(final  List<Map<String, dynamic>> reasons): _reasons = reasons;
+  
+
+ final  List<Map<String, dynamic>> _reasons;
+ List<Map<String, dynamic>> get reasons {
+  if (_reasons is EqualUnmodifiableListView) return _reasons;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_reasons);
+}
+
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetCancellationReasonsSuccessCopyWith<_GetCancellationReasonsSuccess> get copyWith => __$GetCancellationReasonsSuccessCopyWithImpl<_GetCancellationReasonsSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetCancellationReasonsSuccess&&const DeepCollectionEquality().equals(other._reasons, _reasons));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_reasons));
+
+@override
+String toString() {
+  return 'AssignmentsState.getCancellationReasonsSuccess(reasons: $reasons)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetCancellationReasonsSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetCancellationReasonsSuccessCopyWith(_GetCancellationReasonsSuccess value, $Res Function(_GetCancellationReasonsSuccess) _then) = __$GetCancellationReasonsSuccessCopyWithImpl;
+@useResult
+$Res call({
+ List<Map<String, dynamic>> reasons
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetCancellationReasonsSuccessCopyWithImpl<$Res>
+    implements _$GetCancellationReasonsSuccessCopyWith<$Res> {
+  __$GetCancellationReasonsSuccessCopyWithImpl(this._self, this._then);
+
+  final _GetCancellationReasonsSuccess _self;
+  final $Res Function(_GetCancellationReasonsSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? reasons = null,}) {
+  return _then(_GetCancellationReasonsSuccess(
+null == reasons ? _self._reasons : reasons // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetCancellationReasonsError implements AssignmentsState {
+  const _GetCancellationReasonsError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetCancellationReasonsErrorCopyWith<_GetCancellationReasonsError> get copyWith => __$GetCancellationReasonsErrorCopyWithImpl<_GetCancellationReasonsError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetCancellationReasonsError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.getCancellationReasonsError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetCancellationReasonsErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetCancellationReasonsErrorCopyWith(_GetCancellationReasonsError value, $Res Function(_GetCancellationReasonsError) _then) = __$GetCancellationReasonsErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetCancellationReasonsErrorCopyWithImpl<$Res>
+    implements _$GetCancellationReasonsErrorCopyWith<$Res> {
+  __$GetCancellationReasonsErrorCopyWithImpl(this._self, this._then);
+
+  final _GetCancellationReasonsError _self;
+  final $Res Function(_GetCancellationReasonsError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_GetCancellationReasonsError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _CannotProceedLoading implements AssignmentsState {
+  const _CannotProceedLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CannotProceedLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.cannotProceedLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _CannotProceedSuccess implements AssignmentsState {
+  const _CannotProceedSuccess(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CannotProceedSuccessCopyWith<_CannotProceedSuccess> get copyWith => __$CannotProceedSuccessCopyWithImpl<_CannotProceedSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CannotProceedSuccess&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.cannotProceedSuccess(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CannotProceedSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$CannotProceedSuccessCopyWith(_CannotProceedSuccess value, $Res Function(_CannotProceedSuccess) _then) = __$CannotProceedSuccessCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$CannotProceedSuccessCopyWithImpl<$Res>
+    implements _$CannotProceedSuccessCopyWith<$Res> {
+  __$CannotProceedSuccessCopyWithImpl(this._self, this._then);
+
+  final _CannotProceedSuccess _self;
+  final $Res Function(_CannotProceedSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_CannotProceedSuccess(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _CannotProceedError implements AssignmentsState {
+  const _CannotProceedError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CannotProceedErrorCopyWith<_CannotProceedError> get copyWith => __$CannotProceedErrorCopyWithImpl<_CannotProceedError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CannotProceedError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.cannotProceedError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CannotProceedErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$CannotProceedErrorCopyWith(_CannotProceedError value, $Res Function(_CannotProceedError) _then) = __$CannotProceedErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$CannotProceedErrorCopyWithImpl<$Res>
+    implements _$CannotProceedErrorCopyWith<$Res> {
+  __$CannotProceedErrorCopyWithImpl(this._self, this._then);
+
+  final _CannotProceedError _self;
+  final $Res Function(_CannotProceedError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_CannotProceedError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetIvFluidsLoading implements AssignmentsState {
+  const _GetIvFluidsLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetIvFluidsLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.getIvFluidsLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _GetIvFluidsSuccess implements AssignmentsState {
+  const _GetIvFluidsSuccess(final  List<Map<String, dynamic>> fluids): _fluids = fluids;
+  
+
+ final  List<Map<String, dynamic>> _fluids;
+ List<Map<String, dynamic>> get fluids {
+  if (_fluids is EqualUnmodifiableListView) return _fluids;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_fluids);
+}
+
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetIvFluidsSuccessCopyWith<_GetIvFluidsSuccess> get copyWith => __$GetIvFluidsSuccessCopyWithImpl<_GetIvFluidsSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetIvFluidsSuccess&&const DeepCollectionEquality().equals(other._fluids, _fluids));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_fluids));
+
+@override
+String toString() {
+  return 'AssignmentsState.getIvFluidsSuccess(fluids: $fluids)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetIvFluidsSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetIvFluidsSuccessCopyWith(_GetIvFluidsSuccess value, $Res Function(_GetIvFluidsSuccess) _then) = __$GetIvFluidsSuccessCopyWithImpl;
+@useResult
+$Res call({
+ List<Map<String, dynamic>> fluids
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetIvFluidsSuccessCopyWithImpl<$Res>
+    implements _$GetIvFluidsSuccessCopyWith<$Res> {
+  __$GetIvFluidsSuccessCopyWithImpl(this._self, this._then);
+
+  final _GetIvFluidsSuccess _self;
+  final $Res Function(_GetIvFluidsSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? fluids = null,}) {
+  return _then(_GetIvFluidsSuccess(
+null == fluids ? _self._fluids : fluids // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetIvFluidsError implements AssignmentsState {
+  const _GetIvFluidsError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetIvFluidsErrorCopyWith<_GetIvFluidsError> get copyWith => __$GetIvFluidsErrorCopyWithImpl<_GetIvFluidsError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetIvFluidsError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.getIvFluidsError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetIvFluidsErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetIvFluidsErrorCopyWith(_GetIvFluidsError value, $Res Function(_GetIvFluidsError) _then) = __$GetIvFluidsErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetIvFluidsErrorCopyWithImpl<$Res>
+    implements _$GetIvFluidsErrorCopyWith<$Res> {
+  __$GetIvFluidsErrorCopyWithImpl(this._self, this._then);
+
+  final _GetIvFluidsError _self;
+  final $Res Function(_GetIvFluidsError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_GetIvFluidsError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SubmitIvReportLoading implements AssignmentsState {
+  const _SubmitIvReportLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitIvReportLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.submitIvReportLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _SubmitIvReportSuccess implements AssignmentsState {
+  const _SubmitIvReportSuccess();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitIvReportSuccess);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.submitIvReportSuccess()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _SubmitIvReportError implements AssignmentsState {
+  const _SubmitIvReportError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SubmitIvReportErrorCopyWith<_SubmitIvReportError> get copyWith => __$SubmitIvReportErrorCopyWithImpl<_SubmitIvReportError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitIvReportError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.submitIvReportError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SubmitIvReportErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$SubmitIvReportErrorCopyWith(_SubmitIvReportError value, $Res Function(_SubmitIvReportError) _then) = __$SubmitIvReportErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$SubmitIvReportErrorCopyWithImpl<$Res>
+    implements _$SubmitIvReportErrorCopyWith<$Res> {
+  __$SubmitIvReportErrorCopyWithImpl(this._self, this._then);
+
+  final _SubmitIvReportError _self;
+  final $Res Function(_SubmitIvReportError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_SubmitIvReportError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetOutcomeReasonsLoading implements AssignmentsState {
+  const _GetOutcomeReasonsLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetOutcomeReasonsLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.getOutcomeReasonsLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _GetOutcomeReasonsSuccess implements AssignmentsState {
+  const _GetOutcomeReasonsSuccess(final  List<Map<String, dynamic>> reasons): _reasons = reasons;
+  
+
+ final  List<Map<String, dynamic>> _reasons;
+ List<Map<String, dynamic>> get reasons {
+  if (_reasons is EqualUnmodifiableListView) return _reasons;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_reasons);
+}
+
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetOutcomeReasonsSuccessCopyWith<_GetOutcomeReasonsSuccess> get copyWith => __$GetOutcomeReasonsSuccessCopyWithImpl<_GetOutcomeReasonsSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetOutcomeReasonsSuccess&&const DeepCollectionEquality().equals(other._reasons, _reasons));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_reasons));
+
+@override
+String toString() {
+  return 'AssignmentsState.getOutcomeReasonsSuccess(reasons: $reasons)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetOutcomeReasonsSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetOutcomeReasonsSuccessCopyWith(_GetOutcomeReasonsSuccess value, $Res Function(_GetOutcomeReasonsSuccess) _then) = __$GetOutcomeReasonsSuccessCopyWithImpl;
+@useResult
+$Res call({
+ List<Map<String, dynamic>> reasons
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetOutcomeReasonsSuccessCopyWithImpl<$Res>
+    implements _$GetOutcomeReasonsSuccessCopyWith<$Res> {
+  __$GetOutcomeReasonsSuccessCopyWithImpl(this._self, this._then);
+
+  final _GetOutcomeReasonsSuccess _self;
+  final $Res Function(_GetOutcomeReasonsSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? reasons = null,}) {
+  return _then(_GetOutcomeReasonsSuccess(
+null == reasons ? _self._reasons : reasons // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetOutcomeReasonsError implements AssignmentsState {
+  const _GetOutcomeReasonsError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetOutcomeReasonsErrorCopyWith<_GetOutcomeReasonsError> get copyWith => __$GetOutcomeReasonsErrorCopyWithImpl<_GetOutcomeReasonsError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetOutcomeReasonsError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.getOutcomeReasonsError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetOutcomeReasonsErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetOutcomeReasonsErrorCopyWith(_GetOutcomeReasonsError value, $Res Function(_GetOutcomeReasonsError) _then) = __$GetOutcomeReasonsErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetOutcomeReasonsErrorCopyWithImpl<$Res>
+    implements _$GetOutcomeReasonsErrorCopyWith<$Res> {
+  __$GetOutcomeReasonsErrorCopyWithImpl(this._self, this._then);
+
+  final _GetOutcomeReasonsError _self;
+  final $Res Function(_GetOutcomeReasonsError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_GetOutcomeReasonsError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SubmitCompletionLoading implements AssignmentsState {
+  const _SubmitCompletionLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitCompletionLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.submitCompletionLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _SubmitCompletionSuccess implements AssignmentsState {
+  const _SubmitCompletionSuccess(final  Map<String, dynamic> data): _data = data;
+  
+
+ final  Map<String, dynamic> _data;
+ Map<String, dynamic> get data {
+  if (_data is EqualUnmodifiableMapView) return _data;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_data);
+}
+
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SubmitCompletionSuccessCopyWith<_SubmitCompletionSuccess> get copyWith => __$SubmitCompletionSuccessCopyWithImpl<_SubmitCompletionSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitCompletionSuccess&&const DeepCollectionEquality().equals(other._data, _data));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_data));
+
+@override
+String toString() {
+  return 'AssignmentsState.submitCompletionSuccess(data: $data)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SubmitCompletionSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$SubmitCompletionSuccessCopyWith(_SubmitCompletionSuccess value, $Res Function(_SubmitCompletionSuccess) _then) = __$SubmitCompletionSuccessCopyWithImpl;
+@useResult
+$Res call({
+ Map<String, dynamic> data
+});
+
+
+
+
+}
+/// @nodoc
+class __$SubmitCompletionSuccessCopyWithImpl<$Res>
+    implements _$SubmitCompletionSuccessCopyWith<$Res> {
+  __$SubmitCompletionSuccessCopyWithImpl(this._self, this._then);
+
+  final _SubmitCompletionSuccess _self;
+  final $Res Function(_SubmitCompletionSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? data = null,}) {
+  return _then(_SubmitCompletionSuccess(
+null == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SubmitCompletionError implements AssignmentsState {
+  const _SubmitCompletionError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SubmitCompletionErrorCopyWith<_SubmitCompletionError> get copyWith => __$SubmitCompletionErrorCopyWithImpl<_SubmitCompletionError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitCompletionError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.submitCompletionError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SubmitCompletionErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$SubmitCompletionErrorCopyWith(_SubmitCompletionError value, $Res Function(_SubmitCompletionError) _then) = __$SubmitCompletionErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$SubmitCompletionErrorCopyWithImpl<$Res>
+    implements _$SubmitCompletionErrorCopyWith<$Res> {
+  __$SubmitCompletionErrorCopyWithImpl(this._self, this._then);
+
+  final _SubmitCompletionError _self;
+  final $Res Function(_SubmitCompletionError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_SubmitCompletionError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _EscalateVisitLoading implements AssignmentsState {
+  const _EscalateVisitLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EscalateVisitLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.escalateVisitLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _EscalateVisitSuccess implements AssignmentsState {
+  const _EscalateVisitSuccess();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EscalateVisitSuccess);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.escalateVisitSuccess()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _EscalateVisitError implements AssignmentsState {
+  const _EscalateVisitError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EscalateVisitErrorCopyWith<_EscalateVisitError> get copyWith => __$EscalateVisitErrorCopyWithImpl<_EscalateVisitError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EscalateVisitError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.escalateVisitError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EscalateVisitErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$EscalateVisitErrorCopyWith(_EscalateVisitError value, $Res Function(_EscalateVisitError) _then) = __$EscalateVisitErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$EscalateVisitErrorCopyWithImpl<$Res>
+    implements _$EscalateVisitErrorCopyWith<$Res> {
+  __$EscalateVisitErrorCopyWithImpl(this._self, this._then);
+
+  final _EscalateVisitError _self;
+  final $Res Function(_EscalateVisitError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_EscalateVisitError(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));

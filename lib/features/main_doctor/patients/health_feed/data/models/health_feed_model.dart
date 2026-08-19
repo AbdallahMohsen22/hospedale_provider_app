@@ -34,7 +34,7 @@ class HealthFeedEvent {
         monthGroup: (json['month_group'] ?? '').toString(),
         subtitle: json['subtitle'] as String?,
         detailLines:
-            (json['detail_lines'] as List?)
+            (json['detail_lines'] is List ? json['detail_lines'] as List : null)
                 ?.map((e) => e.toString())
                 .toList() ??
             const [],

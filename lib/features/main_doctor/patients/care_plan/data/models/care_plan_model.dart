@@ -1,3 +1,5 @@
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
+
 class CarePlanTask {
   CarePlanTask({
     required this.title,
@@ -40,8 +42,9 @@ class CarePlanGoal {
     progressPercent: (json['progress_percent'] as num?)?.toInt() ?? 0,
     subtitle: (json['subtitle'] ?? json['target_date'] ?? '').toString(),
     tasks:
-        (json['tasks'] as List?)
-            ?.map((e) => CarePlanTask.fromJson(e as Map<String, dynamic>))
+        (json['tasks'] is List ? json['tasks'] as List : null)
+            ?.whereType<Map<String, dynamic>>()
+            .map(CarePlanTask.fromJson)
             .toList() ??
         const [],
     color: (json['color'] as int?) ?? 0xFF2563EB,
@@ -57,11 +60,10 @@ class CarePlanGoal {
 class AdherencePoint {
   const AdherencePoint({required this.label, required this.value});
 
-  factory AdherencePoint.fromJson(Map<String, dynamic> json) =>
-      AdherencePoint(
-        label: (json['label'] ?? '').toString(),
-        value: (json['value'] as num?)?.toDouble() ?? 0,
-      );
+  factory AdherencePoint.fromJson(Map<String, dynamic> json) => AdherencePoint(
+    label: (json['label'] ?? '').toString(),
+    value: (json['value'] as num?)?.toDouble() ?? 0,
+  );
   final String label;
   final double value;
 }
@@ -79,22 +81,20 @@ class CarePlanData {
   });
 
   factory CarePlanData.fromJson(Map<String, dynamic> json) {
-    final list = (json['data'] ?? json['care_plans']) as List?;
+    final list = extractJsonList(json, keys: const ['care_plans']);
     final first = (list != null && list.isNotEmpty)
-        ? list.first as Map<String, dynamic>
+        ? list.first
         : <String, dynamic>{};
     return CarePlanData(
       planName: (first['title'] ?? first['goal'] ?? 'Care Plan').toString(),
-      goals: list
-              ?.map((e) => CarePlanGoal.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      goals: list?.map(CarePlanGoal.fromJson).toList() ?? const [],
       clinicalNote: (first['clinical_note'] ?? '').toString(),
       clinicalNoteAuthor: (first['clinical_note_author'] ?? '').toString(),
       adherence:
-          (first['adherence'] as List?)
-              ?.map((e) => AdherencePoint.fromJson(e as Map<String, dynamic>))
-              .toList() ??
+          extractJsonList(
+            first,
+            keys: const ['adherence'],
+          )?.map(AdherencePoint.fromJson).toList() ??
           const [],
       weeklyEngagementPercent:
           (first['weekly_engagement_percent'] as num?)?.toInt() ?? 0,

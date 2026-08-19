@@ -96,4 +96,66 @@ class AssignmentsState with _$AssignmentsState {
       _SubmitReportSuccess;
   const factory AssignmentsState.submitReportError(String message) =
       _SubmitReportError;
+
+  // Patient verification (check-in step before treatment)
+  const factory AssignmentsState.verifyPatientLoading() = _VerifyPatientLoading;
+  const factory AssignmentsState.verifyPatientSuccess() = _VerifyPatientSuccess;
+  const factory AssignmentsState.verifyPatientError(String message) =
+      _VerifyPatientError;
+
+  // Cancellation reasons (for "Cannot Proceed")
+  const factory AssignmentsState.getCancellationReasonsLoading() =
+      _GetCancellationReasonsLoading;
+  const factory AssignmentsState.getCancellationReasonsSuccess(
+    List<Map<String, dynamic>> reasons,
+  ) = _GetCancellationReasonsSuccess;
+  const factory AssignmentsState.getCancellationReasonsError(String message) =
+      _GetCancellationReasonsError;
+
+  // Cannot proceed
+  const factory AssignmentsState.cannotProceedLoading() = _CannotProceedLoading;
+  const factory AssignmentsState.cannotProceedSuccess(String message) =
+      _CannotProceedSuccess;
+  const factory AssignmentsState.cannotProceedError(String message) =
+      _CannotProceedError;
+
+  // IV fluids catalogue
+  const factory AssignmentsState.getIvFluidsLoading() = _GetIvFluidsLoading;
+  const factory AssignmentsState.getIvFluidsSuccess(
+    List<Map<String, dynamic>> fluids,
+  ) = _GetIvFluidsSuccess;
+  const factory AssignmentsState.getIvFluidsError(String message) =
+      _GetIvFluidsError;
+
+  // IV report submit
+  const factory AssignmentsState.submitIvReportLoading() =
+      _SubmitIvReportLoading;
+  const factory AssignmentsState.submitIvReportSuccess() =
+      _SubmitIvReportSuccess;
+  const factory AssignmentsState.submitIvReportError(String message) =
+      _SubmitIvReportError;
+
+  // Visit outcome reasons
+  const factory AssignmentsState.getOutcomeReasonsLoading() =
+      _GetOutcomeReasonsLoading;
+  const factory AssignmentsState.getOutcomeReasonsSuccess(
+    List<Map<String, dynamic>> reasons,
+  ) = _GetOutcomeReasonsSuccess;
+  const factory AssignmentsState.getOutcomeReasonsError(String message) =
+      _GetOutcomeReasonsError;
+
+  // Completion report submit
+  const factory AssignmentsState.submitCompletionLoading() =
+      _SubmitCompletionLoading;
+  const factory AssignmentsState.submitCompletionSuccess(
+    Map<String, dynamic> data,
+  ) = _SubmitCompletionSuccess;
+  const factory AssignmentsState.submitCompletionError(String message) =
+      _SubmitCompletionError;
+
+  // Escalation
+  const factory AssignmentsState.escalateVisitLoading() = _EscalateVisitLoading;
+  const factory AssignmentsState.escalateVisitSuccess() = _EscalateVisitSuccess;
+  const factory AssignmentsState.escalateVisitError(String message) =
+      _EscalateVisitError;
 }

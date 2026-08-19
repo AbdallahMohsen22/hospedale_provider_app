@@ -1,4 +1,5 @@
 import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/service_requests/data/models/service_request_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
@@ -48,19 +49,19 @@ class ServiceRequestsRepo {
 
   Future<List<String>> getLabTestsCatalogue() async {
     final json = await _apiClient.getLabTestsCatalogue();
-    final list = (json['data'] ?? json['tests']) as List?;
+    final list = extractRawJsonList(json, keys: const ['tests']);
     return list?.map((e) => e.toString()).toList() ?? const [];
   }
 
   Future<List<String>> getRadiologyScanTypes() async {
     final json = await _apiClient.getRadiologyScanTypes();
-    final list = (json['data'] ?? json['scan_types']) as List?;
+    final list = extractRawJsonList(json, keys: const ['scan_types']);
     return list?.map((e) => e.toString()).toList() ?? const [];
   }
 
   Future<List<String>> getRadiologyAnatomicalRegions() async {
     final json = await _apiClient.getRadiologyAnatomicalRegions();
-    final list = (json['data'] ?? json['regions']) as List?;
+    final list = extractRawJsonList(json, keys: const ['regions']);
     return list?.map((e) => e.toString()).toList() ?? const [];
   }
 }

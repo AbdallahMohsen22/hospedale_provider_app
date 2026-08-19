@@ -5,7 +5,6 @@ part 'get_notifications_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class GetNotificationsResponseModel {
-
   GetNotificationsResponseModel({
     this.status,
     this.message,
@@ -23,13 +22,11 @@ class GetNotificationsResponseModel {
   final int? unreadCount;
   final PaginationModel? pagination;
 
-  Map<String, dynamic> toJson() =>
-      _$GetNotificationsResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetNotificationsResponseModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
 class NotificationItem {
-
   NotificationItem({
     this.id,
     this.type,
@@ -67,17 +64,16 @@ class NotificationItem {
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
 
-  Map<String, dynamic> toJson() =>
-      _$NotificationItemToJson(this);
+  Map<String, dynamic> toJson() => _$NotificationItemToJson(this);
 }
 
 @JsonSerializable()
 class NotificationData {
-
   NotificationData({
     this.title,
     this.body,
     this.visitId,
+    this.bookingId,
     this.service,
     this.scheduledAt,
     this.priority,
@@ -89,11 +85,14 @@ class NotificationData {
   final String? body;
   @JsonKey(name: 'visit_id')
   final int? visitId;
+  // "New Booking Assigned" system notifications key the same concept
+  // (a visit now assigned to this doctor) under `booking_id` instead.
+  @JsonKey(name: 'booking_id')
+  final int? bookingId;
   final String? service;
   @JsonKey(name: 'scheduled_at')
   final String? scheduledAt;
   final String? priority;
 
-  Map<String, dynamic> toJson() =>
-      _$NotificationDataToJson(this);
+  Map<String, dynamic> toJson() => _$NotificationDataToJson(this);
 }

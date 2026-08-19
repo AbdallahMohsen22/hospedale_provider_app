@@ -128,12 +128,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( DoctorPatientProfileData profile)?  success,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( DoctorPatientProfileData profile,  PatientProfileExtras extras)?  success,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Success() when success != null:
-return success(_that.profile);case _Error() when error != null:
+return success(_that.profile,_that.extras);case _Error() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -152,12 +152,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( DoctorPatientProfileData profile)  success,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( DoctorPatientProfileData profile,  PatientProfileExtras extras)  success,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Success():
-return success(_that.profile);case _Error():
+return success(_that.profile,_that.extras);case _Error():
 return error(_that.message);case _:
   throw StateError('Unexpected subclass');
 
@@ -175,12 +175,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( DoctorPatientProfileData profile)?  success,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( DoctorPatientProfileData profile,  PatientProfileExtras extras)?  success,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Success() when success != null:
-return success(_that.profile);case _Error() when error != null:
+return success(_that.profile,_that.extras);case _Error() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -257,10 +257,11 @@ String toString() {
 
 
 class _Success implements PatientProfileState {
-  const _Success(this.profile);
+  const _Success(this.profile, this.extras);
   
 
  final  DoctorPatientProfileData profile;
+ final  PatientProfileExtras extras;
 
 /// Create a copy of PatientProfileState
 /// with the given fields replaced by the non-null parameter values.
@@ -272,16 +273,16 @@ _$SuccessCopyWith<_Success> get copyWith => __$SuccessCopyWithImpl<_Success>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&(identical(other.profile, profile) || other.profile == profile));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.extras, extras) || other.extras == extras));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,profile);
+int get hashCode => Object.hash(runtimeType,profile,extras);
 
 @override
 String toString() {
-  return 'PatientProfileState.success(profile: $profile)';
+  return 'PatientProfileState.success(profile: $profile, extras: $extras)';
 }
 
 
@@ -292,7 +293,7 @@ abstract mixin class _$SuccessCopyWith<$Res> implements $PatientProfileStateCopy
   factory _$SuccessCopyWith(_Success value, $Res Function(_Success) _then) = __$SuccessCopyWithImpl;
 @useResult
 $Res call({
- DoctorPatientProfileData profile
+ DoctorPatientProfileData profile, PatientProfileExtras extras
 });
 
 
@@ -309,10 +310,11 @@ class __$SuccessCopyWithImpl<$Res>
 
 /// Create a copy of PatientProfileState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? profile = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? profile = null,Object? extras = null,}) {
   return _then(_Success(
 null == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
-as DoctorPatientProfileData,
+as DoctorPatientProfileData,null == extras ? _self.extras : extras // ignore: cast_nullable_to_non_nullable
+as PatientProfileExtras,
   ));
 }
 

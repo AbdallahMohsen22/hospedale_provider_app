@@ -1,3 +1,5 @@
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
+
 class DdxSuggestion {
   const DdxSuggestion({
     required this.condition,
@@ -5,9 +7,17 @@ class DdxSuggestion {
     required this.reasoning,
   });
 
+  // The real `doctor/visits/{id}/ddx-suggestions` response is
+  // `{diagnosis, probability}` - it doesn't return a `reasoning` field at
+  // all, so that stays empty (and is hidden in the UI) rather than
+  // fabricated. The older `condition`/`confidence_percent` names are kept
+  // as a fallback in case a future backend revision reintroduces them.
   factory DdxSuggestion.fromJson(Map<String, dynamic> json) => DdxSuggestion(
-    condition: (json['condition'] ?? '').toString(),
-    confidencePercent: (json['confidence_percent'] as num?)?.toInt() ?? 0,
+    condition: (json['diagnosis'] ?? json['condition'] ?? '').toString(),
+    confidencePercent:
+        (json['probability'] as num?)?.toInt() ??
+        (json['confidence_percent'] as num?)?.toInt() ??
+        0,
     reasoning: (json['reasoning'] ?? '').toString(),
   );
   final String condition;
@@ -43,28 +53,26 @@ class SoapNoteDraft {
     Map<String, dynamic> ddxJson,
   ) {
     final data = (soapJson['data'] as Map<String, dynamic>?) ?? soapJson;
-    final ddxList = (ddxJson['data'] ?? ddxJson['suggestions']) as List?;
+    final ddxList = extractJsonList(ddxJson, keys: const ['suggestions']);
     return SoapNoteDraft(
       subjective: (data['subjective'] ?? '').toString(),
       objective: (data['objective'] ?? '').toString(),
       assessment: (data['assessment'] ?? '').toString(),
       plan: (data['plan'] ?? '').toString(),
       vitalsTrend:
-          (data['vitals_trend'] as List?)
-              ?.map((e) => (e as num).toDouble())
-              .toList() ??
+          extractRawJsonList(
+            data,
+            keys: const ['vitals_trend'],
+          )?.whereType<num>().map((e) => e.toDouble()).toList() ??
           const [],
       trendSummary: (data['trend_summary'] ?? '').toString(),
       criticalFlags:
-          (data['critical_flags'] as List?)
-              ?.map((e) => CriticalFlag.fromJson(e as Map<String, dynamic>))
-              .toList() ??
+          extractJsonList(
+            data,
+            keys: const ['critical_flags'],
+          )?.map(CriticalFlag.fromJson).toList() ??
           const [],
-      ddxSuggestions:
-          ddxList
-              ?.map((e) => DdxSuggestion.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      ddxSuggestions: ddxList?.map(DdxSuggestion.fromJson).toList() ?? const [],
     );
   }
   final String subjective;

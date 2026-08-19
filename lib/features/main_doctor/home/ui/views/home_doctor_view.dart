@@ -662,13 +662,11 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 child: ElevatedButton.icon(
                   onPressed: () {
                     if (visit?.id != null) {
-                      /*context.pushNamed(
-                        visitExecutionPageRoute,
-                        arguments: visit!.id,
-                      );*/
+                      // Start on Tracking (en-route/arrival); it hands off
+                      // to Visit Execution automatically once arrived.
                       context.pushNamed(
                         visitTrackingPageRoute,
-                        arguments: visit?.id,
+                        arguments: visit!.id,
                       );
                     }
                   },

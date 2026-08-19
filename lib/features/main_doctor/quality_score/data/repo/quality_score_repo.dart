@@ -1,4 +1,5 @@
 import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
 import 'package:hospedale_provider_app/features/main_doctor/quality_score/data/models/quality_score_model.dart';
 import 'package:injectable/injectable.dart';
 
@@ -18,14 +19,14 @@ class QualityScoreRepo {
     final reviewsJson = results[1];
     final trendJson = results[2];
 
-    final reviewsList =
-        ((reviewsJson['data'] ?? reviewsJson['reviews']) as List?)
-            ?.map((e) => PatientFeedback.fromJson(e as Map<String, dynamic>))
-            .toList();
-    final trendList =
-        ((trendJson['data'] ?? trendJson['trend']) as List?)
-            ?.map((e) => MonthlyTrendPoint.fromJson(e as Map<String, dynamic>))
-            .toList();
+    final reviewsList = extractJsonList(
+      reviewsJson,
+      keys: const ['reviews'],
+    )?.map(PatientFeedback.fromJson).toList();
+    final trendList = extractJsonList(
+      trendJson,
+      keys: const ['trend'],
+    )?.map(MonthlyTrendPoint.fromJson).toList();
 
     return QualityScoreData.fromJson(
       scoreJson,

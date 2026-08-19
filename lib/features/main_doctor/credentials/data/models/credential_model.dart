@@ -1,3 +1,5 @@
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
+
 String _asString(dynamic v) => v?.toString() ?? '';
 
 class CredentialDocument {
@@ -15,7 +17,8 @@ class CredentialDocument {
         status: _asString(json['status']).isEmpty
             ? 'pending'
             : _asString(json['status']),
-        expiresLabel: json['expires_label'] as String? ??
+        expiresLabel:
+            json['expires_label'] as String? ??
             (json['expiry_date'] != null
                 ? 'Expires: ${json['expiry_date']}'
                 : null),
@@ -53,25 +56,14 @@ class CredentialsData {
     Map<String, dynamic> credentialsJson,
     Map<String, dynamic> historyJson,
   ) {
-    final docsRaw =
-        (credentialsJson['data'] ?? credentialsJson['credentials']) as List?;
-    final historyRaw = (historyJson['data'] ?? historyJson['history'])
-        as List?;
+    final docsRaw = extractJsonList(
+      credentialsJson,
+      keys: const ['credentials'],
+    );
+    final historyRaw = extractJsonList(historyJson, keys: const ['history']);
     return CredentialsData(
-      documents:
-          docsRaw
-              ?.map(
-                (e) => CredentialDocument.fromJson(e as Map<String, dynamic>),
-              )
-              .toList() ??
-          const [],
-      history:
-          historyRaw
-              ?.map(
-                (e) => VerificationEvent.fromJson(e as Map<String, dynamic>),
-              )
-              .toList() ??
-          const [],
+      documents: docsRaw?.map(CredentialDocument.fromJson).toList() ?? const [],
+      history: historyRaw?.map(VerificationEvent.fromJson).toList() ?? const [],
     );
   }
   final List<CredentialDocument> documents;

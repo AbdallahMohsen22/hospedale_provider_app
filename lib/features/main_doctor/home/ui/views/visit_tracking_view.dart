@@ -90,7 +90,13 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
           },
           markAsArrivedSuccess: (data) {
             AppHelper.showToast(context.tr.marked_as_arrived);
-            _refreshData();
+            // Hand off to Visit Execution for check-in/verification and
+            // treatment, instead of continuing the start/complete flow here.
+            Navigator.pushReplacementNamed(
+              context,
+              visitExecutionPageRoute,
+              arguments: widget.visitId,
+            );
           },
           startTreatmentSuccess: (data) {
             AppHelper.showToast(context.tr.treatment_started);
@@ -764,7 +770,17 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
             ),
           if (_normStatus() == 'completed')
             ElevatedButton.icon(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                // Home's cubits live inside NavBar's IndexedStack and are
+                // created once, so a plain pop() returns to that same
+                // stale instance - clearing the stack and remounting
+                // NavBar forces every Home cubit to reload fresh data,
+                // matching the pattern used by VisitSummaryView.
+                context.pushNamedAndRemoveUntil(
+                  bottomNavBarPageRoute,
+                  predicate: (route) => false,
+                );
+              },
               icon: const Icon(Icons.check_circle),
               label: Text(context.tr.visit_completed),
               style: ElevatedButton.styleFrom(

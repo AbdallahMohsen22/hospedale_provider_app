@@ -68,6 +68,7 @@ export 'utils/cubit_observer.dart';
 export 'utils/device_utils.dart';
 export 'utils/dimensions.dart';
 export 'utils/intent_utils.dart';
+export 'utils/json_extract.dart';
 export 'utils/language_manager.dart';
 export 'utils/logger.dart';
 export 'utils/pagination_controller.dart';

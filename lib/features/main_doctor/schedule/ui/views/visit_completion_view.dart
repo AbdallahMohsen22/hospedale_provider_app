@@ -1,253 +1,384 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
 
-class VisitCompletionView extends StatelessWidget {
-  const VisitCompletionView({super.key});
+class VisitCompletionView extends StatefulWidget {
+  const VisitCompletionView({required this.visitId, super.key});
+  final int visitId;
+
+  @override
+  State<VisitCompletionView> createState() => _VisitCompletionViewState();
+}
+
+class _VisitCompletionViewState extends State<VisitCompletionView> {
+  bool _isComplete = true;
+  bool _escalationRequired = false;
+  bool _medicationReconciled = true;
+  bool _carePlanUpdated = false;
+  int? _selectedReasonId;
+  List<Map<String, dynamic>> _reasons = [];
+  final _notesController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<AssignmentsCubit>().getVisitOutcomeReasons();
+  }
+
+  @override
+  void dispose() {
+    _notesController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    context.read<AssignmentsCubit>().submitCompletionReport(widget.visitId, {
+      'outcome': _isComplete ? 'complete' : 'incomplete',
+      if (_selectedReasonId != null) 'reason_id': _selectedReasonId,
+      if (_notesController.text.isNotEmpty) 'notes': _notesController.text,
+      'escalation_required': _escalationRequired,
+      'status': 'final',
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.close, color: Color(0xFF13354E)),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          "Visit Completion",
+    return BlocConsumer<AssignmentsCubit, AssignmentsState>(
+      listener: (context, state) {
+        state.maybeWhen(
+          getOutcomeReasonsSuccess: (reasons) =>
+              setState(() => _reasons = reasons),
+          submitCompletionSuccess: (data) {
+            AppHelper.showToast(context.tr.visit_completion_submitted);
+            Navigator.pushReplacementNamed(
+              context,
+              visitSummaryPageRoute,
+              arguments: {
+                'visitId': widget.visitId,
+                ...data,
+              },
+            );
+          },
+          submitCompletionError: (message) =>
+              AppHelper.showToast(message, isError: true),
+          orElse: () {},
+        );
+      },
+      builder: (context, state) {
+        final isSubmitting = state.maybeWhen(
+          submitCompletionLoading: () => true,
+          orElse: () => false,
+        );
+        return Scaffold(
+          backgroundColor: const Color(0xFFF8FAFC),
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            elevation: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.close, color: Color(0xFF13354E)),
+              onPressed: () => Navigator.pop(context),
+            ),
+            title: Text(
+              context.tr.visit_completion_title,
+              style: TextStyle(
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF13354E),
+              ),
+            ),
+            centerTitle: true,
+          ),
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(24.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildOutcomeSection(),
+                hGap24,
+                if (!_isComplete) ...[
+                  _buildReasonDropdown(),
+                  hGap24,
+                ],
+                Text(
+                  context.tr.notes_label,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF64748B),
+                  ),
+                ),
+                hGap8,
+                TextField(
+                  controller: _notesController,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: Colors.white,
+                    hintText: context.tr.visit_completion_notes_hint,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    ),
+                  ),
+                ),
+                hGap24,
+                Text(
+                  context.tr.priority_actions,
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
+                ),
+                hGap16,
+                _buildPriorityItem(
+                  Icons.warning_amber_rounded,
+                  context.tr.escalation_required_label,
+                  context.tr.escalation_required_desc,
+                  const Color(0xFFFEF2F2),
+                  const Color(0xFFEF4444),
+                  isSwitch: true,
+                  switchValue: _escalationRequired,
+                  onSwitchChanged: (v) =>
+                      setState(() => _escalationRequired = v),
+                ),
+                hGap12,
+                _buildPriorityItem(
+                  Icons.medication_outlined,
+                  context.tr.medication_reconciliation,
+                  context.tr.medication_reconciliation_desc,
+                  const Color(0xFFF8FAFC),
+                  const Color(0xFF13354E),
+                  isChecked: _medicationReconciled,
+                  onCheckedTap: () => setState(
+                    () => _medicationReconciled = !_medicationReconciled,
+                  ),
+                ),
+                hGap12,
+                _buildPriorityItem(
+                  Icons.assignment_outlined,
+                  context.tr.plan_of_care_update,
+                  context.tr.plan_of_care_update_desc,
+                  const Color(0xFFF8FAFC),
+                  const Color(0xFF13354E),
+                  isChecked: _carePlanUpdated,
+                  onCheckedTap: () =>
+                      setState(() => _carePlanUpdated = !_carePlanUpdated),
+                ),
+                hGap32,
+                ElevatedButton.icon(
+                  onPressed: isSubmitting ? null : _submit,
+                  icon: isSubmitting
+                      ? SizedBox(
+                          width: 18.w,
+                          height: 18.h,
+                          child: const CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const Icon(Icons.edit_note),
+                  label: Text(context.tr.sign_and_submit),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF13354E),
+                    foregroundColor: Colors.white,
+                    minimumSize: Size(double.infinity, 60.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15.r),
+                    ),
+                  ),
+                ),
+                hGap20,
+                Center(
+                  child: Text(
+                    context.tr.sign_confirm_desc,
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: const Color(0xFF94A3B8),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                hGap40,
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildOutcomeSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.tr.visit_outcome,
           style: TextStyle(
-            fontSize: 18.sp,
+            fontSize: 22.sp,
             fontWeight: FontWeight.w800,
             color: const Color(0xFF13354E),
           ),
         ),
-        centerTitle: true,
-        actions: [
-          TextButton(
-             onPressed: () {},
-             child: const Text("Save", style: TextStyle(color: Color(0xFF13354E), fontWeight: FontWeight.w800)),
-          ),
-          wGap12,
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(24.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        hGap16,
+        Row(
           children: [
-            _buildReadinessBar(),
-            hGap32,
-            _buildOutcomeSection(),
-            hGap24,
-            _buildInputField("Primary Reason for Outcome", "All objectives met"),
-            hGap24,
-            Text(
-              "Priority Actions",
-              style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+            Expanded(
+              child: _buildChoiceChip(context.tr.outcome_complete, true),
             ),
-            hGap16,
-            _buildPriorityItem(
-              Icons.warning_amber_rounded,
-              "Escalation Required",
-              "Flag for immediate clinical follow-up",
-              const Color(0xFFFEF2F2),
-              const Color(0xFFEF4444),
-              isSwitch: true,
+            wGap12,
+            Expanded(
+              child: _buildChoiceChip(context.tr.outcome_incomplete, false),
             ),
-            hGap12,
-            _buildPriorityItem(
-              Icons.medication_outlined,
-              "Medication Reconciliation",
-              "Updated 3 prescriptions",
-              const Color(0xFFF8FAFC),
-              const Color(0xFF13354E),
-              isChecked: true,
-            ),
-            hGap12,
-            _buildPriorityItem(
-              Icons.assignment_outlined,
-              "Plan of Care Update",
-              "Requires signature",
-              const Color(0xFFF8FAFC),
-              const Color(0xFF13354E),
-              isChecked: false,
-            ),
-            hGap32,
-            ElevatedButton.icon(
-              onPressed: () => Navigator.pushNamed(context, '/visitSummary'),
-              icon: const Icon(Icons.edit_note),
-              label: const Text("Sign and Submit"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF13354E),
-                foregroundColor: Colors.white,
-                minimumSize: Size(double.infinity, 60.h),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.r)),
-              ),
-            ),
-            hGap12,
-            OutlinedButton(
-               onPressed: () {},
-               style: OutlinedButton.styleFrom(
-                  minimumSize: Size(double.infinity, 60.h),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.r)),
-                  side: const BorderSide(color: Color(0xFFE2E8F0)),
-               ),
-               child: const Text("Save as Draft", style: TextStyle(color: Color(0xFF13354E), fontWeight: FontWeight.w800)),
-            ),
-            hGap20,
-            Center(
-               child: Text(
-                 "By signing, you confirm that the documented care reflects the visit provided.",
-                 style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
-                 textAlign: TextAlign.center,
-               ),
-            ),
-            hGap40,
-            _buildProviderPortalCard(),
-            hGap60,
           ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildChoiceChip(String label, bool value) {
+    final isSelected = _isComplete == value;
+    return GestureDetector(
+      onTap: () => setState(() => _isComplete = value),
+      child: Container(
+        height: 56.h,
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFF13354E) : const Color(0xFFF1F5F9),
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Center(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w800,
+              color: isSelected ? Colors.white : const Color(0xFF64748B),
+            ),
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildReadinessBar() {
-     return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildReasonDropdown() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.tr.primary_reason_for_outcome,
+          style: TextStyle(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w700,
+            color: const Color(0xFF64748B),
+          ),
+        ),
+        hGap8,
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(color: const Color(0xFFE2E8F0)),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<int>(
+              isExpanded: true,
+              value: _selectedReasonId,
+              hint: Text(context.tr.select_reason),
+              items: _reasons
+                  .map(
+                    (r) => DropdownMenuItem<int>(
+                      value: (r['id'] as num?)?.toInt(),
+                      child: Text(
+                        (r['reason'] ?? r['name'] ?? r['label'] ?? '')
+                            .toString(),
+                      ),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (v) => setState(() => _selectedReasonId = v),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPriorityItem(
+    IconData icon,
+    String title,
+    String subtitle,
+    Color bgColor,
+    Color iconColor, {
+    bool isSwitch = false,
+    bool switchValue = false,
+    ValueChanged<bool>? onSwitchChanged,
+    bool? isChecked,
+    VoidCallback? onCheckedTap,
+  }) {
+    return Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: const Color(0xFFF1F5F9)),
+      ),
+      child: Row(
         children: [
-           Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Container(
+            padding: EdgeInsets.all(10.r),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+            child: Icon(icon, color: iconColor, size: 20),
+          ),
+          wGap16,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                 Text("Documentation Readiness", style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: const Color(0xFF64748B))),
-                 Text("100%", style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: iconColor.withValues(alpha: 0.8),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ],
-           ),
-           hGap8,
-           LinearProgressIndicator(
-              value: 1,
-              backgroundColor: const Color(0xFFF1F5F9),
-              color: const Color(0xFF13354E),
-              borderRadius: BorderRadius.circular(10.r),
-              minHeight: 8,
-           ),
+            ),
+          ),
+          if (isSwitch)
+            Switch(
+              value: switchValue,
+              onChanged: onSwitchChanged,
+              activeThumbColor: const Color(0xFF13354E),
+            ),
+          if (isChecked != null)
+            GestureDetector(
+              onTap: onCheckedTap,
+              child: Icon(
+                isChecked ? Icons.check_circle : Icons.circle_outlined,
+                color: isChecked
+                    ? const Color(0xFF13354E)
+                    : const Color(0xFFCBD5E1),
+                size: 24,
+              ),
+            ),
         ],
-     );
-  }
-
-  Widget _buildOutcomeSection() {
-     return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-           Text("Visit Outcome", style: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-           hGap16,
-           Row(
-              children: [
-                 Expanded(child: _buildChoiceChip("Complete", true)),
-                 wGap12,
-                 Expanded(child: _buildChoiceChip("Incomplete", false)),
-              ],
-           ),
-        ],
-     );
-  }
-
-  Widget _buildChoiceChip(String label, bool isSelected) {
-     return Container(
-        height: 56.h,
-        decoration: BoxDecoration(
-           color: isSelected ? const Color(0xFF13354E) : const Color(0xFFF1F5F9),
-           borderRadius: BorderRadius.circular(12.r),
-        ),
-        child: Center(
-           child: Text(
-             label,
-             style: TextStyle(
-               fontSize: 16.sp,
-               fontWeight: FontWeight.w800,
-               color: isSelected ? Colors.white : const Color(0xFF64748B),
-             ),
-           ),
-        ),
-     );
-  }
-
-  Widget _buildInputField(String label, String value) {
-     return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-           Text(label, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700, color: const Color(0xFF64748B))),
-           hGap8,
-           Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-              decoration: BoxDecoration(
-                 color: Colors.white,
-                 borderRadius: BorderRadius.circular(12.r),
-                 border: Border.all(color: const Color(0xFFE2E8F0)),
-              ),
-              child: Row(
-                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                 children: [
-                    Text(value, style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700, color: const Color(0xFF13354E))),
-                    const Icon(Icons.expand_more, color: Color(0xFF94A3B8)),
-                 ],
-              ),
-           ),
-        ],
-     );
-  }
-
-  Widget _buildPriorityItem(IconData icon, String title, String subtitle, Color bgColor, Color iconColor, {bool isSwitch = false, bool? isChecked}) {
-     return Container(
-        padding: EdgeInsets.all(16.r),
-        decoration: BoxDecoration(
-           color: bgColor,
-           borderRadius: BorderRadius.circular(20.r),
-           border: Border.all(color: const Color(0xFFF1F5F9)),
-        ),
-        child: Row(
-           children: [
-              Container(
-                 padding: EdgeInsets.all(10.r),
-                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12.r)),
-                 child: Icon(icon, color: iconColor, size: 20),
-              ),
-              wGap16,
-              Expanded(
-                 child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                       Text(title, style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-                       Text(subtitle, style: TextStyle(fontSize: 12.sp, color: iconColor.withValues(alpha: 0.8), fontWeight: FontWeight.w600)),
-                    ],
-                 ),
-              ),
-              if (isSwitch)
-                Switch(value: false, onChanged: (v){}, activeThumbColor: const Color(0xFF13354E)),
-              if (isChecked != null)
-                Icon(isChecked ? Icons.check_circle : Icons.circle_outlined, color: isChecked ? const Color(0xFF13354E) : const Color(0xFFCBD5E1), size: 24),
-           ],
-        ),
-     );
-  }
-
-  Widget _buildProviderPortalCard() {
-     return Container(
-        padding: EdgeInsets.all(24.r),
-        decoration: BoxDecoration(
-           gradient: const LinearGradient(colors: [Color(0xFFE2E8F0), Color(0xFFF8FAFC)]),
-           borderRadius: BorderRadius.circular(24.r),
-        ),
-        child: Column(
-           crossAxisAlignment: CrossAxisAlignment.start,
-           children: [
-              Text("PROVIDER PORTAL", style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E), letterSpacing: 0.5)),
-              hGap4,
-              Text("Healthcare Management System", style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E).withValues(alpha: 0.7))),
-           ],
-        ),
-     );
+      ),
+    );
   }
 }

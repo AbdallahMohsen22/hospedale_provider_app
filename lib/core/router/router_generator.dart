@@ -310,7 +310,15 @@ class AppRouters {
           settings,
         );
       case ivTreatmentReportPageRoute:
-        return _buildRoute(const IVTreatmentReportView(), isIOS, settings);
+        final visitId = settings.arguments! as int;
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<AssignmentsCubit>(),
+            child: IVTreatmentReportView(visitId: visitId),
+          ),
+          isIOS,
+          settings,
+        );
 
       case patientProfilePageRoute:
         final patientId = settings.arguments! as int;
@@ -325,9 +333,22 @@ class AppRouters {
       case visitsPageRoute:
         return _buildRoute(const VisitsView(), isIOS, settings);
       case visitCompletionPageRoute:
-        return _buildRoute(const VisitCompletionView(), isIOS, settings);
+        final visitId = settings.arguments! as int;
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<AssignmentsCubit>(),
+            child: VisitCompletionView(visitId: visitId),
+          ),
+          isIOS,
+          settings,
+        );
       case visitSummaryPageRoute:
-        return _buildRoute(const VisitSummaryView(), isIOS, settings);
+        final args = settings.arguments as Map<String, dynamic>?;
+        return _buildRoute(
+          VisitSummaryView(data: args),
+          isIOS,
+          settings,
+        );
       case earningsPageRoute:
         return _buildRoute(
           BlocProvider(

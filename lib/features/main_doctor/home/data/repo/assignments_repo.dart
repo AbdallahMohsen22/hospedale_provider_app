@@ -1,4 +1,5 @@
 import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/shared/models/base_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_report_response_model.dart';
@@ -74,5 +75,79 @@ class AssignmentsRepo {
     Map<String, dynamic> body,
   ) async {
     return _apiClient.submitReport(id, body);
+  }
+
+  Future<Map<String, dynamic>> verifyPatient(
+    int id, {
+    required bool consentConfirmed,
+  }) async {
+    final response = await _apiClient.verifyPatient(id, {
+      'consent_confirmed': consentConfirmed ? 1 : 0,
+    });
+    return response is Map<String, dynamic> ? response : <String, dynamic>{};
+  }
+
+  Future<List<Map<String, dynamic>>> getCancellationReasons() async {
+    final response = await _apiClient.getCancellationReasons();
+    final raw = response is Map<String, dynamic>
+        ? (response['data'] ?? response['reasons'])
+        : response;
+    if (raw is List) {
+      return raw.whereType<Map<String, dynamic>>().toList();
+    }
+    return const [];
+  }
+
+  Future<BaseResponseModel> cannotProceedWithVisit(
+    int id, {
+    required int reasonId,
+    String? notes,
+  }) async {
+    return _apiClient.cannotProceedWithVisit(id, {
+      'reason_id': reasonId,
+      if (notes != null && notes.isNotEmpty) 'notes': notes,
+    });
+  }
+
+  Future<List<Map<String, dynamic>>> getIvFluidsCatalogue() async {
+    final response = await _apiClient.getIvFluidsCatalogue();
+    final raw = response is Map<String, dynamic> ? response['data'] : response;
+    if (raw is List) {
+      return raw.whereType<Map<String, dynamic>>().toList();
+    }
+    return const [];
+  }
+
+  Future<Map<String, dynamic>> submitIvReport(
+    int id,
+    Map<String, dynamic> body,
+  ) async {
+    final response = await _apiClient.submitIvReport(id, body);
+    return response is Map<String, dynamic> ? response : <String, dynamic>{};
+  }
+
+  Future<List<Map<String, dynamic>>> getVisitOutcomeReasons() async {
+    final response = await _apiClient.getVisitOutcomeReasons();
+    final raw = response is Map<String, dynamic> ? response['data'] : response;
+    if (raw is List) {
+      return raw.whereType<Map<String, dynamic>>().toList();
+    }
+    return const [];
+  }
+
+  Future<Map<String, dynamic>> submitCompletionReport(
+    int id,
+    Map<String, dynamic> body,
+  ) async {
+    final response = await _apiClient.submitCompletionReport(id, body);
+    return response is Map<String, dynamic> ? response : <String, dynamic>{};
+  }
+
+  Future<Map<String, dynamic>> escalateVisit(
+    int id,
+    Map<String, dynamic> body,
+  ) async {
+    final response = await _apiClient.escalateVisit(id, body);
+    return response is Map<String, dynamic> ? response : <String, dynamic>{};
   }
 }

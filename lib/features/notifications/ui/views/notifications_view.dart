@@ -24,7 +24,8 @@ class _NotificationsViewState extends State<NotificationsView> {
   void initState() {
     super.initState();
     _paginationController.init(
-      loadAction: () => context.read<NotificationsCubit>().loadMoreNotifications(),
+      loadAction: () =>
+          context.read<NotificationsCubit>().loadMoreNotifications(),
     );
   }
 
@@ -38,13 +39,19 @@ class _NotificationsViewState extends State<NotificationsView> {
     final type = (n.type ?? '').toLowerCase();
     final title = (n.title ?? n.data?.title ?? '').toLowerCase();
     final priority = (n.data?.priority ?? '').toLowerCase();
-    if (title.contains('sos') || title.contains('emergency') || priority == 'sos') {
+    if (title.contains('sos') ||
+        title.contains('emergency') ||
+        priority == 'sos') {
       return _AlertKind.sos;
     }
-    if (title.contains('urgent') || priority == 'urgent' || type.contains('visit')) {
+    if (title.contains('urgent') ||
+        priority == 'urgent' ||
+        type.contains('visit')) {
       return _AlertKind.urgent;
     }
-    if (title.contains('late') || title.contains('closing') || title.contains('overdue')) {
+    if (title.contains('late') ||
+        title.contains('closing') ||
+        title.contains('overdue')) {
       return _AlertKind.late;
     }
     if (title.contains('missing') || title.contains('report')) {
@@ -107,7 +114,10 @@ class _NotificationsViewState extends State<NotificationsView> {
                       hGap4,
                       Text(
                         context.tr.priority_alerts_desc,
-                        style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B)),
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: const Color(0xFF64748B),
+                        ),
                       ),
                       hGap16,
                       GridView.count(
@@ -118,10 +128,30 @@ class _NotificationsViewState extends State<NotificationsView> {
                         mainAxisSpacing: 12.h,
                         childAspectRatio: 2.4,
                         children: [
-                          _statTile(context.tr.emergency_sos, counts[_AlertKind.sos]!, const Color(0xFFDC2626), Icons.warning_amber_rounded),
-                          _statTile(context.tr.urgent_visits, counts[_AlertKind.urgent]!, const Color(0xFFEF4444), Icons.medical_services_outlined),
-                          _statTile(context.tr.late_warnings, counts[_AlertKind.late]!, const Color(0xFFD97706), Icons.schedule),
-                          _statTile(context.tr.missing_reports, counts[_AlertKind.missing]!, const Color(0xFFD97706), Icons.description_outlined),
+                          _statTile(
+                            context.tr.emergency_sos,
+                            counts[_AlertKind.sos]!,
+                            const Color(0xFFDC2626),
+                            Icons.warning_amber_rounded,
+                          ),
+                          _statTile(
+                            context.tr.urgent_visits,
+                            counts[_AlertKind.urgent]!,
+                            const Color(0xFFEF4444),
+                            Icons.medical_services_outlined,
+                          ),
+                          _statTile(
+                            context.tr.late_warnings,
+                            counts[_AlertKind.late]!,
+                            const Color(0xFFD97706),
+                            Icons.schedule,
+                          ),
+                          _statTile(
+                            context.tr.missing_reports,
+                            counts[_AlertKind.missing]!,
+                            const Color(0xFFD97706),
+                            Icons.description_outlined,
+                          ),
                         ],
                       ),
                       hGap16,
@@ -130,11 +160,18 @@ class _NotificationsViewState extends State<NotificationsView> {
                           padding: EdgeInsets.symmetric(vertical: 60.h),
                           child: Column(
                             children: [
-                              Icon(Icons.notifications_off_outlined, size: 56.sp, color: const Color(0xFFCBD5E1)),
+                              Icon(
+                                Icons.notifications_off_outlined,
+                                size: 56.sp,
+                                color: const Color(0xFFCBD5E1),
+                              ),
                               hGap12,
                               Text(
                                 context.tr.no_notifications,
-                                style: TextStyle(fontSize: 14.sp, color: const Color(0xFF94A3B8)),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  color: const Color(0xFF94A3B8),
+                                ),
                               ),
                             ],
                           ),
@@ -160,8 +197,12 @@ class _NotificationsViewState extends State<NotificationsView> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border(left: BorderSide(color: color, width: 3.w)),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 6)],
+        border: Border(
+          left: BorderSide(color: color, width: 3.w),
+        ),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 6),
+        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -172,12 +213,20 @@ class _NotificationsViewState extends State<NotificationsView> {
               children: [
                 Text(
                   label.toUpperCase(),
-                  style: TextStyle(fontSize: 9.sp, fontWeight: FontWeight.w800, color: const Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 9.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF64748B),
+                  ),
                   maxLines: 2,
                 ),
                 Text(
                   count.toString().padLeft(2, '0'),
-                  style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+                  style: TextStyle(
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
                 ),
               ],
             ),
@@ -216,10 +265,15 @@ class _NotificationsViewState extends State<NotificationsView> {
       ),
       actions: [
         TextButton(
-          onPressed: () => context.read<NotificationsCubit>().markNotificationsAsRead(),
+          onPressed: () =>
+              context.read<NotificationsCubit>().markNotificationsAsRead(),
           child: Text(
             context.tr.mark_all_read,
-            style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700, color: const Color(0xFF13354E)),
+            style: TextStyle(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF13354E),
+            ),
           ),
         ),
         wGap8,
@@ -229,19 +283,52 @@ class _NotificationsViewState extends State<NotificationsView> {
 
   Widget _buildAlertCard(BuildContext context, NotificationItem notification) {
     final kind = _kindOf(notification);
-    final title = notification.title ?? notification.data?.title ?? context.tr.notification;
+    final title =
+        notification.title ??
+        notification.data?.title ??
+        context.tr.notification;
     final body = notification.body ?? notification.data?.body ?? '';
     final time = notification.createdAt != null
-        ? DateTime.parse(notification.createdAt!).stringFormat(DateFormatType.timeAgo)
+        ? DateTime.parse(
+            notification.createdAt!,
+          ).stringFormat(DateFormatType.timeAgo)
         : '';
-    final visitId = notification.data?.visitId;
+    // "New Booking Assigned" system notifications carry booking_id instead
+    // of visit_id for the same underlying visit - treat either as routable.
+    final visitId = notification.data?.visitId ?? notification.data?.bookingId;
+    final isUnread = notification.readAt == null;
 
     final (color, bg, label, buttonLabel) = switch (kind) {
-      _AlertKind.sos => (const Color(0xFFDC2626), const Color(0xFFFEF2F2), context.tr.emergency_sos, context.tr.dispatch_help),
-      _AlertKind.urgent => (const Color(0xFFEF4444), Colors.white, context.tr.urgent_visit_label, context.tr.accept_visit),
-      _AlertKind.late => (const Color(0xFFD97706), Colors.white, context.tr.late_warning_label, context.tr.contact_provider),
-      _AlertKind.missing => (const Color(0xFFD97706), Colors.white, context.tr.missing_report_label, context.tr.start_report),
-      _AlertKind.general => (const Color(0xFF64748B), Colors.white, context.tr.notification, ''),
+      _AlertKind.sos => (
+        const Color(0xFFDC2626),
+        const Color(0xFFFEF2F2),
+        context.tr.emergency_sos,
+        context.tr.dispatch_help,
+      ),
+      _AlertKind.urgent => (
+        const Color(0xFFEF4444),
+        Colors.white,
+        context.tr.urgent_visit_label,
+        context.tr.accept_visit,
+      ),
+      _AlertKind.late => (
+        const Color(0xFFD97706),
+        Colors.white,
+        context.tr.late_warning_label,
+        context.tr.contact_provider,
+      ),
+      _AlertKind.missing => (
+        const Color(0xFFD97706),
+        Colors.white,
+        context.tr.missing_report_label,
+        context.tr.start_report,
+      ),
+      _AlertKind.general => (
+        const Color(0xFF64748B),
+        Colors.white,
+        context.tr.notification,
+        '',
+      ),
     };
 
     return Dismissible(
@@ -251,72 +338,147 @@ class _NotificationsViewState extends State<NotificationsView> {
         margin: EdgeInsets.only(bottom: 12.h),
         alignment: Alignment.centerRight,
         padding: EdgeInsets.symmetric(horizontal: 20.w),
-        decoration: BoxDecoration(color: const Color(0xFFEF4444), borderRadius: BorderRadius.circular(16.r)),
+        decoration: BoxDecoration(
+          color: const Color(0xFFEF4444),
+          borderRadius: BorderRadius.circular(16.r),
+        ),
         child: const Icon(Icons.delete_outline, color: Colors.white),
       ),
       onDismissed: (_) {
         if (notification.id != null) {
-          context.read<NotificationsCubit>().deleteNotification(notification.id!);
+          context.read<NotificationsCubit>().deleteNotification(
+            notification.id!,
+          );
         }
       },
-      child: Container(
-        margin: EdgeInsets.only(bottom: 12.h),
-        padding: EdgeInsets.all(16.r),
-        decoration: BoxDecoration(
-          color: bg,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: kind == _AlertKind.sos ? const Color(0xFFFECACA) : const Color(0xFFF1F5F9)),
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 8)],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(6.r),
-                  decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20.r)),
-                  child: Text(
-                    label.toUpperCase(),
-                    style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white),
-                  ),
+          onTap: () => _onCardTap(context, notification, kind, visitId),
+          child: Container(
+            margin: EdgeInsets.only(bottom: 12.h),
+            padding: EdgeInsets.all(16.r),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: kind == _AlertKind.sos
+                    ? const Color(0xFFFECACA)
+                    : const Color(0xFFF1F5F9),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 8,
                 ),
-                const Spacer(),
-                Text(time, style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8))),
               ],
             ),
-            hGap10,
-            Text(
-              title,
-              style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
-            ),
-            if (body.isNotEmpty) ...[
-              hGap4,
-              Text(
-                body,
-                style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B), height: 1.4),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-            if (buttonLabel.isNotEmpty) ...[
-              hGap12,
-              ElevatedButton(
-                onPressed: () => _handleAction(context, kind, visitId),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: kind == _AlertKind.sos ? const Color(0xFFDC2626) : const Color(0xFF13354E),
-                  foregroundColor: Colors.white,
-                  minimumSize: Size(double.infinity, 44.h),
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    if (isUnread) ...[
+                      Container(
+                        width: 7.w,
+                        height: 7.w,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF2563EB),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      wGap5,
+                    ],
+                    Container(
+                      padding: EdgeInsets.all(6.r),
+                      decoration: BoxDecoration(
+                        color: color,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        label.toUpperCase(),
+                        style: const TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      time,
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        color: const Color(0xFF94A3B8),
+                      ),
+                    ),
+                  ],
                 ),
-                child: Text(buttonLabel, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700)),
-              ),
-            ],
-          ],
+                hGap10,
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF13354E),
+                  ),
+                ),
+                if (body.isNotEmpty) ...[
+                  hGap4,
+                  Text(
+                    body,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: const Color(0xFF64748B),
+                      height: 1.4,
+                    ),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+                if (buttonLabel.isNotEmpty) ...[
+                  hGap12,
+                  ElevatedButton(
+                    onPressed: () => _handleAction(context, kind, visitId),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kind == _AlertKind.sos
+                          ? const Color(0xFFDC2626)
+                          : const Color(0xFF13354E),
+                      foregroundColor: Colors.white,
+                      minimumSize: Size(double.infinity, 44.h),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                    ),
+                    child: Text(
+                      buttonLabel,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );
+  }
+
+  void _onCardTap(
+    BuildContext context,
+    NotificationItem notification,
+    _AlertKind kind,
+    int? visitId,
+  ) {
+    if (notification.readAt == null && notification.id != null) {
+      context.read<NotificationsCubit>().markOneAsRead(notification.id!);
+    }
+    _handleAction(context, kind, visitId);
   }
 
   void _handleAction(BuildContext context, _AlertKind kind, int? visitId) {
@@ -331,8 +493,14 @@ class _NotificationsViewState extends State<NotificationsView> {
           context.pushNamed(vitalSignsEntryPageRoute, arguments: visitId);
         }
       case _AlertKind.sos:
-      case _AlertKind.general:
         break;
+      case _AlertKind.general:
+        // Covers e.g. "New Booking Assigned" system notifications, which
+        // carry a booking_id (merged into visitId by the caller) but don't
+        // get their own _AlertKind - route the same as an urgent visit.
+        if (visitId != null) {
+          context.pushNamed(visitTrackingPageRoute, arguments: visitId);
+        }
     }
   }
 }

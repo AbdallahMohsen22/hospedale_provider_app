@@ -220,4 +220,107 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
       emit(AssignmentsState.submitReportError(e.toString()));
     }
   }
+
+  Future<void> verifyPatient(int id, {required bool consentConfirmed}) async {
+    emit(const AssignmentsState.verifyPatientLoading());
+    try {
+      await _repo.verifyPatient(id, consentConfirmed: consentConfirmed);
+      emit(const AssignmentsState.verifyPatientSuccess());
+    } catch (e) {
+      emit(AssignmentsState.verifyPatientError(e.toString()));
+    }
+  }
+
+  Future<void> getCancellationReasons() async {
+    emit(const AssignmentsState.getCancellationReasonsLoading());
+    try {
+      final reasons = await _repo.getCancellationReasons();
+      emit(AssignmentsState.getCancellationReasonsSuccess(reasons));
+    } catch (e) {
+      emit(AssignmentsState.getCancellationReasonsError(e.toString()));
+    }
+  }
+
+  Future<void> cannotProceedWithVisit(
+    int id, {
+    required int reasonId,
+    String? notes,
+  }) async {
+    emit(const AssignmentsState.cannotProceedLoading());
+    try {
+      final response = await _repo.cannotProceedWithVisit(
+        id,
+        reasonId: reasonId,
+        notes: notes,
+      );
+      if (response.status ?? true) {
+        emit(
+          AssignmentsState.cannotProceedSuccess(
+            response.message ?? "Visit cancelled",
+          ),
+        );
+      } else {
+        emit(
+          AssignmentsState.cannotProceedError(
+            response.message ?? "Error cancelling visit",
+          ),
+        );
+      }
+    } catch (e) {
+      emit(AssignmentsState.cannotProceedError(e.toString()));
+    }
+  }
+
+  Future<void> getIvFluidsCatalogue() async {
+    emit(const AssignmentsState.getIvFluidsLoading());
+    try {
+      final fluids = await _repo.getIvFluidsCatalogue();
+      emit(AssignmentsState.getIvFluidsSuccess(fluids));
+    } catch (e) {
+      emit(AssignmentsState.getIvFluidsError(e.toString()));
+    }
+  }
+
+  Future<void> submitIvReport(int id, Map<String, dynamic> body) async {
+    emit(const AssignmentsState.submitIvReportLoading());
+    try {
+      await _repo.submitIvReport(id, body);
+      emit(const AssignmentsState.submitIvReportSuccess());
+    } catch (e) {
+      emit(AssignmentsState.submitIvReportError(e.toString()));
+    }
+  }
+
+  Future<void> getVisitOutcomeReasons() async {
+    emit(const AssignmentsState.getOutcomeReasonsLoading());
+    try {
+      final reasons = await _repo.getVisitOutcomeReasons();
+      emit(AssignmentsState.getOutcomeReasonsSuccess(reasons));
+    } catch (e) {
+      emit(AssignmentsState.getOutcomeReasonsError(e.toString()));
+    }
+  }
+
+  Future<void> submitCompletionReport(
+    int id,
+    Map<String, dynamic> body,
+  ) async {
+    emit(const AssignmentsState.submitCompletionLoading());
+    try {
+      final data = await _repo.submitCompletionReport(id, body);
+      emit(AssignmentsState.submitCompletionSuccess(data));
+    } catch (e) {
+      emit(AssignmentsState.submitCompletionError(e.toString()));
+    }
+  }
+
+  Future<void> escalateVisit(int id, Map<String, dynamic> body) async {
+    emit(const AssignmentsState.escalateVisitLoading());
+    try {
+      await _repo.escalateVisit(id, body);
+      emit(const AssignmentsState.escalateVisitSuccess());
+    } catch (e) {
+      emit(AssignmentsState.escalateVisitError(e.toString()));
+    }
+  }
 }

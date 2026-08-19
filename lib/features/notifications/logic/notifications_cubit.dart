@@ -6,7 +6,6 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class NotificationsCubit extends Cubit<NotificationsState> {
-
   NotificationsCubit(this._repo) : super(const NotificationsState.initial());
   final NotificationsRepo _repo;
 
@@ -26,8 +25,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         allNotifications.addAll(response.data ?? []);
         emit(NotificationsState.getNotificationsSuccess(allNotifications));
       } else {
-        emit(NotificationsState.getNotificationsError(
-            response.message ?? "Error fetching notifications"));
+        emit(
+          NotificationsState.getNotificationsError(
+            response.message ?? "Error fetching notifications",
+          ),
+        );
       }
     } on Object catch (e) {
       emit(NotificationsState.getNotificationsError(e.toString()));
@@ -41,7 +43,8 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         currentPage++;
         allNotifications.addAll(response.data!);
         emit(NotificationsState.getNotificationsSuccess(allNotifications));
-        return response.pagination?.currentPage == response.pagination?.lastPage;
+        return response.pagination?.currentPage ==
+            response.pagination?.lastPage;
       }
       return true; // Stop fetching
     } on Object catch (_) {
@@ -54,15 +57,33 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     try {
       final response = await _repo.deleteNotification(id);
       if (response.status ?? false) {
-        emit(NotificationsState.deleteNotificationSuccess(
-            response.message ?? "Notification deleted"));
+        emit(
+          NotificationsState.deleteNotificationSuccess(
+            response.message ?? "Notification deleted",
+          ),
+        );
         await getNotifications(); // Refresh list
       } else {
-        emit(NotificationsState.deleteNotificationError(
-            response.message ?? "Error deleting notification"));
+        emit(
+          NotificationsState.deleteNotificationError(
+            response.message ?? "Error deleting notification",
+          ),
+        );
       }
     } on Object catch (e) {
       emit(NotificationsState.deleteNotificationError(e.toString()));
+    }
+  }
+
+  /// Best-effort, fire-and-forget mark-as-read for a single tapped
+  /// notification - doesn't emit a new state since the screen is about to
+  /// navigate away; the list picks up the fresh read status next time this
+  /// screen is reopened (its route always re-fetches on entry).
+  Future<void> markOneAsRead(String id) async {
+    try {
+      await _repo.markNotificationAsRead(id);
+    } on Object catch (_) {
+      // Silently ignore - not worth interrupting navigation for this.
     }
   }
 
@@ -71,12 +92,18 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     try {
       final response = await _repo.markNotificationsAsRead();
       if (response.status ?? false) {
-        emit(NotificationsState.markAsReadSuccess(
-            response.message ?? "Notifications marked as read"));
+        emit(
+          NotificationsState.markAsReadSuccess(
+            response.message ?? "Notifications marked as read",
+          ),
+        );
         await getNotifications(); // Refresh list
       } else {
-        emit(NotificationsState.markAsReadError(
-            response.message ?? "Error marking notifications as read"));
+        emit(
+          NotificationsState.markAsReadError(
+            response.message ?? "Error marking notifications as read",
+          ),
+        );
       }
     } on Object catch (e) {
       emit(NotificationsState.markAsReadError(e.toString()));

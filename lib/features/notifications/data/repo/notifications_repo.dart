@@ -6,7 +6,6 @@ import 'package:injectable/injectable.dart';
 
 @lazySingleton
 class NotificationsRepo {
-
   NotificationsRepo(this._apiClient);
   final ApiClient _apiClient;
 
@@ -18,7 +17,12 @@ class NotificationsRepo {
     return _apiClient.deleteNotification(id);
   }
 
-  Future<NotificationsMarkedAsReadResponseModel> markNotificationsAsRead() async {
+  Future<NotificationsMarkedAsReadResponseModel>
+  markNotificationsAsRead() async {
     return _apiClient.markNotificationsAsRead();
+  }
+
+  Future<BaseResponseModel> markNotificationAsRead(String id) async {
+    return _apiClient.markNotificationAsRead(id);
   }
 }
