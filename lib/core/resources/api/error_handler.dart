@@ -102,6 +102,10 @@ String extractErrorMessage(dynamic data) {
       return data["message"].toString();
     }
   }
-  if (data is String) return data;
+  // A String body is only a usable message if it's plain text - servers
+  // (nginx, load balancers, etc.) return raw HTML error pages for things
+  // like 413 Payload Too Large or 502/504 gateway errors, and that markup
+  // must never end up verbatim in a toast.
+  if (data is String && !data.trimLeft().startsWith('<')) return data;
   return S.current.errorHandler_unknownError;
 }

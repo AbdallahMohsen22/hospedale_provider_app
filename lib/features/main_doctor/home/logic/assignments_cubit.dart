@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hospedale_provider_app/core/resources/api/error_handler.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/repo/assignments_repo.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
 import 'package:injectable/injectable.dart';
@@ -332,7 +333,15 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
       await _repo.uploadIdPhoto(id, photo);
       emit(const AssignmentsState.uploadIdPhotoSuccess());
     } catch (e) {
-      emit(AssignmentsState.uploadIdPhotoError(e.toString()));
+      emit(AssignmentsState.uploadIdPhotoError(_errorMessage(e)));
+    }
+  }
+
+  String _errorMessage(Object error) {
+    try {
+      return ErrorHandler.handle(error).failure.message;
+    } catch (_) {
+      return error.toString();
     }
   }
 }

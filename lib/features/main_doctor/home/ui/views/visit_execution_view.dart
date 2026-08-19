@@ -39,7 +39,13 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
   Future<void> _scanIdPhoto(ImageSource source) async {
     final image = await _imagePicker.pickImage(
       source: source,
-      imageQuality: 85,
+      // A full-resolution camera photo (often 3000x4000px+) can be several
+      // MB even at 85% JPEG quality, which the backend rejects with a 413.
+      // Capping the longer edge keeps the ID legible while staying well
+      // under any reasonable upload limit.
+      maxWidth: 1600,
+      maxHeight: 1600,
+      imageQuality: 70,
     );
     if (image == null || !mounted) return;
     setState(() {
@@ -214,9 +220,9 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                     ),
                   ),
           ),
-          /*bottomNavigationBar: visitDetails != null
+          bottomNavigationBar: visitDetails != null
               ? _buildBottomButton(isBusy)
-              : null,*/
+              : null,
         );
       },
     );

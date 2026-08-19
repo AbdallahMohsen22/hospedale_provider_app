@@ -52,7 +52,9 @@ class _ProfileViewState extends State<ProfileView> {
     try {
       final image = await _imagePicker.pickImage(
         source: ImageSource.gallery,
-        imageQuality: 85,
+        maxWidth: 1600,
+        maxHeight: 1600,
+        imageQuality: 70,
       );
 
       if (image != null) {

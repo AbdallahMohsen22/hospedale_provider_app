@@ -38,7 +38,9 @@ class _EditProfileViewState extends State<EditProfileView> {
   Future<void> _pickAndUploadAvatar() async {
     final image = await _imagePicker.pickImage(
       source: ImageSource.gallery,
-      imageQuality: 85,
+      maxWidth: 1600,
+      maxHeight: 1600,
+      imageQuality: 70,
     );
     if (image == null) return;
     final file = File(image.path);

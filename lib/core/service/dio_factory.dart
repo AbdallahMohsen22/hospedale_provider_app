@@ -213,6 +213,11 @@ class DioFactory {
           final statusCode = error.response?.statusCode;
           if (statusCode == 401) return false;
 
+          // 413 Payload Too Large is never transient - the same oversized
+          // body will be rejected identically on every retry, so retrying
+          // only delays the error toast by up to 90s for nothing.
+          if (statusCode == 413) return false;
+
           final path = error.requestOptions.path;
           final isAuthPath =
               path.contains(ApiConstants.loginAppleApi) ||

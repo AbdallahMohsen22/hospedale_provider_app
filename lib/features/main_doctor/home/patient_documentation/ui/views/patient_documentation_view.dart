@@ -42,7 +42,9 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
   Future<void> _pickAndUploadPhoto(ImageSource source) async {
     final image = await _imagePicker.pickImage(
       source: source,
-      imageQuality: 85,
+      maxWidth: 1600,
+      maxHeight: 1600,
+      imageQuality: 70,
     );
     if (image == null || !mounted) return;
     context.read<PatientDocumentationCubit>().uploadPhoto(
