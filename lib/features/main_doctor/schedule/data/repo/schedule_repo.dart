@@ -6,7 +6,6 @@ import 'package:injectable/injectable.dart';
 
 @lazySingleton
 class ScheduleRepo {
-
   ScheduleRepo(this._apiClient);
   final ApiClient _apiClient;
 
@@ -23,6 +22,7 @@ class ScheduleRepo {
   }
 
   Future<Map<String, dynamic>> getDaySummary() async {
-    return _apiClient.getDaySummary();
+    final result = await _apiClient.getDaySummary();
+    return result as Map<String, dynamic>;
   }
 }

@@ -12,7 +12,7 @@ import 'package:injectable/injectable.dart';
 @injectable
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this._loginRepo, this._socialAuthService)
-      : super(const LoginState.initial());
+    : super(const LoginState.initial());
   final LoginRepo _loginRepo;
   final SocialAuthService _socialAuthService;
 
@@ -33,7 +33,7 @@ class LoginCubit extends Cubit<LoginState> {
         ),
       );
 
-      await _handleLoginResponse(response);
+      await _handleLoginResponse(response, fcmToken: fcmToken);
     } catch (e) {
       emit(LoginState.error(message: _errorMessage(e)));
     }
@@ -48,7 +48,7 @@ class LoginCubit extends Cubit<LoginState> {
         credentials: credentials,
         fcmToken: fcmToken,
       );
-      await _handleLoginResponse(response);
+      await _handleLoginResponse(response, fcmToken: fcmToken);
     } on SocialAuthException catch (e) {
       if (e.isCancelled) {
         emit(const LoginState.initial());
@@ -69,7 +69,7 @@ class LoginCubit extends Cubit<LoginState> {
         credentials: credentials,
         fcmToken: fcmToken,
       );
-      await _handleLoginResponse(response);
+      await _handleLoginResponse(response, fcmToken: fcmToken);
     } on SocialAuthException catch (e) {
       if (e.isCancelled) {
         emit(const LoginState.initial());
@@ -81,9 +81,19 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  Future<void> _handleLoginResponse(LoginResponseModel response) async {
+  Future<void> _handleLoginResponse(
+    LoginResponseModel response, {
+    String? fcmToken,
+  }) async {
     if (response.status && response.data != null) {
       await AuthSessionHelper.persistLoginSession(response);
+      // Best-effort refresh - the login/register request already sent the
+      // token once, this just re-syncs it now that the auth header is set.
+      if (fcmToken != null) {
+        try {
+          await _loginRepo.updateFcmToken(fcmToken);
+        } catch (_) {}
+      }
       emit(LoginState.success(response));
     } else {
       emit(LoginState.error(message: response.message));

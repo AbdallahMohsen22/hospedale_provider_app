@@ -7,22 +7,22 @@ part of 'visit_vitals_response_model.dart';
 // **************************************************************************
 
 VisitVitalsResponseModel _$VisitVitalsResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    VisitVitalsResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : VisitVitalsData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => VisitVitalsResponseModel(
+  status: json['status'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : VisitVitalsData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$VisitVitalsResponseModelToJson(
-        VisitVitalsResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  VisitVitalsResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 VisitVitalsData _$VisitVitalsDataFromJson(Map<String, dynamic> json) =>
     VisitVitalsData(

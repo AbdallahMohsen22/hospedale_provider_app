@@ -1,8 +1,3 @@
-import 'package:hive_flutter/hive_flutter.dart';
-
-part 'user_model.g.dart';
-
-@HiveType(typeId: 1)
 class UserModel {
   UserModel({
     required this.id,
@@ -70,63 +65,34 @@ class UserModel {
     );
   }
 
-  @HiveField(0)
   final int id;
-  @HiveField(1)
   final String? role;
-  @HiveField(2)
   final String name;
-  @HiveField(3)
   final String email;
-  @HiveField(4)
   final String? phone;
-  @HiveField(5)
   final String? address;
-  @HiveField(6)
   final String? avatar;
-  @HiveField(7)
   final String? emailVerifiedAt;
-  @HiveField(8)
   final String? otp;
-  @HiveField(9)
   final String? fcmDeviceToken;
-  @HiveField(10)
   final String? status;
-  @HiveField(11)
   final int? createdBy;
-  @HiveField(12)
   final int? updatedBy;
-  @HiveField(13)
   final int? loginCount;
-  @HiveField(14)
   final int? logoutCount;
-  @HiveField(15)
   final String? lastLoginDate;
-  @HiveField(16)
   final String? lastLogoutDate;
-  @HiveField(17)
   final String createdAt;
-  @HiveField(18)
   final String updatedAt;
-  @HiveField(19)
   final String? bio;
-  @HiveField(20)
   final String? dateOfBirth;
-  @HiveField(21)
   final String? gender;
-  @HiveField(22)
   final String? bloodType;
-  @HiveField(23)
   final String? chronicConditions;
-  @HiveField(24)
   final String? lastLoginAt;
-  @HiveField(25)
   final String? idNumber;
-  @HiveField(26)
   final String? identityStatus;
-  @HiveField(27)
   final String? identityDocument;
-  @HiveField(28)
   final String? identityRejectionReason;
 
   Map<String, dynamic> toJson() {

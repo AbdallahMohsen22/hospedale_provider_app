@@ -7,6 +7,7 @@ part 'login_state.freezed.dart';
 class LoginState with _$LoginState {
   const factory LoginState.initial() = _Initial;
   const factory LoginState.loading() = Loading;
-  const factory LoginState.success(LoginResponseModel loginResponseModel) = Success;
+  const factory LoginState.success(LoginResponseModel loginResponseModel) =
+      Success;
   const factory LoginState.error({required String message}) = Error;
 }

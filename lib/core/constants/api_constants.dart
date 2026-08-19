@@ -20,6 +20,8 @@ class ApiConstants {
   static const logoutApi = "logout";
   static const deleteAccountApi = "delete-account";
   static const verifyIdentityApi = "verify-identity";
+  static const updateFcmTokenApi =
+      "fcm-token"; // POST  After login and registration send fcm_token in body and update on every login
 
   // Chat / messaging
   static const chatListApi = "chats"; // GET

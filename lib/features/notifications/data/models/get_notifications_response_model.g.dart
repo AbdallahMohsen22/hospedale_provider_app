@@ -7,29 +7,28 @@ part of 'get_notifications_response_model.dart';
 // **************************************************************************
 
 GetNotificationsResponseModel _$GetNotificationsResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    GetNotificationsResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) => NotificationItem.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      unreadCount: (json['unread_count'] as num?)?.toInt(),
-      pagination: json['pagination'] == null
-          ? null
-          : PaginationModel.fromJson(
-              json['pagination'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => GetNotificationsResponseModel(
+  status: json['status'] as bool?,
+  message: json['message'] as String?,
+  data: (json['data'] as List<dynamic>?)
+      ?.map((e) => NotificationItem.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  unreadCount: (json['unread_count'] as num?)?.toInt(),
+  pagination: json['pagination'] == null
+      ? null
+      : PaginationModel.fromJson(json['pagination'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$GetNotificationsResponseModelToJson(
-        GetNotificationsResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'data': instance.data?.map((e) => e.toJson()).toList(),
-      'unread_count': instance.unreadCount,
-      'pagination': instance.pagination?.toJson(),
-    };
+  GetNotificationsResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data?.map((e) => e.toJson()).toList(),
+  'unread_count': instance.unreadCount,
+  'pagination': instance.pagination?.toJson(),
+};
 
 NotificationItem _$NotificationItemFromJson(Map<String, dynamic> json) =>
     NotificationItem(

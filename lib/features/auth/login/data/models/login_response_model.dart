@@ -5,7 +5,6 @@ part 'login_response_model.g.dart';
 
 @JsonSerializable()
 class LoginResponseModel {
-
   LoginResponseModel({
     required this.status,
     required this.message,
@@ -21,7 +20,6 @@ class LoginResponseModel {
 
 @JsonSerializable()
 class LoginData {
-
   LoginData({
     this.user,
     this.token,

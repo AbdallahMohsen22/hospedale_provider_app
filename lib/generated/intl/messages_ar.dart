@@ -2423,6 +2423,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "distance_label": MessageLookupByLibrary.simpleMessage('المسافة'),
         "miles_away": MessageLookupByLibrary.simpleMessage('ميل بعيدًا'),
         "tap_for_directions": MessageLookupByLibrary.simpleMessage('اضغط للحصول على الاتجاهات'),
-        "locating_you": MessageLookupByLibrary.simpleMessage('جارٍ تحديد موقعك...')
+        "locating_you": MessageLookupByLibrary.simpleMessage('جارٍ تحديد موقعك...'),
+        "change_photo": MessageLookupByLibrary.simpleMessage('تغيير الصورة'),
+        "medical_practitioner": MessageLookupByLibrary.simpleMessage('ممارس طبي'),
+        "passwords_do_not_match": MessageLookupByLibrary.simpleMessage('كلمتا المرور غير متطابقتين'),
+        "password_min_length": MessageLookupByLibrary.simpleMessage('يجب أن تتكون كلمة المرور من 8 أحرف على الأقل'),
+        "password_strength_weak": MessageLookupByLibrary.simpleMessage('ضعيفة'),
+        "password_strength_medium": MessageLookupByLibrary.simpleMessage('متوسطة')
 };
 }

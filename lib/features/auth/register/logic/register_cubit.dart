@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
 import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
 import 'package:hospedale_provider_app/core/resources/api/error_handler.dart';
+import 'package:hospedale_provider_app/core/service/dio_factory.dart';
 import 'package:hospedale_provider_app/core/service/fcm_service.dart';
 import 'package:hospedale_provider_app/features/auth/register/data/models/register_request_body.dart';
 import 'package:hospedale_provider_app/features/auth/register/data/repo/register_repo.dart';
@@ -12,7 +13,6 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class RegisterCubit extends Cubit<RegisterState> {
-
   RegisterCubit(this._registerRepo) : super(const RegisterState.initial());
   final RegisterRepo _registerRepo;
 
@@ -34,9 +34,10 @@ class RegisterCubit extends Cubit<RegisterState> {
 
       if (response.status && response.data != null) {
         // Store in secure storage
+        final token = response.data!.token ?? "";
         await CacheHelper.setSecuredString(
           CacheConstants.userAccessTokenKey,
-          response.data!.token ?? "",
+          token,
         );
         await CacheHelper.setSecuredString(
           CacheConstants.userRole,
@@ -47,6 +48,18 @@ class RegisterCubit extends Cubit<RegisterState> {
             CacheConstants.userData,
             jsonEncode(response.data!.user!.toJson()),
           );
+        }
+
+        if (token.isNotEmpty) {
+          await DioFactory.setTokenIntoHeaderAfterLogin(token);
+          // Best-effort refresh - the register request already sent the
+          // token once, this just re-syncs it now that the auth header
+          // is set.
+          if (fcmToken != null) {
+            try {
+              await _registerRepo.updateFcmToken(fcmToken);
+            } catch (_) {}
+          }
         }
 
         emit(RegisterState.success(response));

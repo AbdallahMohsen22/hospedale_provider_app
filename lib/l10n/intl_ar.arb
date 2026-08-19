@@ -1855,5 +1855,11 @@
   "distance_label": "المسافة",
   "miles_away": "ميل بعيدًا",
   "tap_for_directions": "اضغط للحصول على الاتجاهات",
-  "locating_you": "جارٍ تحديد موقعك..."
+  "locating_you": "جارٍ تحديد موقعك...",
+  "change_photo": "تغيير الصورة",
+  "medical_practitioner": "ممارس طبي",
+  "passwords_do_not_match": "كلمتا المرور غير متطابقتين",
+  "password_min_length": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل",
+  "password_strength_weak": "ضعيفة",
+  "password_strength_medium": "متوسطة"
 }

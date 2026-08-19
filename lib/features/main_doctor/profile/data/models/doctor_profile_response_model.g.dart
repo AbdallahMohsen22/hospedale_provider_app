@@ -7,22 +7,22 @@ part of 'doctor_profile_response_model.dart';
 // **************************************************************************
 
 DoctorProfileResponseModel _$DoctorProfileResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    DoctorProfileResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : DoctorProfileData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => DoctorProfileResponseModel(
+  status: json['status'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : DoctorProfileData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$DoctorProfileResponseModelToJson(
-        DoctorProfileResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  DoctorProfileResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 DoctorProfileData _$DoctorProfileDataFromJson(Map<String, dynamic> json) =>
     DoctorProfileData(
@@ -61,11 +61,11 @@ Map<String, dynamic> _$DoctorProfileDataToJson(DoctorProfileData instance) =>
     };
 
 RecentReview _$RecentReviewFromJson(Map<String, dynamic> json) => RecentReview(
-      rating: (json['rating'] as num?)?.toInt(),
-      comment: json['comment'] as String?,
-      patientName: json['patient_name'] as String?,
-      createdAt: json['created_at'] as String?,
-    );
+  rating: (json['rating'] as num?)?.toInt(),
+  comment: json['comment'] as String?,
+  patientName: json['patient_name'] as String?,
+  createdAt: json['created_at'] as String?,
+);
 
 Map<String, dynamic> _$RecentReviewToJson(RecentReview instance) =>
     <String, dynamic>{

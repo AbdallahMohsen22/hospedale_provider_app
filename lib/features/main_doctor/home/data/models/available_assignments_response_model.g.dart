@@ -72,9 +72,7 @@ ActiveAssignmentModel _$ActiveAssignmentModelFromJson(
   visit: json['visit'] == null
       ? null
       : VisitModel.fromJson(json['visit'] as Map<String, dynamic>),
-  estimatedCompensation: servicePriceFromJson(
-    json['estimated_compensation'],
-  ),
+  estimatedCompensation: servicePriceFromJson(json['estimated_compensation']),
 );
 
 Map<String, dynamic> _$ActiveAssignmentModelToJson(

@@ -2378,6 +2378,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "distance_label": MessageLookupByLibrary.simpleMessage('מרחק'),
         "miles_away": MessageLookupByLibrary.simpleMessage('קילומטרים משם'),
         "tap_for_directions": MessageLookupByLibrary.simpleMessage('הקש לקבלת הוראות הגעה'),
-        "locating_you": MessageLookupByLibrary.simpleMessage('מאתר אותך…')
+        "locating_you": MessageLookupByLibrary.simpleMessage('מאתר אותך…'),
+        "change_photo": MessageLookupByLibrary.simpleMessage('שנה תמונה'),
+        "medical_practitioner": MessageLookupByLibrary.simpleMessage('רופא מוסמך'),
+        "passwords_do_not_match": MessageLookupByLibrary.simpleMessage('הסיסמאות אינן תואמות'),
+        "password_min_length": MessageLookupByLibrary.simpleMessage('הסיסמה חייבת להכיל לפחות 8 תווים'),
+        "password_strength_weak": MessageLookupByLibrary.simpleMessage('חלשה'),
+        "password_strength_medium": MessageLookupByLibrary.simpleMessage('בינונית')
 };
 }

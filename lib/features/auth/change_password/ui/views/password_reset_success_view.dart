@@ -68,7 +68,8 @@ class PasswordResetSuccessView extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    Icons.add_box, // Using a box with plus as a placeholder for logo
+                    Icons
+                        .add_box, // Using a box with plus as a placeholder for logo
                     size: 18.sp,
                     color: AppColors.grey.shade400,
                   ),

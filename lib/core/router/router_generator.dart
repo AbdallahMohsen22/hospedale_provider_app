@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
+import 'package:hospedale_provider_app/features/auth/change_password/logic/change_password_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/change_password/ui/views/change_password_view.dart';
 import 'package:hospedale_provider_app/features/auth/change_password/ui/views/password_reset_success_view.dart';
+import 'package:hospedale_provider_app/features/auth/forget_password/logic/forget_password_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/forget_password/ui/views/forget_password_view.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/ui/views/login_view.dart';
@@ -112,8 +114,15 @@ class AppRouters {
           settings,
         );
       case changePassPageRoute:
+        final args = settings.arguments! as Map<String, dynamic>;
         return _buildRoute(
-          const ChangePasswordView(),
+          BlocProvider(
+            create: (context) => di<ChangePasswordCubit>(),
+            child: ChangePasswordView(
+              email: args['email'] as String,
+              otp: args['otp'] as String,
+            ),
+          ),
           isIOS,
           settings,
         );
@@ -125,7 +134,10 @@ class AppRouters {
         );
       case forgotPassPageRoute:
         return _buildRoute(
-          const ForgetPasswordView(),
+          BlocProvider(
+            create: (context) => di<ForgetPasswordCubit>(),
+            child: const ForgetPasswordView(),
+          ),
           isIOS,
           settings,
         );

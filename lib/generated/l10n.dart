@@ -15911,6 +15911,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Change Photo`
+  String get change_photo {
+    return Intl.message(
+      'Change Photo',
+      name: 'change_photo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Medical Practitioner`
+  String get medical_practitioner {
+    return Intl.message(
+      'Medical Practitioner',
+      name: 'medical_practitioner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passwords do not match`
+  String get passwords_do_not_match {
+    return Intl.message(
+      'Passwords do not match',
+      name: 'passwords_do_not_match',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password must be at least 8 characters`
+  String get password_min_length {
+    return Intl.message(
+      'Password must be at least 8 characters',
+      name: 'password_min_length',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Weak`
+  String get password_strength_weak {
+    return Intl.message(
+      'Weak',
+      name: 'password_strength_weak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Medium`
+  String get password_strength_medium {
+    return Intl.message(
+      'Medium',
+      name: 'password_strength_medium',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

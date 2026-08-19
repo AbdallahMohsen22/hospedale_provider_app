@@ -1597,5 +1597,11 @@
   "distance_label": "מרחק",
   "miles_away": "קילומטרים משם",
   "tap_for_directions": "הקש לקבלת הוראות הגעה",
-  "locating_you": "מאתר אותך…"
+  "locating_you": "מאתר אותך…",
+  "change_photo": "שנה תמונה",
+  "medical_practitioner": "רופא מוסמך",
+  "passwords_do_not_match": "הסיסמאות אינן תואמות",
+  "password_min_length": "הסיסמה חייבת להכיל לפחות 8 תווים",
+  "password_strength_weak": "חלשה",
+  "password_strength_medium": "בינונית"
 }

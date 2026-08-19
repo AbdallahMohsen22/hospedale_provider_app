@@ -7,22 +7,22 @@ part of 'visit_tracking_response_model.dart';
 // **************************************************************************
 
 VisitTrackingResponseModel _$VisitTrackingResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    VisitTrackingResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : VisitTrackingData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => VisitTrackingResponseModel(
+  status: json['status'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : VisitTrackingData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$VisitTrackingResponseModelToJson(
-        VisitTrackingResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  VisitTrackingResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 VisitTrackingData _$VisitTrackingDataFromJson(Map<String, dynamic> json) =>
     VisitTrackingData(
@@ -32,7 +32,8 @@ VisitTrackingData _$VisitTrackingDataFromJson(Map<String, dynamic> json) =>
       patientAddress: json['patient_address'] == null
           ? null
           : AddressModel.fromJson(
-              json['patient_address'] as Map<String, dynamic>),
+              json['patient_address'] as Map<String, dynamic>,
+            ),
       status: json['status'] as String?,
       startedAt: json['started_at'] as String?,
       checkinAt: json['checkin_at'] as String?,
@@ -50,22 +51,22 @@ Map<String, dynamic> _$VisitTrackingDataToJson(VisitTrackingData instance) =>
     };
 
 VisitArriveResponseModel _$VisitArriveResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    VisitArriveResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : VisitArriveData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => VisitArriveResponseModel(
+  status: json['status'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : VisitArriveData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$VisitArriveResponseModelToJson(
-        VisitArriveResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  VisitArriveResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 VisitArriveData _$VisitArriveDataFromJson(Map<String, dynamic> json) =>
     VisitArriveData(
@@ -80,22 +81,22 @@ Map<String, dynamic> _$VisitArriveDataToJson(VisitArriveData instance) =>
     };
 
 VisitStartResponseModel _$VisitStartResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    VisitStartResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : VisitStartData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => VisitStartResponseModel(
+  status: json['status'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : VisitStartData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$VisitStartResponseModelToJson(
-        VisitStartResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  VisitStartResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 VisitStartData _$VisitStartDataFromJson(Map<String, dynamic> json) =>
     VisitStartData(
@@ -110,22 +111,22 @@ Map<String, dynamic> _$VisitStartDataToJson(VisitStartData instance) =>
     };
 
 VisitCompleteResponseModel _$VisitCompleteResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    VisitCompleteResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : VisitCompleteData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => VisitCompleteResponseModel(
+  status: json['status'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : VisitCompleteData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$VisitCompleteResponseModelToJson(
-        VisitCompleteResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  VisitCompleteResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 VisitCompleteData _$VisitCompleteDataFromJson(Map<String, dynamic> json) =>
     VisitCompleteData(

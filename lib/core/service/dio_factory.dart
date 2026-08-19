@@ -39,20 +39,18 @@ class DioFactory {
       CacheConstants.userAccessTokenKey,
     );
 
-    dio!
-      .options = BaseOptions(
-        baseUrl: ApiConstants.apiBaseUrl,
-        headers: {
-          "Content-Type": ApiConstants.applicationJson,
-          "Accept": ApiConstants.applicationJson,
-          "Accept-Language": await CacheHelper.getAppLang(),
-          if (token != null && token.isNotEmpty)
-            'Authorization': 'Bearer $token',
-        },
-        receiveTimeout: const Duration(milliseconds: ApiConstants.apiTimeOut),
-        sendTimeout: const Duration(milliseconds: ApiConstants.apiTimeOut),
-        connectTimeout: const Duration(milliseconds: ApiConstants.apiTimeOut),
-      );
+    dio!.options = BaseOptions(
+      baseUrl: ApiConstants.apiBaseUrl,
+      headers: {
+        "Content-Type": ApiConstants.applicationJson,
+        "Accept": ApiConstants.applicationJson,
+        "Accept-Language": await CacheHelper.getAppLang(),
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+      },
+      receiveTimeout: const Duration(milliseconds: ApiConstants.apiTimeOut),
+      sendTimeout: const Duration(milliseconds: ApiConstants.apiTimeOut),
+      connectTimeout: const Duration(milliseconds: ApiConstants.apiTimeOut),
+    );
 
     // ..httpClientAdapter = Http2Adapter(
     //   ConnectionManager(
@@ -77,9 +75,6 @@ class DioFactory {
                 'application/x-www-form-urlencoded';
             options.headers.remove('Accept-Language');
           }
-
-
-
 
           final token = await CacheHelper.getSecuredString(
             CacheConstants.userAccessTokenKey,
@@ -110,10 +105,22 @@ class DioFactory {
             errorMessage = responseData['message'] as String?;
           }
 
-          // Check if error is 401 or has Unauthenticated message
-          final isUnauthenticated = error.response?.statusCode == 401 ||
-              errorMessage == "Unauthenticated" ||
-              errorMessage == "Unauthenticated.";
+          // Check if error is 401 or has Unauthenticated message. A 401
+          // from an auth endpoint itself (wrong password, bad OTP, etc.)
+          // means the submitted credentials were rejected - there was
+          // never a session to expire, so it must not trigger the
+          // "session expired" cleanup/redirect/toast below.
+          final path = error.requestOptions.path;
+          final isAuthEndpoint =
+              path.contains(ApiConstants.loginApi) ||
+              path.contains(ApiConstants.loginGoogleApi) ||
+              path.contains(ApiConstants.loginAppleApi) ||
+              path.contains(ApiConstants.registerApi);
+          final isUnauthenticated =
+              !isAuthEndpoint &&
+              (error.response?.statusCode == 401 ||
+                  errorMessage == "Unauthenticated" ||
+                  errorMessage == "Unauthenticated.");
 
           if (isUnauthenticated && !_isRedirectingToLogin) {
             _isRedirectingToLogin = true;
@@ -158,14 +165,13 @@ class DioFactory {
             });
           }
 
-          final failure = ErrorHandler.handle(error).failure;
-          handler.reject(
-            DioException(
-              requestOptions: error.requestOptions,
-              response: error.response,
-              error: failure,
-            ),
-          );
+          // Pass the original DioException through unchanged. Callers
+          // (cubits) already run `ErrorHandler.handle(e)` themselves in
+          // their catch blocks - wrapping it into a second, newly built
+          // DioException here made `ErrorHandler.handle` (which logs on
+          // construction) fire twice for the same failure, and lost the
+          // original exception's `type` in the process.
+          handler.next(error);
         },
       ),
     );
@@ -208,7 +214,8 @@ class DioFactory {
           if (statusCode == 401) return false;
 
           final path = error.requestOptions.path;
-          final isAuthPath = path.contains(ApiConstants.loginAppleApi) ||
+          final isAuthPath =
+              path.contains(ApiConstants.loginAppleApi) ||
               path.contains(ApiConstants.loginGoogleApi) ||
               path.contains(ApiConstants.loginApi) ||
               path.contains(ApiConstants.registerApi);
@@ -250,9 +257,13 @@ class DioFactory {
     }
   }
 
+  /// Only the Google/Apple social-login calls actually need
+  /// `x-www-form-urlencoded` (they're declared with `@FormUrlEncoded()` in
+  /// `ApiClient`). The plain phone/password login sends a JSON `@Body()`,
+  /// so it's deliberately excluded here - forcing it to form-urlencoded
+  /// doesn't match what the endpoint expects.
   static bool _usesFormUrlEncodedAuth(String path) {
-    return path.contains(ApiConstants.loginApi) ||
-        path.contains(ApiConstants.loginGoogleApi) ||
+    return path.contains(ApiConstants.loginGoogleApi) ||
         path.contains(ApiConstants.loginAppleApi);
   }
 

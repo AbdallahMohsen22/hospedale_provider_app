@@ -4,9 +4,9 @@ part 'login_request_body.g.dart';
 
 @JsonSerializable()
 class LoginRequestBody {
-
   LoginRequestBody({
-    required this.password, this.email,
+    required this.password,
+    this.email,
     this.phone,
     this.fcmToken,
   });

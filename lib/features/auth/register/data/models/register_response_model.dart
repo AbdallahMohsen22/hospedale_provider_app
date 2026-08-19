@@ -5,7 +5,6 @@ part 'register_response_model.g.dart';
 
 @JsonSerializable()
 class RegisterResponseModel {
-
   RegisterResponseModel({
     required this.status,
     required this.message,
@@ -23,7 +22,6 @@ class RegisterResponseModel {
 
 @JsonSerializable()
 class RegisterData {
-
   RegisterData({
     this.user,
     this.token,

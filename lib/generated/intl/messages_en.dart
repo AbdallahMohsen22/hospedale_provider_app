@@ -2497,6 +2497,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "distance_label": MessageLookupByLibrary.simpleMessage('Distance'),
         "miles_away": MessageLookupByLibrary.simpleMessage('miles away'),
         "tap_for_directions": MessageLookupByLibrary.simpleMessage('Tap for directions'),
-        "locating_you": MessageLookupByLibrary.simpleMessage('Locating you…')
+        "locating_you": MessageLookupByLibrary.simpleMessage('Locating you…'),
+        "change_photo": MessageLookupByLibrary.simpleMessage('Change Photo'),
+        "medical_practitioner": MessageLookupByLibrary.simpleMessage('Medical Practitioner'),
+        "passwords_do_not_match": MessageLookupByLibrary.simpleMessage('Passwords do not match'),
+        "password_min_length": MessageLookupByLibrary.simpleMessage('Password must be at least 8 characters'),
+        "password_strength_weak": MessageLookupByLibrary.simpleMessage('Weak'),
+        "password_strength_medium": MessageLookupByLibrary.simpleMessage('Medium')
 };
 }

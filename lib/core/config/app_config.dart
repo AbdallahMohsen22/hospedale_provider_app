@@ -31,9 +31,6 @@ class AppConfig extends ApplicationConfig {
             : HydratedStorageDirectory((await getTemporaryDirectory()).path),
       );
 
-      // Initialize Hive
-      await HiveFactory.create();
-
       // Initialize screen size utility
       await ScreenUtil.ensureScreenSize();
 

@@ -29,15 +29,18 @@ class DoctorHomeRepo {
   }
 
   Future<Map<String, dynamic>> getActiveCase() async {
-    return _apiClient.getActiveCase();
+    final result = await _apiClient.getActiveCase();
+    return result as Map<String, dynamic>;
   }
 
   Future<Map<String, dynamic>> getAiInsights() async {
-    return _apiClient.getAiInsights();
+    final result = await _apiClient.getAiInsights();
+    return result as Map<String, dynamic>;
   }
 
   Future<Map<String, dynamic>> getLiveArea() async {
-    return _apiClient.getLiveArea();
+    final result = await _apiClient.getLiveArea();
+    return result as Map<String, dynamic>;
   }
 
   /*Future<Map<String, dynamic>> getWellness() async {
@@ -45,10 +48,12 @@ class DoctorHomeRepo {
   }*/
 
   Future<Map<String, dynamic>> getRewards() async {
-    return _apiClient.getRewards();
+    final result = await _apiClient.getRewards();
+    return result as Map<String, dynamic>;
   }
 
   Future<Map<String, dynamic>> getDaySummary() async {
-    return _apiClient.getDaySummary();
+    final result = await _apiClient.getDaySummary();
+    return result as Map<String, dynamic>;
   }
 }

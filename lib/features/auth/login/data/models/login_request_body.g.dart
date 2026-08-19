@@ -14,18 +14,10 @@ LoginRequestBody _$LoginRequestBodyFromJson(Map<String, dynamic> json) =>
       fcmToken: json['fcm_token'] as String?,
     );
 
-Map<String, dynamic> _$LoginRequestBodyToJson(LoginRequestBody instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('email', instance.email);
-  writeNotNull('phone', instance.phone);
-  val['password'] = instance.password;
-  writeNotNull('fcm_token', instance.fcmToken);
-  return val;
-}
+Map<String, dynamic> _$LoginRequestBodyToJson(LoginRequestBody instance) =>
+    <String, dynamic>{
+      'email': ?instance.email,
+      'phone': ?instance.phone,
+      'password': instance.password,
+      'fcm_token': ?instance.fcmToken,
+    };

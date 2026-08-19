@@ -149,7 +149,9 @@ class _LoginViewState extends State<LoginView> {
                         'EG',
                       ],
                       builder: (code) {
-                        final isAr = Localizations.localeOf(context).languageCode == 'ar';
+                        final isAr =
+                            Localizations.localeOf(context).languageCode ==
+                            'ar';
                         final hasSelection = _countryCode != null;
                         return Padding(
                           padding: EdgeInsets.symmetric(horizontal: 8.w),
@@ -174,10 +176,11 @@ class _LoginViewState extends State<LoginView> {
                               ] else ...[
                                 Text(
                                   isAr ? "الكود" : "Code",
-                                  style: CustomTextStyle.kGreyTextStyle.copyWith(
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.normal,
-                                  ),
+                                  style: CustomTextStyle.kGreyTextStyle
+                                      .copyWith(
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.normal,
+                                      ),
                                 ),
                               ],
                               Icon(
@@ -192,8 +195,12 @@ class _LoginViewState extends State<LoginView> {
                     ),
                     validator: (value) {
                       if (_countryCode == null || _countryCode!.isEmpty) {
-                        final isAr = Localizations.localeOf(context).languageCode == 'ar';
-                        return isAr ? "الرجاء اختيار كود الدولة" : "Please select country code";
+                        final isAr =
+                            Localizations.localeOf(context).languageCode ==
+                            'ar';
+                        return isAr
+                            ? "الرجاء اختيار كود الدولة"
+                            : "Please select country code";
                       }
                       if (value == null || value.isEmpty) {
                         return context.tr.please_enter_phone;

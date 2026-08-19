@@ -1,4 +1,5 @@
 import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/shared/models/base_response_model.dart';
 import 'package:hospedale_provider_app/features/auth/login/data/models/google_auth_credentials.dart';
 import 'package:hospedale_provider_app/features/auth/login/data/models/login_request_body.dart';
 import 'package:hospedale_provider_app/features/auth/login/data/models/login_response_model.dart';
@@ -41,5 +42,9 @@ class LoginRepo {
       credentials.gender,
       fcmToken,
     );
+  }
+
+  Future<BaseResponseModel> updateFcmToken(String fcmToken) async {
+    return _apiClient.updateFcmToken(fcmToken);
   }
 }

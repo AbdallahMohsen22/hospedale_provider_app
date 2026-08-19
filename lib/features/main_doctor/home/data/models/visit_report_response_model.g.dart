@@ -7,22 +7,22 @@ part of 'visit_report_response_model.dart';
 // **************************************************************************
 
 VisitReportResponseModel _$VisitReportResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    VisitReportResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : VisitReportData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => VisitReportResponseModel(
+  status: json['status'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : VisitReportData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$VisitReportResponseModelToJson(
-        VisitReportResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  VisitReportResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 VisitReportData _$VisitReportDataFromJson(Map<String, dynamic> json) =>
     VisitReportData(

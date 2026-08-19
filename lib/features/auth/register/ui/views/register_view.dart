@@ -542,14 +542,10 @@ class _RoleOption extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 14.h),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.primaryColor
-              : const Color(0xFFF0F4F7),
+          color: isSelected ? AppColors.primaryColor : const Color(0xFFF0F4F7),
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: isSelected
-                ? AppColors.primaryColor
-                : Colors.transparent,
+            color: isSelected ? AppColors.primaryColor : Colors.transparent,
           ),
         ),
         child: Column(

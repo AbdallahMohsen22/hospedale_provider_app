@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,12565 +9,2206 @@ part of 'assignments_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 /// @nodoc
 mixin _$AssignmentsState {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssignmentsState);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState()';
+}
+
+
+}
+
+/// @nodoc
+class $AssignmentsStateCopyWith<$Res>  {
+$AssignmentsStateCopyWith(AssignmentsState _, $Res Function(AssignmentsState) __);
+}
+
+
+/// Adds pattern-matching-related methods to [AssignmentsState].
+extension AssignmentsStatePatterns on AssignmentsState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _GetAvailableAssignmentsLoading value)?  getAvailableAssignmentsLoading,TResult Function( _GetAvailableAssignmentsSuccess value)?  getAvailableAssignmentsSuccess,TResult Function( _GetAvailableAssignmentsError value)?  getAvailableAssignmentsError,TResult Function( _GetActiveAssignmentLoading value)?  getActiveAssignmentLoading,TResult Function( _GetActiveAssignmentSuccess value)?  getActiveAssignmentSuccess,TResult Function( _GetActiveAssignmentError value)?  getActiveAssignmentError,TResult Function( _AcceptAssignmentLoading value)?  acceptAssignmentLoading,TResult Function( _AcceptAssignmentSuccess value)?  acceptAssignmentSuccess,TResult Function( _AcceptAssignmentError value)?  acceptAssignmentError,TResult Function( _DeclineAssignmentLoading value)?  declineAssignmentLoading,TResult Function( _DeclineAssignmentSuccess value)?  declineAssignmentSuccess,TResult Function( _DeclineAssignmentError value)?  declineAssignmentError,TResult Function( _GetVisitDetailsLoading value)?  getVisitDetailsLoading,TResult Function( _GetVisitDetailsSuccess value)?  getVisitDetailsSuccess,TResult Function( _GetVisitDetailsError value)?  getVisitDetailsError,TResult Function( _MarkAsArrivedLoading value)?  markAsArrivedLoading,TResult Function( _MarkAsArrivedSuccess value)?  markAsArrivedSuccess,TResult Function( _MarkAsArrivedError value)?  markAsArrivedError,TResult Function( _StartTreatmentLoading value)?  startTreatmentLoading,TResult Function( _StartTreatmentSuccess value)?  startTreatmentSuccess,TResult Function( _StartTreatmentError value)?  startTreatmentError,TResult Function( _CompleteTreatmentLoading value)?  completeTreatmentLoading,TResult Function( _CompleteTreatmentSuccess value)?  completeTreatmentSuccess,TResult Function( _CompleteTreatmentError value)?  completeTreatmentError,TResult Function( _GetVisitTrackingLoading value)?  getVisitTrackingLoading,TResult Function( _GetVisitTrackingSuccess value)?  getVisitTrackingSuccess,TResult Function( _GetVisitTrackingError value)?  getVisitTrackingError,TResult Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult Function( _RecordVitalsError value)?  recordVitalsError,TResult Function( _SubmitReportLoading value)?  submitReportLoading,TResult Function( _SubmitReportSuccess value)?  submitReportSuccess,TResult Function( _SubmitReportError value)?  submitReportError,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial(_that);case _GetAvailableAssignmentsLoading() when getAvailableAssignmentsLoading != null:
+return getAvailableAssignmentsLoading(_that);case _GetAvailableAssignmentsSuccess() when getAvailableAssignmentsSuccess != null:
+return getAvailableAssignmentsSuccess(_that);case _GetAvailableAssignmentsError() when getAvailableAssignmentsError != null:
+return getAvailableAssignmentsError(_that);case _GetActiveAssignmentLoading() when getActiveAssignmentLoading != null:
+return getActiveAssignmentLoading(_that);case _GetActiveAssignmentSuccess() when getActiveAssignmentSuccess != null:
+return getActiveAssignmentSuccess(_that);case _GetActiveAssignmentError() when getActiveAssignmentError != null:
+return getActiveAssignmentError(_that);case _AcceptAssignmentLoading() when acceptAssignmentLoading != null:
+return acceptAssignmentLoading(_that);case _AcceptAssignmentSuccess() when acceptAssignmentSuccess != null:
+return acceptAssignmentSuccess(_that);case _AcceptAssignmentError() when acceptAssignmentError != null:
+return acceptAssignmentError(_that);case _DeclineAssignmentLoading() when declineAssignmentLoading != null:
+return declineAssignmentLoading(_that);case _DeclineAssignmentSuccess() when declineAssignmentSuccess != null:
+return declineAssignmentSuccess(_that);case _DeclineAssignmentError() when declineAssignmentError != null:
+return declineAssignmentError(_that);case _GetVisitDetailsLoading() when getVisitDetailsLoading != null:
+return getVisitDetailsLoading(_that);case _GetVisitDetailsSuccess() when getVisitDetailsSuccess != null:
+return getVisitDetailsSuccess(_that);case _GetVisitDetailsError() when getVisitDetailsError != null:
+return getVisitDetailsError(_that);case _MarkAsArrivedLoading() when markAsArrivedLoading != null:
+return markAsArrivedLoading(_that);case _MarkAsArrivedSuccess() when markAsArrivedSuccess != null:
+return markAsArrivedSuccess(_that);case _MarkAsArrivedError() when markAsArrivedError != null:
+return markAsArrivedError(_that);case _StartTreatmentLoading() when startTreatmentLoading != null:
+return startTreatmentLoading(_that);case _StartTreatmentSuccess() when startTreatmentSuccess != null:
+return startTreatmentSuccess(_that);case _StartTreatmentError() when startTreatmentError != null:
+return startTreatmentError(_that);case _CompleteTreatmentLoading() when completeTreatmentLoading != null:
+return completeTreatmentLoading(_that);case _CompleteTreatmentSuccess() when completeTreatmentSuccess != null:
+return completeTreatmentSuccess(_that);case _CompleteTreatmentError() when completeTreatmentError != null:
+return completeTreatmentError(_that);case _GetVisitTrackingLoading() when getVisitTrackingLoading != null:
+return getVisitTrackingLoading(_that);case _GetVisitTrackingSuccess() when getVisitTrackingSuccess != null:
+return getVisitTrackingSuccess(_that);case _GetVisitTrackingError() when getVisitTrackingError != null:
+return getVisitTrackingError(_that);case _RecordVitalsLoading() when recordVitalsLoading != null:
+return recordVitalsLoading(_that);case _RecordVitalsSuccess() when recordVitalsSuccess != null:
+return recordVitalsSuccess(_that);case _RecordVitalsError() when recordVitalsError != null:
+return recordVitalsError(_that);case _SubmitReportLoading() when submitReportLoading != null:
+return submitReportLoading(_that);case _SubmitReportSuccess() when submitReportSuccess != null:
+return submitReportSuccess(_that);case _SubmitReportError() when submitReportError != null:
+return submitReportError(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _GetAvailableAssignmentsLoading value)  getAvailableAssignmentsLoading,required TResult Function( _GetAvailableAssignmentsSuccess value)  getAvailableAssignmentsSuccess,required TResult Function( _GetAvailableAssignmentsError value)  getAvailableAssignmentsError,required TResult Function( _GetActiveAssignmentLoading value)  getActiveAssignmentLoading,required TResult Function( _GetActiveAssignmentSuccess value)  getActiveAssignmentSuccess,required TResult Function( _GetActiveAssignmentError value)  getActiveAssignmentError,required TResult Function( _AcceptAssignmentLoading value)  acceptAssignmentLoading,required TResult Function( _AcceptAssignmentSuccess value)  acceptAssignmentSuccess,required TResult Function( _AcceptAssignmentError value)  acceptAssignmentError,required TResult Function( _DeclineAssignmentLoading value)  declineAssignmentLoading,required TResult Function( _DeclineAssignmentSuccess value)  declineAssignmentSuccess,required TResult Function( _DeclineAssignmentError value)  declineAssignmentError,required TResult Function( _GetVisitDetailsLoading value)  getVisitDetailsLoading,required TResult Function( _GetVisitDetailsSuccess value)  getVisitDetailsSuccess,required TResult Function( _GetVisitDetailsError value)  getVisitDetailsError,required TResult Function( _MarkAsArrivedLoading value)  markAsArrivedLoading,required TResult Function( _MarkAsArrivedSuccess value)  markAsArrivedSuccess,required TResult Function( _MarkAsArrivedError value)  markAsArrivedError,required TResult Function( _StartTreatmentLoading value)  startTreatmentLoading,required TResult Function( _StartTreatmentSuccess value)  startTreatmentSuccess,required TResult Function( _StartTreatmentError value)  startTreatmentError,required TResult Function( _CompleteTreatmentLoading value)  completeTreatmentLoading,required TResult Function( _CompleteTreatmentSuccess value)  completeTreatmentSuccess,required TResult Function( _CompleteTreatmentError value)  completeTreatmentError,required TResult Function( _GetVisitTrackingLoading value)  getVisitTrackingLoading,required TResult Function( _GetVisitTrackingSuccess value)  getVisitTrackingSuccess,required TResult Function( _GetVisitTrackingError value)  getVisitTrackingError,required TResult Function( _RecordVitalsLoading value)  recordVitalsLoading,required TResult Function( _RecordVitalsSuccess value)  recordVitalsSuccess,required TResult Function( _RecordVitalsError value)  recordVitalsError,required TResult Function( _SubmitReportLoading value)  submitReportLoading,required TResult Function( _SubmitReportSuccess value)  submitReportSuccess,required TResult Function( _SubmitReportError value)  submitReportError,}){
+final _that = this;
+switch (_that) {
+case _Initial():
+return initial(_that);case _GetAvailableAssignmentsLoading():
+return getAvailableAssignmentsLoading(_that);case _GetAvailableAssignmentsSuccess():
+return getAvailableAssignmentsSuccess(_that);case _GetAvailableAssignmentsError():
+return getAvailableAssignmentsError(_that);case _GetActiveAssignmentLoading():
+return getActiveAssignmentLoading(_that);case _GetActiveAssignmentSuccess():
+return getActiveAssignmentSuccess(_that);case _GetActiveAssignmentError():
+return getActiveAssignmentError(_that);case _AcceptAssignmentLoading():
+return acceptAssignmentLoading(_that);case _AcceptAssignmentSuccess():
+return acceptAssignmentSuccess(_that);case _AcceptAssignmentError():
+return acceptAssignmentError(_that);case _DeclineAssignmentLoading():
+return declineAssignmentLoading(_that);case _DeclineAssignmentSuccess():
+return declineAssignmentSuccess(_that);case _DeclineAssignmentError():
+return declineAssignmentError(_that);case _GetVisitDetailsLoading():
+return getVisitDetailsLoading(_that);case _GetVisitDetailsSuccess():
+return getVisitDetailsSuccess(_that);case _GetVisitDetailsError():
+return getVisitDetailsError(_that);case _MarkAsArrivedLoading():
+return markAsArrivedLoading(_that);case _MarkAsArrivedSuccess():
+return markAsArrivedSuccess(_that);case _MarkAsArrivedError():
+return markAsArrivedError(_that);case _StartTreatmentLoading():
+return startTreatmentLoading(_that);case _StartTreatmentSuccess():
+return startTreatmentSuccess(_that);case _StartTreatmentError():
+return startTreatmentError(_that);case _CompleteTreatmentLoading():
+return completeTreatmentLoading(_that);case _CompleteTreatmentSuccess():
+return completeTreatmentSuccess(_that);case _CompleteTreatmentError():
+return completeTreatmentError(_that);case _GetVisitTrackingLoading():
+return getVisitTrackingLoading(_that);case _GetVisitTrackingSuccess():
+return getVisitTrackingSuccess(_that);case _GetVisitTrackingError():
+return getVisitTrackingError(_that);case _RecordVitalsLoading():
+return recordVitalsLoading(_that);case _RecordVitalsSuccess():
+return recordVitalsSuccess(_that);case _RecordVitalsError():
+return recordVitalsError(_that);case _SubmitReportLoading():
+return submitReportLoading(_that);case _SubmitReportSuccess():
+return submitReportSuccess(_that);case _SubmitReportError():
+return submitReportError(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _GetAvailableAssignmentsLoading value)?  getAvailableAssignmentsLoading,TResult? Function( _GetAvailableAssignmentsSuccess value)?  getAvailableAssignmentsSuccess,TResult? Function( _GetAvailableAssignmentsError value)?  getAvailableAssignmentsError,TResult? Function( _GetActiveAssignmentLoading value)?  getActiveAssignmentLoading,TResult? Function( _GetActiveAssignmentSuccess value)?  getActiveAssignmentSuccess,TResult? Function( _GetActiveAssignmentError value)?  getActiveAssignmentError,TResult? Function( _AcceptAssignmentLoading value)?  acceptAssignmentLoading,TResult? Function( _AcceptAssignmentSuccess value)?  acceptAssignmentSuccess,TResult? Function( _AcceptAssignmentError value)?  acceptAssignmentError,TResult? Function( _DeclineAssignmentLoading value)?  declineAssignmentLoading,TResult? Function( _DeclineAssignmentSuccess value)?  declineAssignmentSuccess,TResult? Function( _DeclineAssignmentError value)?  declineAssignmentError,TResult? Function( _GetVisitDetailsLoading value)?  getVisitDetailsLoading,TResult? Function( _GetVisitDetailsSuccess value)?  getVisitDetailsSuccess,TResult? Function( _GetVisitDetailsError value)?  getVisitDetailsError,TResult? Function( _MarkAsArrivedLoading value)?  markAsArrivedLoading,TResult? Function( _MarkAsArrivedSuccess value)?  markAsArrivedSuccess,TResult? Function( _MarkAsArrivedError value)?  markAsArrivedError,TResult? Function( _StartTreatmentLoading value)?  startTreatmentLoading,TResult? Function( _StartTreatmentSuccess value)?  startTreatmentSuccess,TResult? Function( _StartTreatmentError value)?  startTreatmentError,TResult? Function( _CompleteTreatmentLoading value)?  completeTreatmentLoading,TResult? Function( _CompleteTreatmentSuccess value)?  completeTreatmentSuccess,TResult? Function( _CompleteTreatmentError value)?  completeTreatmentError,TResult? Function( _GetVisitTrackingLoading value)?  getVisitTrackingLoading,TResult? Function( _GetVisitTrackingSuccess value)?  getVisitTrackingSuccess,TResult? Function( _GetVisitTrackingError value)?  getVisitTrackingError,TResult? Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult? Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult? Function( _RecordVitalsError value)?  recordVitalsError,TResult? Function( _SubmitReportLoading value)?  submitReportLoading,TResult? Function( _SubmitReportSuccess value)?  submitReportSuccess,TResult? Function( _SubmitReportError value)?  submitReportError,}){
+final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial(_that);case _GetAvailableAssignmentsLoading() when getAvailableAssignmentsLoading != null:
+return getAvailableAssignmentsLoading(_that);case _GetAvailableAssignmentsSuccess() when getAvailableAssignmentsSuccess != null:
+return getAvailableAssignmentsSuccess(_that);case _GetAvailableAssignmentsError() when getAvailableAssignmentsError != null:
+return getAvailableAssignmentsError(_that);case _GetActiveAssignmentLoading() when getActiveAssignmentLoading != null:
+return getActiveAssignmentLoading(_that);case _GetActiveAssignmentSuccess() when getActiveAssignmentSuccess != null:
+return getActiveAssignmentSuccess(_that);case _GetActiveAssignmentError() when getActiveAssignmentError != null:
+return getActiveAssignmentError(_that);case _AcceptAssignmentLoading() when acceptAssignmentLoading != null:
+return acceptAssignmentLoading(_that);case _AcceptAssignmentSuccess() when acceptAssignmentSuccess != null:
+return acceptAssignmentSuccess(_that);case _AcceptAssignmentError() when acceptAssignmentError != null:
+return acceptAssignmentError(_that);case _DeclineAssignmentLoading() when declineAssignmentLoading != null:
+return declineAssignmentLoading(_that);case _DeclineAssignmentSuccess() when declineAssignmentSuccess != null:
+return declineAssignmentSuccess(_that);case _DeclineAssignmentError() when declineAssignmentError != null:
+return declineAssignmentError(_that);case _GetVisitDetailsLoading() when getVisitDetailsLoading != null:
+return getVisitDetailsLoading(_that);case _GetVisitDetailsSuccess() when getVisitDetailsSuccess != null:
+return getVisitDetailsSuccess(_that);case _GetVisitDetailsError() when getVisitDetailsError != null:
+return getVisitDetailsError(_that);case _MarkAsArrivedLoading() when markAsArrivedLoading != null:
+return markAsArrivedLoading(_that);case _MarkAsArrivedSuccess() when markAsArrivedSuccess != null:
+return markAsArrivedSuccess(_that);case _MarkAsArrivedError() when markAsArrivedError != null:
+return markAsArrivedError(_that);case _StartTreatmentLoading() when startTreatmentLoading != null:
+return startTreatmentLoading(_that);case _StartTreatmentSuccess() when startTreatmentSuccess != null:
+return startTreatmentSuccess(_that);case _StartTreatmentError() when startTreatmentError != null:
+return startTreatmentError(_that);case _CompleteTreatmentLoading() when completeTreatmentLoading != null:
+return completeTreatmentLoading(_that);case _CompleteTreatmentSuccess() when completeTreatmentSuccess != null:
+return completeTreatmentSuccess(_that);case _CompleteTreatmentError() when completeTreatmentError != null:
+return completeTreatmentError(_that);case _GetVisitTrackingLoading() when getVisitTrackingLoading != null:
+return getVisitTrackingLoading(_that);case _GetVisitTrackingSuccess() when getVisitTrackingSuccess != null:
+return getVisitTrackingSuccess(_that);case _GetVisitTrackingError() when getVisitTrackingError != null:
+return getVisitTrackingError(_that);case _RecordVitalsLoading() when recordVitalsLoading != null:
+return recordVitalsLoading(_that);case _RecordVitalsSuccess() when recordVitalsSuccess != null:
+return recordVitalsSuccess(_that);case _RecordVitalsError() when recordVitalsError != null:
+return recordVitalsError(_that);case _SubmitReportLoading() when submitReportLoading != null:
+return submitReportLoading(_that);case _SubmitReportSuccess() when submitReportSuccess != null:
+return submitReportSuccess(_that);case _SubmitReportError() when submitReportError != null:
+return submitReportError(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  getAvailableAssignmentsLoading,TResult Function( List<AssignmentModel> assignments)?  getAvailableAssignmentsSuccess,TResult Function( String message)?  getAvailableAssignmentsError,TResult Function()?  getActiveAssignmentLoading,TResult Function( ActiveAssignmentModel? activeAssignment)?  getActiveAssignmentSuccess,TResult Function( String message)?  getActiveAssignmentError,TResult Function()?  acceptAssignmentLoading,TResult Function( String message)?  acceptAssignmentSuccess,TResult Function( String message)?  acceptAssignmentError,TResult Function()?  declineAssignmentLoading,TResult Function( String message)?  declineAssignmentSuccess,TResult Function( String message)?  declineAssignmentError,TResult Function()?  getVisitDetailsLoading,TResult Function( VisitDetailsData visit)?  getVisitDetailsSuccess,TResult Function( String message)?  getVisitDetailsError,TResult Function()?  markAsArrivedLoading,TResult Function( VisitArriveData data)?  markAsArrivedSuccess,TResult Function( String message)?  markAsArrivedError,TResult Function()?  startTreatmentLoading,TResult Function( VisitStartData data)?  startTreatmentSuccess,TResult Function( String message)?  startTreatmentError,TResult Function()?  completeTreatmentLoading,TResult Function( VisitCompleteData data)?  completeTreatmentSuccess,TResult Function( String message)?  completeTreatmentError,TResult Function()?  getVisitTrackingLoading,TResult Function( VisitTrackingData data)?  getVisitTrackingSuccess,TResult Function( String message)?  getVisitTrackingError,TResult Function()?  recordVitalsLoading,TResult Function( VisitVitalsData data)?  recordVitalsSuccess,TResult Function( String message)?  recordVitalsError,TResult Function()?  submitReportLoading,TResult Function( VisitReportData data)?  submitReportSuccess,TResult Function( String message)?  submitReportError,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial();case _GetAvailableAssignmentsLoading() when getAvailableAssignmentsLoading != null:
+return getAvailableAssignmentsLoading();case _GetAvailableAssignmentsSuccess() when getAvailableAssignmentsSuccess != null:
+return getAvailableAssignmentsSuccess(_that.assignments);case _GetAvailableAssignmentsError() when getAvailableAssignmentsError != null:
+return getAvailableAssignmentsError(_that.message);case _GetActiveAssignmentLoading() when getActiveAssignmentLoading != null:
+return getActiveAssignmentLoading();case _GetActiveAssignmentSuccess() when getActiveAssignmentSuccess != null:
+return getActiveAssignmentSuccess(_that.activeAssignment);case _GetActiveAssignmentError() when getActiveAssignmentError != null:
+return getActiveAssignmentError(_that.message);case _AcceptAssignmentLoading() when acceptAssignmentLoading != null:
+return acceptAssignmentLoading();case _AcceptAssignmentSuccess() when acceptAssignmentSuccess != null:
+return acceptAssignmentSuccess(_that.message);case _AcceptAssignmentError() when acceptAssignmentError != null:
+return acceptAssignmentError(_that.message);case _DeclineAssignmentLoading() when declineAssignmentLoading != null:
+return declineAssignmentLoading();case _DeclineAssignmentSuccess() when declineAssignmentSuccess != null:
+return declineAssignmentSuccess(_that.message);case _DeclineAssignmentError() when declineAssignmentError != null:
+return declineAssignmentError(_that.message);case _GetVisitDetailsLoading() when getVisitDetailsLoading != null:
+return getVisitDetailsLoading();case _GetVisitDetailsSuccess() when getVisitDetailsSuccess != null:
+return getVisitDetailsSuccess(_that.visit);case _GetVisitDetailsError() when getVisitDetailsError != null:
+return getVisitDetailsError(_that.message);case _MarkAsArrivedLoading() when markAsArrivedLoading != null:
+return markAsArrivedLoading();case _MarkAsArrivedSuccess() when markAsArrivedSuccess != null:
+return markAsArrivedSuccess(_that.data);case _MarkAsArrivedError() when markAsArrivedError != null:
+return markAsArrivedError(_that.message);case _StartTreatmentLoading() when startTreatmentLoading != null:
+return startTreatmentLoading();case _StartTreatmentSuccess() when startTreatmentSuccess != null:
+return startTreatmentSuccess(_that.data);case _StartTreatmentError() when startTreatmentError != null:
+return startTreatmentError(_that.message);case _CompleteTreatmentLoading() when completeTreatmentLoading != null:
+return completeTreatmentLoading();case _CompleteTreatmentSuccess() when completeTreatmentSuccess != null:
+return completeTreatmentSuccess(_that.data);case _CompleteTreatmentError() when completeTreatmentError != null:
+return completeTreatmentError(_that.message);case _GetVisitTrackingLoading() when getVisitTrackingLoading != null:
+return getVisitTrackingLoading();case _GetVisitTrackingSuccess() when getVisitTrackingSuccess != null:
+return getVisitTrackingSuccess(_that.data);case _GetVisitTrackingError() when getVisitTrackingError != null:
+return getVisitTrackingError(_that.message);case _RecordVitalsLoading() when recordVitalsLoading != null:
+return recordVitalsLoading();case _RecordVitalsSuccess() when recordVitalsSuccess != null:
+return recordVitalsSuccess(_that.data);case _RecordVitalsError() when recordVitalsError != null:
+return recordVitalsError(_that.message);case _SubmitReportLoading() when submitReportLoading != null:
+return submitReportLoading();case _SubmitReportSuccess() when submitReportSuccess != null:
+return submitReportSuccess(_that.data);case _SubmitReportError() when submitReportError != null:
+return submitReportError(_that.message);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  getAvailableAssignmentsLoading,required TResult Function( List<AssignmentModel> assignments)  getAvailableAssignmentsSuccess,required TResult Function( String message)  getAvailableAssignmentsError,required TResult Function()  getActiveAssignmentLoading,required TResult Function( ActiveAssignmentModel? activeAssignment)  getActiveAssignmentSuccess,required TResult Function( String message)  getActiveAssignmentError,required TResult Function()  acceptAssignmentLoading,required TResult Function( String message)  acceptAssignmentSuccess,required TResult Function( String message)  acceptAssignmentError,required TResult Function()  declineAssignmentLoading,required TResult Function( String message)  declineAssignmentSuccess,required TResult Function( String message)  declineAssignmentError,required TResult Function()  getVisitDetailsLoading,required TResult Function( VisitDetailsData visit)  getVisitDetailsSuccess,required TResult Function( String message)  getVisitDetailsError,required TResult Function()  markAsArrivedLoading,required TResult Function( VisitArriveData data)  markAsArrivedSuccess,required TResult Function( String message)  markAsArrivedError,required TResult Function()  startTreatmentLoading,required TResult Function( VisitStartData data)  startTreatmentSuccess,required TResult Function( String message)  startTreatmentError,required TResult Function()  completeTreatmentLoading,required TResult Function( VisitCompleteData data)  completeTreatmentSuccess,required TResult Function( String message)  completeTreatmentError,required TResult Function()  getVisitTrackingLoading,required TResult Function( VisitTrackingData data)  getVisitTrackingSuccess,required TResult Function( String message)  getVisitTrackingError,required TResult Function()  recordVitalsLoading,required TResult Function( VisitVitalsData data)  recordVitalsSuccess,required TResult Function( String message)  recordVitalsError,required TResult Function()  submitReportLoading,required TResult Function( VisitReportData data)  submitReportSuccess,required TResult Function( String message)  submitReportError,}) {final _that = this;
+switch (_that) {
+case _Initial():
+return initial();case _GetAvailableAssignmentsLoading():
+return getAvailableAssignmentsLoading();case _GetAvailableAssignmentsSuccess():
+return getAvailableAssignmentsSuccess(_that.assignments);case _GetAvailableAssignmentsError():
+return getAvailableAssignmentsError(_that.message);case _GetActiveAssignmentLoading():
+return getActiveAssignmentLoading();case _GetActiveAssignmentSuccess():
+return getActiveAssignmentSuccess(_that.activeAssignment);case _GetActiveAssignmentError():
+return getActiveAssignmentError(_that.message);case _AcceptAssignmentLoading():
+return acceptAssignmentLoading();case _AcceptAssignmentSuccess():
+return acceptAssignmentSuccess(_that.message);case _AcceptAssignmentError():
+return acceptAssignmentError(_that.message);case _DeclineAssignmentLoading():
+return declineAssignmentLoading();case _DeclineAssignmentSuccess():
+return declineAssignmentSuccess(_that.message);case _DeclineAssignmentError():
+return declineAssignmentError(_that.message);case _GetVisitDetailsLoading():
+return getVisitDetailsLoading();case _GetVisitDetailsSuccess():
+return getVisitDetailsSuccess(_that.visit);case _GetVisitDetailsError():
+return getVisitDetailsError(_that.message);case _MarkAsArrivedLoading():
+return markAsArrivedLoading();case _MarkAsArrivedSuccess():
+return markAsArrivedSuccess(_that.data);case _MarkAsArrivedError():
+return markAsArrivedError(_that.message);case _StartTreatmentLoading():
+return startTreatmentLoading();case _StartTreatmentSuccess():
+return startTreatmentSuccess(_that.data);case _StartTreatmentError():
+return startTreatmentError(_that.message);case _CompleteTreatmentLoading():
+return completeTreatmentLoading();case _CompleteTreatmentSuccess():
+return completeTreatmentSuccess(_that.data);case _CompleteTreatmentError():
+return completeTreatmentError(_that.message);case _GetVisitTrackingLoading():
+return getVisitTrackingLoading();case _GetVisitTrackingSuccess():
+return getVisitTrackingSuccess(_that.data);case _GetVisitTrackingError():
+return getVisitTrackingError(_that.message);case _RecordVitalsLoading():
+return recordVitalsLoading();case _RecordVitalsSuccess():
+return recordVitalsSuccess(_that.data);case _RecordVitalsError():
+return recordVitalsError(_that.message);case _SubmitReportLoading():
+return submitReportLoading();case _SubmitReportSuccess():
+return submitReportSuccess(_that.data);case _SubmitReportError():
+return submitReportError(_that.message);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  getAvailableAssignmentsLoading,TResult? Function( List<AssignmentModel> assignments)?  getAvailableAssignmentsSuccess,TResult? Function( String message)?  getAvailableAssignmentsError,TResult? Function()?  getActiveAssignmentLoading,TResult? Function( ActiveAssignmentModel? activeAssignment)?  getActiveAssignmentSuccess,TResult? Function( String message)?  getActiveAssignmentError,TResult? Function()?  acceptAssignmentLoading,TResult? Function( String message)?  acceptAssignmentSuccess,TResult? Function( String message)?  acceptAssignmentError,TResult? Function()?  declineAssignmentLoading,TResult? Function( String message)?  declineAssignmentSuccess,TResult? Function( String message)?  declineAssignmentError,TResult? Function()?  getVisitDetailsLoading,TResult? Function( VisitDetailsData visit)?  getVisitDetailsSuccess,TResult? Function( String message)?  getVisitDetailsError,TResult? Function()?  markAsArrivedLoading,TResult? Function( VisitArriveData data)?  markAsArrivedSuccess,TResult? Function( String message)?  markAsArrivedError,TResult? Function()?  startTreatmentLoading,TResult? Function( VisitStartData data)?  startTreatmentSuccess,TResult? Function( String message)?  startTreatmentError,TResult? Function()?  completeTreatmentLoading,TResult? Function( VisitCompleteData data)?  completeTreatmentSuccess,TResult? Function( String message)?  completeTreatmentError,TResult? Function()?  getVisitTrackingLoading,TResult? Function( VisitTrackingData data)?  getVisitTrackingSuccess,TResult? Function( String message)?  getVisitTrackingError,TResult? Function()?  recordVitalsLoading,TResult? Function( VisitVitalsData data)?  recordVitalsSuccess,TResult? Function( String message)?  recordVitalsError,TResult? Function()?  submitReportLoading,TResult? Function( VisitReportData data)?  submitReportSuccess,TResult? Function( String message)?  submitReportError,}) {final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial();case _GetAvailableAssignmentsLoading() when getAvailableAssignmentsLoading != null:
+return getAvailableAssignmentsLoading();case _GetAvailableAssignmentsSuccess() when getAvailableAssignmentsSuccess != null:
+return getAvailableAssignmentsSuccess(_that.assignments);case _GetAvailableAssignmentsError() when getAvailableAssignmentsError != null:
+return getAvailableAssignmentsError(_that.message);case _GetActiveAssignmentLoading() when getActiveAssignmentLoading != null:
+return getActiveAssignmentLoading();case _GetActiveAssignmentSuccess() when getActiveAssignmentSuccess != null:
+return getActiveAssignmentSuccess(_that.activeAssignment);case _GetActiveAssignmentError() when getActiveAssignmentError != null:
+return getActiveAssignmentError(_that.message);case _AcceptAssignmentLoading() when acceptAssignmentLoading != null:
+return acceptAssignmentLoading();case _AcceptAssignmentSuccess() when acceptAssignmentSuccess != null:
+return acceptAssignmentSuccess(_that.message);case _AcceptAssignmentError() when acceptAssignmentError != null:
+return acceptAssignmentError(_that.message);case _DeclineAssignmentLoading() when declineAssignmentLoading != null:
+return declineAssignmentLoading();case _DeclineAssignmentSuccess() when declineAssignmentSuccess != null:
+return declineAssignmentSuccess(_that.message);case _DeclineAssignmentError() when declineAssignmentError != null:
+return declineAssignmentError(_that.message);case _GetVisitDetailsLoading() when getVisitDetailsLoading != null:
+return getVisitDetailsLoading();case _GetVisitDetailsSuccess() when getVisitDetailsSuccess != null:
+return getVisitDetailsSuccess(_that.visit);case _GetVisitDetailsError() when getVisitDetailsError != null:
+return getVisitDetailsError(_that.message);case _MarkAsArrivedLoading() when markAsArrivedLoading != null:
+return markAsArrivedLoading();case _MarkAsArrivedSuccess() when markAsArrivedSuccess != null:
+return markAsArrivedSuccess(_that.data);case _MarkAsArrivedError() when markAsArrivedError != null:
+return markAsArrivedError(_that.message);case _StartTreatmentLoading() when startTreatmentLoading != null:
+return startTreatmentLoading();case _StartTreatmentSuccess() when startTreatmentSuccess != null:
+return startTreatmentSuccess(_that.data);case _StartTreatmentError() when startTreatmentError != null:
+return startTreatmentError(_that.message);case _CompleteTreatmentLoading() when completeTreatmentLoading != null:
+return completeTreatmentLoading();case _CompleteTreatmentSuccess() when completeTreatmentSuccess != null:
+return completeTreatmentSuccess(_that.data);case _CompleteTreatmentError() when completeTreatmentError != null:
+return completeTreatmentError(_that.message);case _GetVisitTrackingLoading() when getVisitTrackingLoading != null:
+return getVisitTrackingLoading();case _GetVisitTrackingSuccess() when getVisitTrackingSuccess != null:
+return getVisitTrackingSuccess(_that.data);case _GetVisitTrackingError() when getVisitTrackingError != null:
+return getVisitTrackingError(_that.message);case _RecordVitalsLoading() when recordVitalsLoading != null:
+return recordVitalsLoading();case _RecordVitalsSuccess() when recordVitalsSuccess != null:
+return recordVitalsSuccess(_that.data);case _RecordVitalsError() when recordVitalsError != null:
+return recordVitalsError(_that.message);case _SubmitReportLoading() when submitReportLoading != null:
+return submitReportLoading();case _SubmitReportSuccess() when submitReportSuccess != null:
+return submitReportSuccess(_that.data);case _SubmitReportError() when submitReportError != null:
+return submitReportError(_that.message);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _Initial implements AssignmentsState {
+  const _Initial();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.initial()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _GetAvailableAssignmentsLoading implements AssignmentsState {
+  const _GetAvailableAssignmentsLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetAvailableAssignmentsLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.getAvailableAssignmentsLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _GetAvailableAssignmentsSuccess implements AssignmentsState {
+  const _GetAvailableAssignmentsSuccess(final  List<AssignmentModel> assignments): _assignments = assignments;
+  
+
+ final  List<AssignmentModel> _assignments;
+ List<AssignmentModel> get assignments {
+  if (_assignments is EqualUnmodifiableListView) return _assignments;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_assignments);
+}
+
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetAvailableAssignmentsSuccessCopyWith<_GetAvailableAssignmentsSuccess> get copyWith => __$GetAvailableAssignmentsSuccessCopyWithImpl<_GetAvailableAssignmentsSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetAvailableAssignmentsSuccess&&const DeepCollectionEquality().equals(other._assignments, _assignments));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_assignments));
+
+@override
+String toString() {
+  return 'AssignmentsState.getAvailableAssignmentsSuccess(assignments: $assignments)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetAvailableAssignmentsSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetAvailableAssignmentsSuccessCopyWith(_GetAvailableAssignmentsSuccess value, $Res Function(_GetAvailableAssignmentsSuccess) _then) = __$GetAvailableAssignmentsSuccessCopyWithImpl;
+@useResult
+$Res call({
+ List<AssignmentModel> assignments
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetAvailableAssignmentsSuccessCopyWithImpl<$Res>
+    implements _$GetAvailableAssignmentsSuccessCopyWith<$Res> {
+  __$GetAvailableAssignmentsSuccessCopyWithImpl(this._self, this._then);
+
+  final _GetAvailableAssignmentsSuccess _self;
+  final $Res Function(_GetAvailableAssignmentsSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? assignments = null,}) {
+  return _then(_GetAvailableAssignmentsSuccess(
+null == assignments ? _self._assignments : assignments // ignore: cast_nullable_to_non_nullable
+as List<AssignmentModel>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetAvailableAssignmentsError implements AssignmentsState {
+  const _GetAvailableAssignmentsError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetAvailableAssignmentsErrorCopyWith<_GetAvailableAssignmentsError> get copyWith => __$GetAvailableAssignmentsErrorCopyWithImpl<_GetAvailableAssignmentsError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetAvailableAssignmentsError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.getAvailableAssignmentsError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetAvailableAssignmentsErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetAvailableAssignmentsErrorCopyWith(_GetAvailableAssignmentsError value, $Res Function(_GetAvailableAssignmentsError) _then) = __$GetAvailableAssignmentsErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetAvailableAssignmentsErrorCopyWithImpl<$Res>
+    implements _$GetAvailableAssignmentsErrorCopyWith<$Res> {
+  __$GetAvailableAssignmentsErrorCopyWithImpl(this._self, this._then);
+
+  final _GetAvailableAssignmentsError _self;
+  final $Res Function(_GetAvailableAssignmentsError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_GetAvailableAssignmentsError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetActiveAssignmentLoading implements AssignmentsState {
+  const _GetActiveAssignmentLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetActiveAssignmentLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.getActiveAssignmentLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _GetActiveAssignmentSuccess implements AssignmentsState {
+  const _GetActiveAssignmentSuccess(this.activeAssignment);
+  
+
+ final  ActiveAssignmentModel? activeAssignment;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetActiveAssignmentSuccessCopyWith<_GetActiveAssignmentSuccess> get copyWith => __$GetActiveAssignmentSuccessCopyWithImpl<_GetActiveAssignmentSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetActiveAssignmentSuccess&&(identical(other.activeAssignment, activeAssignment) || other.activeAssignment == activeAssignment));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,activeAssignment);
+
+@override
+String toString() {
+  return 'AssignmentsState.getActiveAssignmentSuccess(activeAssignment: $activeAssignment)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetActiveAssignmentSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetActiveAssignmentSuccessCopyWith(_GetActiveAssignmentSuccess value, $Res Function(_GetActiveAssignmentSuccess) _then) = __$GetActiveAssignmentSuccessCopyWithImpl;
+@useResult
+$Res call({
+ ActiveAssignmentModel? activeAssignment
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetActiveAssignmentSuccessCopyWithImpl<$Res>
+    implements _$GetActiveAssignmentSuccessCopyWith<$Res> {
+  __$GetActiveAssignmentSuccessCopyWithImpl(this._self, this._then);
+
+  final _GetActiveAssignmentSuccess _self;
+  final $Res Function(_GetActiveAssignmentSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? activeAssignment = freezed,}) {
+  return _then(_GetActiveAssignmentSuccess(
+freezed == activeAssignment ? _self.activeAssignment : activeAssignment // ignore: cast_nullable_to_non_nullable
+as ActiveAssignmentModel?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetActiveAssignmentError implements AssignmentsState {
+  const _GetActiveAssignmentError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetActiveAssignmentErrorCopyWith<_GetActiveAssignmentError> get copyWith => __$GetActiveAssignmentErrorCopyWithImpl<_GetActiveAssignmentError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetActiveAssignmentError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.getActiveAssignmentError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetActiveAssignmentErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetActiveAssignmentErrorCopyWith(_GetActiveAssignmentError value, $Res Function(_GetActiveAssignmentError) _then) = __$GetActiveAssignmentErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetActiveAssignmentErrorCopyWithImpl<$Res>
+    implements _$GetActiveAssignmentErrorCopyWith<$Res> {
+  __$GetActiveAssignmentErrorCopyWithImpl(this._self, this._then);
+
+  final _GetActiveAssignmentError _self;
+  final $Res Function(_GetActiveAssignmentError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_GetActiveAssignmentError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _AcceptAssignmentLoading implements AssignmentsState {
+  const _AcceptAssignmentLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AcceptAssignmentLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.acceptAssignmentLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _AcceptAssignmentSuccess implements AssignmentsState {
+  const _AcceptAssignmentSuccess(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AcceptAssignmentSuccessCopyWith<_AcceptAssignmentSuccess> get copyWith => __$AcceptAssignmentSuccessCopyWithImpl<_AcceptAssignmentSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AcceptAssignmentSuccess&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.acceptAssignmentSuccess(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AcceptAssignmentSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$AcceptAssignmentSuccessCopyWith(_AcceptAssignmentSuccess value, $Res Function(_AcceptAssignmentSuccess) _then) = __$AcceptAssignmentSuccessCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$AcceptAssignmentSuccessCopyWithImpl<$Res>
+    implements _$AcceptAssignmentSuccessCopyWith<$Res> {
+  __$AcceptAssignmentSuccessCopyWithImpl(this._self, this._then);
+
+  final _AcceptAssignmentSuccess _self;
+  final $Res Function(_AcceptAssignmentSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_AcceptAssignmentSuccess(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _AcceptAssignmentError implements AssignmentsState {
+  const _AcceptAssignmentError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AcceptAssignmentErrorCopyWith<_AcceptAssignmentError> get copyWith => __$AcceptAssignmentErrorCopyWithImpl<_AcceptAssignmentError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AcceptAssignmentError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.acceptAssignmentError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AcceptAssignmentErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$AcceptAssignmentErrorCopyWith(_AcceptAssignmentError value, $Res Function(_AcceptAssignmentError) _then) = __$AcceptAssignmentErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$AcceptAssignmentErrorCopyWithImpl<$Res>
+    implements _$AcceptAssignmentErrorCopyWith<$Res> {
+  __$AcceptAssignmentErrorCopyWithImpl(this._self, this._then);
+
+  final _AcceptAssignmentError _self;
+  final $Res Function(_AcceptAssignmentError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_AcceptAssignmentError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _DeclineAssignmentLoading implements AssignmentsState {
+  const _DeclineAssignmentLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeclineAssignmentLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.declineAssignmentLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _DeclineAssignmentSuccess implements AssignmentsState {
+  const _DeclineAssignmentSuccess(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DeclineAssignmentSuccessCopyWith<_DeclineAssignmentSuccess> get copyWith => __$DeclineAssignmentSuccessCopyWithImpl<_DeclineAssignmentSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeclineAssignmentSuccess&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.declineAssignmentSuccess(message: $message)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $AssignmentsStateCopyWith<$Res> {
-  factory $AssignmentsStateCopyWith(
-          AssignmentsState value, $Res Function(AssignmentsState) then) =
-      _$AssignmentsStateCopyWithImpl<$Res, AssignmentsState>;
+abstract mixin class _$DeclineAssignmentSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$DeclineAssignmentSuccessCopyWith(_DeclineAssignmentSuccess value, $Res Function(_DeclineAssignmentSuccess) _then) = __$DeclineAssignmentSuccessCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$DeclineAssignmentSuccessCopyWithImpl<$Res>
+    implements _$DeclineAssignmentSuccessCopyWith<$Res> {
+  __$DeclineAssignmentSuccessCopyWithImpl(this._self, this._then);
+
+  final _DeclineAssignmentSuccess _self;
+  final $Res Function(_DeclineAssignmentSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_DeclineAssignmentSuccess(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _DeclineAssignmentError implements AssignmentsState {
+  const _DeclineAssignmentError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DeclineAssignmentErrorCopyWith<_DeclineAssignmentError> get copyWith => __$DeclineAssignmentErrorCopyWithImpl<_DeclineAssignmentError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeclineAssignmentError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.declineAssignmentError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DeclineAssignmentErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$DeclineAssignmentErrorCopyWith(_DeclineAssignmentError value, $Res Function(_DeclineAssignmentError) _then) = __$DeclineAssignmentErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$DeclineAssignmentErrorCopyWithImpl<$Res>
+    implements _$DeclineAssignmentErrorCopyWith<$Res> {
+  __$DeclineAssignmentErrorCopyWithImpl(this._self, this._then);
+
+  final _DeclineAssignmentError _self;
+  final $Res Function(_DeclineAssignmentError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_DeclineAssignmentError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetVisitDetailsLoading implements AssignmentsState {
+  const _GetVisitDetailsLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetVisitDetailsLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.getVisitDetailsLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _GetVisitDetailsSuccess implements AssignmentsState {
+  const _GetVisitDetailsSuccess(this.visit);
+  
+
+ final  VisitDetailsData visit;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetVisitDetailsSuccessCopyWith<_GetVisitDetailsSuccess> get copyWith => __$GetVisitDetailsSuccessCopyWithImpl<_GetVisitDetailsSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetVisitDetailsSuccess&&(identical(other.visit, visit) || other.visit == visit));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,visit);
+
+@override
+String toString() {
+  return 'AssignmentsState.getVisitDetailsSuccess(visit: $visit)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetVisitDetailsSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetVisitDetailsSuccessCopyWith(_GetVisitDetailsSuccess value, $Res Function(_GetVisitDetailsSuccess) _then) = __$GetVisitDetailsSuccessCopyWithImpl;
+@useResult
+$Res call({
+ VisitDetailsData visit
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetVisitDetailsSuccessCopyWithImpl<$Res>
+    implements _$GetVisitDetailsSuccessCopyWith<$Res> {
+  __$GetVisitDetailsSuccessCopyWithImpl(this._self, this._then);
+
+  final _GetVisitDetailsSuccess _self;
+  final $Res Function(_GetVisitDetailsSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? visit = null,}) {
+  return _then(_GetVisitDetailsSuccess(
+null == visit ? _self.visit : visit // ignore: cast_nullable_to_non_nullable
+as VisitDetailsData,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _GetVisitDetailsError implements AssignmentsState {
+  const _GetVisitDetailsError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetVisitDetailsErrorCopyWith<_GetVisitDetailsError> get copyWith => __$GetVisitDetailsErrorCopyWithImpl<_GetVisitDetailsError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetVisitDetailsError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.getVisitDetailsError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetVisitDetailsErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetVisitDetailsErrorCopyWith(_GetVisitDetailsError value, $Res Function(_GetVisitDetailsError) _then) = __$GetVisitDetailsErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetVisitDetailsErrorCopyWithImpl<$Res>
+    implements _$GetVisitDetailsErrorCopyWith<$Res> {
+  __$GetVisitDetailsErrorCopyWithImpl(this._self, this._then);
+
+  final _GetVisitDetailsError _self;
+  final $Res Function(_GetVisitDetailsError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_GetVisitDetailsError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _MarkAsArrivedLoading implements AssignmentsState {
+  const _MarkAsArrivedLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarkAsArrivedLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.markAsArrivedLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _MarkAsArrivedSuccess implements AssignmentsState {
+  const _MarkAsArrivedSuccess(this.data);
+  
+
+ final  VisitArriveData data;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$MarkAsArrivedSuccessCopyWith<_MarkAsArrivedSuccess> get copyWith => __$MarkAsArrivedSuccessCopyWithImpl<_MarkAsArrivedSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarkAsArrivedSuccess&&(identical(other.data, data) || other.data == data));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,data);
+
+@override
+String toString() {
+  return 'AssignmentsState.markAsArrivedSuccess(data: $data)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$MarkAsArrivedSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$MarkAsArrivedSuccessCopyWith(_MarkAsArrivedSuccess value, $Res Function(_MarkAsArrivedSuccess) _then) = __$MarkAsArrivedSuccessCopyWithImpl;
+@useResult
+$Res call({
+ VisitArriveData data
+});
+
+
+
+
+}
+/// @nodoc
+class __$MarkAsArrivedSuccessCopyWithImpl<$Res>
+    implements _$MarkAsArrivedSuccessCopyWith<$Res> {
+  __$MarkAsArrivedSuccessCopyWithImpl(this._self, this._then);
+
+  final _MarkAsArrivedSuccess _self;
+  final $Res Function(_MarkAsArrivedSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? data = null,}) {
+  return _then(_MarkAsArrivedSuccess(
+null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as VisitArriveData,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _MarkAsArrivedError implements AssignmentsState {
+  const _MarkAsArrivedError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$MarkAsArrivedErrorCopyWith<_MarkAsArrivedError> get copyWith => __$MarkAsArrivedErrorCopyWithImpl<_MarkAsArrivedError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarkAsArrivedError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.markAsArrivedError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$MarkAsArrivedErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$MarkAsArrivedErrorCopyWith(_MarkAsArrivedError value, $Res Function(_MarkAsArrivedError) _then) = __$MarkAsArrivedErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$MarkAsArrivedErrorCopyWithImpl<$Res>
+    implements _$MarkAsArrivedErrorCopyWith<$Res> {
+  __$MarkAsArrivedErrorCopyWithImpl(this._self, this._then);
+
+  final _MarkAsArrivedError _self;
+  final $Res Function(_MarkAsArrivedError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_MarkAsArrivedError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _StartTreatmentLoading implements AssignmentsState {
+  const _StartTreatmentLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartTreatmentLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.startTreatmentLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _StartTreatmentSuccess implements AssignmentsState {
+  const _StartTreatmentSuccess(this.data);
+  
+
+ final  VisitStartData data;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$StartTreatmentSuccessCopyWith<_StartTreatmentSuccess> get copyWith => __$StartTreatmentSuccessCopyWithImpl<_StartTreatmentSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartTreatmentSuccess&&(identical(other.data, data) || other.data == data));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,data);
+
+@override
+String toString() {
+  return 'AssignmentsState.startTreatmentSuccess(data: $data)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$StartTreatmentSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$StartTreatmentSuccessCopyWith(_StartTreatmentSuccess value, $Res Function(_StartTreatmentSuccess) _then) = __$StartTreatmentSuccessCopyWithImpl;
+@useResult
+$Res call({
+ VisitStartData data
+});
+
+
+
+
+}
+/// @nodoc
+class __$StartTreatmentSuccessCopyWithImpl<$Res>
+    implements _$StartTreatmentSuccessCopyWith<$Res> {
+  __$StartTreatmentSuccessCopyWithImpl(this._self, this._then);
+
+  final _StartTreatmentSuccess _self;
+  final $Res Function(_StartTreatmentSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? data = null,}) {
+  return _then(_StartTreatmentSuccess(
+null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as VisitStartData,
+  ));
 }
 
-/// @nodoc
-class _$AssignmentsStateCopyWithImpl<$Res, $Val extends AssignmentsState>
-    implements $AssignmentsStateCopyWith<$Res> {
-  _$AssignmentsStateCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
 }
 
 /// @nodoc
-abstract class _$$InitialImplCopyWith<$Res> {
-  factory _$$InitialImplCopyWith(
-          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
-      __$$InitialImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$InitialImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$InitialImpl>
-    implements _$$InitialImplCopyWith<$Res> {
-  __$$InitialImplCopyWithImpl(
-      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
-      : super(_value, _then);
-}
 
-/// @nodoc
+class _StartTreatmentError implements AssignmentsState {
+  const _StartTreatmentError(this.message);
+  
 
-class _$InitialImpl implements _Initial {
-  const _$InitialImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.initial()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$InitialImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return initial();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return initial?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return initial(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return initial?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Initial implements AssignmentsState {
-  const factory _Initial() = _$InitialImpl;
-}
+ final  String message;
 
-/// @nodoc
-abstract class _$$GetAvailableAssignmentsLoadingImplCopyWith<$Res> {
-  factory _$$GetAvailableAssignmentsLoadingImplCopyWith(
-          _$GetAvailableAssignmentsLoadingImpl value,
-          $Res Function(_$GetAvailableAssignmentsLoadingImpl) then) =
-      __$$GetAvailableAssignmentsLoadingImplCopyWithImpl<$Res>;
-}
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$StartTreatmentErrorCopyWith<_StartTreatmentError> get copyWith => __$StartTreatmentErrorCopyWithImpl<_StartTreatmentError>(this, _$identity);
 
-/// @nodoc
-class __$$GetAvailableAssignmentsLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res,
-        _$GetAvailableAssignmentsLoadingImpl>
-    implements _$$GetAvailableAssignmentsLoadingImplCopyWith<$Res> {
-  __$$GetAvailableAssignmentsLoadingImplCopyWithImpl(
-      _$GetAvailableAssignmentsLoadingImpl _value,
-      $Res Function(_$GetAvailableAssignmentsLoadingImpl) _then)
-      : super(_value, _then);
-}
 
-/// @nodoc
 
-class _$GetAvailableAssignmentsLoadingImpl
-    implements _GetAvailableAssignmentsLoading {
-  const _$GetAvailableAssignmentsLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getAvailableAssignmentsLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetAvailableAssignmentsLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getAvailableAssignmentsLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getAvailableAssignmentsLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getAvailableAssignmentsLoading != null) {
-      return getAvailableAssignmentsLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getAvailableAssignmentsLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getAvailableAssignmentsLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getAvailableAssignmentsLoading != null) {
-      return getAvailableAssignmentsLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetAvailableAssignmentsLoading implements AssignmentsState {
-  const factory _GetAvailableAssignmentsLoading() =
-      _$GetAvailableAssignmentsLoadingImpl;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartTreatmentError&&(identical(other.message, message) || other.message == message));
 }
 
-/// @nodoc
-abstract class _$$GetAvailableAssignmentsSuccessImplCopyWith<$Res> {
-  factory _$$GetAvailableAssignmentsSuccessImplCopyWith(
-          _$GetAvailableAssignmentsSuccessImpl value,
-          $Res Function(_$GetAvailableAssignmentsSuccessImpl) then) =
-      __$$GetAvailableAssignmentsSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({List<AssignmentModel> assignments});
-}
 
-/// @nodoc
-class __$$GetAvailableAssignmentsSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res,
-        _$GetAvailableAssignmentsSuccessImpl>
-    implements _$$GetAvailableAssignmentsSuccessImplCopyWith<$Res> {
-  __$$GetAvailableAssignmentsSuccessImplCopyWithImpl(
-      _$GetAvailableAssignmentsSuccessImpl _value,
-      $Res Function(_$GetAvailableAssignmentsSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? assignments = null,
-  }) {
-    return _then(_$GetAvailableAssignmentsSuccessImpl(
-      null == assignments
-          ? _value._assignments
-          : assignments // ignore: cast_nullable_to_non_nullable
-              as List<AssignmentModel>,
-    ));
-  }
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.startTreatmentError(message: $message)';
 }
 
-/// @nodoc
 
-class _$GetAvailableAssignmentsSuccessImpl
-    implements _GetAvailableAssignmentsSuccess {
-  const _$GetAvailableAssignmentsSuccessImpl(
-      final List<AssignmentModel> assignments)
-      : _assignments = assignments;
-
-  final List<AssignmentModel> _assignments;
-  @override
-  List<AssignmentModel> get assignments {
-    if (_assignments is EqualUnmodifiableListView) return _assignments;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_assignments);
-  }
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getAvailableAssignmentsSuccess(assignments: $assignments)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetAvailableAssignmentsSuccessImpl &&
-            const DeepCollectionEquality()
-                .equals(other._assignments, _assignments));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_assignments));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetAvailableAssignmentsSuccessImplCopyWith<
-          _$GetAvailableAssignmentsSuccessImpl>
-      get copyWith => __$$GetAvailableAssignmentsSuccessImplCopyWithImpl<
-          _$GetAvailableAssignmentsSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getAvailableAssignmentsSuccess(assignments);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getAvailableAssignmentsSuccess?.call(assignments);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getAvailableAssignmentsSuccess != null) {
-      return getAvailableAssignmentsSuccess(assignments);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getAvailableAssignmentsSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getAvailableAssignmentsSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getAvailableAssignmentsSuccess != null) {
-      return getAvailableAssignmentsSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetAvailableAssignmentsSuccess implements AssignmentsState {
-  const factory _GetAvailableAssignmentsSuccess(
-          final List<AssignmentModel> assignments) =
-      _$GetAvailableAssignmentsSuccessImpl;
-
-  List<AssignmentModel> get assignments;
-  @JsonKey(ignore: true)
-  _$$GetAvailableAssignmentsSuccessImplCopyWith<
-          _$GetAvailableAssignmentsSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$GetAvailableAssignmentsErrorImplCopyWith<$Res> {
-  factory _$$GetAvailableAssignmentsErrorImplCopyWith(
-          _$GetAvailableAssignmentsErrorImpl value,
-          $Res Function(_$GetAvailableAssignmentsErrorImpl) then) =
-      __$$GetAvailableAssignmentsErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
+abstract mixin class _$StartTreatmentErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$StartTreatmentErrorCopyWith(_StartTreatmentError value, $Res Function(_StartTreatmentError) _then) = __$StartTreatmentErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
 
-/// @nodoc
-class __$$GetAvailableAssignmentsErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res,
-        _$GetAvailableAssignmentsErrorImpl>
-    implements _$$GetAvailableAssignmentsErrorImplCopyWith<$Res> {
-  __$$GetAvailableAssignmentsErrorImplCopyWithImpl(
-      _$GetAvailableAssignmentsErrorImpl _value,
-      $Res Function(_$GetAvailableAssignmentsErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$GetAvailableAssignmentsErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
 
-/// @nodoc
 
-class _$GetAvailableAssignmentsErrorImpl
-    implements _GetAvailableAssignmentsError {
-  const _$GetAvailableAssignmentsErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getAvailableAssignmentsError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetAvailableAssignmentsErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetAvailableAssignmentsErrorImplCopyWith<
-          _$GetAvailableAssignmentsErrorImpl>
-      get copyWith => __$$GetAvailableAssignmentsErrorImplCopyWithImpl<
-          _$GetAvailableAssignmentsErrorImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getAvailableAssignmentsError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getAvailableAssignmentsError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getAvailableAssignmentsError != null) {
-      return getAvailableAssignmentsError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getAvailableAssignmentsError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getAvailableAssignmentsError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getAvailableAssignmentsError != null) {
-      return getAvailableAssignmentsError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetAvailableAssignmentsError implements AssignmentsState {
-  const factory _GetAvailableAssignmentsError(final String message) =
-      _$GetAvailableAssignmentsErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$GetAvailableAssignmentsErrorImplCopyWith<
-          _$GetAvailableAssignmentsErrorImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
 
-/// @nodoc
-abstract class _$$GetActiveAssignmentLoadingImplCopyWith<$Res> {
-  factory _$$GetActiveAssignmentLoadingImplCopyWith(
-          _$GetActiveAssignmentLoadingImpl value,
-          $Res Function(_$GetActiveAssignmentLoadingImpl) then) =
-      __$$GetActiveAssignmentLoadingImplCopyWithImpl<$Res>;
 }
-
 /// @nodoc
-class __$$GetActiveAssignmentLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res,
-        _$GetActiveAssignmentLoadingImpl>
-    implements _$$GetActiveAssignmentLoadingImplCopyWith<$Res> {
-  __$$GetActiveAssignmentLoadingImplCopyWithImpl(
-      _$GetActiveAssignmentLoadingImpl _value,
-      $Res Function(_$GetActiveAssignmentLoadingImpl) _then)
-      : super(_value, _then);
-}
+class __$StartTreatmentErrorCopyWithImpl<$Res>
+    implements _$StartTreatmentErrorCopyWith<$Res> {
+  __$StartTreatmentErrorCopyWithImpl(this._self, this._then);
 
-/// @nodoc
+  final _StartTreatmentError _self;
+  final $Res Function(_StartTreatmentError) _then;
 
-class _$GetActiveAssignmentLoadingImpl implements _GetActiveAssignmentLoading {
-  const _$GetActiveAssignmentLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getActiveAssignmentLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetActiveAssignmentLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getActiveAssignmentLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getActiveAssignmentLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getActiveAssignmentLoading != null) {
-      return getActiveAssignmentLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getActiveAssignmentLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getActiveAssignmentLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getActiveAssignmentLoading != null) {
-      return getActiveAssignmentLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetActiveAssignmentLoading implements AssignmentsState {
-  const factory _GetActiveAssignmentLoading() =
-      _$GetActiveAssignmentLoadingImpl;
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_StartTreatmentError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$GetActiveAssignmentSuccessImplCopyWith<$Res> {
-  factory _$$GetActiveAssignmentSuccessImplCopyWith(
-          _$GetActiveAssignmentSuccessImpl value,
-          $Res Function(_$GetActiveAssignmentSuccessImpl) then) =
-      __$$GetActiveAssignmentSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({ActiveAssignmentModel? activeAssignment});
-}
 
-/// @nodoc
-class __$$GetActiveAssignmentSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res,
-        _$GetActiveAssignmentSuccessImpl>
-    implements _$$GetActiveAssignmentSuccessImplCopyWith<$Res> {
-  __$$GetActiveAssignmentSuccessImplCopyWithImpl(
-      _$GetActiveAssignmentSuccessImpl _value,
-      $Res Function(_$GetActiveAssignmentSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activeAssignment = freezed,
-  }) {
-    return _then(_$GetActiveAssignmentSuccessImpl(
-      freezed == activeAssignment
-          ? _value.activeAssignment
-          : activeAssignment // ignore: cast_nullable_to_non_nullable
-              as ActiveAssignmentModel?,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$GetActiveAssignmentSuccessImpl implements _GetActiveAssignmentSuccess {
-  const _$GetActiveAssignmentSuccessImpl(this.activeAssignment);
-
-  @override
-  final ActiveAssignmentModel? activeAssignment;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getActiveAssignmentSuccess(activeAssignment: $activeAssignment)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetActiveAssignmentSuccessImpl &&
-            (identical(other.activeAssignment, activeAssignment) ||
-                other.activeAssignment == activeAssignment));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, activeAssignment);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetActiveAssignmentSuccessImplCopyWith<_$GetActiveAssignmentSuccessImpl>
-      get copyWith => __$$GetActiveAssignmentSuccessImplCopyWithImpl<
-          _$GetActiveAssignmentSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getActiveAssignmentSuccess(activeAssignment);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getActiveAssignmentSuccess?.call(activeAssignment);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getActiveAssignmentSuccess != null) {
-      return getActiveAssignmentSuccess(activeAssignment);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getActiveAssignmentSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getActiveAssignmentSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getActiveAssignmentSuccess != null) {
-      return getActiveAssignmentSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetActiveAssignmentSuccess implements AssignmentsState {
-  const factory _GetActiveAssignmentSuccess(
-          final ActiveAssignmentModel? activeAssignment) =
-      _$GetActiveAssignmentSuccessImpl;
-
-  ActiveAssignmentModel? get activeAssignment;
-  @JsonKey(ignore: true)
-  _$$GetActiveAssignmentSuccessImplCopyWith<_$GetActiveAssignmentSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
 
-/// @nodoc
-abstract class _$$GetActiveAssignmentErrorImplCopyWith<$Res> {
-  factory _$$GetActiveAssignmentErrorImplCopyWith(
-          _$GetActiveAssignmentErrorImpl value,
-          $Res Function(_$GetActiveAssignmentErrorImpl) then) =
-      __$$GetActiveAssignmentErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
+class _CompleteTreatmentLoading implements AssignmentsState {
+  const _CompleteTreatmentLoading();
+  
 
-/// @nodoc
-class __$$GetActiveAssignmentErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$GetActiveAssignmentErrorImpl>
-    implements _$$GetActiveAssignmentErrorImplCopyWith<$Res> {
-  __$$GetActiveAssignmentErrorImplCopyWithImpl(
-      _$GetActiveAssignmentErrorImpl _value,
-      $Res Function(_$GetActiveAssignmentErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$GetActiveAssignmentErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
 
-/// @nodoc
 
-class _$GetActiveAssignmentErrorImpl implements _GetActiveAssignmentError {
-  const _$GetActiveAssignmentErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getActiveAssignmentError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetActiveAssignmentErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetActiveAssignmentErrorImplCopyWith<_$GetActiveAssignmentErrorImpl>
-      get copyWith => __$$GetActiveAssignmentErrorImplCopyWithImpl<
-          _$GetActiveAssignmentErrorImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getActiveAssignmentError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getActiveAssignmentError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getActiveAssignmentError != null) {
-      return getActiveAssignmentError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getActiveAssignmentError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getActiveAssignmentError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getActiveAssignmentError != null) {
-      return getActiveAssignmentError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetActiveAssignmentError implements AssignmentsState {
-  const factory _GetActiveAssignmentError(final String message) =
-      _$GetActiveAssignmentErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$GetActiveAssignmentErrorImplCopyWith<_$GetActiveAssignmentErrorImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
 
-/// @nodoc
-abstract class _$$AcceptAssignmentLoadingImplCopyWith<$Res> {
-  factory _$$AcceptAssignmentLoadingImplCopyWith(
-          _$AcceptAssignmentLoadingImpl value,
-          $Res Function(_$AcceptAssignmentLoadingImpl) then) =
-      __$$AcceptAssignmentLoadingImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$AcceptAssignmentLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$AcceptAssignmentLoadingImpl>
-    implements _$$AcceptAssignmentLoadingImplCopyWith<$Res> {
-  __$$AcceptAssignmentLoadingImplCopyWithImpl(
-      _$AcceptAssignmentLoadingImpl _value,
-      $Res Function(_$AcceptAssignmentLoadingImpl) _then)
-      : super(_value, _then);
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CompleteTreatmentLoading);
 }
 
-/// @nodoc
 
-class _$AcceptAssignmentLoadingImpl implements _AcceptAssignmentLoading {
-  const _$AcceptAssignmentLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.acceptAssignmentLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AcceptAssignmentLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return acceptAssignmentLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return acceptAssignmentLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (acceptAssignmentLoading != null) {
-      return acceptAssignmentLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return acceptAssignmentLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return acceptAssignmentLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (acceptAssignmentLoading != null) {
-      return acceptAssignmentLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _AcceptAssignmentLoading implements AssignmentsState {
-  const factory _AcceptAssignmentLoading() = _$AcceptAssignmentLoadingImpl;
-}
+@override
+int get hashCode => runtimeType.hashCode;
 
-/// @nodoc
-abstract class _$$AcceptAssignmentSuccessImplCopyWith<$Res> {
-  factory _$$AcceptAssignmentSuccessImplCopyWith(
-          _$AcceptAssignmentSuccessImpl value,
-          $Res Function(_$AcceptAssignmentSuccessImpl) then) =
-      __$$AcceptAssignmentSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
+@override
+String toString() {
+  return 'AssignmentsState.completeTreatmentLoading()';
 }
 
-/// @nodoc
-class __$$AcceptAssignmentSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$AcceptAssignmentSuccessImpl>
-    implements _$$AcceptAssignmentSuccessImplCopyWith<$Res> {
-  __$$AcceptAssignmentSuccessImplCopyWithImpl(
-      _$AcceptAssignmentSuccessImpl _value,
-      $Res Function(_$AcceptAssignmentSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$AcceptAssignmentSuccessImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+
 }
 
-/// @nodoc
 
-class _$AcceptAssignmentSuccessImpl implements _AcceptAssignmentSuccess {
-  const _$AcceptAssignmentSuccessImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.acceptAssignmentSuccess(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AcceptAssignmentSuccessImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AcceptAssignmentSuccessImplCopyWith<_$AcceptAssignmentSuccessImpl>
-      get copyWith => __$$AcceptAssignmentSuccessImplCopyWithImpl<
-          _$AcceptAssignmentSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return acceptAssignmentSuccess(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return acceptAssignmentSuccess?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (acceptAssignmentSuccess != null) {
-      return acceptAssignmentSuccess(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return acceptAssignmentSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return acceptAssignmentSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (acceptAssignmentSuccess != null) {
-      return acceptAssignmentSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _AcceptAssignmentSuccess implements AssignmentsState {
-  const factory _AcceptAssignmentSuccess(final String message) =
-      _$AcceptAssignmentSuccessImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$AcceptAssignmentSuccessImplCopyWith<_$AcceptAssignmentSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
 
-/// @nodoc
-abstract class _$$AcceptAssignmentErrorImplCopyWith<$Res> {
-  factory _$$AcceptAssignmentErrorImplCopyWith(
-          _$AcceptAssignmentErrorImpl value,
-          $Res Function(_$AcceptAssignmentErrorImpl) then) =
-      __$$AcceptAssignmentErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
 
 /// @nodoc
-class __$$AcceptAssignmentErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$AcceptAssignmentErrorImpl>
-    implements _$$AcceptAssignmentErrorImplCopyWith<$Res> {
-  __$$AcceptAssignmentErrorImplCopyWithImpl(_$AcceptAssignmentErrorImpl _value,
-      $Res Function(_$AcceptAssignmentErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$AcceptAssignmentErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
 
-/// @nodoc
 
-class _$AcceptAssignmentErrorImpl implements _AcceptAssignmentError {
-  const _$AcceptAssignmentErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.acceptAssignmentError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$AcceptAssignmentErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$AcceptAssignmentErrorImplCopyWith<_$AcceptAssignmentErrorImpl>
-      get copyWith => __$$AcceptAssignmentErrorImplCopyWithImpl<
-          _$AcceptAssignmentErrorImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return acceptAssignmentError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return acceptAssignmentError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (acceptAssignmentError != null) {
-      return acceptAssignmentError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return acceptAssignmentError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return acceptAssignmentError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (acceptAssignmentError != null) {
-      return acceptAssignmentError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _AcceptAssignmentError implements AssignmentsState {
-  const factory _AcceptAssignmentError(final String message) =
-      _$AcceptAssignmentErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$AcceptAssignmentErrorImplCopyWith<_$AcceptAssignmentErrorImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
+class _CompleteTreatmentSuccess implements AssignmentsState {
+  const _CompleteTreatmentSuccess(this.data);
+  
 
-/// @nodoc
-abstract class _$$DeclineAssignmentLoadingImplCopyWith<$Res> {
-  factory _$$DeclineAssignmentLoadingImplCopyWith(
-          _$DeclineAssignmentLoadingImpl value,
-          $Res Function(_$DeclineAssignmentLoadingImpl) then) =
-      __$$DeclineAssignmentLoadingImplCopyWithImpl<$Res>;
-}
+ final  VisitCompleteData data;
 
-/// @nodoc
-class __$$DeclineAssignmentLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$DeclineAssignmentLoadingImpl>
-    implements _$$DeclineAssignmentLoadingImplCopyWith<$Res> {
-  __$$DeclineAssignmentLoadingImplCopyWithImpl(
-      _$DeclineAssignmentLoadingImpl _value,
-      $Res Function(_$DeclineAssignmentLoadingImpl) _then)
-      : super(_value, _then);
-}
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CompleteTreatmentSuccessCopyWith<_CompleteTreatmentSuccess> get copyWith => __$CompleteTreatmentSuccessCopyWithImpl<_CompleteTreatmentSuccess>(this, _$identity);
 
-/// @nodoc
 
-class _$DeclineAssignmentLoadingImpl implements _DeclineAssignmentLoading {
-  const _$DeclineAssignmentLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.declineAssignmentLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$DeclineAssignmentLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return declineAssignmentLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return declineAssignmentLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (declineAssignmentLoading != null) {
-      return declineAssignmentLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return declineAssignmentLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return declineAssignmentLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (declineAssignmentLoading != null) {
-      return declineAssignmentLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _DeclineAssignmentLoading implements AssignmentsState {
-  const factory _DeclineAssignmentLoading() = _$DeclineAssignmentLoadingImpl;
-}
 
-/// @nodoc
-abstract class _$$DeclineAssignmentSuccessImplCopyWith<$Res> {
-  factory _$$DeclineAssignmentSuccessImplCopyWith(
-          _$DeclineAssignmentSuccessImpl value,
-          $Res Function(_$DeclineAssignmentSuccessImpl) then) =
-      __$$DeclineAssignmentSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CompleteTreatmentSuccess&&(identical(other.data, data) || other.data == data));
 }
 
-/// @nodoc
-class __$$DeclineAssignmentSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$DeclineAssignmentSuccessImpl>
-    implements _$$DeclineAssignmentSuccessImplCopyWith<$Res> {
-  __$$DeclineAssignmentSuccessImplCopyWithImpl(
-      _$DeclineAssignmentSuccessImpl _value,
-      $Res Function(_$DeclineAssignmentSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$DeclineAssignmentSuccessImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
 
-/// @nodoc
+@override
+int get hashCode => Object.hash(runtimeType,data);
 
-class _$DeclineAssignmentSuccessImpl implements _DeclineAssignmentSuccess {
-  const _$DeclineAssignmentSuccessImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.declineAssignmentSuccess(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$DeclineAssignmentSuccessImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$DeclineAssignmentSuccessImplCopyWith<_$DeclineAssignmentSuccessImpl>
-      get copyWith => __$$DeclineAssignmentSuccessImplCopyWithImpl<
-          _$DeclineAssignmentSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return declineAssignmentSuccess(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return declineAssignmentSuccess?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (declineAssignmentSuccess != null) {
-      return declineAssignmentSuccess(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return declineAssignmentSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return declineAssignmentSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (declineAssignmentSuccess != null) {
-      return declineAssignmentSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _DeclineAssignmentSuccess implements AssignmentsState {
-  const factory _DeclineAssignmentSuccess(final String message) =
-      _$DeclineAssignmentSuccessImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$DeclineAssignmentSuccessImplCopyWith<_$DeclineAssignmentSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
+@override
+String toString() {
+  return 'AssignmentsState.completeTreatmentSuccess(data: $data)';
 }
 
-/// @nodoc
-abstract class _$$DeclineAssignmentErrorImplCopyWith<$Res> {
-  factory _$$DeclineAssignmentErrorImplCopyWith(
-          _$DeclineAssignmentErrorImpl value,
-          $Res Function(_$DeclineAssignmentErrorImpl) then) =
-      __$$DeclineAssignmentErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
 
-/// @nodoc
-class __$$DeclineAssignmentErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$DeclineAssignmentErrorImpl>
-    implements _$$DeclineAssignmentErrorImplCopyWith<$Res> {
-  __$$DeclineAssignmentErrorImplCopyWithImpl(
-      _$DeclineAssignmentErrorImpl _value,
-      $Res Function(_$DeclineAssignmentErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$DeclineAssignmentErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
 }
 
 /// @nodoc
+abstract mixin class _$CompleteTreatmentSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$CompleteTreatmentSuccessCopyWith(_CompleteTreatmentSuccess value, $Res Function(_CompleteTreatmentSuccess) _then) = __$CompleteTreatmentSuccessCopyWithImpl;
+@useResult
+$Res call({
+ VisitCompleteData data
+});
 
-class _$DeclineAssignmentErrorImpl implements _DeclineAssignmentError {
-  const _$DeclineAssignmentErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.declineAssignmentError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$DeclineAssignmentErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$DeclineAssignmentErrorImplCopyWith<_$DeclineAssignmentErrorImpl>
-      get copyWith => __$$DeclineAssignmentErrorImplCopyWithImpl<
-          _$DeclineAssignmentErrorImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return declineAssignmentError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return declineAssignmentError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (declineAssignmentError != null) {
-      return declineAssignmentError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return declineAssignmentError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return declineAssignmentError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (declineAssignmentError != null) {
-      return declineAssignmentError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _DeclineAssignmentError implements AssignmentsState {
-  const factory _DeclineAssignmentError(final String message) =
-      _$DeclineAssignmentErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$DeclineAssignmentErrorImplCopyWith<_$DeclineAssignmentErrorImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
 
-/// @nodoc
-abstract class _$$GetVisitDetailsLoadingImplCopyWith<$Res> {
-  factory _$$GetVisitDetailsLoadingImplCopyWith(
-          _$GetVisitDetailsLoadingImpl value,
-          $Res Function(_$GetVisitDetailsLoadingImpl) then) =
-      __$$GetVisitDetailsLoadingImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$GetVisitDetailsLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$GetVisitDetailsLoadingImpl>
-    implements _$$GetVisitDetailsLoadingImplCopyWith<$Res> {
-  __$$GetVisitDetailsLoadingImplCopyWithImpl(
-      _$GetVisitDetailsLoadingImpl _value,
-      $Res Function(_$GetVisitDetailsLoadingImpl) _then)
-      : super(_value, _then);
-}
 
+}
 /// @nodoc
+class __$CompleteTreatmentSuccessCopyWithImpl<$Res>
+    implements _$CompleteTreatmentSuccessCopyWith<$Res> {
+  __$CompleteTreatmentSuccessCopyWithImpl(this._self, this._then);
 
-class _$GetVisitDetailsLoadingImpl implements _GetVisitDetailsLoading {
-  const _$GetVisitDetailsLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getVisitDetailsLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetVisitDetailsLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getVisitDetailsLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getVisitDetailsLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitDetailsLoading != null) {
-      return getVisitDetailsLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getVisitDetailsLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getVisitDetailsLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitDetailsLoading != null) {
-      return getVisitDetailsLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetVisitDetailsLoading implements AssignmentsState {
-  const factory _GetVisitDetailsLoading() = _$GetVisitDetailsLoadingImpl;
-}
+  final _CompleteTreatmentSuccess _self;
+  final $Res Function(_CompleteTreatmentSuccess) _then;
 
-/// @nodoc
-abstract class _$$GetVisitDetailsSuccessImplCopyWith<$Res> {
-  factory _$$GetVisitDetailsSuccessImplCopyWith(
-          _$GetVisitDetailsSuccessImpl value,
-          $Res Function(_$GetVisitDetailsSuccessImpl) then) =
-      __$$GetVisitDetailsSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({VisitDetailsData visit});
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? data = null,}) {
+  return _then(_CompleteTreatmentSuccess(
+null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as VisitCompleteData,
+  ));
 }
 
-/// @nodoc
-class __$$GetVisitDetailsSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$GetVisitDetailsSuccessImpl>
-    implements _$$GetVisitDetailsSuccessImplCopyWith<$Res> {
-  __$$GetVisitDetailsSuccessImplCopyWithImpl(
-      _$GetVisitDetailsSuccessImpl _value,
-      $Res Function(_$GetVisitDetailsSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? visit = null,
-  }) {
-    return _then(_$GetVisitDetailsSuccessImpl(
-      null == visit
-          ? _value.visit
-          : visit // ignore: cast_nullable_to_non_nullable
-              as VisitDetailsData,
-    ));
-  }
+
 }
 
 /// @nodoc
 
-class _$GetVisitDetailsSuccessImpl implements _GetVisitDetailsSuccess {
-  const _$GetVisitDetailsSuccessImpl(this.visit);
-
-  @override
-  final VisitDetailsData visit;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getVisitDetailsSuccess(visit: $visit)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetVisitDetailsSuccessImpl &&
-            (identical(other.visit, visit) || other.visit == visit));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, visit);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetVisitDetailsSuccessImplCopyWith<_$GetVisitDetailsSuccessImpl>
-      get copyWith => __$$GetVisitDetailsSuccessImplCopyWithImpl<
-          _$GetVisitDetailsSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getVisitDetailsSuccess(visit);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getVisitDetailsSuccess?.call(visit);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitDetailsSuccess != null) {
-      return getVisitDetailsSuccess(visit);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getVisitDetailsSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getVisitDetailsSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitDetailsSuccess != null) {
-      return getVisitDetailsSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetVisitDetailsSuccess implements AssignmentsState {
-  const factory _GetVisitDetailsSuccess(final VisitDetailsData visit) =
-      _$GetVisitDetailsSuccessImpl;
-
-  VisitDetailsData get visit;
-  @JsonKey(ignore: true)
-  _$$GetVisitDetailsSuccessImplCopyWith<_$GetVisitDetailsSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
 
-/// @nodoc
-abstract class _$$GetVisitDetailsErrorImplCopyWith<$Res> {
-  factory _$$GetVisitDetailsErrorImplCopyWith(_$GetVisitDetailsErrorImpl value,
-          $Res Function(_$GetVisitDetailsErrorImpl) then) =
-      __$$GetVisitDetailsErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
+class _CompleteTreatmentError implements AssignmentsState {
+  const _CompleteTreatmentError(this.message);
+  
 
-/// @nodoc
-class __$$GetVisitDetailsErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$GetVisitDetailsErrorImpl>
-    implements _$$GetVisitDetailsErrorImplCopyWith<$Res> {
-  __$$GetVisitDetailsErrorImplCopyWithImpl(_$GetVisitDetailsErrorImpl _value,
-      $Res Function(_$GetVisitDetailsErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$GetVisitDetailsErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
+ final  String message;
 
-/// @nodoc
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CompleteTreatmentErrorCopyWith<_CompleteTreatmentError> get copyWith => __$CompleteTreatmentErrorCopyWithImpl<_CompleteTreatmentError>(this, _$identity);
 
-class _$GetVisitDetailsErrorImpl implements _GetVisitDetailsError {
-  const _$GetVisitDetailsErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getVisitDetailsError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetVisitDetailsErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetVisitDetailsErrorImplCopyWith<_$GetVisitDetailsErrorImpl>
-      get copyWith =>
-          __$$GetVisitDetailsErrorImplCopyWithImpl<_$GetVisitDetailsErrorImpl>(
-              this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getVisitDetailsError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getVisitDetailsError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitDetailsError != null) {
-      return getVisitDetailsError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getVisitDetailsError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getVisitDetailsError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitDetailsError != null) {
-      return getVisitDetailsError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetVisitDetailsError implements AssignmentsState {
-  const factory _GetVisitDetailsError(final String message) =
-      _$GetVisitDetailsErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$GetVisitDetailsErrorImplCopyWith<_$GetVisitDetailsErrorImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
 
-/// @nodoc
-abstract class _$$MarkAsArrivedLoadingImplCopyWith<$Res> {
-  factory _$$MarkAsArrivedLoadingImplCopyWith(_$MarkAsArrivedLoadingImpl value,
-          $Res Function(_$MarkAsArrivedLoadingImpl) then) =
-      __$$MarkAsArrivedLoadingImplCopyWithImpl<$Res>;
-}
 
-/// @nodoc
-class __$$MarkAsArrivedLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$MarkAsArrivedLoadingImpl>
-    implements _$$MarkAsArrivedLoadingImplCopyWith<$Res> {
-  __$$MarkAsArrivedLoadingImplCopyWithImpl(_$MarkAsArrivedLoadingImpl _value,
-      $Res Function(_$MarkAsArrivedLoadingImpl) _then)
-      : super(_value, _then);
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CompleteTreatmentError&&(identical(other.message, message) || other.message == message));
 }
 
-/// @nodoc
 
-class _$MarkAsArrivedLoadingImpl implements _MarkAsArrivedLoading {
-  const _$MarkAsArrivedLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.markAsArrivedLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$MarkAsArrivedLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return markAsArrivedLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return markAsArrivedLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (markAsArrivedLoading != null) {
-      return markAsArrivedLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return markAsArrivedLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return markAsArrivedLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (markAsArrivedLoading != null) {
-      return markAsArrivedLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _MarkAsArrivedLoading implements AssignmentsState {
-  const factory _MarkAsArrivedLoading() = _$MarkAsArrivedLoadingImpl;
-}
+@override
+int get hashCode => Object.hash(runtimeType,message);
 
-/// @nodoc
-abstract class _$$MarkAsArrivedSuccessImplCopyWith<$Res> {
-  factory _$$MarkAsArrivedSuccessImplCopyWith(_$MarkAsArrivedSuccessImpl value,
-          $Res Function(_$MarkAsArrivedSuccessImpl) then) =
-      __$$MarkAsArrivedSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({VisitArriveData data});
+@override
+String toString() {
+  return 'AssignmentsState.completeTreatmentError(message: $message)';
 }
 
-/// @nodoc
-class __$$MarkAsArrivedSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$MarkAsArrivedSuccessImpl>
-    implements _$$MarkAsArrivedSuccessImplCopyWith<$Res> {
-  __$$MarkAsArrivedSuccessImplCopyWithImpl(_$MarkAsArrivedSuccessImpl _value,
-      $Res Function(_$MarkAsArrivedSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? data = null,
-  }) {
-    return _then(_$MarkAsArrivedSuccessImpl(
-      null == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as VisitArriveData,
-    ));
-  }
+
 }
 
 /// @nodoc
+abstract mixin class _$CompleteTreatmentErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$CompleteTreatmentErrorCopyWith(_CompleteTreatmentError value, $Res Function(_CompleteTreatmentError) _then) = __$CompleteTreatmentErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
 
-class _$MarkAsArrivedSuccessImpl implements _MarkAsArrivedSuccess {
-  const _$MarkAsArrivedSuccessImpl(this.data);
-
-  @override
-  final VisitArriveData data;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.markAsArrivedSuccess(data: $data)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$MarkAsArrivedSuccessImpl &&
-            (identical(other.data, data) || other.data == data));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, data);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$MarkAsArrivedSuccessImplCopyWith<_$MarkAsArrivedSuccessImpl>
-      get copyWith =>
-          __$$MarkAsArrivedSuccessImplCopyWithImpl<_$MarkAsArrivedSuccessImpl>(
-              this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return markAsArrivedSuccess(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return markAsArrivedSuccess?.call(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (markAsArrivedSuccess != null) {
-      return markAsArrivedSuccess(data);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return markAsArrivedSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return markAsArrivedSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (markAsArrivedSuccess != null) {
-      return markAsArrivedSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _MarkAsArrivedSuccess implements AssignmentsState {
-  const factory _MarkAsArrivedSuccess(final VisitArriveData data) =
-      _$MarkAsArrivedSuccessImpl;
-
-  VisitArriveData get data;
-  @JsonKey(ignore: true)
-  _$$MarkAsArrivedSuccessImplCopyWith<_$MarkAsArrivedSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
 
-/// @nodoc
-abstract class _$$MarkAsArrivedErrorImplCopyWith<$Res> {
-  factory _$$MarkAsArrivedErrorImplCopyWith(_$MarkAsArrivedErrorImpl value,
-          $Res Function(_$MarkAsArrivedErrorImpl) then) =
-      __$$MarkAsArrivedErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
 
+
+}
 /// @nodoc
-class __$$MarkAsArrivedErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$MarkAsArrivedErrorImpl>
-    implements _$$MarkAsArrivedErrorImplCopyWith<$Res> {
-  __$$MarkAsArrivedErrorImplCopyWithImpl(_$MarkAsArrivedErrorImpl _value,
-      $Res Function(_$MarkAsArrivedErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$MarkAsArrivedErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+class __$CompleteTreatmentErrorCopyWithImpl<$Res>
+    implements _$CompleteTreatmentErrorCopyWith<$Res> {
+  __$CompleteTreatmentErrorCopyWithImpl(this._self, this._then);
+
+  final _CompleteTreatmentError _self;
+  final $Res Function(_CompleteTreatmentError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_CompleteTreatmentError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
 
-class _$MarkAsArrivedErrorImpl implements _MarkAsArrivedError {
-  const _$MarkAsArrivedErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.markAsArrivedError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$MarkAsArrivedErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$MarkAsArrivedErrorImplCopyWith<_$MarkAsArrivedErrorImpl> get copyWith =>
-      __$$MarkAsArrivedErrorImplCopyWithImpl<_$MarkAsArrivedErrorImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return markAsArrivedError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return markAsArrivedError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (markAsArrivedError != null) {
-      return markAsArrivedError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return markAsArrivedError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return markAsArrivedError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (markAsArrivedError != null) {
-      return markAsArrivedError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _MarkAsArrivedError implements AssignmentsState {
-  const factory _MarkAsArrivedError(final String message) =
-      _$MarkAsArrivedErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$MarkAsArrivedErrorImplCopyWith<_$MarkAsArrivedErrorImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$StartTreatmentLoadingImplCopyWith<$Res> {
-  factory _$$StartTreatmentLoadingImplCopyWith(
-          _$StartTreatmentLoadingImpl value,
-          $Res Function(_$StartTreatmentLoadingImpl) then) =
-      __$$StartTreatmentLoadingImplCopyWithImpl<$Res>;
+
+
+class _GetVisitTrackingLoading implements AssignmentsState {
+  const _GetVisitTrackingLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetVisitTrackingLoading);
 }
 
-/// @nodoc
-class __$$StartTreatmentLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$StartTreatmentLoadingImpl>
-    implements _$$StartTreatmentLoadingImplCopyWith<$Res> {
-  __$$StartTreatmentLoadingImplCopyWithImpl(_$StartTreatmentLoadingImpl _value,
-      $Res Function(_$StartTreatmentLoadingImpl) _then)
-      : super(_value, _then);
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.getVisitTrackingLoading()';
 }
 
-/// @nodoc
 
-class _$StartTreatmentLoadingImpl implements _StartTreatmentLoading {
-  const _$StartTreatmentLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.startTreatmentLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$StartTreatmentLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return startTreatmentLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return startTreatmentLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (startTreatmentLoading != null) {
-      return startTreatmentLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return startTreatmentLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return startTreatmentLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (startTreatmentLoading != null) {
-      return startTreatmentLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _StartTreatmentLoading implements AssignmentsState {
-  const factory _StartTreatmentLoading() = _$StartTreatmentLoadingImpl;
 }
+
+
+
 
 /// @nodoc
-abstract class _$$StartTreatmentSuccessImplCopyWith<$Res> {
-  factory _$$StartTreatmentSuccessImplCopyWith(
-          _$StartTreatmentSuccessImpl value,
-          $Res Function(_$StartTreatmentSuccessImpl) then) =
-      __$$StartTreatmentSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({VisitStartData data});
+
+
+class _GetVisitTrackingSuccess implements AssignmentsState {
+  const _GetVisitTrackingSuccess(this.data);
+  
+
+ final  VisitTrackingData data;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetVisitTrackingSuccessCopyWith<_GetVisitTrackingSuccess> get copyWith => __$GetVisitTrackingSuccessCopyWithImpl<_GetVisitTrackingSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetVisitTrackingSuccess&&(identical(other.data, data) || other.data == data));
 }
 
-/// @nodoc
-class __$$StartTreatmentSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$StartTreatmentSuccessImpl>
-    implements _$$StartTreatmentSuccessImplCopyWith<$Res> {
-  __$$StartTreatmentSuccessImplCopyWithImpl(_$StartTreatmentSuccessImpl _value,
-      $Res Function(_$StartTreatmentSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? data = null,
-  }) {
-    return _then(_$StartTreatmentSuccessImpl(
-      null == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as VisitStartData,
-    ));
-  }
+
+@override
+int get hashCode => Object.hash(runtimeType,data);
+
+@override
+String toString() {
+  return 'AssignmentsState.getVisitTrackingSuccess(data: $data)';
 }
 
-/// @nodoc
 
-class _$StartTreatmentSuccessImpl implements _StartTreatmentSuccess {
-  const _$StartTreatmentSuccessImpl(this.data);
-
-  @override
-  final VisitStartData data;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.startTreatmentSuccess(data: $data)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$StartTreatmentSuccessImpl &&
-            (identical(other.data, data) || other.data == data));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, data);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$StartTreatmentSuccessImplCopyWith<_$StartTreatmentSuccessImpl>
-      get copyWith => __$$StartTreatmentSuccessImplCopyWithImpl<
-          _$StartTreatmentSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return startTreatmentSuccess(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return startTreatmentSuccess?.call(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (startTreatmentSuccess != null) {
-      return startTreatmentSuccess(data);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return startTreatmentSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return startTreatmentSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (startTreatmentSuccess != null) {
-      return startTreatmentSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _StartTreatmentSuccess implements AssignmentsState {
-  const factory _StartTreatmentSuccess(final VisitStartData data) =
-      _$StartTreatmentSuccessImpl;
-
-  VisitStartData get data;
-  @JsonKey(ignore: true)
-  _$$StartTreatmentSuccessImplCopyWith<_$StartTreatmentSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$StartTreatmentErrorImplCopyWith<$Res> {
-  factory _$$StartTreatmentErrorImplCopyWith(_$StartTreatmentErrorImpl value,
-          $Res Function(_$StartTreatmentErrorImpl) then) =
-      __$$StartTreatmentErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
+abstract mixin class _$GetVisitTrackingSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetVisitTrackingSuccessCopyWith(_GetVisitTrackingSuccess value, $Res Function(_GetVisitTrackingSuccess) _then) = __$GetVisitTrackingSuccessCopyWithImpl;
+@useResult
+$Res call({
+ VisitTrackingData data
+});
 
+
+
+
+}
 /// @nodoc
-class __$$StartTreatmentErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$StartTreatmentErrorImpl>
-    implements _$$StartTreatmentErrorImplCopyWith<$Res> {
-  __$$StartTreatmentErrorImplCopyWithImpl(_$StartTreatmentErrorImpl _value,
-      $Res Function(_$StartTreatmentErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$StartTreatmentErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+class __$GetVisitTrackingSuccessCopyWithImpl<$Res>
+    implements _$GetVisitTrackingSuccessCopyWith<$Res> {
+  __$GetVisitTrackingSuccessCopyWithImpl(this._self, this._then);
+
+  final _GetVisitTrackingSuccess _self;
+  final $Res Function(_GetVisitTrackingSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? data = null,}) {
+  return _then(_GetVisitTrackingSuccess(
+null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as VisitTrackingData,
+  ));
 }
 
-/// @nodoc
 
-class _$StartTreatmentErrorImpl implements _StartTreatmentError {
-  const _$StartTreatmentErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.startTreatmentError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$StartTreatmentErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$StartTreatmentErrorImplCopyWith<_$StartTreatmentErrorImpl> get copyWith =>
-      __$$StartTreatmentErrorImplCopyWithImpl<_$StartTreatmentErrorImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return startTreatmentError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return startTreatmentError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (startTreatmentError != null) {
-      return startTreatmentError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return startTreatmentError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return startTreatmentError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (startTreatmentError != null) {
-      return startTreatmentError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _StartTreatmentError implements AssignmentsState {
-  const factory _StartTreatmentError(final String message) =
-      _$StartTreatmentErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$StartTreatmentErrorImplCopyWith<_$StartTreatmentErrorImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$CompleteTreatmentLoadingImplCopyWith<$Res> {
-  factory _$$CompleteTreatmentLoadingImplCopyWith(
-          _$CompleteTreatmentLoadingImpl value,
-          $Res Function(_$CompleteTreatmentLoadingImpl) then) =
-      __$$CompleteTreatmentLoadingImplCopyWithImpl<$Res>;
+
+
+class _GetVisitTrackingError implements AssignmentsState {
+  const _GetVisitTrackingError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetVisitTrackingErrorCopyWith<_GetVisitTrackingError> get copyWith => __$GetVisitTrackingErrorCopyWithImpl<_GetVisitTrackingError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetVisitTrackingError&&(identical(other.message, message) || other.message == message));
 }
 
-/// @nodoc
-class __$$CompleteTreatmentLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$CompleteTreatmentLoadingImpl>
-    implements _$$CompleteTreatmentLoadingImplCopyWith<$Res> {
-  __$$CompleteTreatmentLoadingImplCopyWithImpl(
-      _$CompleteTreatmentLoadingImpl _value,
-      $Res Function(_$CompleteTreatmentLoadingImpl) _then)
-      : super(_value, _then);
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.getVisitTrackingError(message: $message)';
 }
 
-/// @nodoc
 
-class _$CompleteTreatmentLoadingImpl implements _CompleteTreatmentLoading {
-  const _$CompleteTreatmentLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.completeTreatmentLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CompleteTreatmentLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return completeTreatmentLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return completeTreatmentLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (completeTreatmentLoading != null) {
-      return completeTreatmentLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return completeTreatmentLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return completeTreatmentLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (completeTreatmentLoading != null) {
-      return completeTreatmentLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _CompleteTreatmentLoading implements AssignmentsState {
-  const factory _CompleteTreatmentLoading() = _$CompleteTreatmentLoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$CompleteTreatmentSuccessImplCopyWith<$Res> {
-  factory _$$CompleteTreatmentSuccessImplCopyWith(
-          _$CompleteTreatmentSuccessImpl value,
-          $Res Function(_$CompleteTreatmentSuccessImpl) then) =
-      __$$CompleteTreatmentSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({VisitCompleteData data});
-}
+abstract mixin class _$GetVisitTrackingErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$GetVisitTrackingErrorCopyWith(_GetVisitTrackingError value, $Res Function(_GetVisitTrackingError) _then) = __$GetVisitTrackingErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
 
+
+
+}
 /// @nodoc
-class __$$CompleteTreatmentSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$CompleteTreatmentSuccessImpl>
-    implements _$$CompleteTreatmentSuccessImplCopyWith<$Res> {
-  __$$CompleteTreatmentSuccessImplCopyWithImpl(
-      _$CompleteTreatmentSuccessImpl _value,
-      $Res Function(_$CompleteTreatmentSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? data = null,
-  }) {
-    return _then(_$CompleteTreatmentSuccessImpl(
-      null == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as VisitCompleteData,
-    ));
-  }
+class __$GetVisitTrackingErrorCopyWithImpl<$Res>
+    implements _$GetVisitTrackingErrorCopyWith<$Res> {
+  __$GetVisitTrackingErrorCopyWithImpl(this._self, this._then);
+
+  final _GetVisitTrackingError _self;
+  final $Res Function(_GetVisitTrackingError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_GetVisitTrackingError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
 
-class _$CompleteTreatmentSuccessImpl implements _CompleteTreatmentSuccess {
-  const _$CompleteTreatmentSuccessImpl(this.data);
-
-  @override
-  final VisitCompleteData data;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.completeTreatmentSuccess(data: $data)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CompleteTreatmentSuccessImpl &&
-            (identical(other.data, data) || other.data == data));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, data);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CompleteTreatmentSuccessImplCopyWith<_$CompleteTreatmentSuccessImpl>
-      get copyWith => __$$CompleteTreatmentSuccessImplCopyWithImpl<
-          _$CompleteTreatmentSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return completeTreatmentSuccess(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return completeTreatmentSuccess?.call(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (completeTreatmentSuccess != null) {
-      return completeTreatmentSuccess(data);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return completeTreatmentSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return completeTreatmentSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (completeTreatmentSuccess != null) {
-      return completeTreatmentSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _CompleteTreatmentSuccess implements AssignmentsState {
-  const factory _CompleteTreatmentSuccess(final VisitCompleteData data) =
-      _$CompleteTreatmentSuccessImpl;
-
-  VisitCompleteData get data;
-  @JsonKey(ignore: true)
-  _$$CompleteTreatmentSuccessImplCopyWith<_$CompleteTreatmentSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$CompleteTreatmentErrorImplCopyWith<$Res> {
-  factory _$$CompleteTreatmentErrorImplCopyWith(
-          _$CompleteTreatmentErrorImpl value,
-          $Res Function(_$CompleteTreatmentErrorImpl) then) =
-      __$$CompleteTreatmentErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
+
+
+class _RecordVitalsLoading implements AssignmentsState {
+  const _RecordVitalsLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecordVitalsLoading);
 }
 
-/// @nodoc
-class __$$CompleteTreatmentErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$CompleteTreatmentErrorImpl>
-    implements _$$CompleteTreatmentErrorImplCopyWith<$Res> {
-  __$$CompleteTreatmentErrorImplCopyWithImpl(
-      _$CompleteTreatmentErrorImpl _value,
-      $Res Function(_$CompleteTreatmentErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$CompleteTreatmentErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.recordVitalsLoading()';
 }
 
-/// @nodoc
 
-class _$CompleteTreatmentErrorImpl implements _CompleteTreatmentError {
-  const _$CompleteTreatmentErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.completeTreatmentError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$CompleteTreatmentErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$CompleteTreatmentErrorImplCopyWith<_$CompleteTreatmentErrorImpl>
-      get copyWith => __$$CompleteTreatmentErrorImplCopyWithImpl<
-          _$CompleteTreatmentErrorImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return completeTreatmentError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return completeTreatmentError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (completeTreatmentError != null) {
-      return completeTreatmentError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return completeTreatmentError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return completeTreatmentError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (completeTreatmentError != null) {
-      return completeTreatmentError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _CompleteTreatmentError implements AssignmentsState {
-  const factory _CompleteTreatmentError(final String message) =
-      _$CompleteTreatmentErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$CompleteTreatmentErrorImplCopyWith<_$CompleteTreatmentErrorImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
+
+
 
+
 /// @nodoc
-abstract class _$$GetVisitTrackingLoadingImplCopyWith<$Res> {
-  factory _$$GetVisitTrackingLoadingImplCopyWith(
-          _$GetVisitTrackingLoadingImpl value,
-          $Res Function(_$GetVisitTrackingLoadingImpl) then) =
-      __$$GetVisitTrackingLoadingImplCopyWithImpl<$Res>;
+
+
+class _RecordVitalsSuccess implements AssignmentsState {
+  const _RecordVitalsSuccess(this.data);
+  
+
+ final  VisitVitalsData data;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RecordVitalsSuccessCopyWith<_RecordVitalsSuccess> get copyWith => __$RecordVitalsSuccessCopyWithImpl<_RecordVitalsSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecordVitalsSuccess&&(identical(other.data, data) || other.data == data));
 }
 
-/// @nodoc
-class __$$GetVisitTrackingLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$GetVisitTrackingLoadingImpl>
-    implements _$$GetVisitTrackingLoadingImplCopyWith<$Res> {
-  __$$GetVisitTrackingLoadingImplCopyWithImpl(
-      _$GetVisitTrackingLoadingImpl _value,
-      $Res Function(_$GetVisitTrackingLoadingImpl) _then)
-      : super(_value, _then);
+
+@override
+int get hashCode => Object.hash(runtimeType,data);
+
+@override
+String toString() {
+  return 'AssignmentsState.recordVitalsSuccess(data: $data)';
 }
 
-/// @nodoc
 
-class _$GetVisitTrackingLoadingImpl implements _GetVisitTrackingLoading {
-  const _$GetVisitTrackingLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getVisitTrackingLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetVisitTrackingLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getVisitTrackingLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getVisitTrackingLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitTrackingLoading != null) {
-      return getVisitTrackingLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getVisitTrackingLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getVisitTrackingLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitTrackingLoading != null) {
-      return getVisitTrackingLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetVisitTrackingLoading implements AssignmentsState {
-  const factory _GetVisitTrackingLoading() = _$GetVisitTrackingLoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$GetVisitTrackingSuccessImplCopyWith<$Res> {
-  factory _$$GetVisitTrackingSuccessImplCopyWith(
-          _$GetVisitTrackingSuccessImpl value,
-          $Res Function(_$GetVisitTrackingSuccessImpl) then) =
-      __$$GetVisitTrackingSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({VisitTrackingData data});
-}
+abstract mixin class _$RecordVitalsSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$RecordVitalsSuccessCopyWith(_RecordVitalsSuccess value, $Res Function(_RecordVitalsSuccess) _then) = __$RecordVitalsSuccessCopyWithImpl;
+@useResult
+$Res call({
+ VisitVitalsData data
+});
+
+
+
 
+}
 /// @nodoc
-class __$$GetVisitTrackingSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$GetVisitTrackingSuccessImpl>
-    implements _$$GetVisitTrackingSuccessImplCopyWith<$Res> {
-  __$$GetVisitTrackingSuccessImplCopyWithImpl(
-      _$GetVisitTrackingSuccessImpl _value,
-      $Res Function(_$GetVisitTrackingSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? data = null,
-  }) {
-    return _then(_$GetVisitTrackingSuccessImpl(
-      null == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as VisitTrackingData,
-    ));
-  }
+class __$RecordVitalsSuccessCopyWithImpl<$Res>
+    implements _$RecordVitalsSuccessCopyWith<$Res> {
+  __$RecordVitalsSuccessCopyWithImpl(this._self, this._then);
+
+  final _RecordVitalsSuccess _self;
+  final $Res Function(_RecordVitalsSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? data = null,}) {
+  return _then(_RecordVitalsSuccess(
+null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as VisitVitalsData,
+  ));
 }
 
-/// @nodoc
 
-class _$GetVisitTrackingSuccessImpl implements _GetVisitTrackingSuccess {
-  const _$GetVisitTrackingSuccessImpl(this.data);
-
-  @override
-  final VisitTrackingData data;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getVisitTrackingSuccess(data: $data)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetVisitTrackingSuccessImpl &&
-            (identical(other.data, data) || other.data == data));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, data);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetVisitTrackingSuccessImplCopyWith<_$GetVisitTrackingSuccessImpl>
-      get copyWith => __$$GetVisitTrackingSuccessImplCopyWithImpl<
-          _$GetVisitTrackingSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getVisitTrackingSuccess(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getVisitTrackingSuccess?.call(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitTrackingSuccess != null) {
-      return getVisitTrackingSuccess(data);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getVisitTrackingSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getVisitTrackingSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitTrackingSuccess != null) {
-      return getVisitTrackingSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetVisitTrackingSuccess implements AssignmentsState {
-  const factory _GetVisitTrackingSuccess(final VisitTrackingData data) =
-      _$GetVisitTrackingSuccessImpl;
-
-  VisitTrackingData get data;
-  @JsonKey(ignore: true)
-  _$$GetVisitTrackingSuccessImplCopyWith<_$GetVisitTrackingSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$GetVisitTrackingErrorImplCopyWith<$Res> {
-  factory _$$GetVisitTrackingErrorImplCopyWith(
-          _$GetVisitTrackingErrorImpl value,
-          $Res Function(_$GetVisitTrackingErrorImpl) then) =
-      __$$GetVisitTrackingErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
+
+
+class _RecordVitalsError implements AssignmentsState {
+  const _RecordVitalsError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RecordVitalsErrorCopyWith<_RecordVitalsError> get copyWith => __$RecordVitalsErrorCopyWithImpl<_RecordVitalsError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecordVitalsError&&(identical(other.message, message) || other.message == message));
 }
 
-/// @nodoc
-class __$$GetVisitTrackingErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$GetVisitTrackingErrorImpl>
-    implements _$$GetVisitTrackingErrorImplCopyWith<$Res> {
-  __$$GetVisitTrackingErrorImplCopyWithImpl(_$GetVisitTrackingErrorImpl _value,
-      $Res Function(_$GetVisitTrackingErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$GetVisitTrackingErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.recordVitalsError(message: $message)';
 }
 
-/// @nodoc
 
-class _$GetVisitTrackingErrorImpl implements _GetVisitTrackingError {
-  const _$GetVisitTrackingErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.getVisitTrackingError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetVisitTrackingErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetVisitTrackingErrorImplCopyWith<_$GetVisitTrackingErrorImpl>
-      get copyWith => __$$GetVisitTrackingErrorImplCopyWithImpl<
-          _$GetVisitTrackingErrorImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return getVisitTrackingError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return getVisitTrackingError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitTrackingError != null) {
-      return getVisitTrackingError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return getVisitTrackingError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return getVisitTrackingError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (getVisitTrackingError != null) {
-      return getVisitTrackingError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _GetVisitTrackingError implements AssignmentsState {
-  const factory _GetVisitTrackingError(final String message) =
-      _$GetVisitTrackingErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$GetVisitTrackingErrorImplCopyWith<_$GetVisitTrackingErrorImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$RecordVitalsLoadingImplCopyWith<$Res> {
-  factory _$$RecordVitalsLoadingImplCopyWith(_$RecordVitalsLoadingImpl value,
-          $Res Function(_$RecordVitalsLoadingImpl) then) =
-      __$$RecordVitalsLoadingImplCopyWithImpl<$Res>;
-}
+abstract mixin class _$RecordVitalsErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$RecordVitalsErrorCopyWith(_RecordVitalsError value, $Res Function(_RecordVitalsError) _then) = __$RecordVitalsErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
 
+
+
+
+}
 /// @nodoc
-class __$$RecordVitalsLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$RecordVitalsLoadingImpl>
-    implements _$$RecordVitalsLoadingImplCopyWith<$Res> {
-  __$$RecordVitalsLoadingImplCopyWithImpl(_$RecordVitalsLoadingImpl _value,
-      $Res Function(_$RecordVitalsLoadingImpl) _then)
-      : super(_value, _then);
+class __$RecordVitalsErrorCopyWithImpl<$Res>
+    implements _$RecordVitalsErrorCopyWith<$Res> {
+  __$RecordVitalsErrorCopyWithImpl(this._self, this._then);
+
+  final _RecordVitalsError _self;
+  final $Res Function(_RecordVitalsError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_RecordVitalsError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
 
-class _$RecordVitalsLoadingImpl implements _RecordVitalsLoading {
-  const _$RecordVitalsLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.recordVitalsLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RecordVitalsLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return recordVitalsLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return recordVitalsLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (recordVitalsLoading != null) {
-      return recordVitalsLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return recordVitalsLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return recordVitalsLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (recordVitalsLoading != null) {
-      return recordVitalsLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _RecordVitalsLoading implements AssignmentsState {
-  const factory _RecordVitalsLoading() = _$RecordVitalsLoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$RecordVitalsSuccessImplCopyWith<$Res> {
-  factory _$$RecordVitalsSuccessImplCopyWith(_$RecordVitalsSuccessImpl value,
-          $Res Function(_$RecordVitalsSuccessImpl) then) =
-      __$$RecordVitalsSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({VisitVitalsData data});
+
+
+class _SubmitReportLoading implements AssignmentsState {
+  const _SubmitReportLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitReportLoading);
 }
 
-/// @nodoc
-class __$$RecordVitalsSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$RecordVitalsSuccessImpl>
-    implements _$$RecordVitalsSuccessImplCopyWith<$Res> {
-  __$$RecordVitalsSuccessImplCopyWithImpl(_$RecordVitalsSuccessImpl _value,
-      $Res Function(_$RecordVitalsSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? data = null,
-  }) {
-    return _then(_$RecordVitalsSuccessImpl(
-      null == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as VisitVitalsData,
-    ));
-  }
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AssignmentsState.submitReportLoading()';
 }
 
-/// @nodoc
 
-class _$RecordVitalsSuccessImpl implements _RecordVitalsSuccess {
-  const _$RecordVitalsSuccessImpl(this.data);
-
-  @override
-  final VisitVitalsData data;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.recordVitalsSuccess(data: $data)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RecordVitalsSuccessImpl &&
-            (identical(other.data, data) || other.data == data));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, data);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RecordVitalsSuccessImplCopyWith<_$RecordVitalsSuccessImpl> get copyWith =>
-      __$$RecordVitalsSuccessImplCopyWithImpl<_$RecordVitalsSuccessImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return recordVitalsSuccess(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return recordVitalsSuccess?.call(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (recordVitalsSuccess != null) {
-      return recordVitalsSuccess(data);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return recordVitalsSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return recordVitalsSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (recordVitalsSuccess != null) {
-      return recordVitalsSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _RecordVitalsSuccess implements AssignmentsState {
-  const factory _RecordVitalsSuccess(final VisitVitalsData data) =
-      _$RecordVitalsSuccessImpl;
-
-  VisitVitalsData get data;
-  @JsonKey(ignore: true)
-  _$$RecordVitalsSuccessImplCopyWith<_$RecordVitalsSuccessImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
 
+
+
 /// @nodoc
-abstract class _$$RecordVitalsErrorImplCopyWith<$Res> {
-  factory _$$RecordVitalsErrorImplCopyWith(_$RecordVitalsErrorImpl value,
-          $Res Function(_$RecordVitalsErrorImpl) then) =
-      __$$RecordVitalsErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
+
+
+class _SubmitReportSuccess implements AssignmentsState {
+  const _SubmitReportSuccess(this.data);
+  
+
+ final  VisitReportData data;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SubmitReportSuccessCopyWith<_SubmitReportSuccess> get copyWith => __$SubmitReportSuccessCopyWithImpl<_SubmitReportSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitReportSuccess&&(identical(other.data, data) || other.data == data));
 }
 
-/// @nodoc
-class __$$RecordVitalsErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$RecordVitalsErrorImpl>
-    implements _$$RecordVitalsErrorImplCopyWith<$Res> {
-  __$$RecordVitalsErrorImplCopyWithImpl(_$RecordVitalsErrorImpl _value,
-      $Res Function(_$RecordVitalsErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$RecordVitalsErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+
+@override
+int get hashCode => Object.hash(runtimeType,data);
+
+@override
+String toString() {
+  return 'AssignmentsState.submitReportSuccess(data: $data)';
 }
 
-/// @nodoc
 
-class _$RecordVitalsErrorImpl implements _RecordVitalsError {
-  const _$RecordVitalsErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.recordVitalsError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RecordVitalsErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RecordVitalsErrorImplCopyWith<_$RecordVitalsErrorImpl> get copyWith =>
-      __$$RecordVitalsErrorImplCopyWithImpl<_$RecordVitalsErrorImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return recordVitalsError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return recordVitalsError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (recordVitalsError != null) {
-      return recordVitalsError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return recordVitalsError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return recordVitalsError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (recordVitalsError != null) {
-      return recordVitalsError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _RecordVitalsError implements AssignmentsState {
-  const factory _RecordVitalsError(final String message) =
-      _$RecordVitalsErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$RecordVitalsErrorImplCopyWith<_$RecordVitalsErrorImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$SubmitReportLoadingImplCopyWith<$Res> {
-  factory _$$SubmitReportLoadingImplCopyWith(_$SubmitReportLoadingImpl value,
-          $Res Function(_$SubmitReportLoadingImpl) then) =
-      __$$SubmitReportLoadingImplCopyWithImpl<$Res>;
-}
+abstract mixin class _$SubmitReportSuccessCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$SubmitReportSuccessCopyWith(_SubmitReportSuccess value, $Res Function(_SubmitReportSuccess) _then) = __$SubmitReportSuccessCopyWithImpl;
+@useResult
+$Res call({
+ VisitReportData data
+});
+
+
 
+
+}
 /// @nodoc
-class __$$SubmitReportLoadingImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$SubmitReportLoadingImpl>
-    implements _$$SubmitReportLoadingImplCopyWith<$Res> {
-  __$$SubmitReportLoadingImplCopyWithImpl(_$SubmitReportLoadingImpl _value,
-      $Res Function(_$SubmitReportLoadingImpl) _then)
-      : super(_value, _then);
+class __$SubmitReportSuccessCopyWithImpl<$Res>
+    implements _$SubmitReportSuccessCopyWith<$Res> {
+  __$SubmitReportSuccessCopyWithImpl(this._self, this._then);
+
+  final _SubmitReportSuccess _self;
+  final $Res Function(_SubmitReportSuccess) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? data = null,}) {
+  return _then(_SubmitReportSuccess(
+null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as VisitReportData,
+  ));
 }
 
-/// @nodoc
 
-class _$SubmitReportLoadingImpl implements _SubmitReportLoading {
-  const _$SubmitReportLoadingImpl();
-
-  @override
-  String toString() {
-    return 'AssignmentsState.submitReportLoading()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SubmitReportLoadingImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return submitReportLoading();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return submitReportLoading?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (submitReportLoading != null) {
-      return submitReportLoading();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return submitReportLoading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return submitReportLoading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (submitReportLoading != null) {
-      return submitReportLoading(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _SubmitReportLoading implements AssignmentsState {
-  const factory _SubmitReportLoading() = _$SubmitReportLoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$SubmitReportSuccessImplCopyWith<$Res> {
-  factory _$$SubmitReportSuccessImplCopyWith(_$SubmitReportSuccessImpl value,
-          $Res Function(_$SubmitReportSuccessImpl) then) =
-      __$$SubmitReportSuccessImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({VisitReportData data});
+
+
+class _SubmitReportError implements AssignmentsState {
+  const _SubmitReportError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SubmitReportErrorCopyWith<_SubmitReportError> get copyWith => __$SubmitReportErrorCopyWithImpl<_SubmitReportError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitReportError&&(identical(other.message, message) || other.message == message));
 }
 
-/// @nodoc
-class __$$SubmitReportSuccessImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$SubmitReportSuccessImpl>
-    implements _$$SubmitReportSuccessImplCopyWith<$Res> {
-  __$$SubmitReportSuccessImplCopyWithImpl(_$SubmitReportSuccessImpl _value,
-      $Res Function(_$SubmitReportSuccessImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? data = null,
-  }) {
-    return _then(_$SubmitReportSuccessImpl(
-      null == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as VisitReportData,
-    ));
-  }
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'AssignmentsState.submitReportError(message: $message)';
 }
 
-/// @nodoc
 
-class _$SubmitReportSuccessImpl implements _SubmitReportSuccess {
-  const _$SubmitReportSuccessImpl(this.data);
-
-  @override
-  final VisitReportData data;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.submitReportSuccess(data: $data)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SubmitReportSuccessImpl &&
-            (identical(other.data, data) || other.data == data));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, data);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SubmitReportSuccessImplCopyWith<_$SubmitReportSuccessImpl> get copyWith =>
-      __$$SubmitReportSuccessImplCopyWithImpl<_$SubmitReportSuccessImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return submitReportSuccess(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return submitReportSuccess?.call(data);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (submitReportSuccess != null) {
-      return submitReportSuccess(data);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return submitReportSuccess(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return submitReportSuccess?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (submitReportSuccess != null) {
-      return submitReportSuccess(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _SubmitReportSuccess implements AssignmentsState {
-  const factory _SubmitReportSuccess(final VisitReportData data) =
-      _$SubmitReportSuccessImpl;
-
-  VisitReportData get data;
-  @JsonKey(ignore: true)
-  _$$SubmitReportSuccessImplCopyWith<_$SubmitReportSuccessImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$SubmitReportErrorImplCopyWith<$Res> {
-  factory _$$SubmitReportErrorImplCopyWith(_$SubmitReportErrorImpl value,
-          $Res Function(_$SubmitReportErrorImpl) then) =
-      __$$SubmitReportErrorImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
+abstract mixin class _$SubmitReportErrorCopyWith<$Res> implements $AssignmentsStateCopyWith<$Res> {
+  factory _$SubmitReportErrorCopyWith(_SubmitReportError value, $Res Function(_SubmitReportError) _then) = __$SubmitReportErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
 
+}
 /// @nodoc
-class __$$SubmitReportErrorImplCopyWithImpl<$Res>
-    extends _$AssignmentsStateCopyWithImpl<$Res, _$SubmitReportErrorImpl>
-    implements _$$SubmitReportErrorImplCopyWith<$Res> {
-  __$$SubmitReportErrorImplCopyWithImpl(_$SubmitReportErrorImpl _value,
-      $Res Function(_$SubmitReportErrorImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$SubmitReportErrorImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+class __$SubmitReportErrorCopyWithImpl<$Res>
+    implements _$SubmitReportErrorCopyWith<$Res> {
+  __$SubmitReportErrorCopyWithImpl(this._self, this._then);
+
+  final _SubmitReportError _self;
+  final $Res Function(_SubmitReportError) _then;
+
+/// Create a copy of AssignmentsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_SubmitReportError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
 
-class _$SubmitReportErrorImpl implements _SubmitReportError {
-  const _$SubmitReportErrorImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'AssignmentsState.submitReportError(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SubmitReportErrorImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SubmitReportErrorImplCopyWith<_$SubmitReportErrorImpl> get copyWith =>
-      __$$SubmitReportErrorImplCopyWithImpl<_$SubmitReportErrorImpl>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() getAvailableAssignmentsLoading,
-    required TResult Function(List<AssignmentModel> assignments)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(String message) getAvailableAssignmentsError,
-    required TResult Function() getActiveAssignmentLoading,
-    required TResult Function(ActiveAssignmentModel? activeAssignment)
-        getActiveAssignmentSuccess,
-    required TResult Function(String message) getActiveAssignmentError,
-    required TResult Function() acceptAssignmentLoading,
-    required TResult Function(String message) acceptAssignmentSuccess,
-    required TResult Function(String message) acceptAssignmentError,
-    required TResult Function() declineAssignmentLoading,
-    required TResult Function(String message) declineAssignmentSuccess,
-    required TResult Function(String message) declineAssignmentError,
-    required TResult Function() getVisitDetailsLoading,
-    required TResult Function(VisitDetailsData visit) getVisitDetailsSuccess,
-    required TResult Function(String message) getVisitDetailsError,
-    required TResult Function() markAsArrivedLoading,
-    required TResult Function(VisitArriveData data) markAsArrivedSuccess,
-    required TResult Function(String message) markAsArrivedError,
-    required TResult Function() startTreatmentLoading,
-    required TResult Function(VisitStartData data) startTreatmentSuccess,
-    required TResult Function(String message) startTreatmentError,
-    required TResult Function() completeTreatmentLoading,
-    required TResult Function(VisitCompleteData data) completeTreatmentSuccess,
-    required TResult Function(String message) completeTreatmentError,
-    required TResult Function() getVisitTrackingLoading,
-    required TResult Function(VisitTrackingData data) getVisitTrackingSuccess,
-    required TResult Function(String message) getVisitTrackingError,
-    required TResult Function() recordVitalsLoading,
-    required TResult Function(VisitVitalsData data) recordVitalsSuccess,
-    required TResult Function(String message) recordVitalsError,
-    required TResult Function() submitReportLoading,
-    required TResult Function(VisitReportData data) submitReportSuccess,
-    required TResult Function(String message) submitReportError,
-  }) {
-    return submitReportError(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? getAvailableAssignmentsLoading,
-    TResult? Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(String message)? getAvailableAssignmentsError,
-    TResult? Function()? getActiveAssignmentLoading,
-    TResult? Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult? Function(String message)? getActiveAssignmentError,
-    TResult? Function()? acceptAssignmentLoading,
-    TResult? Function(String message)? acceptAssignmentSuccess,
-    TResult? Function(String message)? acceptAssignmentError,
-    TResult? Function()? declineAssignmentLoading,
-    TResult? Function(String message)? declineAssignmentSuccess,
-    TResult? Function(String message)? declineAssignmentError,
-    TResult? Function()? getVisitDetailsLoading,
-    TResult? Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult? Function(String message)? getVisitDetailsError,
-    TResult? Function()? markAsArrivedLoading,
-    TResult? Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult? Function(String message)? markAsArrivedError,
-    TResult? Function()? startTreatmentLoading,
-    TResult? Function(VisitStartData data)? startTreatmentSuccess,
-    TResult? Function(String message)? startTreatmentError,
-    TResult? Function()? completeTreatmentLoading,
-    TResult? Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult? Function(String message)? completeTreatmentError,
-    TResult? Function()? getVisitTrackingLoading,
-    TResult? Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult? Function(String message)? getVisitTrackingError,
-    TResult? Function()? recordVitalsLoading,
-    TResult? Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult? Function(String message)? recordVitalsError,
-    TResult? Function()? submitReportLoading,
-    TResult? Function(VisitReportData data)? submitReportSuccess,
-    TResult? Function(String message)? submitReportError,
-  }) {
-    return submitReportError?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? getAvailableAssignmentsLoading,
-    TResult Function(List<AssignmentModel> assignments)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(String message)? getAvailableAssignmentsError,
-    TResult Function()? getActiveAssignmentLoading,
-    TResult Function(ActiveAssignmentModel? activeAssignment)?
-        getActiveAssignmentSuccess,
-    TResult Function(String message)? getActiveAssignmentError,
-    TResult Function()? acceptAssignmentLoading,
-    TResult Function(String message)? acceptAssignmentSuccess,
-    TResult Function(String message)? acceptAssignmentError,
-    TResult Function()? declineAssignmentLoading,
-    TResult Function(String message)? declineAssignmentSuccess,
-    TResult Function(String message)? declineAssignmentError,
-    TResult Function()? getVisitDetailsLoading,
-    TResult Function(VisitDetailsData visit)? getVisitDetailsSuccess,
-    TResult Function(String message)? getVisitDetailsError,
-    TResult Function()? markAsArrivedLoading,
-    TResult Function(VisitArriveData data)? markAsArrivedSuccess,
-    TResult Function(String message)? markAsArrivedError,
-    TResult Function()? startTreatmentLoading,
-    TResult Function(VisitStartData data)? startTreatmentSuccess,
-    TResult Function(String message)? startTreatmentError,
-    TResult Function()? completeTreatmentLoading,
-    TResult Function(VisitCompleteData data)? completeTreatmentSuccess,
-    TResult Function(String message)? completeTreatmentError,
-    TResult Function()? getVisitTrackingLoading,
-    TResult Function(VisitTrackingData data)? getVisitTrackingSuccess,
-    TResult Function(String message)? getVisitTrackingError,
-    TResult Function()? recordVitalsLoading,
-    TResult Function(VisitVitalsData data)? recordVitalsSuccess,
-    TResult Function(String message)? recordVitalsError,
-    TResult Function()? submitReportLoading,
-    TResult Function(VisitReportData data)? submitReportSuccess,
-    TResult Function(String message)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (submitReportError != null) {
-      return submitReportError(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_GetAvailableAssignmentsLoading value)
-        getAvailableAssignmentsLoading,
-    required TResult Function(_GetAvailableAssignmentsSuccess value)
-        getAvailableAssignmentsSuccess,
-    required TResult Function(_GetAvailableAssignmentsError value)
-        getAvailableAssignmentsError,
-    required TResult Function(_GetActiveAssignmentLoading value)
-        getActiveAssignmentLoading,
-    required TResult Function(_GetActiveAssignmentSuccess value)
-        getActiveAssignmentSuccess,
-    required TResult Function(_GetActiveAssignmentError value)
-        getActiveAssignmentError,
-    required TResult Function(_AcceptAssignmentLoading value)
-        acceptAssignmentLoading,
-    required TResult Function(_AcceptAssignmentSuccess value)
-        acceptAssignmentSuccess,
-    required TResult Function(_AcceptAssignmentError value)
-        acceptAssignmentError,
-    required TResult Function(_DeclineAssignmentLoading value)
-        declineAssignmentLoading,
-    required TResult Function(_DeclineAssignmentSuccess value)
-        declineAssignmentSuccess,
-    required TResult Function(_DeclineAssignmentError value)
-        declineAssignmentError,
-    required TResult Function(_GetVisitDetailsLoading value)
-        getVisitDetailsLoading,
-    required TResult Function(_GetVisitDetailsSuccess value)
-        getVisitDetailsSuccess,
-    required TResult Function(_GetVisitDetailsError value) getVisitDetailsError,
-    required TResult Function(_MarkAsArrivedLoading value) markAsArrivedLoading,
-    required TResult Function(_MarkAsArrivedSuccess value) markAsArrivedSuccess,
-    required TResult Function(_MarkAsArrivedError value) markAsArrivedError,
-    required TResult Function(_StartTreatmentLoading value)
-        startTreatmentLoading,
-    required TResult Function(_StartTreatmentSuccess value)
-        startTreatmentSuccess,
-    required TResult Function(_StartTreatmentError value) startTreatmentError,
-    required TResult Function(_CompleteTreatmentLoading value)
-        completeTreatmentLoading,
-    required TResult Function(_CompleteTreatmentSuccess value)
-        completeTreatmentSuccess,
-    required TResult Function(_CompleteTreatmentError value)
-        completeTreatmentError,
-    required TResult Function(_GetVisitTrackingLoading value)
-        getVisitTrackingLoading,
-    required TResult Function(_GetVisitTrackingSuccess value)
-        getVisitTrackingSuccess,
-    required TResult Function(_GetVisitTrackingError value)
-        getVisitTrackingError,
-    required TResult Function(_RecordVitalsLoading value) recordVitalsLoading,
-    required TResult Function(_RecordVitalsSuccess value) recordVitalsSuccess,
-    required TResult Function(_RecordVitalsError value) recordVitalsError,
-    required TResult Function(_SubmitReportLoading value) submitReportLoading,
-    required TResult Function(_SubmitReportSuccess value) submitReportSuccess,
-    required TResult Function(_SubmitReportError value) submitReportError,
-  }) {
-    return submitReportError(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult? Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult? Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult? Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult? Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult? Function(_GetActiveAssignmentError value)?
-        getActiveAssignmentError,
-    TResult? Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult? Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult? Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult? Function(_DeclineAssignmentLoading value)?
-        declineAssignmentLoading,
-    TResult? Function(_DeclineAssignmentSuccess value)?
-        declineAssignmentSuccess,
-    TResult? Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult? Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult? Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult? Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult? Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult? Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult? Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult? Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult? Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult? Function(_StartTreatmentError value)? startTreatmentError,
-    TResult? Function(_CompleteTreatmentLoading value)?
-        completeTreatmentLoading,
-    TResult? Function(_CompleteTreatmentSuccess value)?
-        completeTreatmentSuccess,
-    TResult? Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult? Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult? Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult? Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult? Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult? Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult? Function(_RecordVitalsError value)? recordVitalsError,
-    TResult? Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult? Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult? Function(_SubmitReportError value)? submitReportError,
-  }) {
-    return submitReportError?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_GetAvailableAssignmentsLoading value)?
-        getAvailableAssignmentsLoading,
-    TResult Function(_GetAvailableAssignmentsSuccess value)?
-        getAvailableAssignmentsSuccess,
-    TResult Function(_GetAvailableAssignmentsError value)?
-        getAvailableAssignmentsError,
-    TResult Function(_GetActiveAssignmentLoading value)?
-        getActiveAssignmentLoading,
-    TResult Function(_GetActiveAssignmentSuccess value)?
-        getActiveAssignmentSuccess,
-    TResult Function(_GetActiveAssignmentError value)? getActiveAssignmentError,
-    TResult Function(_AcceptAssignmentLoading value)? acceptAssignmentLoading,
-    TResult Function(_AcceptAssignmentSuccess value)? acceptAssignmentSuccess,
-    TResult Function(_AcceptAssignmentError value)? acceptAssignmentError,
-    TResult Function(_DeclineAssignmentLoading value)? declineAssignmentLoading,
-    TResult Function(_DeclineAssignmentSuccess value)? declineAssignmentSuccess,
-    TResult Function(_DeclineAssignmentError value)? declineAssignmentError,
-    TResult Function(_GetVisitDetailsLoading value)? getVisitDetailsLoading,
-    TResult Function(_GetVisitDetailsSuccess value)? getVisitDetailsSuccess,
-    TResult Function(_GetVisitDetailsError value)? getVisitDetailsError,
-    TResult Function(_MarkAsArrivedLoading value)? markAsArrivedLoading,
-    TResult Function(_MarkAsArrivedSuccess value)? markAsArrivedSuccess,
-    TResult Function(_MarkAsArrivedError value)? markAsArrivedError,
-    TResult Function(_StartTreatmentLoading value)? startTreatmentLoading,
-    TResult Function(_StartTreatmentSuccess value)? startTreatmentSuccess,
-    TResult Function(_StartTreatmentError value)? startTreatmentError,
-    TResult Function(_CompleteTreatmentLoading value)? completeTreatmentLoading,
-    TResult Function(_CompleteTreatmentSuccess value)? completeTreatmentSuccess,
-    TResult Function(_CompleteTreatmentError value)? completeTreatmentError,
-    TResult Function(_GetVisitTrackingLoading value)? getVisitTrackingLoading,
-    TResult Function(_GetVisitTrackingSuccess value)? getVisitTrackingSuccess,
-    TResult Function(_GetVisitTrackingError value)? getVisitTrackingError,
-    TResult Function(_RecordVitalsLoading value)? recordVitalsLoading,
-    TResult Function(_RecordVitalsSuccess value)? recordVitalsSuccess,
-    TResult Function(_RecordVitalsError value)? recordVitalsError,
-    TResult Function(_SubmitReportLoading value)? submitReportLoading,
-    TResult Function(_SubmitReportSuccess value)? submitReportSuccess,
-    TResult Function(_SubmitReportError value)? submitReportError,
-    required TResult orElse(),
-  }) {
-    if (submitReportError != null) {
-      return submitReportError(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _SubmitReportError implements AssignmentsState {
-  const factory _SubmitReportError(final String message) =
-      _$SubmitReportErrorImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$SubmitReportErrorImplCopyWith<_$SubmitReportErrorImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+// dart format on

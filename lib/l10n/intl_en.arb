@@ -1929,5 +1929,11 @@
   "distance_label": "Distance",
   "miles_away": "miles away",
   "tap_for_directions": "Tap for directions",
-  "locating_you": "Locating you…"
+  "locating_you": "Locating you…",
+  "change_photo": "Change Photo",
+  "medical_practitioner": "Medical Practitioner",
+  "passwords_do_not_match": "Passwords do not match",
+  "password_min_length": "Password must be at least 8 characters",
+  "password_strength_weak": "Weak",
+  "password_strength_medium": "Medium"
 }

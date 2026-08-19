@@ -1,22 +1,20 @@
 class ForgetPasswordResponseModel {
   ForgetPasswordResponseModel({
     required this.status,
-    required this.success,
+    required this.message,
+    this.otp,
   });
 
-  factory ForgetPasswordResponseModel.fromJson(Map<String, dynamic> json) {
+  factory ForgetPasswordResponseModel.fromJson(dynamic json) {
+    final map = json as Map<String, dynamic>;
+    final data = map['data'] as Map<String, dynamic>?;
     return ForgetPasswordResponseModel(
-      status: json['status'] ?? 0,
-      success: json['success'] ?? '',
+      status: (map['status'] as bool?) ?? false,
+      message: (map['message'] ?? '').toString(),
+      otp: data?['otp']?.toString(),
     );
   }
-  final int status;
-  final String success;
-
-  Map<String, dynamic> toJson() {
-    return {
-      'status': status,
-      'success': success,
-    };
-  }
+  final bool status;
+  final String message;
+  final String? otp;
 }
