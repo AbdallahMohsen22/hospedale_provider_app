@@ -33,13 +33,13 @@ class SettingsItem extends StatelessWidget {
             Container(
               width: 28.r,
               height: 28.r,
-              decoration: const BoxDecoration(
-                color: Color(0xFFF1F5F9),
+              decoration: BoxDecoration(
+                color: context.customColors.surfaceMuted,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
-                color: iconColor ?? AppColors.primaryColor,
+                color: iconColor ?? context.customColors.textPrimary,
                 size: 16.sp,
               ),
             ),
@@ -53,7 +53,7 @@ class SettingsItem extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w700,
-                      color: textColor ?? AppColors.primaryColor,
+                      color: textColor ?? context.customColors.textPrimary,
                     ),
                   ),
                   if (subtitle != null) ...[
@@ -62,7 +62,7 @@ class SettingsItem extends StatelessWidget {
                       subtitle!,
                       style: TextStyle(
                         fontSize: 11.sp,
-                        color: const Color(0xFF94A3B8),
+                        color: context.customColors.textMuted,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -75,7 +75,7 @@ class SettingsItem extends StatelessWidget {
             else
               Icon(
                 Icons.chevron_right,
-                color: const Color(0xFF94A3B8),
+                color: context.customColors.textMuted,
                 size: 16.sp,
               ),
           ],

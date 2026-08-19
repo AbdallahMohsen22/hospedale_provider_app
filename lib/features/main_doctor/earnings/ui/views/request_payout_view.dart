@@ -31,7 +31,9 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
   @override
   void initState() {
     super.initState();
-    _selectedMethodId = widget.methods.isNotEmpty ? widget.methods.first.id : null;
+    _selectedMethodId = widget.methods.isNotEmpty
+        ? widget.methods.first.id
+        : null;
   }
 
   @override
@@ -46,7 +48,8 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<EarningsCubit, EarningsState>(
-      listenWhen: (p, c) => p.payoutResult != c.payoutResult && c.payoutResult != null,
+      listenWhen: (p, c) =>
+          p.payoutResult != c.payoutResult && c.payoutResult != null,
       listener: (context, state) {
         if (state.payoutResult != null) {
           Navigator.push(
@@ -58,13 +61,16 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
         }
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: context.customColors.scaffoldBackground,
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           elevation: 0,
           centerTitle: true,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+            icon: Icon(
+              Icons.arrow_back,
+              color: context.customColors.textPrimary,
+            ),
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
@@ -72,7 +78,7 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
             style: TextStyle(
               fontSize: 17.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
         ),
@@ -84,7 +90,7 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
                 width: double.infinity,
                 padding: EdgeInsets.all(20.r),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.brandPrimary,
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Column(
@@ -117,28 +123,33 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                   letterSpacing: 0.5,
                 ),
               ),
               hGap8,
               TextField(
                 controller: _amountController,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                onChanged: (v) => setState(() => _amount = double.tryParse(v) ?? 0),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                onChanged: (v) =>
+                    setState(() => _amount = double.tryParse(v) ?? 0),
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
                 decoration: InputDecoration(
                   prefixText: '\$ ',
                   hintText: '0.00',
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: context.customColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14.r),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: BorderSide(
+                      color: context.customColors.borderStrong,
+                    ),
                   ),
                 ),
               ),
@@ -151,7 +162,7 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
                     style: TextStyle(
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF94A3B8),
+                      color: context.customColors.textMuted,
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -160,7 +171,7 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                 ],
@@ -171,9 +182,9 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
               Container(
                 padding: EdgeInsets.all(16.r),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.customColors.surface,
                   borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(color: const Color(0xFFF1F5F9)),
+                  border: Border.all(color: context.customColors.border),
                 ),
                 child: Column(
                   children: [
@@ -192,22 +203,24 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
                       .where((m) => m.id == _selectedMethodId)
                       .cast<PayoutMethod?>()
                       .firstWhere((_) => true, orElse: () => null);
-                  final canSubmit = _amount > 0 &&
+                  final canSubmit =
+                      _amount > 0 &&
                       _amount <= widget.availableBalance &&
                       selectedMethod != null;
                   return ElevatedButton(
                     onPressed: !canSubmit || state.isRequestingPayout
                         ? null
                         : () => context.read<EarningsCubit>().requestPayout(
-                              amount: _amount,
-                              methodId: selectedMethod.id,
-                              destinationLabel:
-                                  '${selectedMethod.name} (${selectedMethod.subtitle})',
-                            ),
+                            amount: _amount,
+                            methodId: selectedMethod.id,
+                            destinationLabel:
+                                '${selectedMethod.name} (${selectedMethod.subtitle})',
+                          ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF13354E),
-                      disabledBackgroundColor: const Color(0xFFCBD5E1),
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.customColors.brandPrimary,
+                      disabledBackgroundColor:
+                          context.customColors.hintDisabled,
+                      foregroundColor: context.customColors.onBrandPrimary,
                       minimumSize: Size(double.infinity, 56.h),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16.r),
@@ -225,7 +238,10 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
                           )
                         : Text(
                             context.tr.confirm_request,
-                            style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700),
+                            style: TextStyle(
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                   );
                 },
@@ -234,7 +250,10 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
               Text(
                 context.tr.payout_processing_note,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  color: context.customColors.textMuted,
+                ),
               ),
               hGap24,
             ],
@@ -252,10 +271,12 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
         margin: EdgeInsets.only(bottom: 12.h),
         padding: EdgeInsets.all(14.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(14.r),
           border: Border.all(
-            color: selected ? const Color(0xFF13354E) : const Color(0xFFE2E8F0),
+            color: selected
+                ? context.customColors.brandPrimary
+                : context.customColors.borderStrong,
             width: selected ? 2 : 1,
           ),
         ),
@@ -264,12 +285,12 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
             Container(
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.customColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Icon(
                 method.isBank ? Icons.account_balance : Icons.payments_outlined,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             wGap12,
@@ -282,19 +303,24 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   Text(
                     method.subtitle,
-                    style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: context.customColors.textMuted,
+                    ),
                   ),
                 ],
               ),
             ),
             Icon(
               selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: selected ? const Color(0xFF13354E) : const Color(0xFFCBD5E1),
+              color: selected
+                  ? context.customColors.brandPrimary
+                  : context.customColors.hintDisabled,
             ),
           ],
         ),
@@ -311,7 +337,9 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
           style: TextStyle(
             fontSize: bold ? 14.sp : 12.sp,
             fontWeight: bold ? FontWeight.w800 : FontWeight.w500,
-            color: bold ? const Color(0xFF13354E) : const Color(0xFF64748B),
+            color: bold
+                ? context.customColors.textPrimary
+                : context.customColors.textSecondary,
           ),
         ),
         Text(
@@ -319,7 +347,7 @@ class _RequestPayoutViewState extends State<RequestPayoutView> {
           style: TextStyle(
             fontSize: bold ? 16.sp : 13.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
       ],

@@ -549,6 +549,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "card_number": MessageLookupByLibrary.simpleMessage("Card Number"),
     "care_plan_label": MessageLookupByLibrary.simpleMessage("Care Plan"),
+    "case_id_label": MessageLookupByLibrary.simpleMessage("Case ID"),
     "cash_label": MessageLookupByLibrary.simpleMessage("Cash"),
     "cash_method": MessageLookupByLibrary.simpleMessage("Cash"),
     "cash_method_desc": MessageLookupByLibrary.simpleMessage(
@@ -746,6 +747,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "consent_confirmed_signed": MessageLookupByLibrary.simpleMessage(
       "Consent for treatment confirmed and signed",
+    ),
+    "consent_required": MessageLookupByLibrary.simpleMessage(
+      "Please confirm patient consent before continuing",
     ),
     "consent_treatment_label": MessageLookupByLibrary.simpleMessage(
       "Consent to treatment",
@@ -1404,7 +1408,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "i_agree_on": MessageLookupByLibrary.simpleMessage("I agree on"),
     "i_am_a": MessageLookupByLibrary.simpleMessage("I AM A"),
     "id_number": MessageLookupByLibrary.simpleMessage("ID Number"),
+    "id_photo_captured": MessageLookupByLibrary.simpleMessage(
+      "ID photo captured and saved",
+    ),
     "id_prefix": MessageLookupByLibrary.simpleMessage("ID: #HOSP-"),
+    "id_verified_caps": MessageLookupByLibrary.simpleMessage("VERIFIED"),
     "identity_verified": MessageLookupByLibrary.simpleMessage(
       "Identity Verified",
     ),
@@ -2196,6 +2204,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_enter_valid_email": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid email",
     ),
+    "please_fill_required_fields": MessageLookupByLibrary.simpleMessage(
+      "Please fill in all required fields before continuing",
+    ),
     "please_select_doctor": MessageLookupByLibrary.simpleMessage(
       "Please select a doctor",
     ),
@@ -2531,6 +2542,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Respiratory Rate",
     ),
     "restrooms": MessageLookupByLibrary.simpleMessage("Restrooms"),
+    "retake_label": MessageLookupByLibrary.simpleMessage("Retake"),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "return_home": MessageLookupByLibrary.simpleMessage("Return Home"),
     "return_to_execution": MessageLookupByLibrary.simpleMessage(
@@ -2562,6 +2574,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_slot": MessageLookupByLibrary.simpleMessage("Save Slot"),
     "save_vitals": MessageLookupByLibrary.simpleMessage("Save Vitals"),
     "saved_locations": MessageLookupByLibrary.simpleMessage("Saved Locations"),
+    "scan_id_required": MessageLookupByLibrary.simpleMessage(
+      "Please scan the patient\'s ID before continuing",
+    ),
+    "scan_id_with_camera": MessageLookupByLibrary.simpleMessage(
+      "Scan with Camera",
+    ),
+    "scan_patient_id": MessageLookupByLibrary.simpleMessage("Scan Patient ID"),
     "schedule": MessageLookupByLibrary.simpleMessage("Schedule"),
     "schedule_label": MessageLookupByLibrary.simpleMessage("Schedule"),
     "schedule_new_absence": MessageLookupByLibrary.simpleMessage(
@@ -2885,6 +2904,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tap_for_directions": MessageLookupByLibrary.simpleMessage(
       "Tap for directions",
     ),
+    "tap_to_scan_id": MessageLookupByLibrary.simpleMessage("Tap to scan ID"),
     "task_adherence": MessageLookupByLibrary.simpleMessage("Task Adherence"),
     "tax_included_label": MessageLookupByLibrary.simpleMessage("Tax included"),
     "technical_support": MessageLookupByLibrary.simpleMessage(
@@ -3024,6 +3044,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "updates": MessageLookupByLibrary.simpleMessage("Updates"),
     "upload": MessageLookupByLibrary.simpleMessage("Upload"),
+    "upload_failed_caps": MessageLookupByLibrary.simpleMessage(
+      "FAILED - TAP TO RETRY",
+    ),
     "upload_id_document": MessageLookupByLibrary.simpleMessage(
       "Upload ID Document",
     ),

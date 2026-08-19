@@ -59,10 +59,10 @@ class _NavBarState extends State<NavBar> {
     return BlocBuilder<UserCubit, UserState>(
       builder: (context, state) {
         return state.maybeWhen(
-          loading: () => const Scaffold(
+          loading: () => Scaffold(
             body: Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF13354E),
+                color: context.customColors.brandPrimary,
               ),
             ),
           ),
@@ -145,7 +145,7 @@ class _NavBarState extends State<NavBar> {
                   ),
                   child: BottomAppBar(
                     height: 60.h,
-                    color: Colors.white,
+                    color: context.customColors.surface,
                     padding: EdgeInsets.symmetric(
                       horizontal: 16.w,
                     ),
@@ -222,7 +222,9 @@ class _NavBarItem extends StatelessWidget {
             width: 18.w,
             height: 18.h,
             colorFilter: ColorFilter.mode(
-              isSelected ? AppColors.primaryColor : const Color(0xFF94A3B8),
+              isSelected
+                  ? context.customColors.brandPrimary
+                  : context.customColors.textMuted,
               BlendMode.srcIn,
             ),
           ),
@@ -233,8 +235,8 @@ class _NavBarItem extends StatelessWidget {
               fontSize: 10.sp,
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
               color: isSelected
-                  ? AppColors.primaryColor
-                  : const Color(0xFF94A3B8),
+                  ? context.customColors.brandPrimary
+                  : context.customColors.textMuted,
               fontFamily: 'Inter',
             ),
           ),

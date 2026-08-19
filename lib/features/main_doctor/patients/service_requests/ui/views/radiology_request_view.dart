@@ -7,7 +7,11 @@ import 'package:hospedale_provider_app/features/main_doctor/patients/service_req
 import 'package:hospedale_provider_app/features/main_doctor/patients/service_requests/ui/views/request_submitted_view.dart';
 
 class RadiologyRequestView extends StatefulWidget {
-  const RadiologyRequestView({required this.visitId, required this.patientName, super.key});
+  const RadiologyRequestView({
+    required this.visitId,
+    required this.patientName,
+    super.key,
+  });
   final int visitId;
   final String patientName;
 
@@ -27,7 +31,14 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
     'CT Scan': Icons.threed_rotation,
     'Ultrasound': Icons.waves,
   };
-  static const _regions = ['Chest', 'Abdomen', 'Spine', 'Head', 'Extremities', 'Pelvis'];
+  static const _regions = [
+    'Chest',
+    'Abdomen',
+    'Spine',
+    'Head',
+    'Extremities',
+    'Pelvis',
+  ];
 
   @override
   void dispose() {
@@ -42,23 +53,32 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
       listener: (context, state) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => RequestSubmittedView(result: state.result!)),
+          MaterialPageRoute(
+            builder: (_) => RequestSubmittedView(result: state.result!),
+          ),
         );
       },
       builder: (context, state) {
         final canSubmit = _scanType != null && _region != null;
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
               context.tr.request_radiology,
-              style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
+                color: context.customColors.textPrimary,
+              ),
             ),
           ),
           body: ResponsiveScaffoldBody(
@@ -68,27 +88,61 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
                 Container(
                   padding: EdgeInsets.all(14.r),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: context.customColors.scaffoldBackground,
                     borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: const Color(0xFFF1F5F9)),
+                    border: Border.all(color: context.customColors.border),
                   ),
                   child: Row(
                     children: [
-                      CircleAvatar(radius: 20.r, backgroundColor: const Color(0xFFE2E8F0), child: const Icon(Icons.person, color: Color(0xFF94A3B8))),
+                      CircleAvatar(
+                        radius: 20.r,
+                        backgroundColor: context.customColors.borderStrong,
+                        child: Icon(
+                          Icons.person,
+                          color: context.customColors.textMuted,
+                        ),
+                      ),
                       wGap12,
                       Expanded(
-                        child: Text(widget.patientName, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                        child: Text(
+                          widget.patientName,
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w800,
+                            color: context.customColors.textPrimary,
+                          ),
+                        ),
                       ),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                        decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(20.r)),
-                        child: Text(context.tr.verified_patient, style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: Color(0xFF16A34A))),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8.w,
+                          vertical: 4.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: context.customColors.successBg,
+                          borderRadius: BorderRadius.circular(20.r),
+                        ),
+                        child: Text(
+                          context.tr.verified_patient,
+                          style: TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            color: context.customColors.success,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
                 hGap20,
-                Text('1. ${context.tr.select_scan_type}', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w800, color: const Color(0xFF94A3B8))),
+                Text(
+                  '1. ${context.tr.select_scan_type}',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textMuted,
+                  ),
+                ),
                 hGap12,
                 GridView.count(
                   crossAxisCount: 2,
@@ -103,16 +157,32 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
                       onTap: () => setState(() => _scanType = e.key),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.customColors.surface,
                           borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(color: selected ? const Color(0xFF13354E) : const Color(0xFFE2E8F0), width: selected ? 2 : 1),
+                          border: Border.all(
+                            color: selected
+                                ? context.customColors.textPrimary
+                                : context.customColors.borderStrong,
+                            width: selected ? 2 : 1,
+                          ),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(e.value, size: 18, color: const Color(0xFF13354E)),
+                            Icon(
+                              e.value,
+                              size: 18,
+                              color: context.customColors.textPrimary,
+                            ),
                             wGap8,
-                            Text(e.key, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: const Color(0xFF13354E))),
+                            Text(
+                              e.key,
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w700,
+                                color: context.customColors.textPrimary,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -120,36 +190,77 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
                   }).toList(),
                 ),
                 hGap20,
-                Text('2. ${context.tr.select_specific_area}', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w800, color: const Color(0xFF94A3B8))),
+                Text(
+                  '2. ${context.tr.select_specific_area}',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textMuted,
+                  ),
+                ),
                 hGap12,
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 14.w),
-                  decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(12.r)),
+                  decoration: BoxDecoration(
+                    color: context.customColors.scaffoldBackground,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
                   child: DropdownButtonHideUnderline(
                     child: DropdownButton<String>(
                       value: _region,
                       isExpanded: true,
-                      hint: Text(context.tr.select_anatomical_region, style: TextStyle(fontSize: 13.sp, color: const Color(0xFF94A3B8))),
-                      items: _regions.map((r) => DropdownMenuItem(value: r, child: Text(r))).toList(),
+                      hint: Text(
+                        context.tr.select_anatomical_region,
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          color: context.customColors.textMuted,
+                        ),
+                      ),
+                      items: _regions
+                          .map(
+                            (r) => DropdownMenuItem(value: r, child: Text(r)),
+                          )
+                          .toList(),
                       onChanged: (v) => setState(() => _region = v),
                     ),
                   ),
                 ),
                 hGap20,
-                Text(context.tr.priority_level_caps, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w800, color: const Color(0xFF94A3B8))),
+                Text(
+                  context.tr.priority_level_caps,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textMuted,
+                  ),
+                ),
                 hGap12,
                 Container(
                   padding: EdgeInsets.all(4.r),
-                  decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(12.r)),
+                  decoration: BoxDecoration(
+                    color: context.customColors.surfaceMuted,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
                   child: Row(
                     children: [
-                      Expanded(child: _segButton('normal', context.tr.normal_label)),
-                      Expanded(child: _segButton('urgent', context.tr.urgent_label)),
+                      Expanded(
+                        child: _segButton('normal', context.tr.normal_label),
+                      ),
+                      Expanded(
+                        child: _segButton('urgent', context.tr.urgent_label),
+                      ),
                     ],
                   ),
                 ),
                 hGap20,
-                Text(context.tr.reason_for_scan, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w800, color: const Color(0xFF94A3B8))),
+                Text(
+                  context.tr.reason_for_scan,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textMuted,
+                  ),
+                ),
                 hGap8,
                 TextField(
                   controller: _notesController,
@@ -157,19 +268,29 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
                   decoration: InputDecoration(
                     hintText: context.tr.enter_clinical_indications,
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r), borderSide: BorderSide.none),
+                    fillColor: context.customColors.scaffoldBackground,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
                 hGap24,
                 Row(
                   children: [
-                    const Icon(Icons.info_outline, size: 16, color: Color(0xFF94A3B8)),
+                    Icon(
+                      Icons.info_outline,
+                      size: 16,
+                      color: context.customColors.textMuted,
+                    ),
                     wGap8,
                     Expanded(
                       child: Text(
                         context.tr.radiology_consent_note,
-                        style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+                        style: TextStyle(
+                          fontSize: 11.sp,
+                          color: context.customColors.textMuted,
+                        ),
                       ),
                     ),
                   ],
@@ -182,9 +303,13 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
                         onPressed: () {},
                         style: OutlinedButton.styleFrom(
                           minimumSize: Size(0, 52.h),
-                          foregroundColor: const Color(0xFF13354E),
-                          side: const BorderSide(color: Color(0xFFE2E8F0)),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                          foregroundColor: context.customColors.textPrimary,
+                          side: BorderSide(
+                            color: context.customColors.borderStrong,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
                         ),
                         child: Text(context.tr.save_draft),
                       ),
@@ -194,23 +319,35 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
                       child: ElevatedButton(
                         onPressed: !canSubmit || state.isSubmitting
                             ? null
-                            : () => context.read<ServiceRequestCubit>().submitRadiologyRequest(
-                                  visitId: widget.visitId,
-                                  scanType: _scanType!,
-                                  region: _region!,
-                                  priority: _priority,
-                                  notes: _notesController.text,
-                                ),
+                            : () => context
+                                  .read<ServiceRequestCubit>()
+                                  .submitRadiologyRequest(
+                                    visitId: widget.visitId,
+                                    scanType: _scanType!,
+                                    region: _region!,
+                                    priority: _priority,
+                                    notes: _notesController.text,
+                                  ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF13354E),
-                          disabledBackgroundColor: const Color(0xFFCBD5E1),
+                          backgroundColor: context.customColors.brandPrimary,
+                          disabledBackgroundColor:
+                              context.customColors.hintDisabled,
                           foregroundColor: Colors.white,
                           minimumSize: Size(0, 52.h),
                           elevation: 0,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
                         ),
                         child: state.isSubmitting
-                            ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2,
+                                ),
+                              )
                             : Text(context.tr.submit_order),
                       ),
                     ),
@@ -232,13 +369,21 @@ class _RadiologyRequestViewState extends State<RadiologyRequestView> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 10.h),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF13354E) : Colors.transparent,
+          color: selected
+              ? context.customColors.brandPrimary
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(10.r),
         ),
         child: Center(
           child: Text(
             label,
-            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: selected ? Colors.white : const Color(0xFF64748B)),
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w700,
+              color: selected
+                  ? Colors.white
+                  : context.customColors.textSecondary,
+            ),
           ),
         ),
       ),

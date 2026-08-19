@@ -73,12 +73,12 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
           orElse: () => false,
         );
         return Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: context.customColors.scaffoldBackground,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.close, color: Color(0xFF13354E)),
+              icon: Icon(Icons.close, color: context.customColors.textPrimary),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
@@ -86,7 +86,7 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             centerTitle: true,
@@ -107,7 +107,7 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                   ),
                 ),
                 hGap8,
@@ -116,11 +116,13 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                   maxLines: 3,
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: context.customColors.surface,
                     hintText: context.tr.visit_completion_notes_hint,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
-                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                      borderSide: BorderSide(
+                        color: context.customColors.borderStrong,
+                      ),
                     ),
                   ),
                 ),
@@ -130,7 +132,7 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 hGap16,
@@ -138,8 +140,8 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                   Icons.warning_amber_rounded,
                   context.tr.escalation_required_label,
                   context.tr.escalation_required_desc,
-                  const Color(0xFFFEF2F2),
-                  const Color(0xFFEF4444),
+                  context.customColors.dangerBg,
+                  context.customColors.danger,
                   isSwitch: true,
                   switchValue: _escalationRequired,
                   onSwitchChanged: (v) =>
@@ -150,8 +152,8 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                   Icons.medication_outlined,
                   context.tr.medication_reconciliation,
                   context.tr.medication_reconciliation_desc,
-                  const Color(0xFFF8FAFC),
-                  const Color(0xFF13354E),
+                  context.customColors.scaffoldBackground,
+                  context.customColors.textPrimary,
                   isChecked: _medicationReconciled,
                   onCheckedTap: () => setState(
                     () => _medicationReconciled = !_medicationReconciled,
@@ -162,8 +164,8 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                   Icons.assignment_outlined,
                   context.tr.plan_of_care_update,
                   context.tr.plan_of_care_update_desc,
-                  const Color(0xFFF8FAFC),
-                  const Color(0xFF13354E),
+                  context.customColors.scaffoldBackground,
+                  context.customColors.textPrimary,
                   isChecked: _carePlanUpdated,
                   onCheckedTap: () =>
                       setState(() => _carePlanUpdated = !_carePlanUpdated),
@@ -183,8 +185,8 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                       : const Icon(Icons.edit_note),
                   label: Text(context.tr.sign_and_submit),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF13354E),
-                    foregroundColor: Colors.white,
+                    backgroundColor: context.customColors.brandPrimary,
+                    foregroundColor: context.customColors.onBrandPrimary,
                     minimumSize: Size(double.infinity, 60.h),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15.r),
@@ -197,7 +199,7 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                     context.tr.sign_confirm_desc,
                     style: TextStyle(
                       fontSize: 11.sp,
-                      color: const Color(0xFF94A3B8),
+                      color: context.customColors.textMuted,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -220,7 +222,7 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
           style: TextStyle(
             fontSize: 22.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap16,
@@ -246,7 +248,9 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
       child: Container(
         height: 56.h,
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF13354E) : const Color(0xFFF1F5F9),
+          color: isSelected
+              ? context.customColors.brandPrimary
+              : context.customColors.surfaceMuted,
           borderRadius: BorderRadius.circular(12.r),
         ),
         child: Center(
@@ -255,7 +259,9 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.w800,
-              color: isSelected ? Colors.white : const Color(0xFF64748B),
+              color: isSelected
+                  ? context.customColors.onBrandPrimary
+                  : context.customColors.textSecondary,
             ),
           ),
         ),
@@ -272,16 +278,16 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF64748B),
+            color: context.customColors.textSecondary,
           ),
         ),
         hGap8,
         Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.customColors.surface,
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: context.customColors.borderStrong),
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<int>(
@@ -324,14 +330,14 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
           Container(
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.customColors.surface,
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: Icon(icon, color: iconColor, size: 20),
@@ -346,7 +352,7 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
@@ -364,7 +370,7 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
             Switch(
               value: switchValue,
               onChanged: onSwitchChanged,
-              activeThumbColor: const Color(0xFF13354E),
+              activeThumbColor: context.customColors.brandPrimary,
             ),
           if (isChecked != null)
             GestureDetector(
@@ -372,8 +378,8 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
               child: Icon(
                 isChecked ? Icons.check_circle : Icons.circle_outlined,
                 color: isChecked
-                    ? const Color(0xFF13354E)
-                    : const Color(0xFFCBD5E1),
+                    ? context.customColors.brandPrimary
+                    : context.customColors.hintDisabled,
                 size: 24,
               ),
             ),

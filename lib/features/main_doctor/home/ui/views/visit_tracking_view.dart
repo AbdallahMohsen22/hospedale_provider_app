@@ -124,12 +124,15 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
         );
 
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Column(
@@ -139,7 +142,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
@@ -147,7 +150,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                   style: TextStyle(
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                     letterSpacing: 1,
                   ),
                 ),
@@ -156,15 +159,20 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
             centerTitle: true,
             actions: [
               IconButton(
-                icon: const Icon(Icons.refresh, color: Color(0xFF13354E)),
+                icon: Icon(
+                  Icons.refresh,
+                  color: context.customColors.textPrimary,
+                ),
                 onPressed: _refreshData,
               ),
               wGap8,
             ],
           ),
           body: isLoading && trackingData == null
-              ? const Center(
-                  child: CircularProgressIndicator(color: Color(0xFF13354E)),
+              ? Center(
+                  child: CircularProgressIndicator(
+                    color: context.customColors.brandPrimary,
+                  ),
                 )
               : Column(
                   children: [
@@ -189,7 +197,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
       margin: EdgeInsets.symmetric(horizontal: 24.w),
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF13354E),
+        color: context.customColors.brandPrimary,
         borderRadius: BorderRadius.circular(24.r),
       ),
       child: Row(
@@ -334,8 +342,8 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
         margin: EdgeInsets.symmetric(horizontal: 24.w),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24.r),
-          color: const Color(0xFFF1F5F9),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          color: context.customColors.surfaceMuted,
+          border: Border.all(color: context.customColors.borderStrong),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
@@ -410,10 +418,10 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                       );
                     }
                   },
-                  backgroundColor: Colors.white,
-                  child: const Icon(
+                  backgroundColor: context.customColors.surface,
+                  child: Icon(
                     Icons.my_location,
-                    color: Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ),
@@ -428,7 +436,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(12.r),
         boxShadow: [
           BoxShadow(
@@ -440,7 +448,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: const Color(0xFF13354E)),
+          Icon(icon, size: 14, color: context.customColors.textPrimary),
           wGap8,
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -451,7 +459,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                 style: TextStyle(
                   fontSize: 8.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                 ),
               ),
               Text(
@@ -459,7 +467,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                 style: TextStyle(
                   fontSize: 10.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ],
@@ -473,7 +481,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
     return Container(
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
@@ -484,7 +492,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
       ),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: const Color(0xFF13354E)),
+          Icon(icon, size: 18, color: context.customColors.textPrimary),
           wGap8,
           Expanded(
             child: Column(
@@ -496,7 +504,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                   style: TextStyle(
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                 ),
                 Text(
@@ -504,7 +512,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -544,13 +552,13 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                 style: TextStyle(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: context.customColors.surfaceMuted,
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Text(
@@ -558,7 +566,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ),
@@ -609,7 +617,9 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
         Icon(
           icon,
           size: 20,
-          color: isActive ? const Color(0xFF13354E) : const Color(0xFFE2E8F0),
+          color: isActive
+              ? context.customColors.brandPrimary
+              : context.customColors.borderStrong,
         ),
         hGap4,
         Text(
@@ -617,7 +627,9 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
           style: TextStyle(
             fontSize: 10.sp,
             fontWeight: FontWeight.w800,
-            color: isActive ? const Color(0xFF13354E) : const Color(0xFF94A3B8),
+            color: isActive
+                ? context.customColors.textPrimary
+                : context.customColors.textMuted,
           ),
         ),
       ],
@@ -628,7 +640,9 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
     return Expanded(
       child: Container(
         height: 2.h,
-        color: isActive ? const Color(0xFF13354E) : const Color(0xFFE2E8F0),
+        color: isActive
+            ? context.customColors.brandPrimary
+            : context.customColors.borderStrong,
       ),
     );
   }
@@ -655,8 +669,8 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                   label: Text(context.tr.open_maps),
                   style: OutlinedButton.styleFrom(
                     minimumSize: Size(double.infinity, 56.h),
-                    foregroundColor: const Color(0xFF13354E),
-                    side: const BorderSide(color: Color(0xFFE2E8F0)),
+                    foregroundColor: context.customColors.textPrimary,
+                    side: BorderSide(color: context.customColors.borderStrong),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15.r),
                     ),
@@ -677,8 +691,8 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                   label: Text(context.tr.call_patient),
                   style: OutlinedButton.styleFrom(
                     minimumSize: Size(double.infinity, 56.h),
-                    foregroundColor: const Color(0xFF13354E),
-                    side: const BorderSide(color: Color(0xFFE2E8F0)),
+                    foregroundColor: context.customColors.textPrimary,
+                    side: BorderSide(color: context.customColors.borderStrong),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15.r),
                     ),
@@ -704,7 +718,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
               label: Text(context.tr.mark_arrived),
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 56.h),
-                backgroundColor: const Color(0xFF13354E),
+                backgroundColor: context.customColors.brandPrimary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15.r),
@@ -732,7 +746,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
               label: Text(context.tr.start_treatment),
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 56.h),
-                backgroundColor: const Color(0xFF10B981),
+                backgroundColor: context.customColors.success,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15.r),
@@ -760,7 +774,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
               label: Text(context.tr.complete_assessment),
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 56.h),
-                backgroundColor: const Color(0xFF13354E),
+                backgroundColor: context.customColors.brandPrimary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15.r),
@@ -785,7 +799,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
               label: Text(context.tr.visit_completed),
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 56.h),
-                backgroundColor: const Color(0xFF10B981),
+                backgroundColor: context.customColors.success,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15.r),

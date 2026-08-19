@@ -20,12 +20,12 @@ class VisitSummaryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Color(0xFF13354E)),
+          icon: Icon(Icons.close, color: context.customColors.textPrimary),
           onPressed: () => context.pushNamedAndRemoveUntil(
             homeDoctorPageRoute,
             predicate: (r) => false,
@@ -36,7 +36,7 @@ class VisitSummaryView extends StatelessWidget {
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         centerTitle: true,
@@ -47,14 +47,14 @@ class VisitSummaryView extends StatelessWidget {
           children: [
             Container(
               padding: EdgeInsets.all(20.r),
-              decoration: const BoxDecoration(
-                color: Color(0xFFECFDF5),
+              decoration: BoxDecoration(
+                color: context.customColors.successBg,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.check_circle,
                 size: 60,
-                color: Color(0xFF10B981),
+                color: context.customColors.success,
               ),
             ),
             hGap20,
@@ -63,7 +63,7 @@ class VisitSummaryView extends StatelessWidget {
               style: TextStyle(
                 fontSize: 28.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             hGap12,
@@ -73,7 +73,7 @@ class VisitSummaryView extends StatelessWidget {
                 context.tr.visit_summary_desc,
                 style: TextStyle(
                   fontSize: 16.sp,
-                  color: const Color(0xFF64748B),
+                  color: context.customColors.textSecondary,
                   height: 1.4,
                 ),
                 textAlign: TextAlign.center,
@@ -96,8 +96,8 @@ class VisitSummaryView extends StatelessWidget {
               icon: const Icon(Icons.dashboard_outlined),
               label: Text(context.tr.back_to_dashboard),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF13354E),
-                foregroundColor: Colors.white,
+                backgroundColor: context.customColors.brandPrimary,
+                foregroundColor: context.customColors.onBrandPrimary,
                 minimumSize: Size(double.infinity, 60.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15.r),
@@ -115,7 +115,7 @@ class VisitSummaryView extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(24.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(24.r),
         boxShadow: [
           BoxShadow(
@@ -123,7 +123,7 @@ class VisitSummaryView extends StatelessWidget {
             blurRadius: 10,
           ),
         ],
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         children: [
@@ -135,14 +135,14 @@ class VisitSummaryView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF64748B),
+                  color: context.customColors.textSecondary,
                   letterSpacing: 0.5,
                 ),
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD1FAE5),
+                  color: context.customColors.successBg,
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
@@ -150,7 +150,7 @@ class VisitSummaryView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 9.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF059669),
+                    color: context.customColors.success,
                   ),
                 ),
               ),
@@ -167,7 +167,7 @@ class VisitSummaryView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 32.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               wGap4,
@@ -176,13 +176,13 @@ class VisitSummaryView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                 ),
               ),
             ],
           ),
           hGap16,
-          const Divider(color: Color(0xFFF1F5F9)),
+          Divider(color: context.customColors.border),
           hGap16,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -191,19 +191,23 @@ class VisitSummaryView extends StatelessWidget {
                 context.tr.payment_status,
                 style: TextStyle(
                   fontSize: 13.sp,
-                  color: const Color(0xFF64748B),
+                  color: context.customColors.textSecondary,
                 ),
               ),
               Row(
                 children: [
-                  const Icon(Icons.wallet, size: 16, color: Color(0xFF13354E)),
+                  Icon(
+                    Icons.wallet,
+                    size: 16,
+                    color: context.customColors.textPrimary,
+                  ),
                   wGap8,
                   Text(
                     context.tr.sent_to_wallet,
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                 ],
@@ -219,13 +223,13 @@ class VisitSummaryView extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFE2E8F0).withValues(alpha: 0.5),
+        color: context.customColors.borderStrong.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
-          const Icon(Icons.event_note, color: Color(0xFF13354E)),
+          Icon(Icons.event_note, color: context.customColors.textPrimary),
           wGap16,
           Expanded(
             child: Column(
@@ -236,14 +240,14 @@ class VisitSummaryView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   context.tr.follow_up_desc,
                   style: TextStyle(
                     fontSize: 12.sp,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                     height: 1.4,
                   ),
                 ),
@@ -264,21 +268,24 @@ class VisitSummaryView extends StatelessWidget {
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap16,
         if (_field(['patient_name', 'patient']) != null)
           _buildDetailItem(
+            context,
             context.tr.patient_label,
             _field(['patient_name', 'patient'])!,
           ),
         _buildDetailItem(
+          context,
           context.tr.visit_id_label,
           '#${_field(['visit_id', 'visitId', 'id']) ?? '--'}',
         ),
         if (_field(['duration', 'duration_minutes']) != null)
           _buildDetailItem(
+            context,
             context.tr.duration_label,
             "${_field(['duration', 'duration_minutes'])} ${context.tr.min_label}",
           ),
@@ -286,7 +293,7 @@ class VisitSummaryView extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailItem(String label, String value) {
+  Widget _buildDetailItem(BuildContext context, String label, String value) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.h),
       child: Row(
@@ -294,14 +301,17 @@ class VisitSummaryView extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF94A3B8)),
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: context.customColors.textMuted,
+            ),
           ),
           Text(
             value,
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
         ],

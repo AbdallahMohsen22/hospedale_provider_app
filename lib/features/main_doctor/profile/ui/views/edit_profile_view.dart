@@ -95,12 +95,12 @@ class _EditProfileViewState extends State<EditProfileView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -108,7 +108,7 @@ class _EditProfileViewState extends State<EditProfileView> {
           style: TextStyle(
             fontSize: 17.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         centerTitle: true,
@@ -132,8 +132,10 @@ class _EditProfileViewState extends State<EditProfileView> {
             orElse: () => false,
           );
           if (isLoading && !_hydrated) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             );
           }
           final data = state.maybeWhen(
@@ -185,8 +187,8 @@ class _EditProfileViewState extends State<EditProfileView> {
                         : const Icon(Icons.save_alt_outlined, size: 18),
                     label: Text(context.tr.save_changes),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF13354E),
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.customColors.brandPrimary,
+                      foregroundColor: context.customColors.onBrandPrimary,
                       minimumSize: Size(double.infinity, 52.h),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14.r),
@@ -218,13 +220,13 @@ class _EditProfileViewState extends State<EditProfileView> {
             children: [
               CircleAvatar(
                 radius: 44.r,
-                backgroundColor: const Color(0xFFF1F5F9),
+                backgroundColor: context.customColors.surfaceMuted,
                 backgroundImage: avatarImage,
                 child: avatarImage == null
                     ? Icon(
                         Icons.person,
                         size: 44.r,
-                        color: const Color(0xFF94A3B8),
+                        color: context.customColors.textMuted,
                       )
                     : null,
               ),
@@ -247,7 +249,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                   child: Container(
                     padding: EdgeInsets.all(6.r),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.brandPrimary,
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 2),
                     ),
@@ -267,21 +269,21 @@ class _EditProfileViewState extends State<EditProfileView> {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           Text(
             data?.specialization ?? context.tr.medical_practitioner,
             style: TextStyle(
               fontSize: 12.sp,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
             ),
           ),
           hGap8,
           TextButton(
             onPressed: _isUploadingAvatar ? null : _pickAndUploadAvatar,
             style: TextButton.styleFrom(
-              backgroundColor: const Color(0xFFF1F5F9),
+              backgroundColor: context.customColors.surfaceMuted,
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -294,7 +296,7 @@ class _EditProfileViewState extends State<EditProfileView> {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
           ),
@@ -316,14 +318,17 @@ class _EditProfileViewState extends State<EditProfileView> {
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap6,
         TextField(
           maxLines: maxLines,
           controller: controller,
-          style: TextStyle(fontSize: 14.sp, color: const Color(0xFF1E293B)),
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: context.customColors.textPrimary,
+          ),
           decoration: InputDecoration(
             isDense: true,
             contentPadding: EdgeInsets.symmetric(
@@ -332,15 +337,15 @@ class _EditProfileViewState extends State<EditProfileView> {
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10.r),
-              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+              borderSide: BorderSide(color: context.customColors.borderStrong),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10.r),
-              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+              borderSide: BorderSide(color: context.customColors.borderStrong),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10.r),
-              borderSide: const BorderSide(color: Color(0xFF13354E)),
+              borderSide: BorderSide(color: context.customColors.brandPrimary),
             ),
           ),
         ),
@@ -360,7 +365,7 @@ class _EditProfileViewState extends State<EditProfileView> {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             GestureDetector(
@@ -370,7 +375,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                 style: TextStyle(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ),
@@ -384,7 +389,7 @@ class _EditProfileViewState extends State<EditProfileView> {
               .map(
                 (s) => Chip(
                   label: Text(s, style: TextStyle(fontSize: 12.sp)),
-                  backgroundColor: const Color(0xFFF1F5F9),
+                  backgroundColor: context.customColors.surfaceMuted,
                   deleteIcon: const Icon(Icons.close, size: 16),
                   onDeleted: () => setState(() => _specializations.remove(s)),
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -403,9 +408,9 @@ class _EditProfileViewState extends State<EditProfileView> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
@@ -418,14 +423,14 @@ class _EditProfileViewState extends State<EditProfileView> {
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   context.tr.show_profile_in_discovery,
                   style: TextStyle(
                     fontSize: 11.sp,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                 ),
               ],
@@ -436,7 +441,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             child: Switch(
               value: _acceptingNewPatients,
               onChanged: (v) => setState(() => _acceptingNewPatients = v),
-              activeThumbColor: const Color(0xFF13354E),
+              activeThumbColor: context.customColors.brandPrimary,
             ),
           ),
         ],
@@ -481,7 +486,7 @@ class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
       child: Container(
         padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
         child: SafeArea(
@@ -495,7 +500,7 @@ class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
                   width: 40.w,
                   height: 4.h,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE2E8F0),
+                    color: context.customColors.borderStrong,
                     borderRadius: BorderRadius.circular(4.r),
                   ),
                 ),
@@ -509,21 +514,21 @@ class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
                     style: TextStyle(
                       fontSize: 17.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
                     child: Container(
                       padding: EdgeInsets.all(6.r),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFF1F5F9),
+                      decoration: BoxDecoration(
+                        color: context.customColors.surfaceMuted,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.close,
                         size: 16.sp,
-                        color: const Color(0xFF64748B),
+                        color: context.customColors.textSecondary,
                       ),
                     ),
                   ),
@@ -537,7 +542,7 @@ class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
                 onSubmitted: (_) => _submit(),
                 style: TextStyle(
                   fontSize: 14.sp,
-                  color: const Color(0xFF1E293B),
+                  color: context.customColors.textPrimary,
                 ),
                 decoration: InputDecoration(
                   hintText: context.tr.add_specialization_hint,
@@ -546,21 +551,27 @@ class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
                     horizontal: 14.w,
                     vertical: 14.h,
                   ),
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.medical_information_outlined,
-                    color: Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.r),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: BorderSide(
+                      color: context.customColors.borderStrong,
+                    ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.r),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    borderSide: BorderSide(
+                      color: context.customColors.borderStrong,
+                    ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.r),
-                    borderSide: const BorderSide(color: Color(0xFF13354E)),
+                    borderSide: BorderSide(
+                      color: context.customColors.brandPrimary,
+                    ),
                   ),
                 ),
               ),
@@ -570,7 +581,7 @@ class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                   letterSpacing: 0.5,
                 ),
               ),
@@ -588,16 +599,18 @@ class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
                             vertical: 8.h,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFC),
+                            color: context.customColors.scaffoldBackground,
                             borderRadius: BorderRadius.circular(20.r),
-                            border: Border.all(color: const Color(0xFFF1F5F9)),
+                            border: Border.all(
+                              color: context.customColors.border,
+                            ),
                           ),
                           child: Text(
                             s,
                             style: TextStyle(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xFF13354E),
+                              color: context.customColors.textPrimary,
                             ),
                           ),
                         ),
@@ -611,8 +624,8 @@ class _AddSpecializationSheetState extends State<_AddSpecializationSheet> {
                 icon: const Icon(Icons.add, size: 18),
                 label: Text(context.tr.add_label),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF13354E),
-                  foregroundColor: Colors.white,
+                  backgroundColor: context.customColors.brandPrimary,
+                  foregroundColor: context.customColors.onBrandPrimary,
                   minimumSize: Size(double.infinity, 52.h),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14.r),

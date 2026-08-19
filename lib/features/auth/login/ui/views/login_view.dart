@@ -86,7 +86,7 @@ class _LoginViewState extends State<LoginView> {
                     child: Container(
                       padding: EdgeInsets.all(16.r),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF0F4F7),
+                        color: context.customColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Image.asset(
@@ -105,7 +105,7 @@ class _LoginViewState extends State<LoginView> {
                           style: CustomTextStyle.kBlack700BoldTextStyle
                               .copyWith(
                                 fontSize: 22.sp,
-                                color: AppColors.primaryColor,
+                                color: context.customColors.textPrimary,
                               ),
                         ),
                         hGap10,
@@ -126,7 +126,7 @@ class _LoginViewState extends State<LoginView> {
                     style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primaryColor,
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   hGap8,
@@ -217,7 +217,7 @@ class _LoginViewState extends State<LoginView> {
                         style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.primaryColor,
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                       GestureDetector(
@@ -229,7 +229,7 @@ class _LoginViewState extends State<LoginView> {
                               .copyWith(
                                 fontSize: 11.sp,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.primaryColor,
+                                color: context.customColors.textPrimary,
                               ),
                         ),
                       ),
@@ -316,7 +316,7 @@ class _LoginViewState extends State<LoginView> {
                               style: CustomTextStyle.kBlack700BoldTextStyle
                                   .copyWith(
                                     fontSize: 12.sp,
-                                    color: AppColors.primaryColor,
+                                    color: context.customColors.textPrimary,
                                     fontWeight: FontWeight.w600,
                                   ),
                             ),

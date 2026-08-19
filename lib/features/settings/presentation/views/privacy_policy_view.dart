@@ -8,7 +8,7 @@ class PrivacyPolicyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       appBar: _buildAppBar(context),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16.r),
@@ -20,6 +20,7 @@ class PrivacyPolicyView extends StatelessWidget {
             _buildHeader(context),
             hGap24,
             _buildSection(
+              context: context,
               number: "1",
               title: context.tr.data_collection_title,
               icon: Icons.storage_outlined,
@@ -27,6 +28,7 @@ class PrivacyPolicyView extends StatelessWidget {
             ),
             hGap16,
             _buildSection(
+              context: context,
               number: "2",
               title: context.tr.how_we_use_data_title,
               icon: Icons.visibility_outlined,
@@ -34,11 +36,13 @@ class PrivacyPolicyView extends StatelessWidget {
               child: Column(
                 children: [
                   _buildSubFeature(
+                    context,
                     context.tr.service_delivery_title,
                     context.tr.service_delivery_desc,
                   ),
                   hGap16,
                   _buildSubFeature(
+                    context,
                     context.tr.personalization_title,
                     context.tr.personalization_desc,
                   ),
@@ -47,6 +51,7 @@ class PrivacyPolicyView extends StatelessWidget {
             ),
             hGap16,
             _buildSection(
+              context: context,
               number: "3",
               title: context.tr.data_security_title,
               icon: Icons.security_outlined,
@@ -56,6 +61,7 @@ class PrivacyPolicyView extends StatelessWidget {
             _buildSecurityBanner(context),
             hGap32,
             _buildSection(
+              context: context,
               number: "4",
               title: context.tr.legal_rights_title,
               icon: Icons.gavel_outlined,
@@ -74,11 +80,11 @@ class PrivacyPolicyView extends StatelessWidget {
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       elevation: 0,
       centerTitle: true,
       leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: AppColors.primaryColor),
+        icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
         onPressed: () => Navigator.pop(context),
       ),
       title: Text(
@@ -86,7 +92,7 @@ class PrivacyPolicyView extends StatelessWidget {
         style: TextStyle(
           fontSize: 16.sp,
           fontWeight: FontWeight.w800,
-          color: AppColors.primaryColor,
+          color: context.customColors.textPrimary,
         ),
       ),
       /*actions: [
@@ -98,8 +104,6 @@ class PrivacyPolicyView extends StatelessWidget {
     );
   }
 
-
-
   Widget _buildHeader(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,7 +113,7 @@ class PrivacyPolicyView extends StatelessWidget {
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w900,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap16,
@@ -117,7 +121,7 @@ class PrivacyPolicyView extends StatelessWidget {
           context.tr.privacy_desc,
           style: TextStyle(
             fontSize: 13.sp,
-            color: const Color(0xFF64748B),
+            color: context.customColors.textSecondary,
             height: 1.5,
           ),
         ),
@@ -126,6 +130,7 @@ class PrivacyPolicyView extends StatelessWidget {
   }
 
   Widget _buildSection({
+    required BuildContext context,
     required String number,
     required String title,
     required IconData icon,
@@ -140,10 +145,14 @@ class PrivacyPolicyView extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: AppColors.primaryColor,
+                color: context.customColors.brandPrimary,
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: Icon(icon, color: Colors.white, size: 20),
+              child: Icon(
+                icon,
+                color: context.customColors.onBrandPrimary,
+                size: 20,
+              ),
             ),
             wGap16,
             Expanded(
@@ -152,7 +161,7 @@ class PrivacyPolicyView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.primaryColor,
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ),
@@ -163,7 +172,7 @@ class PrivacyPolicyView extends StatelessWidget {
           content,
           style: TextStyle(
             fontSize: 13.sp,
-            color: const Color(0xFF64748B),
+            color: context.customColors.textSecondary,
             height: 1.5,
           ),
         ),
@@ -175,14 +184,14 @@ class PrivacyPolicyView extends StatelessWidget {
     );
   }
 
-  Widget _buildSubFeature(String title, String desc) {
+  Widget _buildSubFeature(BuildContext context, String title, String desc) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +201,7 @@ class PrivacyPolicyView extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
           ),
           hGap4,
@@ -200,7 +209,7 @@ class PrivacyPolicyView extends StatelessWidget {
             desc,
             style: TextStyle(
               fontSize: 11.sp,
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
               height: 1.4,
             ),
           ),
@@ -213,14 +222,14 @@ class PrivacyPolicyView extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.verified_user_outlined,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
             size: 18,
           ),
           wGap12,
@@ -229,7 +238,7 @@ class PrivacyPolicyView extends StatelessWidget {
               context.tr.encryption_desc,
               style: TextStyle(
                 fontSize: 11.sp,
-                color: const Color(0xFF64748B),
+                color: context.customColors.textSecondary,
                 height: 1.4,
                 fontWeight: FontWeight.w600,
               ),
@@ -240,15 +249,16 @@ class PrivacyPolicyView extends StatelessWidget {
     );
   }
 
-
-
   Widget _buildFooter(BuildContext context) {
     return Center(
       child: Column(
         children: [
           Text(
             context.tr.policy_questions,
-            style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8)),
+            style: TextStyle(
+              fontSize: 10.sp,
+              color: context.customColors.textMuted,
+            ),
           ),
           hGap4,
           Text(
@@ -256,7 +266,7 @@ class PrivacyPolicyView extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
           ),
         ],

@@ -13511,6 +13511,16 @@ class S {
     );
   }
 
+  /// `Please fill in all required fields before continuing`
+  String get please_fill_required_fields {
+    return Intl.message(
+      'Please fill in all required fields before continuing',
+      name: 'please_fill_required_fields',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Medical Credentials`
   String get medical_credentials {
     return Intl.message(
@@ -14094,6 +14104,96 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Case ID`
+  String get case_id_label {
+    return Intl.message('Case ID', name: 'case_id_label', desc: '', args: []);
+  }
+
+  /// `Scan Patient ID`
+  String get scan_patient_id {
+    return Intl.message(
+      'Scan Patient ID',
+      name: 'scan_patient_id',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan with Camera`
+  String get scan_id_with_camera {
+    return Intl.message(
+      'Scan with Camera',
+      name: 'scan_id_with_camera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ID photo captured and saved`
+  String get id_photo_captured {
+    return Intl.message(
+      'ID photo captured and saved',
+      name: 'id_photo_captured',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please scan the patient's ID before continuing`
+  String get scan_id_required {
+    return Intl.message(
+      'Please scan the patient\'s ID before continuing',
+      name: 'scan_id_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please confirm patient consent before continuing`
+  String get consent_required {
+    return Intl.message(
+      'Please confirm patient consent before continuing',
+      name: 'consent_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap to scan ID`
+  String get tap_to_scan_id {
+    return Intl.message(
+      'Tap to scan ID',
+      name: 'tap_to_scan_id',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `VERIFIED`
+  String get id_verified_caps {
+    return Intl.message(
+      'VERIFIED',
+      name: 'id_verified_caps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `FAILED - TAP TO RETRY`
+  String get upload_failed_caps {
+    return Intl.message(
+      'FAILED - TAP TO RETRY',
+      name: 'upload_failed_caps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retake`
+  String get retake_label {
+    return Intl.message('Retake', name: 'retake_label', desc: '', args: []);
   }
 }
 

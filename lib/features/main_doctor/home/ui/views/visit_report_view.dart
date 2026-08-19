@@ -26,17 +26,38 @@ class _VisitReportViewState extends State<VisitReportView> {
   final _assessmentController = TextEditingController();
   final _treatmentGivenController = TextEditingController();
   final _followUpNeededController = TextEditingController();
-  final SignatureController _signatureController = SignatureController(
-    penStrokeWidth: 3,
-    penColor: const Color(0xFF13354E),
-  );
+  late SignatureController _signatureController;
   bool _signatureMissing = false;
+  bool _signatureThemeApplied = false;
 
   @override
   void initState() {
     super.initState();
-    // Repaint the pad's empty-state hint and clear any validation error as
-    // soon as the doctor starts/stops drawing.
+    // penColor needs context.customColors (Theme.of), which isn't available
+    // yet in initState - construct with a placeholder and re-create with the
+    // real theme-aware color in didChangeDependencies below.
+    _signatureController = SignatureController(penStrokeWidth: 3);
+    _attachSignatureListener();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_signatureThemeApplied) {
+      _signatureThemeApplied = true;
+      final placeholder = _signatureController;
+      _signatureController = SignatureController(
+        penStrokeWidth: 3,
+        penColor: context.customColors.textPrimary,
+      );
+      _attachSignatureListener();
+      placeholder.dispose();
+    }
+  }
+
+  // Repaint the pad's empty-state hint and clear any validation error as
+  // soon as the doctor starts/stops drawing.
+  void _attachSignatureListener() {
     _signatureController.addListener(() {
       if (_signatureMissing && _signatureController.isNotEmpty) {
         setState(() => _signatureMissing = false);
@@ -103,12 +124,15 @@ class _VisitReportViewState extends State<VisitReportView> {
         );
 
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
@@ -116,7 +140,7 @@ class _VisitReportViewState extends State<VisitReportView> {
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             centerTitle: true,
@@ -133,7 +157,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   hGap8,
@@ -141,7 +165,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                     context.tr.report_description,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: const Color(0xFF64748B),
+                      color: context.customColors.textSecondary,
                     ),
                   ),
                   hGap24,
@@ -206,7 +230,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                     onPressed: isLoading ? null : _submit,
                     style: ElevatedButton.styleFrom(
                       minimumSize: Size(double.infinity, 56.h),
-                      backgroundColor: const Color(0xFF10B981),
+                      backgroundColor: context.customColors.success,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16.r),
                       ),
@@ -248,14 +272,17 @@ class _VisitReportViewState extends State<VisitReportView> {
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: FontWeight.w600,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap8,
         TextFormField(
           controller: controller,
           maxLines: maxLines,
-          style: TextStyle(fontSize: 14.sp, color: const Color(0xFF13354E)),
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: context.customColors.textPrimary,
+          ),
           validator:
               validator ??
               (value) {
@@ -267,14 +294,14 @@ class _VisitReportViewState extends State<VisitReportView> {
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
               fontSize: 14.sp,
             ),
             prefixIcon: icon != null
-                ? Icon(icon, color: const Color(0xFF94A3B8), size: 20)
+                ? Icon(icon, color: context.customColors.textMuted, size: 20)
                 : null,
             filled: true,
-            fillColor: const Color(0xFFF8FAFC),
+            fillColor: context.customColors.scaffoldBackground,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide.none,
@@ -292,8 +319,10 @@ class _VisitReportViewState extends State<VisitReportView> {
   Widget _buildSignaturePad() {
     final isEmpty = _signatureController.isEmpty;
     final borderColor = _signatureMissing
-        ? const Color(0xFFEF4444)
-        : (isEmpty ? const Color(0xFFE2E8F0) : const Color(0xFF13354E));
+        ? context.customColors.danger
+        : (isEmpty
+              ? context.customColors.borderStrong
+              : context.customColors.brandPrimary);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -306,7 +335,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                 Icon(
                   Icons.draw_outlined,
                   size: 16.sp,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
                 wGap5,
                 Text(
@@ -314,7 +343,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ],
@@ -335,7 +364,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                   ),
                 ),
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF2563EB),
+                  foregroundColor: context.customColors.accentBlue,
                   padding: EdgeInsets.symmetric(horizontal: 8.w),
                   minimumSize: Size.zero,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -350,10 +379,13 @@ class _VisitReportViewState extends State<VisitReportView> {
           height: 180.h,
           width: double.infinity,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFFFFFFFF), Color(0xFFF8FAFC)],
+              colors: [
+                context.customColors.surface,
+                context.customColors.scaffoldBackground,
+              ],
             ),
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(color: borderColor, width: isEmpty ? 1 : 1.5),
@@ -375,7 +407,10 @@ class _VisitReportViewState extends State<VisitReportView> {
                   left: 20.w,
                   right: 20.w,
                   bottom: 36.h,
-                  child: Container(height: 1, color: const Color(0xFFE2E8F0)),
+                  child: Container(
+                    height: 1,
+                    color: context.customColors.borderStrong,
+                  ),
                 ),
                 Positioned(
                   left: 16.w,
@@ -383,7 +418,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                   child: Icon(
                     Icons.close,
                     size: 14.sp,
-                    color: const Color(0xFFCBD5E1),
+                    color: context.customColors.hintDisabled,
                   ),
                 ),
                 IgnorePointer(
@@ -397,7 +432,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                         Icon(
                           Icons.gesture,
                           size: 28.sp,
-                          color: const Color(0xFFCBD5E1),
+                          color: context.customColors.hintDisabled,
                         ),
                         hGap6,
                         Text(
@@ -405,7 +440,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF94A3B8),
+                            color: context.customColors.textMuted,
                           ),
                         ),
                       ],
@@ -424,12 +459,18 @@ class _VisitReportViewState extends State<VisitReportView> {
         if (_signatureMissing)
           Text(
             context.tr.signature_is_required,
-            style: TextStyle(fontSize: 11.sp, color: const Color(0xFFEF4444)),
+            style: TextStyle(
+              fontSize: 11.sp,
+              color: context.customColors.danger,
+            ),
           )
         else
           Text(
             context.tr.doctor_signature_hint,
-            style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+            style: TextStyle(
+              fontSize: 11.sp,
+              color: context.customColors.textMuted,
+            ),
           ),
       ],
     );

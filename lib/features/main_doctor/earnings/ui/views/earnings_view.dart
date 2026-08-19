@@ -27,13 +27,13 @@ class _EarningsViewState extends State<EarningsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -41,23 +41,26 @@ class _EarningsViewState extends State<EarningsView> {
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
       ),
       body: BlocBuilder<EarningsCubit, EarningsState>(
         builder: (context, state) {
           if (state.isLoading && state.summary == null) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             );
           }
           final summary = state.summary;
           if (summary == null) return const SizedBox.shrink();
           return ResponsiveScaffoldBody(
             child: RefreshIndicator(
-              color: const Color(0xFF13354E),
-              onRefresh: () => context.read<EarningsCubit>().getEarningsSummary(),
+              color: context.customColors.brandPrimary,
+              onRefresh: () =>
+                  context.read<EarningsCubit>().getEarningsSummary(),
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: EdgeInsets.all(16.r),
@@ -94,8 +97,8 @@ class _EarningsViewState extends State<EarningsView> {
                     icon: const Icon(Icons.account_balance_wallet_outlined),
                     label: Text(context.tr.request_payout),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF13354E),
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.customColors.brandPrimary,
+                      foregroundColor: context.customColors.onBrandPrimary,
                       minimumSize: Size(double.infinity, 56.h),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16.r),
@@ -118,7 +121,7 @@ class _EarningsViewState extends State<EarningsView> {
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF13354E),
+        color: context.customColors.brandPrimary,
         borderRadius: BorderRadius.circular(24.r),
       ),
       child: Column(
@@ -184,15 +187,15 @@ class _EarningsViewState extends State<EarningsView> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.2),
+                  color: context.customColors.success.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Text(
                   '+${summary.mtdChangePercent.toStringAsFixed(1)}%',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF34D399),
+                    color: context.customColors.success,
                   ),
                 ),
               ),
@@ -204,15 +207,17 @@ class _EarningsViewState extends State<EarningsView> {
   }
 
   Widget _buildWeeklyPerformanceCard(List<DayEarning> data) {
-    final maxY = data.map((e) => e.amount).fold<double>(0, (a, b) => a > b ? a : b);
+    final maxY = data
+        .map((e) => e.amount)
+        .fold<double>(0, (a, b) => a > b ? a : b);
     final highlightIndex = data.indexWhere((e) => e.amount == maxY);
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,7 +227,7 @@ class _EarningsViewState extends State<EarningsView> {
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           hGap20,
@@ -248,7 +253,8 @@ class _EarningsViewState extends State<EarningsView> {
                       showTitles: true,
                       getTitlesWidget: (value, meta) {
                         final i = value.toInt();
-                        if (i < 0 || i >= data.length) return const SizedBox.shrink();
+                        if (i < 0 || i >= data.length)
+                          return const SizedBox.shrink();
                         return Padding(
                           padding: EdgeInsets.only(top: 8.h),
                           child: Text(
@@ -256,7 +262,7 @@ class _EarningsViewState extends State<EarningsView> {
                             style: TextStyle(
                               fontSize: 9.sp,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF94A3B8),
+                              color: context.customColors.textMuted,
                             ),
                           ),
                         );
@@ -274,8 +280,8 @@ class _EarningsViewState extends State<EarningsView> {
                           width: 20.w,
                           borderRadius: BorderRadius.circular(6.r),
                           color: i == highlightIndex
-                              ? const Color(0xFF13354E)
-                              : const Color(0xFFDCE6EF),
+                              ? context.customColors.brandPrimary
+                              : context.customColors.borderStrong,
                         ),
                       ],
                     ),
@@ -309,10 +315,14 @@ class _EarningsViewState extends State<EarningsView> {
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 10.h),
           decoration: BoxDecoration(
-            color: selected ? const Color(0xFF13354E) : Colors.white,
+            color: selected
+                ? context.customColors.brandPrimary
+                : context.customColors.surface,
             borderRadius: BorderRadius.circular(10.r),
             border: Border.all(
-              color: selected ? const Color(0xFF13354E) : const Color(0xFFE2E8F0),
+              color: selected
+                  ? context.customColors.brandPrimary
+                  : context.customColors.borderStrong,
             ),
           ),
           child: Center(
@@ -321,7 +331,9 @@ class _EarningsViewState extends State<EarningsView> {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
-                color: selected ? Colors.white : const Color(0xFF64748B),
+                color: selected
+                    ? context.customColors.onBrandPrimary
+                    : context.customColors.textSecondary,
               ),
             ),
           ),
@@ -336,9 +348,9 @@ class _EarningsViewState extends State<EarningsView> {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
@@ -346,14 +358,16 @@ class _EarningsViewState extends State<EarningsView> {
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
               color: completed
-                  ? const Color(0xFFDCFCE7)
-                  : const Color(0xFFFEF3C7),
+                  ? context.customColors.successBg
+                  : context.customColors.warningBg,
               shape: BoxShape.circle,
             ),
             child: Icon(
               completed ? Icons.check_circle : Icons.hourglass_top,
               size: 18,
-              color: completed ? const Color(0xFF16A34A) : const Color(0xFFD97706),
+              color: completed
+                  ? context.customColors.success
+                  : context.customColors.warning,
             ),
           ),
           wGap12,
@@ -366,12 +380,15 @@ class _EarningsViewState extends State<EarningsView> {
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   '${payout.date} • ID ${payout.id}',
-                  style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    color: context.customColors.textMuted,
+                  ),
                 ),
               ],
             ),
@@ -384,7 +401,7 @@ class _EarningsViewState extends State<EarningsView> {
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               Text(
@@ -392,7 +409,9 @@ class _EarningsViewState extends State<EarningsView> {
                 style: TextStyle(
                   fontSize: 9.sp,
                   fontWeight: FontWeight.w800,
-                  color: completed ? const Color(0xFF16A34A) : const Color(0xFFD97706),
+                  color: completed
+                      ? context.customColors.success
+                      : context.customColors.warning,
                 ),
               ),
             ],
@@ -407,16 +426,16 @@ class _EarningsViewState extends State<EarningsView> {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 18.r,
-            backgroundColor: const Color(0xFFF1F5F9),
-            child: const Icon(Icons.person, color: Color(0xFF94A3B8)),
+            backgroundColor: context.customColors.surfaceMuted,
+            child: Icon(Icons.person, color: context.customColors.textMuted),
           ),
           wGap12,
           Expanded(
@@ -428,22 +447,25 @@ class _EarningsViewState extends State<EarningsView> {
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   '#${visit.visitType} • ${visit.date}',
-                  style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    color: context.customColors.textMuted,
+                  ),
                 ),
               ],
             ),
           ),
           Text(
             '+\$${visit.amount.toStringAsFixed(2)}',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF16A34A),
+              color: context.customColors.success,
             ),
           ),
         ],

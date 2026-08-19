@@ -22,6 +22,7 @@ class _MedicationAdministrationViewState
   final _doseController = TextEditingController();
   final _notesController = TextEditingController();
   final Set<String> _reactions = {};
+  final _formKey = GlobalKey<FormState>();
 
   static const _reactionOptions = [
     'No reaction',
@@ -54,10 +55,12 @@ class _MedicationAdministrationViewState
       builder: (context, state) {
         final ctx = state.context;
         if (state.isLoading && ctx == null) {
-          return const Scaffold(
-            backgroundColor: Color(0xFFF8FAFC),
+          return Scaffold(
+            backgroundColor: context.customColors.scaffoldBackground,
             body: Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             ),
           );
         }
@@ -70,12 +73,15 @@ class _MedicationAdministrationViewState
         }
 
         return Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: context.customColors.scaffoldBackground,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
@@ -83,33 +89,54 @@ class _MedicationAdministrationViewState
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
           ),
           body: ResponsiveScaffoldBody(
-            child: ListView(
-              padding: EdgeInsets.all(16.r),
-              children: [
-                Text(
-                  context.tr.log_medication_desc,
-                  style: TextStyle(
-                    fontSize: 13.sp,
-                    color: const Color(0xFF64748B),
+            child: Form(
+              key: _formKey,
+              child: ListView(
+                padding: EdgeInsets.all(16.r),
+                children: [
+                  Text(
+                    context.tr.log_medication_desc,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: context.customColors.textSecondary,
+                    ),
                   ),
-                ),
-                hGap20,
-                _buildFormCard(context, state),
-                hGap16,
-                _buildPatientCard(ctx),
-                hGap16,
-                _buildHistoryCard(context, ctx.recentHistory),
-                hGap40,
-              ],
+                  hGap20,
+                  _buildFormCard(context, state),
+                  hGap16,
+                  _buildPatientCard(ctx),
+                  hGap16,
+                  _buildHistoryCard(context, ctx.recentHistory),
+                  hGap40,
+                ],
+              ),
             ),
           ),
         );
       },
+    );
+  }
+
+  void _submit(BuildContext context) {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      AppHelper.showToast(
+        context.tr.please_fill_required_fields,
+        isError: true,
+      );
+      return;
+    }
+    context.read<MedicationAdminCubit>().confirmAdministration(
+      visitId: widget.visitId,
+      medication: _selectedMedication!,
+      dose: _doseController.text,
+      route: _selectedRoute!,
+      reactions: _reactions.toList(),
+      notes: _notesController.text,
     );
   }
 
@@ -118,23 +145,26 @@ class _MedicationAdministrationViewState
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.medication_outlined, color: Color(0xFF13354E)),
+              Icon(
+                Icons.medication_outlined,
+                color: context.customColors.textPrimary,
+              ),
               wGap8,
               Text(
                 context.tr.administration_details,
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ],
@@ -148,8 +178,12 @@ class _MedicationAdministrationViewState
           ),
           hGap16,
           _label(context.tr.dose_administered),
-          TextField(
+          TextFormField(
             controller: _doseController,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            validator: (v) => (v == null || v.trim().isEmpty)
+                ? context.tr.required_field
+                : null,
             decoration: _inputDecoration('e.g. 40mg'),
           ),
           hGap16,
@@ -178,13 +212,13 @@ class _MedicationAdministrationViewState
                   ),
                   decoration: BoxDecoration(
                     color: selected
-                        ? const Color(0xFF13354E)
-                        : const Color(0xFFF8FAFC),
+                        ? context.customColors.brandPrimary
+                        : context.customColors.scaffoldBackground,
                     borderRadius: BorderRadius.circular(20.r),
                     border: Border.all(
                       color: selected
-                          ? const Color(0xFF13354E)
-                          : const Color(0xFFE2E8F0),
+                          ? context.customColors.brandPrimary
+                          : context.customColors.borderStrong,
                     ),
                   ),
                   child: Text(
@@ -192,7 +226,9 @@ class _MedicationAdministrationViewState
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w700,
-                      color: selected ? Colors.white : const Color(0xFF64748B),
+                      color: selected
+                          ? Colors.white
+                          : context.customColors.textSecondary,
                     ),
                   ),
                 ),
@@ -200,9 +236,13 @@ class _MedicationAdministrationViewState
             }).toList(),
           ),
           hGap16,
-          TextField(
+          TextFormField(
             controller: _notesController,
             maxLines: 3,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            validator: (v) => (v == null || v.trim().isEmpty)
+                ? context.tr.required_field
+                : null,
             decoration: _inputDecoration(context.tr.additional_clinical_notes),
           ),
           hGap20,
@@ -212,16 +252,7 @@ class _MedicationAdministrationViewState
                     _selectedMedication == null ||
                     _selectedRoute == null)
                 ? null
-                : () => context
-                      .read<MedicationAdminCubit>()
-                      .confirmAdministration(
-                        visitId: widget.visitId,
-                        medication: _selectedMedication!,
-                        dose: _doseController.text,
-                        route: _selectedRoute!,
-                        reactions: _reactions.toList(),
-                        notes: _notesController.text,
-                      ),
+                : () => _submit(context),
             icon: state.isSubmitting
                 ? const SizedBox(
                     width: 16,
@@ -234,7 +265,7 @@ class _MedicationAdministrationViewState
                 : const Icon(Icons.check_circle_outline),
             label: Text(context.tr.confirm_administration),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF13354E),
+              backgroundColor: context.customColors.brandPrimary,
               foregroundColor: Colors.white,
               minimumSize: Size(double.infinity, 52.h),
               elevation: 0,
@@ -248,8 +279,8 @@ class _MedicationAdministrationViewState
             onPressed: () => Navigator.pop(context),
             style: OutlinedButton.styleFrom(
               minimumSize: Size(double.infinity, 48.h),
-              foregroundColor: const Color(0xFF64748B),
-              side: const BorderSide(color: Color(0xFFE2E8F0)),
+              foregroundColor: context.customColors.textSecondary,
+              side: BorderSide(color: context.customColors.borderStrong),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
@@ -268,7 +299,7 @@ class _MedicationAdministrationViewState
       style: TextStyle(
         fontSize: 12.sp,
         fontWeight: FontWeight.w700,
-        color: const Color(0xFF13354E),
+        color: context.customColors.textPrimary,
       ),
     ),
   );
@@ -276,10 +307,21 @@ class _MedicationAdministrationViewState
   InputDecoration _inputDecoration(String hint) => InputDecoration(
     hintText: hint,
     filled: true,
-    fillColor: const Color(0xFFF8FAFC),
+    fillColor: context.customColors.scaffoldBackground,
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.r),
       borderSide: BorderSide.none,
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide(color: context.customColors.dangerStrong),
+    ),
+    focusedErrorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide(
+        color: context.customColors.dangerStrong,
+        width: 1.4,
+      ),
     ),
     contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
   );
@@ -293,19 +335,22 @@ class _MedicationAdministrationViewState
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
         decoration: BoxDecoration(
-          color: const Color(0xFFF8FAFC),
+          color: context.customColors.scaffoldBackground,
           borderRadius: BorderRadius.circular(12.r),
         ),
         child: Text(
           context.tr.no_options_available,
-          style: TextStyle(fontSize: 13.sp, color: const Color(0xFF94A3B8)),
+          style: TextStyle(
+            fontSize: 13.sp,
+            color: context.customColors.textMuted,
+          ),
         ),
       );
     }
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: DropdownButtonHideUnderline(
@@ -329,17 +374,19 @@ class _MedicationAdministrationViewState
   Widget _buildPatientCard(MedicationAdminContext ctx) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         children: [
           Container(
             height: 60.h,
-            decoration: const BoxDecoration(
-              color: Color(0xFF13354E),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            decoration: BoxDecoration(
+              color: context.customColors.brandPrimary,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(20),
+              ),
             ),
           ),
           Padding(
@@ -352,7 +399,7 @@ class _MedicationAdministrationViewState
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 hGap8,
@@ -360,15 +407,15 @@ class _MedicationAdministrationViewState
                   children: [
                     _pill(
                       ctx.allergyLabel,
-                      const Color(0xFFFEE2E2),
-                      const Color(0xFFDC2626),
+                      context.customColors.dangerBg,
+                      context.customColors.dangerStrong,
                     ),
                     if (ctx.isFallRisk) ...[
                       wGap8,
                       _pill(
                         context.tr.fall_risk_caps,
-                        const Color(0xFFEFF6FF),
-                        const Color(0xFF2563EB),
+                        context.customColors.accentBlueBg,
+                        context.customColors.accentBlue,
                       ),
                     ],
                   ],
@@ -416,14 +463,17 @@ class _MedicationAdministrationViewState
     children: [
       Text(
         label,
-        style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8)),
+        style: TextStyle(
+          fontSize: 10.sp,
+          color: context.customColors.textMuted,
+        ),
       ),
       Text(
         value,
         style: TextStyle(
           fontSize: 13.sp,
           fontWeight: FontWeight.w800,
-          color: const Color(0xFF13354E),
+          color: context.customColors.textPrimary,
         ),
       ),
     ],
@@ -436,23 +486,27 @@ class _MedicationAdministrationViewState
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.history, size: 18, color: Color(0xFF13354E)),
+              Icon(
+                Icons.history,
+                size: 18,
+                color: context.customColors.textPrimary,
+              ),
               wGap8,
               Text(
                 context.tr.recent_history,
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ],
@@ -469,7 +523,7 @@ class _MedicationAdministrationViewState
                     width: 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF2563EB),
+                      color: context.customColors.accentBlue,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -483,14 +537,14 @@ class _MedicationAdministrationViewState
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF13354E),
+                            color: context.customColors.textPrimary,
                           ),
                         ),
                         Text(
                           h.doseAndTime,
                           style: TextStyle(
                             fontSize: 11.sp,
-                            color: const Color(0xFF94A3B8),
+                            color: context.customColors.textMuted,
                           ),
                         ),
                         if (h.loggedBy != null)
@@ -498,7 +552,7 @@ class _MedicationAdministrationViewState
                             '${context.tr.logged_by} ${h.loggedBy}',
                             style: TextStyle(
                               fontSize: 10.sp,
-                              color: const Color(0xFF16A34A),
+                              color: context.customColors.success,
                               fontWeight: FontWeight.w700,
                             ),
                           ),

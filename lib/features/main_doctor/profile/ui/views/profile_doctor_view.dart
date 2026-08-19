@@ -42,9 +42,9 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
 
   Widget _buildProfileContent(BuildContext context, DoctorProfileData profile) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         // leading: IconButton(
         //   icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
@@ -55,13 +55,16 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w800,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
           ),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings_outlined, color: Color(0xFF13354E)),
+            icon: Icon(
+              Icons.settings_outlined,
+              color: context.customColors.textPrimary,
+            ),
             onPressed: () => context.pushNamed(settingsPageRoute),
           ),
           wGap8,
@@ -69,67 +72,69 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
       ),
       body: ResponsiveScaffoldBody(
         child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildProfileCard(context, profile),
-            hGap12,
-            _buildStatsCards(profile),
-            hGap12,
-            _buildProviderToolsSection(context),
-            hGap12,
-            Padding(
-              padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 80.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildSectionTitle(context.tr.about_label),
-                  hGap8,
-                  Text(
-                    profile.bio ?? context.tr.no_bio_available,
-                    style: TextStyle(
-                      fontSize: 11.sp,
-                      color: const Color(0xFF64748B),
-                      height: 1.5,
-                    ),
-                  ),
-                  hGap16,
-                  _buildSectionTitle(context.tr.specialization_label),
-                  hGap8,
-                  Wrap(
-                    spacing: 8.w,
-                    runSpacing: 8.h,
-                    children: [
-                      _buildSpecialtyTag(
-                        profile.specialization ?? context.tr.no_data,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildProfileCard(context, profile),
+              hGap12,
+              _buildStatsCards(profile),
+              hGap12,
+              _buildProviderToolsSection(context),
+              hGap12,
+              Padding(
+                padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 80.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildSectionTitle(context.tr.about_label),
+                    hGap8,
+                    Text(
+                      profile.bio ?? context.tr.no_bio_available,
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        color: context.customColors.textSecondary,
+                        height: 1.5,
                       ),
-                    ],
-                  ),
-                  if (profile.recentReviews != null &&
-                      profile.recentReviews!.isNotEmpty) ...[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    ),
+                    hGap16,
+                    _buildSectionTitle(context.tr.specialization_label),
+                    hGap8,
+                    Wrap(
+                      spacing: 8.w,
+                      runSpacing: 8.h,
                       children: [
-                        _buildSectionTitle(context.tr.recent_reviews),
+                        _buildSpecialtyTag(
+                          profile.specialization ?? context.tr.no_data,
+                        ),
                       ],
                     ),
-                    hGap12,
-                    ListView.separated(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: profile.recentReviews!.length,
-                      separatorBuilder: (context, index) => hGap12,
-                      itemBuilder: (context, index) {
-                        return _buildReviewCard(profile.recentReviews![index]);
-                      },
-                    ),
+                    if (profile.recentReviews != null &&
+                        profile.recentReviews!.isNotEmpty) ...[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildSectionTitle(context.tr.recent_reviews),
+                        ],
+                      ),
+                      hGap12,
+                      ListView.separated(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: profile.recentReviews!.length,
+                        separatorBuilder: (context, index) => hGap12,
+                        itemBuilder: (context, index) {
+                          return _buildReviewCard(
+                            profile.recentReviews![index],
+                          );
+                        },
+                      ),
+                    ],
+                    hGap24,
                   ],
-                  hGap24,
-                ],
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
         ),
       ),
     );
@@ -138,7 +143,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
   Widget _buildProfileCard(BuildContext context, DoctorProfileData profile) {
     return Container(
       width: double.infinity,
-      color: Colors.white,
+      color: context.customColors.surface,
       padding: EdgeInsets.only(bottom: 24.h),
       child: Column(
         children: [
@@ -147,7 +152,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
             children: [
               CircleAvatar(
                 radius: 20.r,
-                backgroundColor: const Color(0xFFF1F5F9),
+                backgroundColor: context.customColors.surfaceMuted,
                 backgroundImage: profile.avatar != null
                     ? NetworkImage(profile.avatar!)
                     : null,
@@ -155,7 +160,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                     ? Icon(
                         Icons.person,
                         size: 24.r,
-                        color: const Color(0xFF94A3B8),
+                        color: context.customColors.textMuted,
                       )
                     : null,
               ),
@@ -168,8 +173,8 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                   decoration: BoxDecoration(
                     color:
                         profile.availabilityStatus?.toLowerCase() == "available"
-                        ? const Color(0xFF10B981)
-                        : Colors.orange,
+                        ? context.customColors.success
+                        : context.customColors.warning,
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2),
                   ),
@@ -183,14 +188,14 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
           ),
           Text(
             profile.licenseNumber?.toUpperCase() ?? context.tr.doctor,
             style: TextStyle(
               fontSize: 9.sp,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.5,
             ),
@@ -206,7 +211,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                 style: TextStyle(
                   fontSize: 9.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.primaryColor,
+                  color: context.customColors.textPrimary,
                 ),
               ),
               wGap4,
@@ -214,7 +219,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                 context.tr.reviews_count(profile.reviewsCount ?? 0),
                 style: TextStyle(
                   fontSize: 9.sp,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                 ),
               ),
             ],
@@ -223,8 +228,8 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
           ElevatedButton(
             onPressed: () => context.pushNamed(editProfilePageRoute),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryColor,
-              foregroundColor: Colors.white,
+              backgroundColor: context.customColors.brandPrimary,
+              foregroundColor: context.customColors.onBrandPrimary,
               minimumSize: Size(160.w, 40.h),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
@@ -268,7 +273,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
       width: 75.w,
       padding: EdgeInsets.symmetric(vertical: 16.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
@@ -284,7 +289,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
             style: TextStyle(
               fontSize: 9.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
             ),
           ),
           hGap4,
@@ -293,7 +298,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
             style: TextStyle(
               fontSize: 10.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
           ),
         ],
@@ -307,9 +312,9 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 4.h),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: context.customColors.border),
         ),
         child: Column(
           children: [
@@ -347,7 +352,12 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
     );
   }
 
-  Widget _divider() => Divider(height: 1, color: const Color(0xFFF1F5F9), indent: 16.w, endIndent: 16.w);
+  Widget _divider() => Divider(
+    height: 1,
+    color: context.customColors.border,
+    indent: 16.w,
+    endIndent: 16.w,
+  );
 
   Widget _buildToolRow(
     BuildContext context, {
@@ -362,7 +372,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         child: Row(
           children: [
-            Icon(icon, size: 20, color: AppColors.primaryColor),
+            Icon(icon, size: 20, color: context.customColors.textPrimary),
             wGap12,
             Expanded(
               child: Text(
@@ -370,11 +380,11 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primaryColor,
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFF94A3B8)),
+            Icon(Icons.chevron_right, color: context.customColors.textMuted),
           ],
         ),
       ),
@@ -387,7 +397,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
       style: TextStyle(
         fontSize: 13.sp,
         fontWeight: FontWeight.w800,
-        color: AppColors.primaryColor,
+        color: context.customColors.textPrimary,
       ),
     );
   }
@@ -396,7 +406,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
+        color: context.customColors.surfaceMuted,
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Text(
@@ -404,14 +414,16 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
         style: TextStyle(
           fontSize: 9.sp,
           fontWeight: FontWeight.w700,
-          color: AppColors.primaryColor,
+          color: context.customColors.textPrimary,
         ),
       ),
     );
   }
 
   Widget _buildReviewCard(RecentReview review) {
-    final parsedDate = review.createdAt != null ? DateTime.tryParse(review.createdAt!) : null;
+    final parsedDate = review.createdAt != null
+        ? DateTime.tryParse(review.createdAt!)
+        : null;
     final timeAgoStr = parsedDate != null
         ? parsedDate.stringFormat(DateFormatType.timeAgo)
         : '';
@@ -419,9 +431,9 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -430,7 +442,9 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
             children: [
               CircleAvatar(
                 radius: 18.r,
-                backgroundColor: AppColors.primaryColor.withValues(alpha: 0.1),
+                backgroundColor: context.customColors.brandPrimary.withValues(
+                  alpha: 0.1,
+                ),
                 child: Text(
                   (review.patientName != null && review.patientName!.isNotEmpty)
                       ? review.patientName![0].toUpperCase()
@@ -438,7 +452,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ),
@@ -452,7 +466,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                       style: TextStyle(
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.primaryColor,
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     if (timeAgoStr.isNotEmpty)
@@ -460,7 +474,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                         timeAgoStr,
                         style: TextStyle(
                           fontSize: 9.sp,
-                          color: const Color(0xFF94A3B8),
+                          color: context.customColors.textMuted,
                         ),
                       ),
                   ],
@@ -474,7 +488,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                     size: 14.r,
                     color: index < (review.rating ?? 0)
                         ? Colors.amber
-                        : const Color(0xFFE2E8F0),
+                        : context.customColors.borderStrong,
                   ),
                 ),
               ),
@@ -488,7 +502,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                 '"${review.comment}"',
                 style: TextStyle(
                   fontSize: 10.sp,
-                  color: const Color(0xFF64748B),
+                  color: context.customColors.textSecondary,
                   fontStyle: FontStyle.italic,
                   height: 1.4,
                 ),

@@ -17,13 +17,14 @@ class PasswordResetSuccessView extends StatelessWidget {
               const Spacer(flex: 3),
               Container(
                 padding: EdgeInsets.all(24.r),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFE8F5E9), // Light green background
+                decoration: BoxDecoration(
+                  color:
+                      context.customColors.successBg, // Light green background
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.check_circle,
-                  color: const Color(0xFF1DB07F), // Green checkmark
+                  color: context.customColors.success, // Green checkmark
                   size: 80.sp,
                 ),
               ),
@@ -33,7 +34,7 @@ class PasswordResetSuccessView extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                   fontSize: 22.sp,
-                  color: AppColors.primaryColor,
+                  color: context.customColors.textPrimary,
                 ),
               ),
               hGap12,

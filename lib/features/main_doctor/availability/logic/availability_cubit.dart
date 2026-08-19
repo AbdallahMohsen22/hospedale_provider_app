@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/availability/data/repo/availability_repo.dart';
 import 'package:hospedale_provider_app/features/main_doctor/availability/logic/availability_state.dart';
 import 'package:injectable/injectable.dart';
@@ -40,7 +41,21 @@ class AvailabilityCubit extends Cubit<AvailabilityState> {
     final data = state.data;
     if (data == null) return;
     emit(state.copyWith(isSaving: true));
-    await _repo.updateAvailability(data);
-    emit(state.copyWith(isSaving: false));
+    try {
+      await _repo.updateAvailability(data);
+      AppHelper.showToast('Availability updated successfully.');
+    } catch (e) {
+      AppHelper.showToast(_errorMessage(e), isError: true);
+    } finally {
+      emit(state.copyWith(isSaving: false));
+    }
+  }
+
+  String _errorMessage(Object error) {
+    try {
+      return ErrorHandler.handle(error).failure.message;
+    } catch (_) {
+      return error.toString();
+    }
   }
 }

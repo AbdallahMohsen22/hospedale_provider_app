@@ -27,10 +27,17 @@ class _MyAppState extends State<MyApp> {
     super.initState();
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      if (!mounted) return;
-      context.defaultSnackBar(
-        title: message.notification?.title ?? "notification.title",
-        description: message.notification?.body ?? "notification.body",
+      // `context` here is MyApp's own BuildContext, which sits ABOVE the
+      // MaterialApp/Directionality this widget builds below - a
+      // context-based toast (context.defaultSnackBar) crashes with "No
+      // Directionality widget found" because it's called before any
+      // descendant with Directionality exists. AppHelper.showToast is the
+      // context-free toastification call used everywhere else in this app
+      // for exactly this reason.
+      final title = message.notification?.title;
+      final body = message.notification?.body ?? '';
+      AppHelper.showToast(
+        title != null && title.isNotEmpty ? '$title\n$body' : body,
       );
     });
   }
@@ -50,30 +57,35 @@ class _MyAppState extends State<MyApp> {
             BlocProvider(create: (_) => di<LocationCubit>()..getLocation()),
             BlocProvider(create: (_) => di<LanguageCubit>()),
             BlocProvider(create: (_) => di<UserCubit>()),
+            BlocProvider(create: (_) => di<ThemeCubit>()),
           ],
           child: BlocBuilder<LanguageCubit, LanguageState>(
             builder: (context, langState) {
-              return ToastificationWrapper(
-                child: MaterialApp(
-                  navigatorKey: navigatorKey,
-                  debugShowCheckedModeBanner: false,
-                  theme: AppTheme.lightTheme,
-                  darkTheme: AppTheme.lightTheme,
-                  themeMode: ThemeMode.light,
-                  locale: langState.locale,
-                  localizationsDelegates: const [
-                    S.delegate,
-                    CountryLocalizations.delegate,
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
-                  ],
-                  supportedLocales: S.delegate.supportedLocales,
-                  title: UiConstants.appName,
-                  onGenerateRoute: AppRouters.routeGenerator,
-                  navigatorObservers: [RouteLogger()],
-                  home: child,
-                ),
+              return BlocBuilder<ThemeCubit, ThemeMode>(
+                builder: (context, themeMode) {
+                  return ToastificationWrapper(
+                    child: MaterialApp(
+                      navigatorKey: navigatorKey,
+                      debugShowCheckedModeBanner: false,
+                      theme: AppTheme.lightTheme,
+                      darkTheme: AppTheme.darkTheme,
+                      themeMode: themeMode,
+                      locale: langState.locale,
+                      localizationsDelegates: const [
+                        S.delegate,
+                        CountryLocalizations.delegate,
+                        GlobalMaterialLocalizations.delegate,
+                        GlobalWidgetsLocalizations.delegate,
+                        GlobalCupertinoLocalizations.delegate,
+                      ],
+                      supportedLocales: S.delegate.supportedLocales,
+                      title: UiConstants.appName,
+                      onGenerateRoute: AppRouters.routeGenerator,
+                      navigatorObservers: [RouteLogger()],
+                      home: child,
+                    ),
+                  );
+                },
               );
             },
           ),

@@ -60,11 +60,11 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
         );
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: context.customColors.scaffoldBackground,
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: _handleRefresh,
-            color: const Color(0xFF13354E),
+            color: context.customColors.brandPrimary,
             child: ResponsiveScaffoldBody(
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -86,6 +86,8 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                       },
                     ),
                     hGap16,
+                    _buildActiveCaseSection(context),
+                    hGap16,
                     BlocBuilder<DoctorHomeCubit, DoctorHomeState>(
                       builder: (context, state) {
                         final stats = state.maybeWhen(
@@ -95,13 +97,15 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         return _buildStatsRow(stats);
                       },
                     ),
+                    hGap16,
+                    _buildAiInsightSection(context),
                     hGap24,
                     Text(
                       context.tr.active_assignment_caps,
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF94A3B8),
+                        color: context.customColors.textMuted,
                         letterSpacing: 1,
                       ),
                     ),
@@ -117,9 +121,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                       ),
                       builder: (context, state) {
                         return state.maybeWhen(
-                          getActiveAssignmentLoading: () => const Center(
+                          getActiveAssignmentLoading: () => Center(
                             child: CircularProgressIndicator(
-                              color: Color(0xFF13354E),
+                              color: context.customColors.brandPrimary,
                             ),
                           ),
                           getActiveAssignmentSuccess: (activeAssignment) {
@@ -128,10 +132,10 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                                 width: double.infinity,
                                 padding: EdgeInsets.all(20.r),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: context.customColors.surface,
                                   borderRadius: BorderRadius.circular(24.r),
                                   border: Border.all(
-                                    color: const Color(0xFFF1F5F9),
+                                    color: context.customColors.border,
                                   ),
                                 ),
                                 child: Column(
@@ -139,7 +143,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                                     Icon(
                                       Icons.assignment_outlined,
                                       size: 40.sp,
-                                      color: const Color(0xFFCBD5E1),
+                                      color: context.customColors.hintDisabled,
                                     ),
                                     hGap12,
                                     Text(
@@ -147,7 +151,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                                       style: TextStyle(
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w600,
-                                        color: const Color(0xFF94A3B8),
+                                        color: context.customColors.textMuted,
                                       ),
                                     ),
                                   ],
@@ -162,15 +166,15 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                           getActiveAssignmentError: (message) => Center(
                             child: Text(
                               message,
-                              style: const TextStyle(color: Colors.red),
+                              style: TextStyle(
+                                color: context.customColors.danger,
+                              ),
                             ),
                           ),
                           orElse: () => const SizedBox.shrink(),
                         );
                       },
                     ),
-                    hGap24,
-                    _buildActiveCaseSection(context),
                     hGap24,
 
                     // AVAILABLE ASSIGNMENTS
@@ -182,7 +186,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF13354E),
+                            color: context.customColors.textPrimary,
                           ),
                         ),
                         TextButton(
@@ -192,7 +196,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                           child: Text(
                             context.tr.view_all,
                             style: TextStyle(
-                              color: const Color(0xFF13354E),
+                              color: context.customColors.textPrimary,
                               fontSize: 12.sp,
                             ),
                           ),
@@ -205,8 +209,6 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     _buildUrgentAlertsSection(context),
                     hGap24,
                     _buildRecentActivitySection(context),
-                    hGap24,
-                    _buildAiInsightSection(context),
                     hGap24,
                     _buildWellnessRewardsRow(context),
                     hGap24,
@@ -237,14 +239,14 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
               children: [
                 CircleAvatar(
                   radius: 24.r,
-                  backgroundColor: const Color(0xFFE2E8F0),
+                  backgroundColor: context.customColors.borderStrong,
                   backgroundImage: user?.avatar != null
                       ? NetworkImage(user!.avatar!)
                       : null,
                   child: user?.avatar == null
                       ? Icon(
                           Icons.person,
-                          color: const Color(0xFF64748B),
+                          color: context.customColors.textSecondary,
                           size: 24.sp,
                         )
                       : null,
@@ -256,9 +258,12 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     width: 12,
                     height: 12,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF10B981),
+                      color: context.customColors.success,
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 2),
+                      border: Border.all(
+                        color: context.customColors.surface,
+                        width: 2,
+                      ),
                     ),
                   ),
                 ),
@@ -273,7 +278,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     context.tr.welcome_back,
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: const Color(0xFF64748B),
+                      color: context.customColors.textSecondary,
                     ),
                   ),
                   Text(
@@ -281,7 +286,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -292,7 +297,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
             Container(
               //padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.customColors.surface,
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
@@ -306,7 +311,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   Icons.notifications_none,
                   size: 24.sp,
                 ),
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
                 onPressed: () {
                   context.pushNamed(notificationsPageRoute);
                 },
@@ -322,7 +327,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     return Container(
       padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFE2E8F0).withValues(alpha: 0.5),
+        color: context.customColors.borderStrong.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
@@ -362,7 +367,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
         child: Container(
           height: 40.h,
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFF13354E) : Colors.transparent,
+            color: isSelected
+                ? context.customColors.brandPrimary
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(10.r),
           ),
           child: Center(
@@ -371,7 +378,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w700,
-                color: isSelected ? Colors.white : const Color(0xFF64748B),
+                color: isSelected
+                    ? Colors.white
+                    : context.customColors.textSecondary,
               ),
             ),
           ),
@@ -405,9 +414,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -417,7 +426,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
             style: TextStyle(
               fontSize: 9.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
               letterSpacing: 0.5,
             ),
           ),
@@ -427,7 +436,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
         ],
@@ -443,9 +452,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -455,7 +464,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
             style: TextStyle(
               fontSize: 9.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
               letterSpacing: 0.5,
             ),
           ),
@@ -467,7 +476,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               wGap12,
@@ -475,7 +484,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 child: Container(
                   height: 6.h,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE2E8F0),
+                    color: context.customColors.borderStrong,
                     borderRadius: BorderRadius.circular(3.r),
                   ),
                   child: FractionallySizedBox(
@@ -483,7 +492,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     widthFactor: percentage.clamp(0, 1),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: const Color(0xFF13354E),
+                        color: context.customColors.brandPrimary,
                         borderRadius: BorderRadius.circular(3.r),
                       ),
                     ),
@@ -514,7 +523,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF13354E),
+        color: context.customColors.brandPrimary,
         borderRadius: BorderRadius.circular(24.r),
       ),
       child: Column(
@@ -588,7 +597,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF10B981), // Success green
+                    color: context.customColors.success, // Success green
                   ),
                 ),
               ],
@@ -648,8 +657,8 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   icon: const Icon(Icons.near_me_outlined),
                   label: Text(context.tr.navigate_action),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xFF13354E),
+                    backgroundColor: context.customColors.surface,
+                    foregroundColor: context.customColors.textPrimary,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
@@ -713,7 +722,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   context.tr.no_available_assignments,
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                 ),
               );
@@ -739,9 +748,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
         width: double.infinity,
         padding: EdgeInsets.symmetric(vertical: 14.h),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: context.customColors.border),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -751,14 +760,14 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             wGap4,
             Icon(
               Icons.arrow_forward_ios_rounded,
               size: 12.sp,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ],
         ),
@@ -791,9 +800,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
         margin: EdgeInsets.only(bottom: 12.h),
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: context.customColors.border),
         ),
         child: Column(
           children: [
@@ -808,7 +817,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF13354E),
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     Text(
@@ -818,7 +827,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                       style: TextStyle(
                         fontSize: 9.sp,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF94A3B8),
+                        color: context.customColors.textMuted,
                       ),
                     ),
                   ],
@@ -833,14 +842,14 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         style: TextStyle(
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF13354E),
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                       Text(
                         service?.name ?? context.tr.service_label,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: const Color(0xFF64748B),
+                          color: context.customColors.textSecondary,
                         ),
                       ),
                     ],
@@ -854,8 +863,8 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     ),
                     decoration: BoxDecoration(
                       color: visit!.priority!.toLowerCase() == 'urgent'
-                          ? const Color(0xFFFFE4E6)
-                          : const Color(0xFFF1F5F9),
+                          ? context.customColors.dangerBg
+                          : context.customColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                     child: Text(
@@ -864,8 +873,8 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w700,
                         color: visit.priority!.toLowerCase() == 'urgent'
-                            ? const Color(0xFFEF4444)
-                            : const Color(0xFF64748B),
+                            ? context.customColors.danger
+                            : context.customColors.textSecondary,
                       ),
                     ),
                   ),
@@ -876,7 +885,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         _launchMap(visit!.latitude!, visit.longitude!),
                     icon: Icon(
                       Icons.location_on_rounded,
-                      color: AppColors.primaryColor,
+                      color: context.customColors.textPrimary,
                       size: 20.sp,
                     ),
                     padding: EdgeInsets.zero,
@@ -900,7 +909,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     },
                     style: OutlinedButton.styleFrom(
                       padding: EdgeInsets.symmetric(vertical: 8.h),
-                      side: const BorderSide(color: Color(0xFFF1F5F9)),
+                      side: BorderSide(color: context.customColors.border),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8.r),
                       ),
@@ -910,7 +919,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF64748B),
+                        color: context.customColors.textSecondary,
                       ),
                     ),
                   ),
@@ -927,7 +936,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     },
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.symmetric(vertical: 8.h),
-                      backgroundColor: const Color(0xFF13354E),
+                      backgroundColor: context.customColors.brandPrimary,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8.r),
@@ -982,7 +991,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                     letterSpacing: 1,
                   ),
                 ),
@@ -991,7 +1000,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   child: Text(
                     context.tr.view_all,
                     style: TextStyle(
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                       fontSize: 12.sp,
                     ),
                   ),
@@ -1020,13 +1029,17 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       child: Container(
         padding: EdgeInsets.all(12.r),
         decoration: BoxDecoration(
-          color: const Color(0xFFFEF2F2),
+          color: context.customColors.dangerBg,
           borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: const Color(0xFFFECACA)),
+          border: Border.all(color: context.customColors.dangerBg),
         ),
         child: Row(
           children: [
-            const Icon(Icons.error_outline, color: Color(0xFFDC2626), size: 16),
+            Icon(
+              Icons.error_outline,
+              color: context.customColors.dangerStrong,
+              size: 16,
+            ),
             wGap8,
             Expanded(
               child: Text(
@@ -1036,7 +1049,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFFB91C1C),
+                  color: context.customColors.dangerStrong,
                 ),
               ),
             ),
@@ -1061,14 +1074,14 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                     letterSpacing: 1,
                   ),
                 ),
                 Text(
                   context.tr.view_all,
                   style: TextStyle(
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                     fontSize: 12.sp,
                   ),
                 ),
@@ -1078,9 +1091,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16.r),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.customColors.surface,
                 borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(color: const Color(0xFFF1F5F9)),
+                border: Border.all(color: context.customColors.border),
               ),
               child: Column(
                 children: [
@@ -1105,19 +1118,19 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     final (icon, color) = switch (item.type) {
       RecentActivityType.prescription => (
         Icons.medication_outlined,
-        const Color(0xFF2563EB),
+        context.customColors.accentBlue,
       ),
       RecentActivityType.labResult => (
         Icons.biotech_outlined,
-        const Color(0xFF16A34A),
+        context.customColors.success,
       ),
       RecentActivityType.message => (
         Icons.chat_bubble_outline,
-        const Color(0xFFA855F7),
+        context.customColors.purple,
       ),
       RecentActivityType.payment => (
         Icons.account_balance_wallet_outlined,
-        const Color(0xFFD97706),
+        context.customColors.warning,
       ),
     };
     return Container(
@@ -1125,7 +1138,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       decoration: BoxDecoration(
         border: isLast
             ? null
-            : const Border(bottom: BorderSide(color: Color(0xFFF1F5F9))),
+            : Border(
+                bottom: BorderSide(color: context.customColors.border),
+              ),
       ),
       child: Row(
         children: [
@@ -1145,13 +1160,16 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
           ),
           Text(
             item.timeAgo,
-            style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8)),
+            style: TextStyle(
+              fontSize: 10.sp,
+              color: context.customColors.textMuted,
+            ),
           ),
         ],
       ),
@@ -1163,123 +1181,91 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       builder: (context, state) {
         final activeCase = state.activeCase;
         if (activeCase == null) return const SizedBox.shrink();
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.tr.active_case_caps,
-              style: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w800,
-                color: const Color(0xFF94A3B8),
-                letterSpacing: 1,
-              ),
-            ),
-            hGap12,
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(16.r),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18.r),
-                border: Border.all(color: const Color(0xFFF1F5F9)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        final progress = activeCase.wellnessPercent != null
+            ? (activeCase.wellnessPercent! / 100).clamp(0, 1).toDouble()
+            : null;
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(16.r),
+          decoration: BoxDecoration(
+            color: context.customColors.surface,
+            borderRadius: BorderRadius.circular(18.r),
+            border: Border.all(color: context.customColors.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 20.r,
-                        backgroundColor: const Color(0xFFEFF6FF),
-                        child: Icon(
-                          Icons.folder_shared_outlined,
-                          color: const Color(0xFF2563EB),
-                          size: 20.sp,
-                        ),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: context.customColors.successBg,
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                    child: Text(
+                      context.tr.active_case_caps,
+                      style: TextStyle(
+                        fontSize: 9.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.success,
+                        letterSpacing: 0.5,
                       ),
-                      wGap12,
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              activeCase.patientName,
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w800,
-                                color: const Color(0xFF13354E),
-                              ),
-                            ),
-                            if (activeCase.caseId != null ||
-                                activeCase.visitType != null)
-                              Text(
-                                [
-                                  if (activeCase.caseId != null)
-                                    activeCase.caseId,
-                                  if (activeCase.visitType != null)
-                                    activeCase.visitType,
-                                ].join(' • '),
-                                style: TextStyle(
-                                  fontSize: 11.sp,
-                                  color: const Color(0xFF64748B),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (activeCase.dateLabel != null)
-                        Text(
-                          activeCase.dateLabel!,
-                          style: TextStyle(
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF94A3B8),
-                          ),
-                        ),
-                    ],
+                    ),
                   ),
-                  if (activeCase.wellnessPercent != null) ...[
-                    hGap12,
-                    Row(
-                      children: [
-                        Text(
-                          context.tr.wellness_score,
-                          style: TextStyle(
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF64748B),
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          '${activeCase.wellnessPercent}%',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w800,
-                            color: const Color(0xFF16A34A),
-                          ),
-                        ),
-                      ],
-                    ),
-                    hGap6,
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(3.r),
-                      child: LinearProgressIndicator(
-                        value: (activeCase.wellnessPercent! / 100).clamp(
-                          0,
-                          1,
-                        ),
-                        minHeight: 6.h,
-                        backgroundColor: const Color(0xFFE2E8F0),
-                        color: const Color(0xFF16A34A),
+                  if (progress != null)
+                    Text(
+                      '${activeCase.wellnessPercent}%',
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
                       ),
                     ),
-                  ],
                 ],
               ),
-            ),
-          ],
+              hGap8,
+              Text(
+                activeCase.patientName,
+                style: TextStyle(
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.customColors.textPrimary,
+                ),
+              ),
+              if (activeCase.caseId != null ||
+                  activeCase.visitType != null ||
+                  activeCase.dateLabel != null)
+                Text(
+                  [
+                    if (activeCase.caseId != null)
+                      '${context.tr.case_id_label}: ${activeCase.caseId}',
+                    if (activeCase.visitType != null) activeCase.visitType,
+                    if (activeCase.dateLabel != null) activeCase.dateLabel,
+                  ].join(' • '),
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    color: context.customColors.textSecondary,
+                  ),
+                ),
+              if (progress != null) ...[
+                hGap10,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(3.r),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 6.h,
+                    backgroundColor: context.customColors.borderStrong,
+                    color: context.customColors.brandPrimary,
+                  ),
+                ),
+              ],
+            ],
+          ),
         );
       },
     );
@@ -1294,9 +1280,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: const Color(0xFFF5F3FF),
+            color: context.customColors.purpleBg,
             borderRadius: BorderRadius.circular(18.r),
-            border: Border.all(color: const Color(0xFFDDD6FE)),
+            border: Border.all(color: context.customColors.purpleBg),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1305,7 +1291,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 children: [
                   Icon(
                     Icons.auto_awesome,
-                    color: const Color(0xFF7C3AED),
+                    color: context.customColors.purple,
                     size: 18.sp,
                   ),
                   wGap8,
@@ -1315,7 +1301,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF5B21B6),
+                        color: context.customColors.purple,
                       ),
                     ),
                   ),
@@ -1324,7 +1310,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     style: TextStyle(
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF7C3AED),
+                      color: context.customColors.purple,
                     ),
                   ),
                 ],
@@ -1337,7 +1323,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   '${insight.testCategory ?? ''}${insight.testLabel != null ? ' • ${insight.testLabel}' : ''}',
                   style: TextStyle(
                     fontSize: 11.sp,
-                    color: const Color(0xFF6D28D9),
+                    color: context.customColors.purple,
                   ),
                 ),
                 hGap4,
@@ -1346,7 +1332,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF4C1D95),
+                    color: context.customColors.purple,
                   ),
                 ),
               ],
@@ -1372,16 +1358,16 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 child: Container(
                   padding: EdgeInsets.all(14.r),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.customColors.surface,
                     borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: const Color(0xFFF1F5F9)),
+                    border: Border.all(color: context.customColors.border),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.favorite,
-                        color: Color(0xFFDC2626),
+                        color: context.customColors.dangerStrong,
                         size: 18,
                       ),
                       hGap8,
@@ -1390,14 +1376,14 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF13354E),
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                       Text(
                         wellness.timeLabel ?? context.tr.read_latest_article,
                         style: TextStyle(
                           fontSize: 10.sp,
-                          color: const Color(0xFF94A3B8),
+                          color: context.customColors.textMuted,
                         ),
                       ),
                     ],
@@ -1410,16 +1396,16 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 child: Container(
                   padding: EdgeInsets.all(14.r),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.customColors.surface,
                     borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: const Color(0xFFF1F5F9)),
+                    border: Border.all(color: context.customColors.border),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.emoji_events_outlined,
-                        color: Color(0xFFD97706),
+                        color: context.customColors.warning,
                         size: 18,
                       ),
                       hGap8,
@@ -1428,7 +1414,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         style: TextStyle(
                           fontSize: 15.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF13354E),
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                       Row(
@@ -1439,7 +1425,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                               context.tr.loyalty_points,
                               style: TextStyle(
                                 fontSize: 10.sp,
-                                color: const Color(0xFF94A3B8),
+                                color: context.customColors.textMuted,
                               ),
                             ),
                           ),
@@ -1448,7 +1434,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                             style: TextStyle(
                               fontSize: 10.sp,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF2563EB),
+                              color: context.customColors.accentBlue,
                             ),
                           ),
                         ],
@@ -1471,8 +1457,11 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20.r),
-          gradient: const LinearGradient(
-            colors: [Color(0xFFCBD5E1), Color(0xFF94A3B8)],
+          gradient: LinearGradient(
+            colors: [
+              context.customColors.hintDisabled,
+              context.customColors.textMuted,
+            ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -1490,7 +1479,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.customColors.surface,
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Text(
@@ -1498,7 +1487,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ),
@@ -1512,19 +1501,22 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
   Widget _buildEmergencySosButton(BuildContext context) {
     return OutlinedButton.icon(
       onPressed: () => context.pushNamed(notificationsPageRoute),
-      icon: const Icon(Icons.emergency_outlined, color: Color(0xFFDC2626)),
+      icon: Icon(
+        Icons.emergency_outlined,
+        color: context.customColors.dangerStrong,
+      ),
       label: Text(
         context.tr.emergency_sos,
         style: TextStyle(
           fontSize: 13.sp,
           fontWeight: FontWeight.w800,
-          color: const Color(0xFFDC2626),
+          color: context.customColors.dangerStrong,
         ),
       ),
       style: OutlinedButton.styleFrom(
         minimumSize: Size(double.infinity, 48.h),
-        side: const BorderSide(color: Color(0xFFFECACA)),
-        backgroundColor: const Color(0xFFFEF2F2),
+        side: BorderSide(color: context.customColors.dangerBg),
+        backgroundColor: context.customColors.dangerBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12.r),
         ),

@@ -29,11 +29,14 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
   final _spo2Controller = TextEditingController();
   final _tempController = TextEditingController();
   final _assessmentController = TextEditingController();
-  final SignatureController _signatureController = SignatureController(
-    penStrokeWidth: 2,
-    penColor: const Color(0xFF13354E),
-  );
+  final _bpFocus = FocusNode();
+  final _hrFocus = FocusNode();
+  final _spo2Focus = FocusNode();
+  final _tempFocus = FocusNode();
+  late SignatureController _signatureController;
+  bool _signatureThemeApplied = false;
   final _imagePicker = ImagePicker();
+  final _formKey = GlobalKey<FormState>();
   bool _certified = false;
 
   Future<void> _pickAndUploadPhoto(ImageSource source) async {
@@ -60,17 +63,17 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
           children: [
             hGap12,
             ListTile(
-              leading: const Icon(
+              leading: Icon(
                 Icons.photo_camera_outlined,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
               title: Text(context.tr.take_photo),
               onTap: () => Navigator.pop(sheetContext, ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(
+              leading: Icon(
                 Icons.photo_library_outlined,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
               title: Text(context.tr.choose_from_gallery),
               onTap: () => Navigator.pop(sheetContext, ImageSource.gallery),
@@ -99,6 +102,10 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
   @override
   void initState() {
     super.initState();
+    // penColor needs context.customColors (Theme.of), which isn't available
+    // yet in initState - construct with a placeholder and re-create with the
+    // real theme-aware color in didChangeDependencies below.
+    _signatureController = SignatureController(penStrokeWidth: 2);
     context.read<PatientDocumentationCubit>().getContext(widget.visitId);
     for (final c in [
       _bpController,
@@ -107,6 +114,23 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
       _tempController,
     ]) {
       c.addListener(() => setState(() {}));
+    }
+    for (final f in [_bpFocus, _hrFocus, _spo2Focus, _tempFocus]) {
+      f.addListener(() => setState(() {}));
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_signatureThemeApplied) {
+      _signatureThemeApplied = true;
+      final placeholder = _signatureController;
+      _signatureController = SignatureController(
+        penStrokeWidth: 2,
+        penColor: context.customColors.textPrimary,
+      );
+      placeholder.dispose();
     }
   }
 
@@ -118,6 +142,10 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
     _tempController.dispose();
     _assessmentController.dispose();
     _signatureController.dispose();
+    _bpFocus.dispose();
+    _hrFocus.dispose();
+    _spo2Focus.dispose();
+    _tempFocus.dispose();
     super.dispose();
   }
 
@@ -132,21 +160,26 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
       builder: (context, state) {
         final ctx = state.context;
         if (state.isLoading && ctx == null) {
-          return const Scaffold(
-            backgroundColor: Color(0xFFF8FAFC),
+          return Scaffold(
+            backgroundColor: context.customColors.scaffoldBackground,
             body: Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             ),
           );
         }
         if (ctx == null) return const SizedBox.shrink();
         return Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: context.customColors.scaffoldBackground,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
@@ -154,82 +187,88 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
           ),
           body: ResponsiveScaffoldBody(
-            child: ListView(
-              padding: EdgeInsets.all(16.r),
-              children: [
-                Text(
-                  '${context.tr.update_clinical_record_for} ${ctx.patientName} (${context.tr.dob_short}: ${ctx.dob})',
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    color: const Color(0xFF64748B),
+            child: Form(
+              key: _formKey,
+              child: ListView(
+                padding: EdgeInsets.all(16.r),
+                children: [
+                  Text(
+                    '${context.tr.update_clinical_record_for} ${ctx.patientName} (${context.tr.dob_short}: ${ctx.dob})',
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: context.customColors.textSecondary,
+                    ),
                   ),
-                ),
-                hGap20,
-                _buildVitalsCard(ctx),
-                hGap16,
-                _buildMediaCard(ctx, state.isUploadingPhoto),
-                hGap16,
-                _buildDocumentationCard(ctx),
-                hGap16,
-                _buildSignatureCard(),
-                hGap16,
-                _buildCertification(),
-                hGap16,
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: state.isSubmitting
-                            ? null
-                            : () => _submit(context, isDraft: true),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: Size(0, 54.h),
-                          foregroundColor: const Color(0xFF13354E),
-                          side: const BorderSide(color: Color(0xFFE2E8F0)),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14.r),
+                  hGap20,
+                  _buildVitalsCard(ctx),
+                  hGap16,
+                  _buildMediaCard(ctx, state.isUploadingPhoto),
+                  hGap16,
+                  _buildDocumentationCard(ctx),
+                  hGap16,
+                  _buildSignatureCard(),
+                  hGap16,
+                  _buildCertification(),
+                  hGap16,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: state.isSubmitting
+                              ? null
+                              : () => _submit(context, isDraft: true),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: Size(0, 54.h),
+                            foregroundColor: context.customColors.textPrimary,
+                            side: BorderSide(
+                              color: context.customColors.borderStrong,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14.r),
+                            ),
                           ),
+                          child: Text(context.tr.save_as_draft),
                         ),
-                        child: Text(context.tr.save_as_draft),
                       ),
-                    ),
-                    wGap12,
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: !_certified || state.isSubmitting
-                            ? null
-                            : () => _submit(context, isDraft: false),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF13354E),
-                          disabledBackgroundColor: const Color(0xFFCBD5E1),
-                          foregroundColor: Colors.white,
-                          minimumSize: Size(0, 54.h),
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14.r),
+                      wGap12,
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: !_certified || state.isSubmitting
+                              ? null
+                              : () => _submit(context, isDraft: false),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: context.customColors.brandPrimary,
+                            disabledBackgroundColor:
+                                context.customColors.hintDisabled,
+                            foregroundColor: Colors.white,
+                            minimumSize: Size(0, 54.h),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14.r),
+                            ),
                           ),
+                          child: state.isSubmitting
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : Text(context.tr.submit_documentation),
                         ),
-                        child: state.isSubmitting
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  color: Colors.white,
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : Text(context.tr.submit_documentation),
                       ),
-                    ),
-                  ],
-                ),
-                hGap40,
-              ],
+                    ],
+                  ),
+                  hGap40,
+                ],
+              ),
             ),
           ),
         );
@@ -238,6 +277,13 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
   }
 
   void _submit(BuildContext context, {required bool isDraft}) {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      AppHelper.showToast(
+        context.tr.please_fill_required_fields,
+        isError: true,
+      );
+      return;
+    }
     context.read<PatientDocumentationCubit>().submit(
       visitId: widget.visitId,
       vitals: {
@@ -255,9 +301,9 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,9 +313,9 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.monitor_heart_outlined,
-                    color: Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                   wGap8,
                   Text(
@@ -277,7 +323,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                 ],
@@ -286,7 +332,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                 ctx.lastUpdatedLabel,
                 style: TextStyle(
                   fontSize: 10.sp,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                 ),
               ),
             ],
@@ -295,20 +341,43 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
           _vitalField(
             context.tr.blood_pressure_label.toUpperCase(),
             _bpController,
+            _bpFocus,
             'mmHg',
             '120/80',
+            Icons.favorite_border,
           ),
-          hGap12,
+          hGap10,
           _vitalField(
             context.tr.heart_rate_label.toUpperCase(),
             _hrController,
+            _hrFocus,
             'BPM',
             '72',
+            Icons.monitor_heart_outlined,
+            keyboardType: TextInputType.number,
           ),
-          hGap12,
-          _vitalField(context.tr.oxygen_sat_short, _spo2Controller, '%', '98'),
-          hGap12,
-          _vitalField(context.tr.temp_short, _tempController, '°F', '98.6'),
+          hGap10,
+          _vitalField(
+            context.tr.oxygen_sat_short,
+            _spo2Controller,
+            _spo2Focus,
+            '%',
+            '98',
+            Icons.air_outlined,
+            keyboardType: TextInputType.number,
+          ),
+          hGap10,
+          _vitalField(
+            context.tr.temp_short,
+            _tempController,
+            _tempFocus,
+            '°F',
+            '98.6',
+            Icons.thermostat_outlined,
+            keyboardType: const TextInputType.numberWithOptions(
+              decimal: true,
+            ),
+          ),
           hGap16,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -317,7 +386,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                 context.tr.data_completeness,
                 style: TextStyle(
                   fontSize: 11.sp,
-                  color: const Color(0xFF64748B),
+                  color: context.customColors.textSecondary,
                 ),
               ),
               Text(
@@ -325,7 +394,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF2563EB),
+                  color: context.customColors.accentBlue,
                 ),
               ),
             ],
@@ -336,8 +405,8 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
             child: LinearProgressIndicator(
               value: _completeness,
               minHeight: 6.h,
-              backgroundColor: const Color(0xFFE2E8F0),
-              color: const Color(0xFF2563EB),
+              backgroundColor: context.customColors.borderStrong,
+              color: context.customColors.accentBlue,
             ),
           ),
         ],
@@ -348,17 +417,60 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
   Widget _vitalField(
     String label,
     TextEditingController controller,
+    FocusNode focusNode,
     String unit,
     String hint,
-  ) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14.w),
+    IconData icon, {
+    TextInputType keyboardType = TextInputType.text,
+  }) {
+    final isFocused = focusNode.hasFocus;
+    final hasValue = controller.text.trim().isNotEmpty;
+    final accentColor = isFocused
+        ? context.customColors.accentBlue
+        : hasValue
+        ? context.customColors.textPrimary
+        : context.customColors.textMuted;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 150),
+      curve: Curves.easeOut,
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(12.r),
+        color: isFocused
+            ? context.customColors.surface
+            : context.customColors.scaffoldBackground,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(
+          color: isFocused
+              ? context.customColors.accentBlue
+              : context.customColors.borderStrong,
+          width: isFocused ? 1.4 : 1,
+        ),
+        boxShadow: isFocused
+            ? [
+                BoxShadow(
+                  color: context.customColors.accentBlue.withValues(
+                    alpha: 0.10,
+                  ),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ]
+            : null,
       ),
       child: Row(
         children: [
+          Container(
+            width: 32.w,
+            height: 32.w,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: accentColor.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(10.r),
+            ),
+            child: Icon(icon, size: 16.sp, color: accentColor),
+          ),
+          wGap10,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -368,31 +480,55 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                   style: TextStyle(
                     fontSize: 9.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF94A3B8),
+                    letterSpacing: 0.4,
+                    color: accentColor,
                   ),
                 ),
-                TextField(
+                TextFormField(
                   controller: controller,
-                  keyboardType: TextInputType.text,
+                  focusNode: focusNode,
+                  keyboardType: keyboardType,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? context.tr.required_field
+                      : null,
                   style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF13354E),
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textPrimary,
                   ),
                   decoration: InputDecoration(
                     hintText: hint,
-                    hintStyle: const TextStyle(color: Color(0xFFCBD5E1)),
+                    hintStyle: TextStyle(
+                      color: context.customColors.hintDisabled,
+                      fontWeight: FontWeight.w600,
+                    ),
                     border: InputBorder.none,
                     isDense: true,
-                    contentPadding: EdgeInsets.symmetric(vertical: 8.h),
+                    errorStyle: TextStyle(fontSize: 9.sp, height: 0.7),
+                    contentPadding: EdgeInsets.symmetric(vertical: 6.h),
                   ),
                 ),
               ],
             ),
           ),
-          Text(
-            unit,
-            style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+          wGap8,
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+            decoration: BoxDecoration(
+              color: isFocused
+                  ? context.customColors.accentBlueBg
+                  : context.customColors.surfaceMuted,
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+            child: Text(
+              unit,
+              style: TextStyle(
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w700,
+                color: accentColor,
+              ),
+            ),
           ),
         ],
       ),
@@ -403,23 +539,26 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.camera_alt_outlined, color: Color(0xFF13354E)),
+              Icon(
+                Icons.camera_alt_outlined,
+                color: context.customColors.textPrimary,
+              ),
               wGap8,
               Text(
                 context.tr.media_label,
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               const Spacer(),
@@ -429,7 +568,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                 ),
             ],
@@ -442,19 +581,19 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
               width: double.infinity,
               padding: EdgeInsets.symmetric(vertical: 24.h),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: context.customColors.scaffoldBackground,
                 borderRadius: BorderRadius.circular(14.r),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                border: Border.all(color: context.customColors.borderStrong),
               ),
               child: isUploading
                   ? Column(
                       children: [
-                        const SizedBox(
+                        SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Color(0xFF13354E),
+                            color: context.customColors.brandPrimary,
                           ),
                         ),
                         hGap6,
@@ -462,23 +601,23 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                           context.tr.uploading_label,
                           style: TextStyle(
                             fontSize: 12.sp,
-                            color: const Color(0xFF64748B),
+                            color: context.customColors.textSecondary,
                           ),
                         ),
                       ],
                     )
                   : Column(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.add_a_photo_outlined,
-                          color: Color(0xFF94A3B8),
+                          color: context.customColors.textMuted,
                         ),
                         hGap6,
                         Text(
                           context.tr.upload_symptom_photo,
                           style: TextStyle(
                             fontSize: 12.sp,
-                            color: const Color(0xFF64748B),
+                            color: context.customColors.textSecondary,
                           ),
                         ),
                       ],
@@ -505,17 +644,17 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                           photo.url,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => Container(
-                            color: const Color(0xFFF1F5F9),
-                            child: const Icon(
+                            color: context.customColors.surfaceMuted,
+                            child: Icon(
                               Icons.broken_image_outlined,
-                              color: Color(0xFF94A3B8),
+                              color: context.customColors.textMuted,
                             ),
                           ),
                           loadingBuilder: (context, child, progress) =>
                               progress == null
                               ? child
                               : Container(
-                                  color: const Color(0xFFF1F5F9),
+                                  color: context.customColors.surfaceMuted,
                                   child: const Center(
                                     child: SizedBox(
                                       width: 16,
@@ -528,10 +667,10 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                                 ),
                         )
                       : Container(
-                          color: const Color(0xFFF1F5F9),
-                          child: const Icon(
+                          color: context.customColors.surfaceMuted,
+                          child: Icon(
                             Icons.image_outlined,
-                            color: Color(0xFF94A3B8),
+                            color: context.customColors.textMuted,
                           ),
                         ),
                 );
@@ -547,23 +686,26 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.assignment_outlined, color: Color(0xFF13354E)),
+              Icon(
+                Icons.assignment_outlined,
+                color: context.customColors.textPrimary,
+              ),
               wGap8,
               Text(
                 context.tr.documentation_forms,
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ],
@@ -608,7 +750,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
             style: TextStyle(
               fontSize: 10.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
             ),
           ),
           hGap10,
@@ -617,14 +759,14 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
               margin: EdgeInsets.only(bottom: 8.h),
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: context.customColors.scaffoldBackground,
                 borderRadius: BorderRadius.circular(12.r),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.description_outlined,
-                    color: Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                     size: 20,
                   ),
                   wGap10,
@@ -637,22 +779,22 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF13354E),
+                            color: context.customColors.textPrimary,
                           ),
                         ),
                         Text(
                           '${r.uploadedLabel} • ${r.sizeLabel}',
                           style: TextStyle(
                             fontSize: 10.sp,
-                            color: const Color(0xFF94A3B8),
+                            color: context.customColors.textMuted,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.download_outlined,
-                    color: Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                     size: 18,
                   ),
                 ],
@@ -665,8 +807,8 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
             label: Text(context.tr.upload_new_report),
             style: OutlinedButton.styleFrom(
               minimumSize: Size(double.infinity, 44.h),
-              foregroundColor: const Color(0xFF64748B),
-              side: const BorderSide(color: Color(0xFFE2E8F0)),
+              foregroundColor: context.customColors.textSecondary,
+              side: BorderSide(color: context.customColors.borderStrong),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
               ),
@@ -678,20 +820,37 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
             style: TextStyle(
               fontSize: 10.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
             ),
           ),
           hGap8,
-          TextField(
+          TextFormField(
             controller: _assessmentController,
             maxLines: 4,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            validator: (v) => (v == null || v.trim().isEmpty)
+                ? context.tr.required_field
+                : null,
             decoration: InputDecoration(
               hintText: context.tr.type_clinical_findings,
               filled: true,
-              fillColor: const Color(0xFFF8FAFC),
+              fillColor: context.customColors.scaffoldBackground,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
                 borderSide: BorderSide.none,
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(
+                  color: context.customColors.dangerStrong,
+                ),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(
+                  color: context.customColors.dangerStrong,
+                  width: 1.4,
+                ),
               ),
             ),
           ),
@@ -706,7 +865,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
       icon: Icon(icon, size: 18),
       label: Text(label),
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF13354E),
+        backgroundColor: context.customColors.brandPrimary,
         foregroundColor: Colors.white,
         minimumSize: Size(double.infinity, 48.h),
         alignment: Alignment.centerLeft,
@@ -722,9 +881,9 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -737,7 +896,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               TextButton(
@@ -746,7 +905,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
                   context.tr.clear_pad,
                   style: TextStyle(
                     fontSize: 12.sp,
-                    color: const Color(0xFF2563EB),
+                    color: context.customColors.accentBlue,
                   ),
                 ),
               ),
@@ -755,9 +914,9 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
           Container(
             height: 140.h,
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: context.customColors.scaffoldBackground,
               borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: context.customColors.borderStrong),
             ),
             child: Signature(
               controller: _signatureController,
@@ -773,7 +932,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: context.customColors.accentBlueBg,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Row(
@@ -782,14 +941,14 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
           Checkbox(
             value: _certified,
             onChanged: (v) => setState(() => _certified = v ?? false),
-            activeColor: const Color(0xFF13354E),
+            activeColor: context.customColors.brandPrimary,
           ),
           Expanded(
             child: Text(
               context.tr.certify_documentation_accurate,
               style: TextStyle(
                 fontSize: 12.sp,
-                color: const Color(0xFF1E3A5F),
+                color: context.customColors.textPrimary,
                 height: 1.4,
               ),
             ),

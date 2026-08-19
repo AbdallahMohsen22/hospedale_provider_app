@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hospedale_provider_app/core/constants/api_constants.dart';
 import 'package:hospedale_provider_app/core/extensions/context_extensions.dart';
 import 'package:hospedale_provider_app/core/extensions/localization_extension.dart';
+import 'package:hospedale_provider_app/core/extensions/theme_extensions.dart';
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:hospedale_provider_app/core/shared/widgets/custom_form_field.dart';
 import 'package:hospedale_provider_app/core/shared/widgets/gaps.dart';
@@ -136,7 +137,7 @@ class _ProfileViewState extends State<ProfileView> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppColors.primaryColor,
+                          color: context.customColors.brandPrimary,
                           width: 2,
                         ),
                       ),
@@ -181,7 +182,7 @@ class _ProfileViewState extends State<ProfileView> {
                         width: 36.w,
                         height: 36.w,
                         decoration: BoxDecoration(
-                          color: AppColors.primaryColor,
+                          color: context.customColors.brandPrimary,
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: AppColors.white,

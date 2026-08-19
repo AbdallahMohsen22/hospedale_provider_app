@@ -183,6 +183,12 @@ class AvailabilityData {
   final String lastSyncedLabel;
 
   Map<String, dynamic> toJson() => {
+    // The backend rejects the update with a 422 ("The availability status
+    // field is required.") if this is omitted - it's read back from the
+    // same GET response but was never round-tripped on save.
+    'availability_status': availabilityStatus.isNotEmpty
+        ? availabilityStatus
+        : 'available',
     'on_call': onCall,
     'days': days.map((d) => d.toJson()).toList(),
   };

@@ -50,13 +50,13 @@ class _PatientProfileViewState extends State<PatientProfileView> {
   ) {
     final patient = profile.patient;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         centerTitle: true,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -64,7 +64,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w800,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
           ),
         ),
       ),
@@ -116,11 +116,11 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           children: [
             CircleAvatar(
               radius: 40.r,
-              backgroundColor: const Color(0xFFE2E8F0),
+              backgroundColor: context.customColors.borderStrong,
               child: Icon(
                 Icons.person,
                 size: 40.r,
-                color: const Color(0xFF94A3B8),
+                color: context.customColors.textMuted,
               ),
             ),
             /* Positioned(
@@ -144,7 +144,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w800,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap4,
@@ -153,7 +153,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF64748B),
+            color: context.customColors.textSecondary,
           ),
         ),
         hGap8,
@@ -162,12 +162,18 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           children: [
             Text(
               "\u{1F4C5} ${patient?.age ?? 0} ${context.tr.yrs_label}",
-              style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B)),
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: context.customColors.textSecondary,
+              ),
             ),
             wGap16,
             Text(
               "\u{1F3AB} ${patient?.bloodType ?? context.tr.no_data}",
-              style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B)),
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: context.customColors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -217,20 +223,20 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 14.h),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          border: Border.all(color: context.customColors.borderStrong),
         ),
         child: Column(
           children: [
-            Icon(icon, color: AppColors.primaryColor, size: 20),
+            Icon(icon, color: context.customColors.textPrimary, size: 20),
             hGap6,
             Text(
               label,
               style: TextStyle(
                 fontSize: 11.sp,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -244,9 +250,9 @@ class _PatientProfileViewState extends State<PatientProfileView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.customColors.borderStrong),
       ),
       child: Column(
         children: [
@@ -275,7 +281,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
   Widget _buildInfoRow(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 20, color: AppColors.primaryColor),
+        Icon(icon, size: 20, color: context.customColors.textPrimary),
         wGap12,
         Expanded(
           child: Column(
@@ -285,7 +291,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                 label,
                 style: TextStyle(
                   fontSize: 11.sp,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                 ),
               ),
               Text(
@@ -293,7 +299,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primaryColor,
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ],
@@ -310,13 +316,17 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       children: [
         Row(
           children: [
-            const Icon(Icons.history, size: 20, color: AppColors.primaryColor),
+            Icon(
+              Icons.history,
+              size: 20,
+              color: context.customColors.textPrimary,
+            ),
             wGap8,
             Text(
               context.tr.recent_visits,
               style: TextStyle(
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
                 fontSize: 14.sp,
               ),
             ),
@@ -333,9 +343,9 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.customColors.borderStrong),
       ),
       child: Row(
         children: [
@@ -348,7 +358,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
@@ -356,7 +366,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                       context.tr.date_label,
                   style: TextStyle(
                     fontSize: 11.sp,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                 ),
               ],
@@ -366,8 +376,8 @@ class _PatientProfileViewState extends State<PatientProfileView> {
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
             decoration: BoxDecoration(
               color: visit.status == "completed"
-                  ? const Color(0xFF10B981).withValues(alpha: 0.1)
-                  : AppColors.primaryColor.withValues(alpha: 0.1),
+                  ? context.customColors.success.withValues(alpha: 0.1)
+                  : context.customColors.brandPrimary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20.r),
             ),
             child: Text(
@@ -376,8 +386,8 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                 fontSize: 9.sp,
                 fontWeight: FontWeight.w800,
                 color: visit.status == "completed"
-                    ? const Color(0xFF10B981)
-                    : AppColors.primaryColor,
+                    ? context.customColors.success
+                    : context.customColors.textPrimary,
               ),
             ),
           ),
@@ -392,10 +402,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       children: [
         Row(
           children: [
-            const Icon(
+            Icon(
               Icons.monitor_heart_outlined,
               size: 20,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
             wGap8,
             Text(
@@ -403,7 +413,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
             ),
           ],
@@ -420,7 +430,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                     vertical: 8.h,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: context.customColors.accentBlueBg,
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Text(
@@ -428,7 +438,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF2563EB),
+                      color: context.customColors.accentBlue,
                     ),
                   ),
                 ),
@@ -445,10 +455,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       children: [
         Row(
           children: [
-            const Icon(
+            Icon(
               Icons.medication_outlined,
               size: 20,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
             wGap8,
             Text(
@@ -456,7 +466,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
             ),
           ],
@@ -464,9 +474,9 @@ class _PatientProfileViewState extends State<PatientProfileView> {
         hGap12,
         Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.customColors.surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: context.customColors.borderStrong),
           ),
           child: Column(
             children: [
@@ -476,8 +486,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                   decoration: BoxDecoration(
                     border: i == medications.length - 1
                         ? null
-                        : const Border(
-                            bottom: BorderSide(color: Color(0xFFF1F5F9)),
+                        : Border(
+                            bottom: BorderSide(
+                              color: context.customColors.border,
+                            ),
                           ),
                   ),
                   child: Row(
@@ -494,7 +506,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                               style: TextStyle(
                                 fontSize: 13.sp,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primaryColor,
+                                color: context.customColors.textPrimary,
                               ),
                             ),
                             Text(
@@ -504,13 +516,16 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                               ].where((e) => e != null).join(' • '),
                               style: TextStyle(
                                 fontSize: 11.sp,
-                                color: const Color(0xFF94A3B8),
+                                color: context.customColors.textMuted,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+                      Icon(
+                        Icons.chevron_right,
+                        color: context.customColors.borderStrong,
+                      ),
                     ],
                   ),
                 ),
@@ -528,10 +543,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       children: [
         Row(
           children: [
-            const Icon(
+            Icon(
               Icons.contact_emergency_outlined,
               size: 20,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
             wGap8,
             Text(
@@ -539,7 +554,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
             ),
           ],
@@ -548,7 +563,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
         Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: const Color(0xFFF8FAFC),
+            color: context.customColors.scaffoldBackground,
             borderRadius: BorderRadius.circular(16.r),
           ),
           child: Row(
@@ -562,14 +577,14 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.primaryColor,
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     Text(
                       (contact['relationship'] ?? '').toString(),
                       style: TextStyle(
                         fontSize: 12.sp,
-                        color: const Color(0xFF64748B),
+                        color: context.customColors.textSecondary,
                       ),
                     ),
                   ],
@@ -578,9 +593,12 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               if (phone.isNotEmpty)
                 IconButton(
                   onPressed: () => launchUrl(Uri.parse('tel:$phone')),
-                  icon: const Icon(Icons.phone, color: AppColors.primaryColor),
+                  icon: Icon(
+                    Icons.phone,
+                    color: context.customColors.textPrimary,
+                  ),
                   style: IconButton.styleFrom(
-                    backgroundColor: const Color(0xFF13354E),
+                    backgroundColor: context.customColors.brandPrimary,
                     foregroundColor: Colors.white,
                   ),
                 ),
@@ -597,10 +615,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       children: [
         Row(
           children: [
-            const Icon(
+            Icon(
               Icons.gavel_outlined,
               size: 20,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
             wGap8,
             Text(
@@ -608,7 +626,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
             ),
           ],
@@ -616,9 +634,9 @@ class _PatientProfileViewState extends State<PatientProfileView> {
         hGap12,
         Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.customColors.surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: context.customColors.borderStrong),
           ),
           child: Column(
             children: [
@@ -628,8 +646,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                   decoration: BoxDecoration(
                     border: i == consents.length - 1
                         ? null
-                        : const Border(
-                            bottom: BorderSide(color: Color(0xFFF1F5F9)),
+                        : Border(
+                            bottom: BorderSide(
+                              color: context.customColors.border,
+                            ),
                           ),
                   ),
                   child: Row(
@@ -644,7 +664,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.primaryColor,
+                            color: context.customColors.textPrimary,
                           ),
                         ),
                       ),
@@ -656,8 +676,8 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                         color:
                             (consents[i]['granted'] == true ||
                                 consents[i]['status'] == 'granted')
-                            ? const Color(0xFF10B981)
-                            : const Color(0xFFCBD5E1),
+                            ? context.customColors.success
+                            : context.customColors.hintDisabled,
                         size: 20,
                       ),
                     ],
@@ -676,10 +696,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       children: [
         Row(
           children: [
-            const Icon(
+            Icon(
               Icons.warning_amber_rounded,
               size: 20,
-              color: Color(0xFFEF4444),
+              color: context.customColors.danger,
             ),
             wGap8,
             Text(
@@ -687,7 +707,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
             ),
           ],
@@ -696,7 +716,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
         if (allergies == null || allergies.isEmpty)
           Text(
             context.tr.no_allergies_reported,
-            style: TextStyle(fontSize: 12.sp, color: const Color(0xFF94A3B8)),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.customColors.textMuted,
+            ),
           )
         else
           ...allergies.map(
@@ -704,8 +727,8 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               Icons.warning,
               allergy.toString(),
               context.tr.reaction_not_specified,
-              const Color(0xFFFEF2F2),
-              const Color(0xFFEF4444),
+              context.customColors.dangerBg,
+              context.customColors.danger,
             ),
           ),
       ],
@@ -730,7 +753,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           Container(
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.customColors.surface,
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Icon(icon, color: iconColor, size: 20),
@@ -745,7 +768,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
@@ -771,10 +794,10 @@ class _PatientProfileViewState extends State<PatientProfileView> {
       children: [
         Row(
           children: [
-            const Icon(
+            Icon(
               Icons.assignment_outlined,
               size: 20,
-              color: Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
             wGap8,
             Text(
@@ -782,7 +805,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
             ),
           ],
@@ -793,9 +816,9 @@ class _PatientProfileViewState extends State<PatientProfileView> {
           child: Container(
             padding: EdgeInsets.all(16.r),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.customColors.surface,
               borderRadius: BorderRadius.circular(16.r),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: context.customColors.borderStrong),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.02),
@@ -809,12 +832,14 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                 Container(
                   padding: EdgeInsets.all(10.r),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryColor.withValues(alpha: 0.1),
+                    color: context.customColors.brandPrimary.withValues(
+                      alpha: 0.1,
+                    ),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.description_outlined,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                     size: 20,
                   ),
                 ),
@@ -828,7 +853,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                         style: TextStyle(
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.primaryColor,
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                       hGap4,
@@ -838,7 +863,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                             : "Tap to view or fill clinical forms",
                         style: TextStyle(
                           fontSize: 11.sp,
-                          color: const Color(0xFF94A3B8),
+                          color: context.customColors.textMuted,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -847,9 +872,9 @@ class _PatientProfileViewState extends State<PatientProfileView> {
                 ),
                 Transform.flip(
                   flipX: isAr,
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_forward_ios,
-                    color: Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                     size: 16,
                   ),
                 ),

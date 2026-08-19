@@ -45,7 +45,7 @@ class _ChatViewState extends State<ChatView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: _buildAppBar(context),
       body: Column(
         children: [
@@ -95,8 +95,14 @@ class _ChatViewState extends State<ChatView> {
                       final message = messages[i];
                       if (message.sentAt != null) {
                         try {
-                          final date = DateTime.parse(message.sentAt!).toLocal();
-                          final dateOnly = DateTime(date.year, date.month, date.day);
+                          final date = DateTime.parse(
+                            message.sentAt!,
+                          ).toLocal();
+                          final dateOnly = DateTime(
+                            date.year,
+                            date.month,
+                            date.day,
+                          );
                           if (lastDate == null || dateOnly != lastDate) {
                             listItems.add(_buildDateSeparator(dateOnly));
                             lastDate = dateOnly;
@@ -104,11 +110,13 @@ class _ChatViewState extends State<ChatView> {
                         } on Object catch (_) {}
                       }
 
-                      final isMe = message.isMine ??
+                      final isMe =
+                          message.isMine ??
                           (message.sender?.id != null
                               ? message.sender!.id != widget.chat.otherUser?.id
                               : (message.senderId != null &&
-                                  message.senderId != widget.chat.otherUser?.id));
+                                    message.senderId !=
+                                        widget.chat.otherUser?.id));
 
                       listItems.add(
                         Padding(
@@ -128,7 +136,11 @@ class _ChatViewState extends State<ChatView> {
 
                     return ListView.builder(
                       controller: _scrollController,
-                      padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 20.h),
+                      padding: EdgeInsets.only(
+                        left: 20.w,
+                        right: 20.w,
+                        bottom: 20.h,
+                      ),
                       itemCount: listItems.length,
                       itemBuilder: (context, index) {
                         return listItems[index];
@@ -148,24 +160,24 @@ class _ChatViewState extends State<ChatView> {
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       elevation: 0,
       leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: AppColors.primaryColor),
+        icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
         onPressed: () => Navigator.of(context).pop(),
       ),
       title: Row(
         children: [
           CircleAvatar(
             radius: 18.r,
-            backgroundColor: const Color(0xFFE2E8F0),
+            backgroundColor: context.customColors.borderStrong,
             backgroundImage: widget.chat.otherUser?.avatar != null
                 ? NetworkImage(widget.chat.otherUser!.avatar!)
                 : null,
             child: widget.chat.otherUser?.avatar == null
                 ? Icon(
                     Icons.person,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                     size: 20.sp,
                   )
                 : null,
@@ -180,7 +192,7 @@ class _ChatViewState extends State<ChatView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -188,7 +200,7 @@ class _ChatViewState extends State<ChatView> {
                   widget.chat.otherUser?.role ?? "",
                   style: TextStyle(
                     fontSize: 10.sp,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -210,7 +222,7 @@ class _ChatViewState extends State<ChatView> {
       ],*/
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
-        child: Container(color: const Color(0xFFE2E8F0), height: 1),
+        child: Container(color: context.customColors.borderStrong, height: 1),
       ),
     );
   }
@@ -221,21 +233,25 @@ class _ChatViewState extends State<ChatView> {
         margin: EdgeInsets.symmetric(vertical: 12.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: const Color(0xFFFEF3C7),
+          color: context.customColors.warningBg,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: const Color(0xFFFDE68A), width: 0.5),
+          border: Border.all(color: context.customColors.warningBg, width: 0.5),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.lock_outline, size: 14, color: Color(0xFFD97706)),
+            Icon(
+              Icons.lock_outline,
+              size: 14,
+              color: context.customColors.warning,
+            ),
             wGap8,
             Text(
               context.tr.secure_encrypted,
               style: TextStyle(
                 fontSize: 10.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFFB45309),
+                color: context.customColors.warning,
               ),
             ),
           ],
@@ -259,8 +275,22 @@ class _ChatViewState extends State<ChatView> {
       if (isArabic) {
         label = "${dateTime.day}/${dateTime.month}/${dateTime.year}";
       } else {
-        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        label = "${dateTime.day} ${months[dateTime.month - 1]} ${dateTime.year}";
+        const months = [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ];
+        label =
+            "${dateTime.day} ${months[dateTime.month - 1]} ${dateTime.year}";
       }
     }
 
@@ -269,16 +299,19 @@ class _ChatViewState extends State<ChatView> {
         margin: EdgeInsets.only(top: 24.h, bottom: 8.h),
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
         decoration: BoxDecoration(
-          color: const Color(0xFFF1F5F9),
+          color: context.customColors.surfaceMuted,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: const Color(0xFFE2E8F0), width: 0.5),
+          border: Border.all(
+            color: context.customColors.borderStrong,
+            width: 0.5,
+          ),
         ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: 10.sp,
             fontWeight: FontWeight.w600,
-            color: const Color(0xFF64748B),
+            color: context.customColors.textSecondary,
           ),
         ),
       ),
@@ -291,12 +324,20 @@ class _ChatViewState extends State<ChatView> {
       children: [
         CircleAvatar(
           radius: 14.r,
-          backgroundColor: const Color(0xFFE2E8F0),
-          backgroundImage: widget.chat.otherUser?.avatar != null && widget.chat.otherUser!.avatar!.isNotEmpty
+          backgroundColor: context.customColors.borderStrong,
+          backgroundImage:
+              widget.chat.otherUser?.avatar != null &&
+                  widget.chat.otherUser!.avatar!.isNotEmpty
               ? NetworkImage(widget.chat.otherUser!.avatar!)
               : null,
-          child: widget.chat.otherUser?.avatar == null || widget.chat.otherUser!.avatar!.isEmpty
-              ? Icon(Icons.person, color: const Color(0xFF64748B), size: 16.sp)
+          child:
+              widget.chat.otherUser?.avatar == null ||
+                  widget.chat.otherUser!.avatar!.isEmpty
+              ? Icon(
+                  Icons.person,
+                  color: context.customColors.textSecondary,
+                  size: 16.sp,
+                )
               : null,
         ),
         wGap12,
@@ -307,7 +348,7 @@ class _ChatViewState extends State<ChatView> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.customColors.surface,
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(16.r),
                     topRight: Radius.circular(16.r),
@@ -321,13 +362,16 @@ class _ChatViewState extends State<ChatView> {
                       offset: const Offset(0, 3),
                     ),
                   ],
-                  border: Border.all(color: const Color(0xFFE2E8F0), width: 0.5),
+                  border: Border.all(
+                    color: context.customColors.borderStrong,
+                    width: 0.5,
+                  ),
                 ),
                 child: Text(
                   message,
                   style: TextStyle(
                     fontSize: 13.sp,
-                    color: const Color(0xFF1E293B),
+                    color: context.customColors.textPrimary,
                     fontWeight: FontWeight.w500,
                     height: 1.4,
                   ),
@@ -340,7 +384,7 @@ class _ChatViewState extends State<ChatView> {
                   time,
                   style: TextStyle(
                     fontSize: 9.sp,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -366,7 +410,7 @@ class _ChatViewState extends State<ChatView> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryColor,
+                  color: context.customColors.brandPrimary,
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(16.r),
                     topRight: Radius.circular(16.r),
@@ -375,7 +419,9 @@ class _ChatViewState extends State<ChatView> {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primaryColor.withValues(alpha: 0.15),
+                      color: context.customColors.brandPrimary.withValues(
+                        alpha: 0.15,
+                      ),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -397,7 +443,7 @@ class _ChatViewState extends State<ChatView> {
                   time,
                   style: TextStyle(
                     fontSize: 9.sp,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -418,7 +464,7 @@ class _ChatViewState extends State<ChatView> {
         bottom: 10.h,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -426,8 +472,8 @@ class _ChatViewState extends State<ChatView> {
             offset: const Offset(0, -5),
           ),
         ],
-        border: const Border(
-          top: BorderSide(color: Color(0xFFE2E8F0)),
+        border: Border(
+          top: BorderSide(color: context.customColors.borderStrong),
         ),
       ),
       child: SafeArea(
@@ -437,9 +483,9 @@ class _ChatViewState extends State<ChatView> {
             Expanded(
               child: Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: context.customColors.scaffoldBackground,
                   borderRadius: BorderRadius.circular(24.r),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: context.customColors.borderStrong),
                 ),
                 child: TextField(
                   controller: _messageController,
@@ -447,13 +493,13 @@ class _ChatViewState extends State<ChatView> {
                   minLines: 1,
                   style: TextStyle(
                     fontSize: 13.sp,
-                    color: const Color(0xFF1E293B),
+                    color: context.customColors.textPrimary,
                   ),
                   decoration: InputDecoration(
                     hintText: context.tr.type_message,
                     hintStyle: TextStyle(
                       fontSize: 13.sp,
-                      color: const Color(0xFF94A3B8),
+                      color: context.customColors.textMuted,
                     ),
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.symmetric(
@@ -466,7 +512,7 @@ class _ChatViewState extends State<ChatView> {
             ),
             wGap12,
             Material(
-              color: AppColors.primaryColor,
+              color: context.customColors.brandPrimary,
               shape: const CircleBorder(),
               elevation: 2,
               child: InkWell(

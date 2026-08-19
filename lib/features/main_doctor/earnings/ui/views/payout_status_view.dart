@@ -10,7 +10,7 @@ class PayoutStatusView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       body: SafeArea(
         child: ResponsiveScaffoldBody(
           child: Padding(
@@ -20,7 +20,10 @@ class PayoutStatusView extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+                    icon: Icon(
+                      Icons.arrow_back,
+                      color: context.customColors.textPrimary,
+                    ),
                     onPressed: () =>
                         Navigator.of(context).popUntil((r) => r.isFirst),
                   ),
@@ -30,15 +33,15 @@ class PayoutStatusView extends StatelessWidget {
                   width: 100.w,
                   height: 100.w,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: context.customColors.accentBlueBg,
                     shape: BoxShape.circle,
                   ),
                   child: Center(
                     child: Container(
                       width: 64.w,
                       height: 64.w,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF13354E),
+                      decoration: BoxDecoration(
+                        color: context.customColors.brandPrimary,
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -55,30 +58,45 @@ class PayoutStatusView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 22.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 hGap8,
                 Text(
                   context.tr.payout_requested_desc,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13.sp, color: const Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    color: context.customColors.textSecondary,
+                  ),
                 ),
                 hGap32,
                 Container(
                   width: double.infinity,
                   padding: EdgeInsets.all(20.r),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: context.customColors.scaffoldBackground,
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Column(
                     children: [
-                      _row(context.tr.amount_label, '\$${result.amount.toStringAsFixed(2)}'),
+                      _row(
+                        context,
+                        context.tr.amount_label,
+                        '\$${result.amount.toStringAsFixed(2)}',
+                      ),
                       const Divider(height: 24),
-                      _row(context.tr.destination_label, result.destinationLabel),
+                      _row(
+                        context,
+                        context.tr.destination_label,
+                        result.destinationLabel,
+                      ),
                       const Divider(height: 24),
-                      _row(context.tr.estimated_arrival, result.estimatedArrival),
+                      _row(
+                        context,
+                        context.tr.estimated_arrival,
+                        result.estimatedArrival,
+                      ),
                     ],
                   ),
                 ),
@@ -86,8 +104,8 @@ class PayoutStatusView extends StatelessWidget {
                 LinearProgressIndicator(
                   value: 0.4,
                   minHeight: 6.h,
-                  backgroundColor: const Color(0xFFE2E8F0),
-                  color: const Color(0xFF13354E),
+                  backgroundColor: context.customColors.borderStrong,
+                  color: context.customColors.brandPrimary,
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 hGap8,
@@ -96,7 +114,7 @@ class PayoutStatusView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                     letterSpacing: 1,
                   ),
                 ),
@@ -105,8 +123,8 @@ class PayoutStatusView extends StatelessWidget {
                   onPressed: () =>
                       Navigator.of(context).popUntil((r) => r.isFirst),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF13354E),
-                    foregroundColor: Colors.white,
+                    backgroundColor: context.customColors.brandPrimary,
+                    foregroundColor: context.customColors.onBrandPrimary,
                     minimumSize: Size(double.infinity, 56.h),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16.r),
@@ -115,7 +133,10 @@ class PayoutStatusView extends StatelessWidget {
                   ),
                   child: Text(
                     context.tr.done_label,
-                    style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ],
@@ -126,15 +147,21 @@ class PayoutStatusView extends StatelessWidget {
     );
   }
 
-  Widget _row(String label, String value) {
+  Widget _row(BuildContext context, String label, String value) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(color: Color(0xFF64748B), fontSize: 13)),
+        Text(
+          label,
+          style: TextStyle(
+            color: context.customColors.textSecondary,
+            fontSize: 13,
+          ),
+        ),
         Text(
           value,
-          style: const TextStyle(
-            color: Color(0xFF13354E),
+          style: TextStyle(
+            color: context.customColors.textPrimary,
             fontSize: 14,
             fontWeight: FontWeight.w800,
           ),

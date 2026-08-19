@@ -45,8 +45,8 @@ class SocialAuthButtons extends StatelessWidget {
           onPressed: isLoading
               ? null
               : () => context.read<LoginCubit>().loginWithGoogle(),
-          backgroundColor: Colors.white,
-          foregroundColor: const Color.fromARGB(255, 0, 0, 0),
+          backgroundColor: context.customColors.surface,
+          foregroundColor: context.customColors.textPrimary,
           showBorder: true,
         );
 
@@ -123,4 +123,3 @@ class _SocialAuthButton extends StatelessWidget {
     );
   }
 }
-

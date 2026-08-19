@@ -127,7 +127,10 @@ class _RegisterViewState extends State<RegisterView> {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: AppColors.primaryColor),
+            icon: Icon(
+              Icons.arrow_back,
+              color: context.customColors.textPrimary,
+            ),
             onPressed: () {
               Navigator.pop(context);
             },
@@ -147,7 +150,7 @@ class _RegisterViewState extends State<RegisterView> {
                     child: Container(
                       padding: EdgeInsets.all(16.r),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF0F4F7),
+                        color: context.customColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Image.asset(
@@ -162,7 +165,7 @@ class _RegisterViewState extends State<RegisterView> {
                     context.tr.register_account,
                     style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                       fontSize: 22.sp,
-                      color: AppColors.primaryColor,
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   hGap10,
@@ -177,7 +180,7 @@ class _RegisterViewState extends State<RegisterView> {
                   Container(
                     padding: EdgeInsets.all(16.r),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF0F4F7),
+                      color: context.customColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Row(
@@ -185,7 +188,7 @@ class _RegisterViewState extends State<RegisterView> {
                       children: [
                         Icon(
                           Icons.verified_user,
-                          color: AppColors.primaryColor,
+                          color: context.customColors.textPrimary,
                           size: 20.sp,
                         ),
                         wGap12,
@@ -194,7 +197,7 @@ class _RegisterViewState extends State<RegisterView> {
                             context.tr.why_need_this,
                             style: CustomTextStyle.kGreyTextStyle.copyWith(
                               fontSize: 11.sp,
-                              color: AppColors.primaryColor,
+                              color: context.customColors.textPrimary,
                               fontWeight: FontWeight.w500,
                               height: 1.4,
                             ),
@@ -237,7 +240,7 @@ class _RegisterViewState extends State<RegisterView> {
                               style: CustomTextStyle.kBlack700BoldTextStyle
                                   .copyWith(
                                     fontSize: 12.sp,
-                                    color: AppColors.primaryColor,
+                                    color: context.customColors.textPrimary,
                                     fontWeight: FontWeight.w600,
                                   ),
                             ),
@@ -514,7 +517,7 @@ class _FieldLabel extends StatelessWidget {
         style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
           fontSize: 11.sp,
           fontWeight: FontWeight.w600,
-          color: AppColors.primaryColor,
+          color: context.customColors.textPrimary,
         ),
       ),
     );
@@ -542,10 +545,14 @@ class _RoleOption extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 14.h),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryColor : const Color(0xFFF0F4F7),
+          color: isSelected
+              ? context.customColors.brandPrimary
+              : context.customColors.surfaceMuted,
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: isSelected ? AppColors.primaryColor : Colors.transparent,
+            color: isSelected
+                ? context.customColors.brandPrimary
+                : Colors.transparent,
           ),
         ),
         child: Column(
@@ -553,7 +560,9 @@ class _RoleOption extends StatelessWidget {
             Icon(
               icon,
               size: 22.sp,
-              color: isSelected ? Colors.white : AppColors.primaryColor,
+              color: isSelected
+                  ? Colors.white
+                  : context.customColors.textPrimary,
             ),
             hGap4,
             Text(
@@ -561,7 +570,9 @@ class _RoleOption extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
-                color: isSelected ? Colors.white : AppColors.primaryColor,
+                color: isSelected
+                    ? Colors.white
+                    : context.customColors.textPrimary,
               ),
             ),
           ],

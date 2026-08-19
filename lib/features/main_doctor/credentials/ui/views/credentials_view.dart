@@ -38,12 +38,12 @@ class _CredentialsViewState extends State<CredentialsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -51,7 +51,7 @@ class _CredentialsViewState extends State<CredentialsView> {
           style: TextStyle(
             fontSize: 17.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
       ),
@@ -59,8 +59,10 @@ class _CredentialsViewState extends State<CredentialsView> {
         builder: (context, state) {
           final data = state.data;
           if (state.isLoading && data == null) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             );
           }
           if (data == null) return const SizedBox.shrink();
@@ -73,13 +75,16 @@ class _CredentialsViewState extends State<CredentialsView> {
                   style: TextStyle(
                     fontSize: 22.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 hGap6,
                 Text(
                   context.tr.credentials_subtitle,
-                  style: TextStyle(fontSize: 13.sp, color: const Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    color: context.customColors.textSecondary,
+                  ),
                 ),
                 hGap24,
                 Row(
@@ -90,12 +95,15 @@ class _CredentialsViewState extends State<CredentialsView> {
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF13354E),
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     Text(
                       '${data.documents.length} ${context.tr.total_caps}',
-                      style: TextStyle(fontSize: 12.sp, color: const Color(0xFF94A3B8)),
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: context.customColors.textMuted,
+                      ),
                     ),
                   ],
                 ),
@@ -111,12 +119,12 @@ class _CredentialsViewState extends State<CredentialsView> {
                       child: Column(
                         children: [
                           state.isUploading
-                              ? const CircularProgressIndicator(
-                                  color: Color(0xFF13354E),
+                              ? CircularProgressIndicator(
+                                  color: context.customColors.brandPrimary,
                                 )
-                              : const Icon(
+                              : Icon(
                                   Icons.upload_file_outlined,
-                                  color: Color(0xFF94A3B8),
+                                  color: context.customColors.textMuted,
                                   size: 28,
                                 ),
                           hGap8,
@@ -125,7 +133,7 @@ class _CredentialsViewState extends State<CredentialsView> {
                             style: TextStyle(
                               fontSize: 13.sp,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF64748B),
+                              color: context.customColors.textSecondary,
                             ),
                           ),
                         ],
@@ -139,7 +147,7 @@ class _CredentialsViewState extends State<CredentialsView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 hGap16,
@@ -155,27 +163,42 @@ class _CredentialsViewState extends State<CredentialsView> {
 
   Widget _buildDocumentCard(CredentialDocument doc) {
     final palette = switch (doc.status) {
-      'verified' => (const Color(0xFFDCFCE7), const Color(0xFF16A34A), context.tr.verified_label),
-      'expiring' => (const Color(0xFFFEE2E2), const Color(0xFFDC2626), context.tr.expiring_soon),
-      _ => (const Color(0xFFF1F5F9), const Color(0xFF64748B), context.tr.pending_label),
+      'verified' => (
+        context.customColors.successBg,
+        context.customColors.success,
+        context.tr.verified_label,
+      ),
+      'expiring' => (
+        context.customColors.dangerBg,
+        context.customColors.dangerStrong,
+        context.tr.expiring_soon,
+      ),
+      _ => (
+        context.customColors.surfaceMuted,
+        context.customColors.textSecondary,
+        context.tr.pending_label,
+      ),
     };
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
           Container(
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: context.customColors.accentBlueBg,
               borderRadius: BorderRadius.circular(10.r),
             ),
-            child: const Icon(Icons.badge_outlined, color: Color(0xFF2563EB)),
+            child: Icon(
+              Icons.badge_outlined,
+              color: context.customColors.accentBlue,
+            ),
           ),
           wGap12,
           Expanded(
@@ -187,18 +210,24 @@ class _CredentialsViewState extends State<CredentialsView> {
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 if (doc.expiresLabel != null)
                   Text(
                     doc.expiresLabel!,
-                    style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: context.customColors.textMuted,
+                    ),
                   )
                 else
                   Text(
                     context.tr.awaiting_verification,
-                    style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: context.customColors.textMuted,
+                    ),
                   ),
               ],
             ),
@@ -211,7 +240,11 @@ class _CredentialsViewState extends State<CredentialsView> {
             ),
             child: Text(
               palette.$3,
-              style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w800, color: palette.$2),
+              style: TextStyle(
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w800,
+                color: palette.$2,
+              ),
             ),
           ),
         ],
@@ -223,9 +256,9 @@ class _CredentialsViewState extends State<CredentialsView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         children: [
@@ -247,14 +280,17 @@ class _CredentialsViewState extends State<CredentialsView> {
                 width: 8,
                 height: 8,
                 margin: EdgeInsets.only(top: 5.h),
-                decoration: const BoxDecoration(
-                  color: Color(0xFF13354E),
+                decoration: BoxDecoration(
+                  color: context.customColors.brandPrimary,
                   shape: BoxShape.circle,
                 ),
               ),
               if (!isLast)
                 Expanded(
-                  child: Container(width: 1.5, color: const Color(0xFFE2E8F0)),
+                  child: Container(
+                    width: 1.5,
+                    color: context.customColors.borderStrong,
+                  ),
                 ),
             ],
           ),
@@ -270,12 +306,15 @@ class _CredentialsViewState extends State<CredentialsView> {
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   Text(
                     event.date,
-                    style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: context.customColors.textMuted,
+                    ),
                   ),
                   if (event.detail != null) ...[
                     hGap4,
@@ -284,7 +323,7 @@ class _CredentialsViewState extends State<CredentialsView> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontStyle: FontStyle.italic,
-                        color: const Color(0xFF64748B),
+                        color: context.customColors.textSecondary,
                       ),
                     ),
                   ],
@@ -306,9 +345,9 @@ class DottedContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.customColors.borderStrong),
       ),
       child: child,
     );

@@ -158,4 +158,10 @@ class AssignmentsState with _$AssignmentsState {
   const factory AssignmentsState.escalateVisitSuccess() = _EscalateVisitSuccess;
   const factory AssignmentsState.escalateVisitError(String message) =
       _EscalateVisitError;
+
+  // Patient ID photo capture (check-in verification)
+  const factory AssignmentsState.uploadIdPhotoLoading() = _UploadIdPhotoLoading;
+  const factory AssignmentsState.uploadIdPhotoSuccess() = _UploadIdPhotoSuccess;
+  const factory AssignmentsState.uploadIdPhotoError(String message) =
+      _UploadIdPhotoError;
 }

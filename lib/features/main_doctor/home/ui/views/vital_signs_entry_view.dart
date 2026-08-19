@@ -79,12 +79,15 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
         );
 
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
@@ -92,7 +95,7 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             centerTitle: true,
@@ -109,7 +112,7 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   hGap8,
@@ -117,7 +120,7 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
                     context.tr.vitals_description,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: const Color(0xFF64748B),
+                      color: context.customColors.textSecondary,
                     ),
                   ),
                   hGap24,
@@ -233,7 +236,7 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
                     onPressed: isLoading ? null : _submit,
                     style: ElevatedButton.styleFrom(
                       minimumSize: Size(double.infinity, 56.h),
-                      backgroundColor: const Color(0xFF13354E),
+                      backgroundColor: context.customColors.brandPrimary,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16.r),
                       ),
@@ -265,7 +268,7 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
       style: TextStyle(
         fontSize: 14.sp,
         fontWeight: FontWeight.w800,
-        color: const Color(0xFF94A3B8),
+        color: context.customColors.textMuted,
         letterSpacing: 0.5,
       ),
     );
@@ -288,7 +291,7 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: FontWeight.w600,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap8,
@@ -296,24 +299,37 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
           controller: controller,
           keyboardType: keyboardType,
           maxLines: maxLines,
-          style: TextStyle(fontSize: 14.sp, color: const Color(0xFF13354E)),
-          validator: validator ?? (value) {
-            if (value == null || value.isEmpty) {
-              return context.tr.field_is_required;
-            }
-            return null;
-          },
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: context.customColors.textPrimary,
+          ),
+          validator:
+              validator ??
+              (value) {
+                if (value == null || value.isEmpty) {
+                  return context.tr.field_is_required;
+                }
+                return null;
+              },
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: TextStyle(color: const Color(0xFF94A3B8), fontSize: 14.sp),
-            prefixIcon: icon != null ? Icon(icon, color: const Color(0xFF94A3B8), size: 20) : null,
+            hintStyle: TextStyle(
+              color: context.customColors.textMuted,
+              fontSize: 14.sp,
+            ),
+            prefixIcon: icon != null
+                ? Icon(icon, color: context.customColors.textMuted, size: 20)
+                : null,
             filled: true,
-            fillColor: const Color(0xFFF8FAFC),
+            fillColor: context.customColors.scaffoldBackground,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide.none,
             ),
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 16.h,
+            ),
           ),
         ),
       ],

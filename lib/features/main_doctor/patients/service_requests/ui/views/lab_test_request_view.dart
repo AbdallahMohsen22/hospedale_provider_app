@@ -7,7 +7,11 @@ import 'package:hospedale_provider_app/features/main_doctor/patients/service_req
 import 'package:hospedale_provider_app/features/main_doctor/patients/service_requests/ui/views/request_submitted_view.dart';
 
 class LabTestRequestView extends StatefulWidget {
-  const LabTestRequestView({required this.visitId, required this.patientName, super.key});
+  const LabTestRequestView({
+    required this.visitId,
+    required this.patientName,
+    super.key,
+  });
   final int visitId;
   final String patientName;
 
@@ -49,22 +53,31 @@ class _LabTestRequestViewState extends State<LabTestRequestView> {
       listener: (context, state) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => RequestSubmittedView(result: state.result!)),
+          MaterialPageRoute(
+            builder: (_) => RequestSubmittedView(result: state.result!),
+          ),
         );
       },
       builder: (context, state) {
         return Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: context.customColors.scaffoldBackground,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
               context.tr.request_lab_test,
-              style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
+                color: context.customColors.textPrimary,
+              ),
             ),
           ),
           body: ResponsiveScaffoldBody(
@@ -74,24 +87,49 @@ class _LabTestRequestViewState extends State<LabTestRequestView> {
                 Container(
                   padding: EdgeInsets.all(14.r),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.customColors.surface,
                     borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: const Color(0xFFF1F5F9)),
+                    border: Border.all(color: context.customColors.border),
                   ),
                   child: Row(
                     children: [
-                      CircleAvatar(radius: 20.r, backgroundColor: const Color(0xFFF1F5F9), child: const Icon(Icons.person, color: Color(0xFF94A3B8))),
+                      CircleAvatar(
+                        radius: 20.r,
+                        backgroundColor: context.customColors.surfaceMuted,
+                        child: Icon(
+                          Icons.person,
+                          color: context.customColors.textMuted,
+                        ),
+                      ),
                       wGap12,
-                      Text(widget.patientName, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                      Text(
+                        widget.patientName,
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w800,
+                          color: context.customColors.textPrimary,
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 hGap20,
                 Row(
                   children: [
-                    const Icon(Icons.biotech_outlined, color: Color(0xFF13354E), size: 18),
+                    Icon(
+                      Icons.biotech_outlined,
+                      color: context.customColors.textPrimary,
+                      size: 18,
+                    ),
                     wGap8,
-                    Text(context.tr.select_lab_tests, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                    Text(
+                      context.tr.select_lab_tests,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
                   ],
                 ),
                 hGap12,
@@ -107,23 +145,59 @@ class _LabTestRequestViewState extends State<LabTestRequestView> {
                 hGap20,
                 Row(
                   children: [
-                    const Icon(Icons.priority_high, color: Color(0xFFD97706), size: 18),
+                    Icon(
+                      Icons.priority_high,
+                      color: context.customColors.warning,
+                      size: 18,
+                    ),
                     wGap8,
-                    Text(context.tr.order_priority, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                    Text(
+                      context.tr.order_priority,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
                   ],
                 ),
                 hGap12,
                 Row(
                   children: [
-                    Expanded(child: _priorityChip('routine', context.tr.routine_label, context.tr.hours_24_48)),
+                    Expanded(
+                      child: _priorityChip(
+                        'routine',
+                        context.tr.routine_label,
+                        context.tr.hours_24_48,
+                      ),
+                    ),
                     wGap12,
-                    Expanded(child: _priorityChip('urgent', context.tr.urgent_label, context.tr.hours_4_6)),
+                    Expanded(
+                      child: _priorityChip(
+                        'urgent',
+                        context.tr.urgent_label,
+                        context.tr.hours_4_6,
+                      ),
+                    ),
                   ],
                 ),
                 hGap12,
-                _priorityChip('stat', context.tr.stat_label, context.tr.immediate_label, fullWidth: true, isDanger: true),
+                _priorityChip(
+                  'stat',
+                  context.tr.stat_label,
+                  context.tr.immediate_label,
+                  fullWidth: true,
+                  isDanger: true,
+                ),
                 hGap20,
-                Text(context.tr.clinical_notes, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                Text(
+                  context.tr.clinical_notes,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textPrimary,
+                  ),
+                ),
                 hGap8,
                 TextField(
                   controller: _notesController,
@@ -131,44 +205,85 @@ class _LabTestRequestViewState extends State<LabTestRequestView> {
                   decoration: InputDecoration(
                     hintText: context.tr.indicate_symptoms_hint,
                     filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
+                    fillColor: context.customColors.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                      borderSide: BorderSide(
+                        color: context.customColors.borderStrong,
+                      ),
+                    ),
                   ),
                 ),
                 hGap20,
                 Container(
                   padding: EdgeInsets.all(16.r),
-                  decoration: BoxDecoration(color: const Color(0xFF13354E), borderRadius: BorderRadius.circular(16.r)),
+                  decoration: BoxDecoration(
+                    color: context.customColors.brandPrimary,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
                   child: Column(
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(context.tr.selected_tests, style: TextStyle(fontSize: 12.sp, color: Colors.white.withValues(alpha: 0.7))),
-                          Text('${_selectedTests.length}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Colors.white)),
+                          Text(
+                            context.tr.selected_tests,
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              color: Colors.white.withValues(alpha: 0.7),
+                            ),
+                          ),
+                          Text(
+                            '${_selectedTests.length}',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
                         ],
                       ),
                       hGap12,
                       ElevatedButton(
                         onPressed: _selectedTests.isEmpty || state.isSubmitting
                             ? null
-                            : () => context.read<ServiceRequestCubit>().submitLabRequest(
-                                  visitId: widget.visitId,
-                                  tests: _selectedTests.toList(),
-                                  priority: _priority,
-                                  notes: _notesController.text,
-                                ),
+                            : () => context
+                                  .read<ServiceRequestCubit>()
+                                  .submitLabRequest(
+                                    visitId: widget.visitId,
+                                    tests: _selectedTests.toList(),
+                                    priority: _priority,
+                                    notes: _notesController.text,
+                                  ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF3B82F6),
-                          disabledBackgroundColor: const Color(0xFF3B82F6).withValues(alpha: 0.4),
+                          backgroundColor: context.customColors.accentBlue,
+                          disabledBackgroundColor: context
+                              .customColors
+                              .accentBlue
+                              .withValues(alpha: 0.4),
                           foregroundColor: Colors.white,
                           minimumSize: Size(double.infinity, 52.h),
                           elevation: 0,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
                         ),
                         child: state.isSubmitting
-                            ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                            : Text(context.tr.submit_request, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700)),
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Text(
+                                context.tr.submit_request,
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                       ),
                     ],
                   ),
@@ -185,13 +300,20 @@ class _LabTestRequestViewState extends State<LabTestRequestView> {
   Widget _buildTestCard(String test) {
     final selected = _selectedTests.contains(test);
     return GestureDetector(
-      onTap: () => setState(() => selected ? _selectedTests.remove(test) : _selectedTests.add(test)),
+      onTap: () => setState(
+        () => selected ? _selectedTests.remove(test) : _selectedTests.add(test),
+      ),
       child: Container(
         padding: EdgeInsets.all(12.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: selected ? const Color(0xFF13354E) : const Color(0xFFE2E8F0), width: selected ? 2 : 1),
+          border: Border.all(
+            color: selected
+                ? context.customColors.textPrimary
+                : context.customColors.borderStrong,
+            width: selected ? 2 : 1,
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,40 +321,87 @@ class _LabTestRequestViewState extends State<LabTestRequestView> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Icon(_testIcons[test], color: const Color(0xFF13354E), size: 20),
+                Icon(
+                  _testIcons[test],
+                  color: context.customColors.textPrimary,
+                  size: 20,
+                ),
                 Icon(
                   selected ? Icons.check_box : Icons.check_box_outline_blank,
-                  color: selected ? const Color(0xFF13354E) : const Color(0xFFCBD5E1),
+                  color: selected
+                      ? context.customColors.textPrimary
+                      : context.customColors.hintDisabled,
                   size: 18,
                 ),
               ],
             ),
             const Spacer(),
-            Text(test, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-            Text(_testSubtitles[test] ?? '', style: TextStyle(fontSize: 9.sp, color: const Color(0xFF94A3B8))),
+            Text(
+              test,
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w800,
+                color: context.customColors.textPrimary,
+              ),
+            ),
+            Text(
+              _testSubtitles[test] ?? '',
+              style: TextStyle(
+                fontSize: 9.sp,
+                color: context.customColors.textMuted,
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _priorityChip(String value, String label, String subtitle, {bool fullWidth = false, bool isDanger = false}) {
+  Widget _priorityChip(
+    String value,
+    String label,
+    String subtitle, {
+    bool fullWidth = false,
+    bool isDanger = false,
+  }) {
     final selected = _priority == value;
-    final color = isDanger ? const Color(0xFFDC2626) : const Color(0xFF13354E);
+    final color = isDanger
+        ? context.customColors.dangerStrong
+        : context.customColors.textPrimary;
     return GestureDetector(
       onTap: () => setState(() => _priority = value),
       child: Container(
         width: fullWidth ? double.infinity : null,
         padding: EdgeInsets.symmetric(vertical: 12.h),
         decoration: BoxDecoration(
-          color: selected ? (isDanger ? const Color(0xFFFEF2F2) : const Color(0xFFEFF6FF)) : Colors.white,
+          color: selected
+              ? (isDanger
+                    ? context.customColors.dangerBg
+                    : context.customColors.accentBlueBg)
+              : context.customColors.surface,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: selected ? color : const Color(0xFFE2E8F0), width: selected ? 2 : 1),
+          border: Border.all(
+            color: selected ? color : context.customColors.borderStrong,
+            width: selected ? 2 : 1,
+          ),
         ),
         child: Column(
           children: [
-            Text(label, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: color)),
-            Text(subtitle, style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8))),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w800,
+                color: color,
+              ),
+            ),
+            Text(
+              subtitle,
+              style: TextStyle(
+                fontSize: 10.sp,
+                color: context.customColors.textMuted,
+              ),
+            ),
           ],
         ),
       ),

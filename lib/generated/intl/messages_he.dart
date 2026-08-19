@@ -496,6 +496,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "card_number": MessageLookupByLibrary.simpleMessage("מספר כרטיס בנק"),
     "care_plan_label": MessageLookupByLibrary.simpleMessage("תוכנית טיפול"),
+    "case_id_label": MessageLookupByLibrary.simpleMessage("מספר תיק"),
     "cash_label": MessageLookupByLibrary.simpleMessage("מזומן"),
     "cash_method": MessageLookupByLibrary.simpleMessage("מזומנים"),
     "cash_method_desc": MessageLookupByLibrary.simpleMessage(
@@ -670,6 +671,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "consent_confirmed_signed": MessageLookupByLibrary.simpleMessage(
       "הסכמה לטיפול אושרה ונחתמה",
+    ),
+    "consent_required": MessageLookupByLibrary.simpleMessage(
+      "יש לאשר את הסכמת המטופל לפני ההמשך",
     ),
     "consent_treatment_label": MessageLookupByLibrary.simpleMessage(
       "הסכמה לטיפול",
@@ -1269,7 +1273,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "hypertension": MessageLookupByLibrary.simpleMessage("לחץ דם גבוה"),
     "i_agree_on": MessageLookupByLibrary.simpleMessage("אני מסכים"),
     "i_am_a": MessageLookupByLibrary.simpleMessage("אני"),
+    "id_photo_captured": MessageLookupByLibrary.simpleMessage(
+      "תמונת התעודה צולמה ונשמרה",
+    ),
     "id_prefix": MessageLookupByLibrary.simpleMessage("מזהה: #HOSP-"),
+    "id_verified_caps": MessageLookupByLibrary.simpleMessage("אומת"),
     "identity_verified": MessageLookupByLibrary.simpleMessage("זהות מאומתת"),
     "ignore": MessageLookupByLibrary.simpleMessage("התעלם"),
     "imaging": MessageLookupByLibrary.simpleMessage("צילומי רנטגן"),
@@ -2002,6 +2010,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_enter_valid_email": MessageLookupByLibrary.simpleMessage(
       "נא להזין כתובת אימייל תקינה",
     ),
+    "please_fill_required_fields": MessageLookupByLibrary.simpleMessage(
+      "נא למלא את כל השדות הנדרשים לפני שתמשיך",
+    ),
     "please_select_doctor": MessageLookupByLibrary.simpleMessage(
       "נא לבחור רופא מהרשימה",
     ),
@@ -2288,6 +2299,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reset_password": MessageLookupByLibrary.simpleMessage("הגדר סיסמה חדשה"),
     "respiratory_rate": MessageLookupByLibrary.simpleMessage("קצב נשימה"),
     "restrooms": MessageLookupByLibrary.simpleMessage("שרותים"),
+    "retake_label": MessageLookupByLibrary.simpleMessage("צילום מחדש"),
     "retry": MessageLookupByLibrary.simpleMessage("נסה שוב"),
     "return_home": MessageLookupByLibrary.simpleMessage("חזור הביתה"),
     "return_to_execution": MessageLookupByLibrary.simpleMessage("חזרה ליישום"),
@@ -2317,6 +2329,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_slot": MessageLookupByLibrary.simpleMessage("שמור תקופה"),
     "save_vitals": MessageLookupByLibrary.simpleMessage("שמירת סימנים חיוניים"),
     "saved_locations": MessageLookupByLibrary.simpleMessage("מיקומים שמורים"),
+    "scan_id_required": MessageLookupByLibrary.simpleMessage(
+      "יש לסרוק את תעודת המטופל לפני ההמשך",
+    ),
+    "scan_id_with_camera": MessageLookupByLibrary.simpleMessage("סריקה במצלמה"),
+    "scan_patient_id": MessageLookupByLibrary.simpleMessage(
+      "סריקת תעודת מטופל",
+    ),
     "schedule": MessageLookupByLibrary.simpleMessage("לוח"),
     "schedule_label": MessageLookupByLibrary.simpleMessage("לוח"),
     "schedule_new_absence": MessageLookupByLibrary.simpleMessage(
@@ -2602,6 +2621,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tap_for_directions": MessageLookupByLibrary.simpleMessage(
       "הקש לקבלת הוראות הגעה",
     ),
+    "tap_to_scan_id": MessageLookupByLibrary.simpleMessage("הקש לסריקת תעודה"),
     "task_adherence": MessageLookupByLibrary.simpleMessage("עמידה במשימות"),
     "tax_included_label": MessageLookupByLibrary.simpleMessage("כולל מע\"מ"),
     "technical_support": MessageLookupByLibrary.simpleMessage("תמיכה טכנית"),
@@ -2717,6 +2737,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "updates": MessageLookupByLibrary.simpleMessage("עדכונים"),
     "upload": MessageLookupByLibrary.simpleMessage("העלאה"),
+    "upload_failed_caps": MessageLookupByLibrary.simpleMessage(
+      "ההעלאה נכשלה - הקש לניסיון חוזר",
+    ),
     "upload_id_document": MessageLookupByLibrary.simpleMessage(
       "העלאת תעודה מזהה",
     ),

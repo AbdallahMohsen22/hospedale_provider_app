@@ -20,6 +20,8 @@ import 'package:hospedale_provider_app/core/service/social_auth_service.dart'
     as _i285;
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart'
     as _i389;
+import 'package:hospedale_provider_app/core/theme/cubit/theme_cubit.dart'
+    as _i560;
 import 'package:hospedale_provider_app/cubits/language_cubit/language_cubit.dart'
     as _i379;
 import 'package:hospedale_provider_app/cubits/location_cubit/location_cubit.dart'
@@ -146,6 +148,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i667.LocationCubit>(() => appModule.getLocationCubit());
     gh.lazySingleton<_i379.LanguageCubit>(() => appModule.getLanguageCubit());
+    gh.lazySingleton<_i560.ThemeCubit>(() => appModule.getThemeCubit());
     gh.lazySingleton<_i285.SocialAuthService>(() => _i285.SocialAuthService());
     gh.lazySingleton<_i92.ApiClient>(
       () => appModule.getApiClient(gh<_i361.Dio>()),

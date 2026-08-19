@@ -92,15 +92,15 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
             : _fallbackFluids;
 
         return Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: context.customColors.scaffoldBackground,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(
+              icon: Icon(
                 Icons.arrow_back,
                 size: 16,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
               onPressed: () => Navigator.pop(context),
             ),
@@ -109,7 +109,7 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
           ),
@@ -161,7 +161,7 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
@@ -174,8 +174,11 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
         children: [
           CircleAvatar(
             radius: 28.r,
-            backgroundColor: const Color(0xFFE2E8F0),
-            child: const Icon(Icons.person, color: Color(0xFF64748B)),
+            backgroundColor: context.customColors.borderStrong,
+            child: Icon(
+              Icons.person,
+              color: context.customColors.textSecondary,
+            ),
           ),
           wGap16,
           Expanded(
@@ -187,14 +190,14 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   "${patient?.age ?? ''} ${context.tr.yrs_label} • ${patient?.bloodType ?? '--'}",
                   style: TextStyle(
                     fontSize: 13.sp,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                 ),
               ],
@@ -211,7 +214,7 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
       style: TextStyle(
         fontSize: 12.sp,
         fontWeight: FontWeight.w800,
-        color: const Color(0xFF64748B),
+        color: context.customColors.textSecondary,
       ),
     );
   }
@@ -243,12 +246,12 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
           },
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.customColors.surface,
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
                 color: isSelected
-                    ? const Color(0xFF13354E)
-                    : const Color(0xFFE2E8F0),
+                    ? context.customColors.brandPrimary
+                    : context.customColors.borderStrong,
                 width: isSelected ? 2 : 1,
               ),
             ),
@@ -261,17 +264,17 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
                     color: isSelected
-                        ? const Color(0xFF13354E)
-                        : const Color(0xFF64748B),
+                        ? context.customColors.textPrimary
+                        : context.customColors.textSecondary,
                   ),
                 ),
                 if (isSelected)
-                  const Positioned(
+                  Positioned(
                     right: 8,
                     child: Icon(
                       Icons.check_circle,
                       size: 16,
-                      color: Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
               ],
@@ -295,24 +298,27 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
           style: TextStyle(
             fontSize: 10.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF94A3B8),
+            color: context.customColors.textMuted,
           ),
         ),
         hGap8,
         TextField(
           controller: controller,
           keyboardType: keyboardType,
-          style: TextStyle(fontSize: 14.sp, color: const Color(0xFF13354E)),
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: context.customColors.textPrimary,
+          ),
           decoration: InputDecoration(
             contentPadding: EdgeInsets.symmetric(
               horizontal: 16.w,
               vertical: 12.h,
             ),
             filled: true,
-            fillColor: Colors.white,
+            fillColor: context.customColors.surface,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+              borderSide: BorderSide(color: context.customColors.borderStrong),
             ),
           ),
         ),
@@ -324,9 +330,9 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
     return Container(
       height: 200.h,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Stack(
         alignment: Alignment.center,
@@ -334,7 +340,7 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
           Icon(
             Icons.person,
             size: 120,
-            color: const Color(0xFFCBD5E1).withValues(alpha: 0.5),
+            color: context.customColors.hintDisabled.withValues(alpha: 0.5),
           ),
           Column(
             children: [
@@ -370,13 +376,13 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
           margin: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
             color: isSelected
-                ? const Color(0xFF13354E).withValues(alpha: 0.1)
+                ? context.customColors.brandPrimary.withValues(alpha: 0.1)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
               color: isSelected
-                  ? const Color(0xFF13354E)
-                  : const Color(0xFFE2E8F0),
+                  ? context.customColors.brandPrimary
+                  : context.customColors.borderStrong,
             ),
           ),
           child: Center(
@@ -386,8 +392,8 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w800,
                 color: isSelected
-                    ? const Color(0xFF13354E)
-                    : const Color(0xFF64748B),
+                    ? context.customColors.textPrimary
+                    : context.customColors.textSecondary,
               ),
             ),
           ),
@@ -399,7 +405,7 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
   Widget _buildBottomButton(bool isSubmitting) {
     return Container(
       padding: EdgeInsets.all(24.w),
-      decoration: const BoxDecoration(color: Colors.white),
+      decoration: BoxDecoration(color: context.customColors.surface),
       child: SafeArea(
         child: ElevatedButton.icon(
           onPressed: isSubmitting ? null : _submit,
@@ -415,7 +421,7 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
               : const Icon(Icons.check_circle_outline),
           label: Text(context.tr.submit_iv_report),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF13354E),
+            backgroundColor: context.customColors.brandPrimary,
             foregroundColor: Colors.white,
             minimumSize: Size(double.infinity, 60.h),
             shape: RoundedRectangleBorder(

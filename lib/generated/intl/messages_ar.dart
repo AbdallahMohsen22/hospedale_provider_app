@@ -524,6 +524,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "card_number": MessageLookupByLibrary.simpleMessage("رقم البطاقة البنكيه"),
     "care_plan_label": MessageLookupByLibrary.simpleMessage("خطة الرعاية"),
+    "case_id_label": MessageLookupByLibrary.simpleMessage("رقم الحالة"),
     "cash_label": MessageLookupByLibrary.simpleMessage("نقداً"),
     "cash_method": MessageLookupByLibrary.simpleMessage("كاش"),
     "cash_method_desc": MessageLookupByLibrary.simpleMessage(
@@ -700,6 +701,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "consent_confirmed_signed": MessageLookupByLibrary.simpleMessage(
       "تم تأكيد وتوقيع الموافقة على العلاج",
+    ),
+    "consent_required": MessageLookupByLibrary.simpleMessage(
+      "يرجى تأكيد موافقة المريض قبل المتابعة",
     ),
     "consent_treatment_label": MessageLookupByLibrary.simpleMessage(
       "الموافقة على العلاج",
@@ -1342,7 +1346,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "i_agree_on": MessageLookupByLibrary.simpleMessage("اوافق على"),
     "i_am_a": MessageLookupByLibrary.simpleMessage("أنا"),
     "id_number": MessageLookupByLibrary.simpleMessage("رقم الهوية"),
+    "id_photo_captured": MessageLookupByLibrary.simpleMessage(
+      "تم التقاط صورة الهوية وحفظها",
+    ),
     "id_prefix": MessageLookupByLibrary.simpleMessage("معرف: #HOSP-"),
+    "id_verified_caps": MessageLookupByLibrary.simpleMessage("تم التحقق"),
     "identity_verified": MessageLookupByLibrary.simpleMessage(
       "تم التحقق من الهوية",
     ),
@@ -2105,6 +2113,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_enter_valid_email": MessageLookupByLibrary.simpleMessage(
       "يرجى إدخال بريد إلكتروني صالح",
     ),
+    "please_fill_required_fields": MessageLookupByLibrary.simpleMessage(
+      "يرجى تعبئة جميع الحقول المطلوبة قبل المتابعة",
+    ),
     "please_select_doctor": MessageLookupByLibrary.simpleMessage(
       "الرجاء اختيار طبيب",
     ),
@@ -2424,6 +2435,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "respiratory_rate": MessageLookupByLibrary.simpleMessage("معدل التنفس"),
     "restrooms": MessageLookupByLibrary.simpleMessage("دورات مياه"),
+    "retake_label": MessageLookupByLibrary.simpleMessage("إعادة الالتقاط"),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "return_to_execution": MessageLookupByLibrary.simpleMessage(
       "العودة إلى التنفيذ",
@@ -2458,6 +2470,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_slot": MessageLookupByLibrary.simpleMessage("حفظ الفترة"),
     "save_vitals": MessageLookupByLibrary.simpleMessage("حفظ العلامات الحيوية"),
     "saved_locations": MessageLookupByLibrary.simpleMessage("المواقع المحفوظة"),
+    "scan_id_required": MessageLookupByLibrary.simpleMessage(
+      "يرجى مسح هوية المريض قبل المتابعة",
+    ),
+    "scan_id_with_camera": MessageLookupByLibrary.simpleMessage(
+      "المسح بالكاميرا",
+    ),
+    "scan_patient_id": MessageLookupByLibrary.simpleMessage("مسح هوية المريض"),
     "schedule": MessageLookupByLibrary.simpleMessage("الجدول"),
     "schedule_label": MessageLookupByLibrary.simpleMessage("الجدول"),
     "schedule_new_absence": MessageLookupByLibrary.simpleMessage(
@@ -2761,6 +2780,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tap_for_directions": MessageLookupByLibrary.simpleMessage(
       "اضغط للحصول على الاتجاهات",
     ),
+    "tap_to_scan_id": MessageLookupByLibrary.simpleMessage("اضغط لمسح الهوية"),
     "task_adherence": MessageLookupByLibrary.simpleMessage("الالتزام بالمهام"),
     "tax_included_label": MessageLookupByLibrary.simpleMessage("شامل الضريبة"),
     "technical_support": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
@@ -2882,6 +2902,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "updates": MessageLookupByLibrary.simpleMessage("التحديثات"),
     "upload": MessageLookupByLibrary.simpleMessage("رفع"),
+    "upload_failed_caps": MessageLookupByLibrary.simpleMessage(
+      "فشل الرفع - اضغط للمحاولة مجددًا",
+    ),
     "upload_id_document": MessageLookupByLibrary.simpleMessage(
       "تحميل وثيقة الهوية",
     ),

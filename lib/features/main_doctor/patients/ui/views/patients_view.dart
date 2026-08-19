@@ -31,9 +31,9 @@ class _PatientsViewState extends State<PatientsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         /*leading: IconButton(
           icon: const Icon(Icons.menu, color: Color(0xFF13354E)),
@@ -44,7 +44,7 @@ class _PatientsViewState extends State<PatientsView> {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         centerTitle: true,
@@ -66,38 +66,40 @@ class _PatientsViewState extends State<PatientsView> {
       ),
       body: ResponsiveScaffoldBody(
         child: Column(
-        children: [
-          _buildSearchBar(),
-          //_buildTabs(),
-          Expanded(
-            child: BlocBuilder<DoctorPatientsCubit, DoctorPatientsState>(
-              builder: (context, state) {
-                return state.maybeWhen(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  success: (patients) {
-                    if (patients.isEmpty) {
-                      return Center(child: Text(context.tr.no_patients_found));
-                    }
-                    return ListView.builder(
-                      padding: EdgeInsets.only(
-                        left: 16.w,
-                        right: 16.w,
-                        bottom: 150.w,
-                      ),
-                      itemCount: patients.length,
-                      itemBuilder: (context, index) {
-                        return _buildPatientListItem(patients[index]);
-                      },
-                    );
-                  },
-                  error: (message) => Center(child: Text(message)),
-                  orElse: () => const SizedBox.shrink(),
-                );
-              },
+          children: [
+            _buildSearchBar(),
+            //_buildTabs(),
+            Expanded(
+              child: BlocBuilder<DoctorPatientsCubit, DoctorPatientsState>(
+                builder: (context, state) {
+                  return state.maybeWhen(
+                    loading: () =>
+                        const Center(child: CircularProgressIndicator()),
+                    success: (patients) {
+                      if (patients.isEmpty) {
+                        return Center(
+                          child: Text(context.tr.no_patients_found),
+                        );
+                      }
+                      return ListView.builder(
+                        padding: EdgeInsets.only(
+                          left: 16.w,
+                          right: 16.w,
+                          bottom: 150.w,
+                        ),
+                        itemCount: patients.length,
+                        itemBuilder: (context, index) {
+                          return _buildPatientListItem(patients[index]);
+                        },
+                      );
+                    },
+                    error: (message) => Center(child: Text(message)),
+                    orElse: () => const SizedBox.shrink(),
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
         ),
       ),
     );
@@ -112,27 +114,28 @@ class _PatientsViewState extends State<PatientsView> {
           context.read<DoctorPatientsCubit>().searchPatients(query);
         },
         decoration: InputDecoration(
-          fillColor: Colors.white,
-          prefixIcon: const Icon(Icons.search, color: Color(0xFF94A3B8)),
+          fillColor: context.customColors.surface,
+          prefixIcon: Icon(Icons.search, color: context.customColors.textMuted),
           hintText: context.tr.search_patients_hint,
-          hintStyle: TextStyle(fontSize: 12.sp, color: const Color(0xFF94A3B8)),
+          hintStyle: TextStyle(
+            fontSize: 12.sp,
+            color: context.customColors.textMuted,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16.r),
-            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+            borderSide: BorderSide(color: context.customColors.borderStrong),
           ),
         ),
       ),
     );
   }
 
-
-
   Widget _buildPatientListItem(DoctorPatientListItem patient) {
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
@@ -153,8 +156,11 @@ class _PatientsViewState extends State<PatientsView> {
               children: [
                 CircleAvatar(
                   radius: 24.r,
-                  backgroundColor: const Color(0xFFF1F5F9),
-                  child: const Icon(Icons.person, color: Color(0xFF94A3B8)),
+                  backgroundColor: context.customColors.surfaceMuted,
+                  child: Icon(
+                    Icons.person,
+                    color: context.customColors.textMuted,
+                  ),
                 ),
                 Positioned(
                   top: 2,
@@ -163,9 +169,12 @@ class _PatientsViewState extends State<PatientsView> {
                     width: 10.r,
                     height: 10.r,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF10B981),
+                      color: context.customColors.success,
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 2),
+                      border: Border.all(
+                        color: context.customColors.surface,
+                        width: 2,
+                      ),
                     ),
                   ),
                 ),
@@ -181,7 +190,7 @@ class _PatientsViewState extends State<PatientsView> {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   hGap2,
@@ -191,7 +200,7 @@ class _PatientsViewState extends State<PatientsView> {
                         : context.tr.no_recent_visits,
                     style: TextStyle(
                       fontSize: 11.sp,
-                      color: const Color(0xFF64748B),
+                      color: context.customColors.textSecondary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -199,7 +208,7 @@ class _PatientsViewState extends State<PatientsView> {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+            Icon(Icons.chevron_right, color: context.customColors.borderStrong),
           ],
         ),
       ),

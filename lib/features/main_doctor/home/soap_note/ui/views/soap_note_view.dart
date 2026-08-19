@@ -30,12 +30,15 @@ class _SoapNoteViewState extends State<SoapNoteView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(
+            Icons.arrow_back,
+            color: context.customColors.textPrimary,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -43,7 +46,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         actions: [
@@ -51,17 +54,17 @@ class _SoapNoteViewState extends State<SoapNoteView> {
             padding: EdgeInsets.only(right: 16.w),
             child: TextButton.icon(
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(
+              icon: Icon(
                 Icons.save_outlined,
                 size: 16,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
               label: Text(
                 context.tr.finalize_encounter,
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ),
@@ -72,8 +75,10 @@ class _SoapNoteViewState extends State<SoapNoteView> {
         builder: (context, state) {
           final draft = state.draft;
           if (state.isLoading && draft == null) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             );
           }
           if (draft == null) return const SizedBox.shrink();
@@ -89,24 +94,24 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                         vertical: 4.h,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFDCFCE7),
+                        color: context.customColors.successBg,
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.auto_awesome,
                             size: 12,
-                            color: Color(0xFF15803D),
+                            color: context.customColors.success,
                           ),
                           wGap4,
                           Text(
                             context.tr.ai_assistant_active,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF15803D),
+                              color: context.customColors.success,
                             ),
                           ),
                         ],
@@ -123,15 +128,15 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                       vertical: 4.h,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: context.customColors.accentBlueBg,
                       borderRadius: BorderRadius.circular(20.r),
                     ),
                     child: Text(
                       context.tr.scribing_live,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 9,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF2563EB),
+                        color: context.customColors.accentBlue,
                       ),
                     ),
                   ),
@@ -165,7 +170,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                         style: TextStyle(
                           fontSize: 10.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF94A3B8),
+                          color: context.customColors.textMuted,
                         ),
                       ),
                       hGap8,
@@ -187,8 +192,8 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                                       width: 18.w,
                                       borderRadius: BorderRadius.circular(4.r),
                                       color: i == draft.vitalsTrend.length - 1
-                                          ? const Color(0xFF13354E)
-                                          : const Color(0xFFB9C7D4),
+                                          ? context.customColors.brandPrimary
+                                          : context.customColors.hintDisabled,
                                     ),
                                   ],
                                 ),
@@ -201,7 +206,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                         draft.trendSummary,
                         style: TextStyle(
                           fontSize: 11.sp,
-                          color: const Color(0xFF64748B),
+                          color: context.customColors.textSecondary,
                         ),
                       ),
                       hGap16,
@@ -210,7 +215,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                         style: TextStyle(
                           fontSize: 10.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF94A3B8),
+                          color: context.customColors.textMuted,
                         ),
                       ),
                       hGap8,
@@ -225,8 +230,8 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                                     : Icons.check_circle,
                                 size: 16,
                                 color: f.isWarning
-                                    ? const Color(0xFFD97706)
-                                    : const Color(0xFF16A34A),
+                                    ? context.customColors.warning
+                                    : context.customColors.success,
                               ),
                               wGap8,
                               Expanded(
@@ -234,7 +239,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                                   f.text,
                                   style: TextStyle(
                                     fontSize: 12.sp,
-                                    color: const Color(0xFF13354E),
+                                    color: context.customColors.textPrimary,
                                   ),
                                 ),
                               ),
@@ -266,9 +271,9 @@ class _SoapNoteViewState extends State<SoapNoteView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -284,10 +289,10 @@ class _SoapNoteViewState extends State<SoapNoteView> {
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.description_outlined,
                     size: 18,
-                    color: Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                   wGap8,
                   Text(
@@ -295,7 +300,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                 ],
@@ -321,7 +326,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
             style: TextStyle(
               fontSize: 10.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF2563EB),
+              color: context.customColors.accentBlue,
               letterSpacing: 0.5,
             ),
           ),
@@ -330,7 +335,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
             text,
             style: TextStyle(
               fontSize: 12.sp,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
               height: 1.4,
             ),
           ),
@@ -345,7 +350,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF13354E),
+        color: context.customColors.brandPrimary,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
@@ -428,7 +433,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF4ADE80),
+                  color: context.customColors.success,
                 ),
               ),
             ],
@@ -440,7 +445,7 @@ class _SoapNoteViewState extends State<SoapNoteView> {
               value: d.confidencePercent / 100,
               minHeight: 5.h,
               backgroundColor: Colors.white.withValues(alpha: 0.15),
-              color: const Color(0xFF4ADE80),
+              color: context.customColors.success,
             ),
           ),
           if (d.reasoning.isNotEmpty) ...[

@@ -75,7 +75,7 @@ class _NotificationsViewState extends State<NotificationsView> {
         );
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: context.customColors.scaffoldBackground,
         appBar: _buildAppBar(context),
         body: BlocBuilder<NotificationsCubit, NotificationsState>(
           buildWhen: (previous, current) => current.maybeMap(
@@ -86,8 +86,10 @@ class _NotificationsViewState extends State<NotificationsView> {
           ),
           builder: (context, state) {
             return state.maybeWhen(
-              getNotificationsLoading: () => const Center(
-                child: CircularProgressIndicator(color: Color(0xFF13354E)),
+              getNotificationsLoading: () => Center(
+                child: CircularProgressIndicator(
+                  color: context.customColors.brandPrimary,
+                ),
               ),
               getNotificationsError: (message) => Center(child: Text(message)),
               getNotificationsSuccess: (notifications) {
@@ -108,7 +110,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                         style: TextStyle(
                           fontSize: 20.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF13354E),
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                       hGap4,
@@ -116,7 +118,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                         context.tr.priority_alerts_desc,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: const Color(0xFF64748B),
+                          color: context.customColors.textSecondary,
                         ),
                       ),
                       hGap16,
@@ -129,27 +131,31 @@ class _NotificationsViewState extends State<NotificationsView> {
                         childAspectRatio: 2.4,
                         children: [
                           _statTile(
+                            context,
                             context.tr.emergency_sos,
                             counts[_AlertKind.sos]!,
-                            const Color(0xFFDC2626),
+                            context.customColors.dangerStrong,
                             Icons.warning_amber_rounded,
                           ),
                           _statTile(
+                            context,
                             context.tr.urgent_visits,
                             counts[_AlertKind.urgent]!,
-                            const Color(0xFFEF4444),
+                            context.customColors.danger,
                             Icons.medical_services_outlined,
                           ),
                           _statTile(
+                            context,
                             context.tr.late_warnings,
                             counts[_AlertKind.late]!,
-                            const Color(0xFFD97706),
+                            context.customColors.warning,
                             Icons.schedule,
                           ),
                           _statTile(
+                            context,
                             context.tr.missing_reports,
                             counts[_AlertKind.missing]!,
-                            const Color(0xFFD97706),
+                            context.customColors.warning,
                             Icons.description_outlined,
                           ),
                         ],
@@ -163,14 +169,14 @@ class _NotificationsViewState extends State<NotificationsView> {
                               Icon(
                                 Icons.notifications_off_outlined,
                                 size: 56.sp,
-                                color: const Color(0xFFCBD5E1),
+                                color: context.customColors.hintDisabled,
                               ),
                               hGap12,
                               Text(
                                 context.tr.no_notifications,
                                 style: TextStyle(
                                   fontSize: 14.sp,
-                                  color: const Color(0xFF94A3B8),
+                                  color: context.customColors.textMuted,
                                 ),
                               ),
                             ],
@@ -191,11 +197,17 @@ class _NotificationsViewState extends State<NotificationsView> {
     );
   }
 
-  Widget _statTile(String label, int count, Color color, IconData icon) {
+  Widget _statTile(
+    BuildContext context,
+    String label,
+    int count,
+    Color color,
+    IconData icon,
+  ) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(14.r),
         border: Border(
           left: BorderSide(color: color, width: 3.w),
@@ -216,7 +228,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                   style: TextStyle(
                     fontSize: 9.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                   ),
                   maxLines: 2,
                 ),
@@ -225,7 +237,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                   style: TextStyle(
                     fontSize: 20.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ],
@@ -239,10 +251,10 @@ class _NotificationsViewState extends State<NotificationsView> {
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       elevation: 0,
       leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+        icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
         onPressed: () => Navigator.pop(context),
       ),
       title: Row(
@@ -251,7 +263,7 @@ class _NotificationsViewState extends State<NotificationsView> {
           IconButton(
             icon: Icon(
               _unreadOnly ? Icons.filter_alt : Icons.filter_alt_outlined,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
               size: 20,
             ),
             onPressed: () => setState(() => _unreadOnly = !_unreadOnly),
@@ -259,7 +271,10 @@ class _NotificationsViewState extends State<NotificationsView> {
           ),
           Text(
             context.tr.unread_only,
-            style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B)),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.customColors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -272,7 +287,7 @@ class _NotificationsViewState extends State<NotificationsView> {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
         ),
@@ -300,32 +315,32 @@ class _NotificationsViewState extends State<NotificationsView> {
 
     final (color, bg, label, buttonLabel) = switch (kind) {
       _AlertKind.sos => (
-        const Color(0xFFDC2626),
-        const Color(0xFFFEF2F2),
+        context.customColors.dangerStrong,
+        context.customColors.dangerBg,
         context.tr.emergency_sos,
         context.tr.dispatch_help,
       ),
       _AlertKind.urgent => (
-        const Color(0xFFEF4444),
-        Colors.white,
+        context.customColors.danger,
+        context.customColors.surface,
         context.tr.urgent_visit_label,
         context.tr.accept_visit,
       ),
       _AlertKind.late => (
-        const Color(0xFFD97706),
-        Colors.white,
+        context.customColors.warning,
+        context.customColors.surface,
         context.tr.late_warning_label,
         context.tr.contact_provider,
       ),
       _AlertKind.missing => (
-        const Color(0xFFD97706),
-        Colors.white,
+        context.customColors.warning,
+        context.customColors.surface,
         context.tr.missing_report_label,
         context.tr.start_report,
       ),
       _AlertKind.general => (
-        const Color(0xFF64748B),
-        Colors.white,
+        context.customColors.textSecondary,
+        context.customColors.surface,
         context.tr.notification,
         '',
       ),
@@ -339,7 +354,7 @@ class _NotificationsViewState extends State<NotificationsView> {
         alignment: Alignment.centerRight,
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         decoration: BoxDecoration(
-          color: const Color(0xFFEF4444),
+          color: context.customColors.danger,
           borderRadius: BorderRadius.circular(16.r),
         ),
         child: const Icon(Icons.delete_outline, color: Colors.white),
@@ -364,8 +379,8 @@ class _NotificationsViewState extends State<NotificationsView> {
               borderRadius: BorderRadius.circular(16.r),
               border: Border.all(
                 color: kind == _AlertKind.sos
-                    ? const Color(0xFFFECACA)
-                    : const Color(0xFFF1F5F9),
+                    ? context.customColors.dangerBg
+                    : context.customColors.border,
               ),
               boxShadow: [
                 BoxShadow(
@@ -383,8 +398,8 @@ class _NotificationsViewState extends State<NotificationsView> {
                       Container(
                         width: 7.w,
                         height: 7.w,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF2563EB),
+                        decoration: BoxDecoration(
+                          color: context.customColors.accentBlue,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -410,7 +425,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                       time,
                       style: TextStyle(
                         fontSize: 11.sp,
-                        color: const Color(0xFF94A3B8),
+                        color: context.customColors.textMuted,
                       ),
                     ),
                   ],
@@ -421,7 +436,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 if (body.isNotEmpty) ...[
@@ -430,7 +445,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                     body,
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: const Color(0xFF64748B),
+                      color: context.customColors.textSecondary,
                       height: 1.4,
                     ),
                     maxLines: 3,
@@ -443,8 +458,8 @@ class _NotificationsViewState extends State<NotificationsView> {
                     onPressed: () => _handleAction(context, kind, visitId),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: kind == _AlertKind.sos
-                          ? const Color(0xFFDC2626)
-                          : const Color(0xFF13354E),
+                          ? context.customColors.dangerStrong
+                          : context.customColors.brandPrimary,
                       foregroundColor: Colors.white,
                       minimumSize: Size(double.infinity, 44.h),
                       elevation: 0,

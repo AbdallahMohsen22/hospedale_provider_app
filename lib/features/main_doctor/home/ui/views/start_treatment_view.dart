@@ -13,18 +13,22 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         leading: IconButton(
           icon: Container(
             padding: EdgeInsets.all(8.r),
-            decoration: const BoxDecoration(
-              color: Color(0xFFF1F5F9),
+            decoration: BoxDecoration(
+              color: context.customColors.surfaceMuted,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.arrow_back_ios_new, size: 16, color: Color(0xFF13354E)),
+            child: Icon(
+              Icons.arrow_back_ios_new,
+              size: 16,
+              color: context.customColors.textPrimary,
+            ),
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -36,14 +40,14 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             Text(
               "ID: #4492-BX",
               style: TextStyle(
                 fontSize: 12.sp,
-                color: const Color(0xFF94A3B8),
+                color: context.customColors.textMuted,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -53,11 +57,15 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
           Container(
             margin: EdgeInsets.only(right: 20.w, top: 8.h, bottom: 8.h),
             padding: EdgeInsets.all(8.r),
-            decoration: const BoxDecoration(
-              color: Color(0xFFFEF2F2),
+            decoration: BoxDecoration(
+              color: context.customColors.dangerBg,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.emergency, color: Color(0xFFEF4444), size: 20),
+            child: Icon(
+              Icons.emergency,
+              color: context.customColors.danger,
+              size: 20,
+            ),
           ),
         ],
       ),
@@ -71,16 +79,16 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
               padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: Column(
                 children: [
-                   _buildPatientCard(),
-                   hGap24,
-                   _buildTreatmentDurationCard(),
-                   hGap24,
-                   _buildVitalInstructions(),
-                   hGap24,
-                   _buildReportItem(),
-                   hGap24,
-                   _buildLocationVerified(),
-                   hGap32,
+                  _buildPatientCard(),
+                  hGap24,
+                  _buildTreatmentDurationCard(),
+                  hGap24,
+                  _buildVitalInstructions(),
+                  hGap24,
+                  _buildReportItem(),
+                  hGap24,
+                  _buildLocationVerified(),
+                  hGap32,
                 ],
               ),
             ),
@@ -106,14 +114,20 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
     );
   }
 
-  Widget _buildStep({required String label, required bool isActive, required bool isCompleted}) {
+  Widget _buildStep({
+    required String label,
+    required bool isActive,
+    required bool isCompleted,
+  }) {
     return Column(
       children: [
         Container(
           width: 12.r,
           height: 12.r,
           decoration: BoxDecoration(
-            color: isCompleted ? const Color(0xFF13354E) : (isActive ? const Color(0xFF13354E) : const Color(0xFFE2E8F0)),
+            color: isCompleted || isActive
+                ? context.customColors.brandPrimary
+                : context.customColors.borderStrong,
             shape: BoxShape.circle,
           ),
         ),
@@ -123,7 +137,9 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
           style: TextStyle(
             fontSize: 10.sp,
             fontWeight: FontWeight.w800,
-            color: isCompleted || isActive ? const Color(0xFF13354E) : const Color(0xFF94A3B8),
+            color: isCompleted || isActive
+                ? context.customColors.textPrimary
+                : context.customColors.textMuted,
             letterSpacing: 0.5,
           ),
         ),
@@ -136,7 +152,9 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
       child: Container(
         margin: EdgeInsets.only(bottom: 20.h),
         height: 1.h,
-        color: isActive ? const Color(0xFF13354E) : const Color(0xFFE2E8F0),
+        color: isActive
+            ? context.customColors.brandPrimary
+            : context.customColors.borderStrong,
       ),
     );
   }
@@ -145,9 +163,9 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
@@ -155,14 +173,14 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
             children: [
               CircleAvatar(
                 radius: 35.r,
-                backgroundColor: const Color(0xFFE2E8F0),
+                backgroundColor: context.customColors.borderStrong,
                 child: ClipOval(
-                   child: Image.asset(
-                     "assets/images/dr_sarah_mitchell.png",
-                     fit: BoxFit.cover,
-                     width: 70.r,
-                     height: 70.r,
-                   ),
+                  child: Image.asset(
+                    "assets/images/dr_sarah_mitchell.png",
+                    fit: BoxFit.cover,
+                    width: 70.r,
+                    height: 70.r,
+                  ),
                 ),
               ),
               Positioned(
@@ -172,9 +190,12 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
                   width: 14.r,
                   height: 14.r,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF10B981),
+                    color: context.customColors.success,
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 2),
+                    border: Border.all(
+                      color: context.customColors.surface,
+                      width: 2,
+                    ),
                   ),
                 ),
               ),
@@ -190,42 +211,50 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
                   style: TextStyle(
                     fontSize: 20.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   "72 years • Female",
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                   ),
                 ),
-                 hGap8,
-                 Row(
-                   children: [
-                     const Icon(Icons.phone, size: 14, color: Color(0xFF13354E)),
-                     wGap4,
-                     Text(
-                       "CALL",
-                       style: TextStyle(
-                         fontSize: 12.sp,
-                         fontWeight: FontWeight.w800,
-                         color: const Color(0xFF13354E),
-                       ),
-                     ),
-                     wGap16,
-                     const Icon(Icons.chat_bubble, size: 14, color: Color(0xFF13354E)),
-                     wGap4,
-                     Text(
-                       "MESSAGE",
-                       style: TextStyle(
-                         fontSize: 12.sp,
-                         fontWeight: FontWeight.w800,
-                         color: const Color(0xFF13354E),
-                       ),
-                     ),
-                   ],
-                 ),
+                hGap8,
+                Row(
+                  children: [
+                    Icon(
+                      Icons.phone,
+                      size: 14,
+                      color: context.customColors.textPrimary,
+                    ),
+                    wGap4,
+                    Text(
+                      "CALL",
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
+                    wGap16,
+                    Icon(
+                      Icons.chat_bubble,
+                      size: 14,
+                      color: context.customColors.textPrimary,
+                    ),
+                    wGap4,
+                    Text(
+                      "MESSAGE",
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -239,9 +268,9 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
       width: double.infinity,
       padding: EdgeInsets.all(24.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         children: [
@@ -250,7 +279,7 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
               letterSpacing: 1,
             ),
           ),
@@ -260,7 +289,7 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
             style: TextStyle(
               fontSize: 48.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           hGap8,
@@ -268,19 +297,19 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                 width: 8.r,
-                 height: 8.r,
-                 decoration: const BoxDecoration(
-                   color: Color(0xFF10B981),
-                   shape: BoxShape.circle,
-                 ),
+                width: 8.r,
+                height: 8.r,
+                decoration: BoxDecoration(
+                  color: context.customColors.success,
+                  shape: BoxShape.circle,
+                ),
               ),
               wGap8,
               Text(
                 "Visit in progress",
                 style: TextStyle(
                   fontSize: 14.sp,
-                  color: const Color(0xFF64748B),
+                  color: context.customColors.textSecondary,
                 ),
               ),
             ],
@@ -294,9 +323,9 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: context.customColors.warningBg,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFFEF3C7)),
+        border: Border.all(color: context.customColors.warningBg),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,7 +333,11 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.error_outline, color: Color(0xFFD97706), size: 24),
+              Icon(
+                Icons.error_outline,
+                color: context.customColors.warning,
+                size: 24,
+              ),
               wGap12,
               Expanded(
                 child: Text(
@@ -312,7 +345,7 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF92400E),
+                    color: context.customColors.warning,
                     height: 1.4,
                   ),
                 ),
@@ -341,8 +374,8 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
         Container(
           width: 5.r,
           height: 5.r,
-          decoration: const BoxDecoration(
-            color: Color(0xFFD97706),
+          decoration: BoxDecoration(
+            color: context.customColors.warning,
             shape: BoxShape.circle,
           ),
         ),
@@ -351,7 +384,7 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
           text,
           style: TextStyle(
             fontSize: 14.sp,
-            color: const Color(0xFFB45309),
+            color: context.customColors.warning,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -363,19 +396,22 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
           Container(
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: context.customColors.surfaceMuted,
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: const Icon(Icons.assignment_outlined, color: Color(0xFF13354E)),
+            child: Icon(
+              Icons.assignment_outlined,
+              color: context.customColors.textPrimary,
+            ),
           ),
           wGap16,
           Expanded(
@@ -387,20 +423,23 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   "Log medications & dosage",
                   style: TextStyle(
                     fontSize: 13.sp,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+          Icon(
+            Icons.chevron_right,
+            color: context.customColors.borderStrong,
+          ),
         ],
       ),
     );
@@ -410,12 +449,16 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Row(
         children: [
-          const Icon(Icons.location_on, color: Color(0xFF94A3B8), size: 20),
+          Icon(
+            Icons.location_on,
+            color: context.customColors.textMuted,
+            size: 20,
+          ),
           wGap12,
           Expanded(
             child: Column(
@@ -426,14 +469,14 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   "Arrived at 12:45 PM via GPS confirmation.",
                   style: TextStyle(
                     fontSize: 12.sp,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                   ),
                 ),
               ],
@@ -451,14 +494,16 @@ class _StartTreatmentViewState extends State<StartTreatmentView> {
         child: ElevatedButton(
           onPressed: () => context.pushNamed(vitalSignsEntryPageRoute),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF13354E),
+            backgroundColor: context.customColors.brandPrimary,
             foregroundColor: Colors.white,
             minimumSize: Size(double.infinity, 60.h),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12.r),
             ),
             elevation: 8,
-            shadowColor: const Color(0xFF13354E).withValues(alpha: 0.3),
+            shadowColor: context.customColors.brandPrimary.withValues(
+              alpha: 0.3,
+            ),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,

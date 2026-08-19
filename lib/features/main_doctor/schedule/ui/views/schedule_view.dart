@@ -58,7 +58,9 @@ class _ScheduleViewState extends State<ScheduleView> {
       listener: (context, state) {
         state.maybeWhen(
           addSlotsSuccess: (response) {
-            AppHelper.showToast(response.message ?? context.tr.slots_added_success);
+            AppHelper.showToast(
+              response.message ?? context.tr.slots_added_success,
+            );
           },
           addSlotsError: (message) {
             AppHelper.showToast(message, isError: true);
@@ -73,9 +75,9 @@ class _ScheduleViewState extends State<ScheduleView> {
         );
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: context.customColors.scaffoldBackground,
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           elevation: 0,
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,16 +85,16 @@ class _ScheduleViewState extends State<ScheduleView> {
               Text(
                 context.tr.monthly_overview,
                 style: TextStyle(
-                fontSize: 16.sp,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               Text(
                 DateFormat('MMMM yyyy').format(_currentMonth),
                 style: TextStyle(
                   fontSize: 12.sp,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -101,9 +103,9 @@ class _ScheduleViewState extends State<ScheduleView> {
           centerTitle: true,
           actions: [
             IconButton(
-              icon: const Icon(
+              icon: Icon(
                 Icons.add_box_sharp,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
               onPressed: () => _showAddSlotBottomSheet(context),
             ),
@@ -129,76 +131,76 @@ class _ScheduleViewState extends State<ScheduleView> {
 
                 return ResponsiveScaffoldBody(
                   child: SingleChildScrollView(
-                  padding: EdgeInsets.all(16.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildCalendarCard(highlightedDays),
-                      hGap16,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            DateFormat('EEEE, MMM d').format(
-                              DateTime(
-                                _currentMonth.year,
-                                _currentMonth.month,
-                                _selectedDay,
+                    padding: EdgeInsets.all(16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildCalendarCard(highlightedDays),
+                        hGap16,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              DateFormat('EEEE, MMM d').format(
+                                DateTime(
+                                  _currentMonth.year,
+                                  _currentMonth.month,
+                                  _selectedDay,
+                                ),
                               ),
-                            ),
-                            style: TextStyle(
-                               fontSize: 16.sp,
-                              fontWeight: FontWeight.w800,
-                              color: const Color(0xFF13354E),
-                            ),
-                          ),
-                          InkWell(
-                            onTap: () {},
-                            child: Text(
-                              "${selectedSlots.length} ${context.tr.slots_label_caps}",
                               style: TextStyle(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFF3B82F6),
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w800,
+                                color: context.customColors.textPrimary,
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      hGap12,
-                      if (selectedSlots.isEmpty)
-                        Center(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 40.h),
-                            child: Column(
-                              children: [
-                                Icon(
-                                  Icons.calendar_today_outlined,
-                                   size: 36.sp,
-                                  color: const Color(0xFFCBD5E1),
+                            InkWell(
+                              onTap: () {},
+                              child: Text(
+                                "${selectedSlots.length} ${context.tr.slots_label_caps}",
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: context.customColors.accentBlue,
                                 ),
-                                 hGap12,
-                                Text(
-                                  context.tr.no_slots_available,
-                                  style: TextStyle(
-                                     fontSize: 12.sp,
-                                    color: const Color(0xFF94A3B8),
+                              ),
+                            ),
+                          ],
+                        ),
+                        hGap12,
+                        if (selectedSlots.isEmpty)
+                          Center(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 40.h),
+                              child: Column(
+                                children: [
+                                  Icon(
+                                    Icons.calendar_today_outlined,
+                                    size: 36.sp,
+                                    color: context.customColors.hintDisabled,
                                   ),
-                                ),
-                              ],
+                                  hGap12,
+                                  Text(
+                                    context.tr.no_slots_available,
+                                    style: TextStyle(
+                                      fontSize: 12.sp,
+                                      color: context.customColors.textMuted,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
+                        else
+                          ...selectedSlots.map(
+                            (slot) => Padding(
+                              padding: EdgeInsets.only(bottom: 12.h),
+                              child: _buildSlotItem(slot),
                             ),
                           ),
-                        )
-                      else
-                        ...selectedSlots.map(
-                          (slot) => Padding(
-                            padding: EdgeInsets.only(bottom: 12.h),
-                            child: _buildSlotItem(slot),
-                          ),
-                        ),
-                      hGap100,
-                    ],
-                  ),
+                        hGap100,
+                      ],
+                    ),
                   ),
                 );
               },
@@ -227,7 +229,7 @@ class _ScheduleViewState extends State<ScheduleView> {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(24.r),
         boxShadow: [
           BoxShadow(
@@ -239,30 +241,31 @@ class _ScheduleViewState extends State<ScheduleView> {
       child: Column(
         children: [
           Row(
-            children: [
-              context.tr.mon_short,
-              context.tr.tue_short,
-              context.tr.wed_short,
-              context.tr.thu_short,
-              context.tr.fri_short,
-              context.tr.sat_short,
-              context.tr.sun_short,
-            ]
-                .map(
-                  (d) => Expanded(
-                    child: Center(
-                      child: Text(
-                        d,
-                        style: TextStyle(
-                          fontSize: 10.sp,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFF94A3B8),
+            children:
+                [
+                      context.tr.mon_short,
+                      context.tr.tue_short,
+                      context.tr.wed_short,
+                      context.tr.thu_short,
+                      context.tr.fri_short,
+                      context.tr.sat_short,
+                      context.tr.sun_short,
+                    ]
+                    .map(
+                      (d) => Expanded(
+                        child: Center(
+                          child: Text(
+                            d,
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w800,
+                              color: context.customColors.textMuted,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                )
-                .toList(),
+                    )
+                    .toList(),
           ),
           hGap12,
           ..._generateCalendarRows(highlightedDays),
@@ -329,7 +332,7 @@ class _ScheduleViewState extends State<ScheduleView> {
                     height: 32.h,
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? const Color(0xFF13354E)
+                          ? context.customColors.brandPrimary
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(10.r),
                     ),
@@ -340,8 +343,8 @@ class _ScheduleViewState extends State<ScheduleView> {
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w800,
                           color: isSelected
-                              ? Colors.white
-                              : const Color(0xFF13354E),
+                              ? context.customColors.onBrandPrimary
+                              : context.customColors.textPrimary,
                         ),
                       ),
                     ),
@@ -350,8 +353,8 @@ class _ScheduleViewState extends State<ScheduleView> {
                     Container(
                       width: 4.r,
                       height: 4.r,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF3B82F6),
+                      decoration: BoxDecoration(
+                        color: context.customColors.accentBlue,
                         shape: BoxShape.circle,
                       ),
                       margin: EdgeInsets.only(top: 4.h),
@@ -371,7 +374,7 @@ class _ScheduleViewState extends State<ScheduleView> {
     return Container(
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
@@ -390,7 +393,7 @@ class _ScheduleViewState extends State<ScheduleView> {
                 style: TextStyle(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               Text(
@@ -398,13 +401,17 @@ class _ScheduleViewState extends State<ScheduleView> {
                 style: TextStyle(
                   fontSize: 9.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                 ),
               ),
             ],
           ),
           wGap16,
-          Container(width: 1, height: 30.h, color: const Color(0xFFE2E8F0)),
+          Container(
+            width: 1,
+            height: 30.h,
+            color: context.customColors.borderStrong,
+          ),
           wGap16,
           Expanded(
             child: Column(
@@ -415,7 +422,7 @@ class _ScheduleViewState extends State<ScheduleView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
@@ -424,15 +431,18 @@ class _ScheduleViewState extends State<ScheduleView> {
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w700,
                     color: slot.status == "available"
-                        ? Colors.green
-                        : Colors.orange,
+                        ? context.customColors.success
+                        : context.customColors.warning,
                   ),
                 ),
               ],
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+            icon: Icon(
+              Icons.delete_outline,
+              color: context.customColors.danger,
+            ),
             onPressed: () {
               if (slot.id != null) {
                 context.read<ScheduleCubit>().deleteDoctorSlot(slot.id!);
@@ -477,7 +487,7 @@ class _ScheduleViewState extends State<ScheduleView> {
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF13354E),
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     hGap16,

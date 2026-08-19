@@ -67,7 +67,10 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: AppColors.primaryColor),
+            icon: Icon(
+              Icons.arrow_back,
+              color: context.customColors.textPrimary,
+            ),
             onPressed: () => Navigator.pop(context),
           ),
           backgroundColor: Colors.transparent,
@@ -83,13 +86,13 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                   hGap20,
                   Container(
                     padding: EdgeInsets.all(20.r),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFF0F4F7),
+                    decoration: BoxDecoration(
+                      color: context.customColors.surfaceMuted,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.lock_reset,
-                      color: AppColors.primaryColor,
+                      color: context.customColors.textPrimary,
                       size: 40.sp,
                     ),
                   ),
@@ -98,7 +101,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                     context.tr.create_new_password_title,
                     style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                       fontSize: 22.sp,
-                      color: AppColors.primaryColor,
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   hGap12,
@@ -118,7 +121,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                       style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primaryColor,
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                   ),
@@ -166,7 +169,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.primaryColor,
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                     ],
@@ -181,7 +184,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                           margin: EdgeInsets.symmetric(horizontal: 2.w),
                           decoration: BoxDecoration(
                             color: index < _strengthScore
-                                ? AppColors.primaryColor
+                                ? context.customColors.brandPrimary
                                 : AppColors.grey.shade200,
                             borderRadius: BorderRadius.circular(2.r),
                           ),
@@ -197,7 +200,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                       style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primaryColor,
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                   ),
@@ -233,7 +236,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                   Container(
                     padding: EdgeInsets.all(16.r),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF8F9FA),
+                      color: context.customColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Column(
@@ -245,7 +248,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                               .copyWith(
                                 fontSize: 11.sp,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primaryColor,
+                                color: context.customColors.textPrimary,
                                 letterSpacing: 1.2,
                               ),
                         ),
@@ -333,7 +336,9 @@ class _ChecklistItem extends StatelessWidget {
         Icon(
           isDone ? Icons.check_circle : Icons.circle_outlined,
           size: 18.sp,
-          color: isDone ? AppColors.primaryColor : AppColors.grey.shade300,
+          color: isDone
+              ? context.customColors.textPrimary
+              : AppColors.grey.shade300,
         ),
         wGap12,
         Text(
@@ -341,7 +346,7 @@ class _ChecklistItem extends StatelessWidget {
           style: CustomTextStyle.kGreyTextStyle.copyWith(
             fontSize: 12.sp,
             color: isDone
-                ? AppColors.primaryColor.withValues(alpha: 0.8)
+                ? context.customColors.textPrimary.withValues(alpha: 0.8)
                 : AppColors.grey.shade400,
           ),
         ),

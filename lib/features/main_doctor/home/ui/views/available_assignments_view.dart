@@ -38,13 +38,16 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
         );
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: context.customColors.scaffoldBackground,
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           elevation: 0,
           centerTitle: true,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+            icon: Icon(
+              Icons.arrow_back,
+              color: context.customColors.textPrimary,
+            ),
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
@@ -52,7 +55,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
         ),
@@ -78,7 +81,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                         Icon(
                           Icons.assignment_late_outlined,
                           size: 64.sp,
-                          color: const Color(0xFFCBD5E1),
+                          color: context.customColors.hintDisabled,
                         ),
                         hGap16,
                         Text(
@@ -86,7 +89,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF94A3B8),
+                            color: context.customColors.textMuted,
                           ),
                         ),
                       ],
@@ -124,9 +127,9 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -144,7 +147,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDBEAFE),
+                  color: context.customColors.accentBlueBg,
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
@@ -152,7 +155,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF3B82F6),
+                    color: context.customColors.accentBlue,
                   ),
                 ),
               ),
@@ -164,8 +167,8 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                   ),
                   decoration: BoxDecoration(
                     color: visit!.priority!.toLowerCase() == 'urgent'
-                        ? const Color(0xFFFFE4E6)
-                        : const Color(0xFFF1F5F9),
+                        ? context.customColors.dangerBg
+                        : context.customColors.surfaceMuted,
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
@@ -174,8 +177,8 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                       fontSize: 10.sp,
                       fontWeight: FontWeight.w800,
                       color: visit.priority!.toLowerCase() == 'urgent'
-                          ? const Color(0xFFEF4444)
-                          : const Color(0xFF64748B),
+                          ? context.customColors.danger
+                          : context.customColors.textSecondary,
                     ),
                   ),
                 ),
@@ -187,18 +190,18 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           Text(
             "${patient?.age ?? ''} ${context.tr.yrs_old} • ${patient?.gender ?? ''}",
             style: TextStyle(
               fontSize: 13.sp,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
             ),
           ),
           hGap16,
-          const Divider(color: Color(0xFFF1F5F9)),
+          Divider(color: context.customColors.border),
           hGap16,
           _buildInfoRow(
             Icons.access_time_filled_rounded,
@@ -221,7 +224,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                       _launchMap(visit!.latitude!, visit.longitude!),
                   icon: Icon(
                     Icons.location_on_rounded,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                     size: 20.sp,
                   ),
                   tooltip: context.tr.view_on_map,
@@ -242,7 +245,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                   },
                   style: OutlinedButton.styleFrom(
                     padding: EdgeInsets.symmetric(vertical: 14.h),
-                    side: const BorderSide(color: Color(0xFFE2E8F0)),
+                    side: BorderSide(color: context.customColors.borderStrong),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -252,7 +255,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF64748B),
+                      color: context.customColors.textSecondary,
                     ),
                   ),
                 ),
@@ -269,7 +272,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                   },
                   style: OutlinedButton.styleFrom(
                     padding: EdgeInsets.symmetric(vertical: 14.h),
-                    backgroundColor: const Color(0xFF13354E),
+                    backgroundColor: context.customColors.brandPrimary,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
@@ -295,14 +298,14 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
   Widget _buildInfoRow(IconData icon, String text) {
     return Row(
       children: [
-        Icon(icon, size: 18.sp, color: const Color(0xFF94A3B8)),
+        Icon(icon, size: 18.sp, color: context.customColors.textMuted),
         wGap12,
         Expanded(
           child: Text(
             text,
             style: TextStyle(
               fontSize: 14.sp,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -316,7 +319,8 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
       'https://www.google.com/maps/search/?api=1&query=$lat,$lng',
     );
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      if (mounted) AppHelper.showToast(context.tr.could_not_launch_maps, isError: true);
+      if (mounted)
+        AppHelper.showToast(context.tr.could_not_launch_maps, isError: true);
     }
   }
 }

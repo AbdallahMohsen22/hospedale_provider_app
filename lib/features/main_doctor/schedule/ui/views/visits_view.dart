@@ -8,15 +8,22 @@ class VisitsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         leading: IconButton(
           icon: Container(
             padding: EdgeInsets.all(8.r),
-            decoration: const BoxDecoration(color: Color(0xFFF1F5F9), shape: BoxShape.circle),
-            child: const Icon(Icons.arrow_back, color: Color(0xFF13354E), size: 20),
+            decoration: BoxDecoration(
+              color: context.customColors.surfaceMuted,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.arrow_back,
+              color: context.customColors.textPrimary,
+              size: 20,
+            ),
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -25,12 +32,12 @@ class VisitsView extends StatelessWidget {
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search, color: Color(0xFF13354E)),
+            icon: Icon(Icons.search, color: context.customColors.textPrimary),
             onPressed: () {},
           ),
           wGap8,
@@ -41,13 +48,16 @@ class VisitsView extends StatelessWidget {
         child: Column(
           children: [
             ColoredBox(
-              color: Colors.white,
+              color: context.customColors.surface,
               child: TabBar(
-                indicatorColor: const Color(0xFF13354E),
+                indicatorColor: context.customColors.brandPrimary,
                 indicatorWeight: 3,
-                labelColor: const Color(0xFF13354E),
-                unselectedLabelColor: const Color(0xFF94A3B8),
-                labelStyle: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w800),
+                labelColor: context.customColors.brandPrimary,
+                unselectedLabelColor: context.customColors.textMuted,
+                labelStyle: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w800,
+                ),
                 tabs: [
                   Tab(text: context.tr.upcoming_label),
                   Tab(text: context.tr.history_label),
@@ -79,7 +89,7 @@ class VisitsView extends StatelessWidget {
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           hGap20,
@@ -111,7 +121,8 @@ class VisitsView extends StatelessWidget {
     );
   }
 
-  Widget _buildVisitCard(BuildContext context, {
+  Widget _buildVisitCard(
+    BuildContext context, {
     required String type,
     required String name,
     required String specialty,
@@ -124,9 +135,14 @@ class VisitsView extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(24.r),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 10)],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 10,
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,26 +153,56 @@ class VisitsView extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: context.customColors.surfaceMuted,
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
                   type,
-                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700, color: const Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                    color: context.customColors.textSecondary,
+                  ),
                 ),
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(time, style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-                  Text(duration, style: TextStyle(fontSize: 12.sp, color: const Color(0xFF94A3B8))),
+                  Text(
+                    time,
+                    style: TextStyle(
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.w800,
+                      color: context.customColors.textPrimary,
+                    ),
+                  ),
+                  Text(
+                    duration,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: context.customColors.textMuted,
+                    ),
+                  ),
                 ],
               ),
             ],
           ),
           hGap12,
-          Text(name, style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-          Text(specialty, style: TextStyle(fontSize: 14.sp, color: const Color(0xFF64748B))),
+          Text(
+            name,
+            style: TextStyle(
+              fontSize: 20.sp,
+              fontWeight: FontWeight.w800,
+              color: context.customColors.textPrimary,
+            ),
+          ),
+          Text(
+            specialty,
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: context.customColors.textSecondary,
+            ),
+          ),
           hGap20,
           Row(
             children: [
@@ -174,15 +220,43 @@ class VisitsView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(context.tr.location_label_caps, style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w800, color: const Color(0xFF94A3B8), letterSpacing: 0.5)),
+                    Text(
+                      context.tr.location_label_caps,
+                      style: TextStyle(
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textMuted,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
                     hGap4,
-                    Text(location, style: TextStyle(fontSize: 13.sp, color: const Color(0xFF13354E), fontWeight: FontWeight.w600)),
+                    Text(
+                      location,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        color: context.customColors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                     hGap8,
                     Row(
                       children: [
-                        const Icon(Icons.explore_outlined, size: 16, color: Color(0xFF13354E)),
+                        Icon(
+                          Icons.explore_outlined,
+                          size: 16,
+                          color: context.customColors.textPrimary,
+                        ),
                         wGap8,
-                        Text(type == "In-Clinic" ? context.tr.directions_action : context.tr.navigate_action, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                        Text(
+                          type == "In-Clinic"
+                              ? context.tr.directions_action
+                              : context.tr.navigate_action,
+                          style: TextStyle(
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w800,
+                            color: context.customColors.textPrimary,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -196,22 +270,34 @@ class VisitsView extends StatelessWidget {
               children: [
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: () => Navigator.pushNamed(context, '/visitCompletion'),
+                    onPressed: () =>
+                        Navigator.pushNamed(context, '/visitCompletion'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF13354E),
-                      foregroundColor: Colors.white,
+                      backgroundColor: context.customColors.brandPrimary,
+                      foregroundColor: context.customColors.onBrandPrimary,
                       minimumSize: Size(double.infinity, 56.h),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
                       elevation: 0,
                     ),
-                    child: Text(context.tr.start_visit, style: const TextStyle(fontWeight: FontWeight.w800)),
+                    child: Text(
+                      context.tr.start_visit,
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
                   ),
                 ),
                 wGap12,
                 Container(
-                   padding: EdgeInsets.all(12.r),
-                   decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(12.r)),
-                   child: const Icon(Icons.more_horiz, color: Color(0xFF13354E)),
+                  padding: EdgeInsets.all(12.r),
+                  decoration: BoxDecoration(
+                    color: context.customColors.surfaceMuted,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Icon(
+                    Icons.more_horiz,
+                    color: context.customColors.textPrimary,
+                  ),
                 ),
               ],
             ),

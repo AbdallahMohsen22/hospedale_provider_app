@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/repo/assignments_repo.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
@@ -321,6 +323,16 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
       emit(const AssignmentsState.escalateVisitSuccess());
     } catch (e) {
       emit(AssignmentsState.escalateVisitError(e.toString()));
+    }
+  }
+
+  Future<void> uploadIdPhoto(int id, File photo) async {
+    emit(const AssignmentsState.uploadIdPhotoLoading());
+    try {
+      await _repo.uploadIdPhoto(id, photo);
+      emit(const AssignmentsState.uploadIdPhotoSuccess());
+    } catch (e) {
+      emit(AssignmentsState.uploadIdPhotoError(e.toString()));
     }
   }
 }

@@ -18,9 +18,12 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
     final defaultPinTheme = PinTheme(
       width: 48.w,
       height: 56.h,
-      textStyle: CustomTextStyle.kBlack700BoldTextStyle.copyWith(fontSize: 20.sp, color: AppColors.primaryColor),
+      textStyle: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
+        fontSize: 20.sp,
+        color: context.customColors.textPrimary,
+      ),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: AppColors.grey.shade200),
       ),
@@ -29,7 +32,7 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.primaryColor),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         backgroundColor: Colors.transparent,
@@ -43,18 +46,22 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
               hGap20,
               Container(
                 padding: EdgeInsets.all(20.r),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFF0F4F7),
+                decoration: BoxDecoration(
+                  color: context.customColors.surfaceMuted,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.forum_outlined, color: AppColors.primaryColor, size: 40.sp),
+                child: Icon(
+                  Icons.forum_outlined,
+                  color: context.customColors.textPrimary,
+                  size: 40.sp,
+                ),
               ),
               hGap20,
               Text(
                 context.tr.verification_code_title,
                 style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                   fontSize: 22.sp,
-                  color: AppColors.primaryColor,
+                  color: context.customColors.textPrimary,
                 ),
               ),
               hGap12,
@@ -73,7 +80,9 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                 defaultPinTheme: defaultPinTheme,
                 focusedPinTheme: defaultPinTheme.copyWith(
                   decoration: defaultPinTheme.decoration!.copyWith(
-                    border: Border.all(color: AppColors.primaryColor),
+                    border: Border.all(
+                      color: context.customColors.brandPrimary,
+                    ),
                   ),
                 ),
                 submittedPinTheme: defaultPinTheme,
@@ -92,7 +101,7 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                   style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ),
@@ -100,7 +109,10 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
               CustomButton(
                 stream: Stream.value(true),
                 label: context.tr.verify_continue_button,
-                onPressed: () => context.pushNamedAndRemoveUntil(bottomNavBarPageRoute, predicate: (route) => false),
+                onPressed: () => context.pushNamedAndRemoveUntil(
+                  bottomNavBarPageRoute,
+                  predicate: (route) => false,
+                ),
 
                 textStyle: CustomTextStyle.kBtnTextStyle.copyWith(
                   color: Colors.white,
@@ -113,7 +125,11 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.textsms_outlined, size: 18.sp, color: AppColors.grey.shade400),
+                    Icon(
+                      Icons.textsms_outlined,
+                      size: 18.sp,
+                      color: AppColors.grey.shade400,
+                    ),
                     wGap8,
                     Text(
                       context.tr.use_sms_instead,
@@ -121,7 +137,9 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w600,
                         decoration: TextDecoration.underline,
-                        color: AppColors.primaryColor.withValues(alpha: 0.8),
+                        color: context.customColors.textPrimary.withValues(
+                          alpha: 0.8,
+                        ),
                       ),
                     ),
                   ],

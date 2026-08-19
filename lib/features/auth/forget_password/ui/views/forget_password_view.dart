@@ -48,7 +48,10 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: AppColors.primaryColor),
+            icon: Icon(
+              Icons.arrow_back,
+              color: context.customColors.textPrimary,
+            ),
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
@@ -74,7 +77,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                   Container(
                     padding: EdgeInsets.all(16.r),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF0F4F7),
+                      color: context.customColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(20.r),
                     ),
                     child: Image.asset(
@@ -88,7 +91,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                     context.tr.forgot_password_title,
                     style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                       fontSize: 22.sp,
-                      color: AppColors.primaryColor,
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   hGap12,
@@ -108,7 +111,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                       style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primaryColor,
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                   ),
@@ -163,7 +166,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                             style: CustomTextStyle.kBlack700BoldTextStyle
                                 .copyWith(
                                   fontSize: 11.sp,
-                                  color: AppColors.primaryColor,
+                                  color: context.customColors.textPrimary,
                                   fontWeight: FontWeight.w600,
                                 ),
                           ),

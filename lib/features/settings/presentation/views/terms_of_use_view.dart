@@ -15,36 +15,41 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       appBar: _buildAppBar(context),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16.r),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeader(),
+            _buildHeader(context),
             hGap16,
             _buildExpandableSection(
+              context: context,
               index: 0,
               title: context.tr.medical_disclaimer_title,
               content: context.tr.medical_disclaimer_content,
             ),
             _buildExpandableSection(
+              context: context,
               index: 1,
               title: context.tr.privacy_security_title,
               content: context.tr.privacy_security_content,
             ),
             _buildExpandableSection(
+              context: context,
               index: 2,
               title: context.tr.telehealth_consent_title,
               content: context.tr.telehealth_consent_content,
             ),
             _buildExpandableSection(
+              context: context,
               index: 3,
               title: context.tr.user_resp_title,
               content: context.tr.user_resp_content,
             ),
             _buildExpandableSection(
+              context: context,
               index: 4,
               title: context.tr.liability_indemnity_title,
               content: context.tr.liability_indemnity_content,
@@ -60,11 +65,11 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       elevation: 0,
       centerTitle: true,
       leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+        icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
         onPressed: () => Navigator.pop(context),
       ),
       title: Text(
@@ -72,13 +77,13 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
         style: TextStyle(
           fontSize: 16.sp,
           fontWeight: FontWeight.w800,
-          color: AppColors.primaryColor,
+          color: context.customColors.textPrimary,
         ),
       ),
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -92,20 +97,23 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w900,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap8,
         Text(
           context.tr.last_updated_legal,
-          style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+          style: TextStyle(
+            fontSize: 11.sp,
+            color: context.customColors.textMuted,
+          ),
         ),
         hGap16,
         Text(
           context.tr.welcome_legal,
           style: TextStyle(
             fontSize: 13.sp,
-            color: const Color(0xFF64748B),
+            color: context.customColors.textSecondary,
             height: 1.5,
           ),
         ),
@@ -114,6 +122,7 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
   }
 
   Widget _buildExpandableSection({
+    required BuildContext context,
     required int index,
     required String title,
     required String content,
@@ -122,10 +131,14 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
       decoration: BoxDecoration(
-        color: isOpen ? const Color(0xFFF8FAFC) : Colors.white,
+        color: isOpen
+            ? context.customColors.scaffoldBackground
+            : context.customColors.surface,
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: isOpen ? AppColors.primaryColor : const Color(0xFFE2E8F0),
+          color: isOpen
+              ? context.customColors.brandPrimary
+              : context.customColors.borderStrong,
           width: isOpen ? 1.5 : 1,
         ),
       ),
@@ -136,13 +149,13 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
             leading: Container(
               padding: EdgeInsets.all(8.r),
               decoration: BoxDecoration(
-                color: AppColors.primaryColor,
+                color: context.customColors.brandPrimary,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Text(
                 "0${index + 1}",
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.customColors.onBrandPrimary,
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w900,
                 ),
@@ -153,12 +166,12 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
             ),
             trailing: Icon(
               isOpen ? Icons.expand_less : Icons.expand_more,
-              color: AppColors.primaryColor,
+              color: context.customColors.textPrimary,
             ),
           ),
           if (isOpen)
@@ -168,7 +181,7 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
                 content,
                 style: TextStyle(
                   fontSize: 12.sp,
-                  color: const Color(0xFF64748B),
+                  color: context.customColors.textSecondary,
                   height: 1.5,
                 ),
               ),
@@ -177,6 +190,4 @@ class _TermsOfUseViewState extends State<TermsOfUseView> {
       ),
     );
   }
-
-
 }

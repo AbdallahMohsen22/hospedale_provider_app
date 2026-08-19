@@ -25,24 +25,31 @@ class _CarePlanViewState extends State<CarePlanView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           context.tr.active_care_plan,
-          style: TextStyle(fontSize: 14.sp, color: const Color(0xFF64748B)),
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: context.customColors.textSecondary,
+          ),
         ),
       ),
       body: BlocBuilder<CarePlanCubit, CarePlanState>(
         builder: (context, state) {
           final data = state.data;
           if (state.isLoading && data == null) {
-            return const Center(child: CircularProgressIndicator(color: Color(0xFF13354E)));
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
+            );
           }
           if (data == null) return const SizedBox.shrink();
           return ResponsiveScaffoldBody(
@@ -51,7 +58,11 @@ class _CarePlanViewState extends State<CarePlanView> {
               children: [
                 Text(
                   data.planName,
-                  style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+                  style: TextStyle(
+                    fontSize: 24.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textPrimary,
+                  ),
                 ),
                 hGap12,
                 Row(
@@ -61,9 +72,13 @@ class _CarePlanViewState extends State<CarePlanView> {
                       icon: const Icon(Icons.print_outlined, size: 16),
                       label: Text(context.tr.print_plan),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF13354E),
-                        side: const BorderSide(color: Color(0xFFE2E8F0)),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+                        foregroundColor: context.customColors.textPrimary,
+                        side: BorderSide(
+                          color: context.customColors.borderStrong,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
                       ),
                     ),
                     wGap12,
@@ -72,22 +87,24 @@ class _CarePlanViewState extends State<CarePlanView> {
                       icon: const Icon(Icons.add, size: 16),
                       label: Text(context.tr.add_new_goal),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF13354E),
-                        foregroundColor: Colors.white,
+                        backgroundColor: context.customColors.brandPrimary,
+                        foregroundColor: context.customColors.onBrandPrimary,
                         elevation: 0,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
                       ),
                     ),
                   ],
                 ),
                 hGap20,
                 ...data.goals.asMap().entries.map(
-                      (entry) => _buildGoalCard(context, entry.value, entry.key),
-                    ),
+                  (entry) => _buildGoalCard(context, entry.value, entry.key),
+                ),
                 Container(
                   padding: EdgeInsets.all(16.r),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.brandPrimary,
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   child: Column(
@@ -98,29 +115,50 @@ class _CarePlanViewState extends State<CarePlanView> {
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.notes, color: Colors.white70, size: 16),
+                              const Icon(
+                                Icons.notes,
+                                color: Colors.white70,
+                                size: 16,
+                              ),
                               wGap8,
                               Text(
                                 context.tr.clinical_notes,
-                                style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700, color: Colors.white),
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
                               ),
                             ],
                           ),
                           Text(
                             context.tr.edit,
-                            style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: Colors.white70),
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white70,
+                            ),
                           ),
                         ],
                       ),
                       hGap8,
                       Text(
                         data.clinicalNote,
-                        style: TextStyle(fontSize: 12.sp, color: Colors.white.withValues(alpha: 0.85), fontStyle: FontStyle.italic, height: 1.4),
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: Colors.white.withValues(alpha: 0.85),
+                          fontStyle: FontStyle.italic,
+                          height: 1.4,
+                        ),
                       ),
                       hGap8,
                       Text(
                         data.clinicalNoteAuthor.toUpperCase(),
-                        style: TextStyle(fontSize: 9.sp, color: Colors.white.withValues(alpha: 0.5), letterSpacing: 0.5),
+                        style: TextStyle(
+                          fontSize: 9.sp,
+                          color: Colors.white.withValues(alpha: 0.5),
+                          letterSpacing: 0.5,
+                        ),
                       ),
                       hGap12,
                       ElevatedButton.icon(
@@ -132,7 +170,9 @@ class _CarePlanViewState extends State<CarePlanView> {
                           foregroundColor: Colors.white,
                           elevation: 0,
                           minimumSize: Size(double.infinity, 40.h),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.r),
+                          ),
                         ),
                       ),
                     ],
@@ -144,18 +184,28 @@ class _CarePlanViewState extends State<CarePlanView> {
                 Container(
                   padding: EdgeInsets.all(14.r),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.customColors.surface,
                     borderRadius: BorderRadius.circular(14.r),
-                    border: Border.all(color: const Color(0xFFF1F5F9)),
+                    border: Border.all(color: context.customColors.border),
                   ),
                   child: Row(
                     children: [
                       Container(
                         padding: EdgeInsets.all(8.r),
-                        decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(10.r)),
+                        decoration: BoxDecoration(
+                          color: context.customColors.surfaceMuted,
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
                         child: Column(
                           children: [
-                            Text(data.nextFollowUpDate.split(' ').first, style: TextStyle(fontSize: 9.sp, fontWeight: FontWeight.w800, color: const Color(0xFF64748B))),
+                            Text(
+                              data.nextFollowUpDate.split(' ').first,
+                              style: TextStyle(
+                                fontSize: 9.sp,
+                                fontWeight: FontWeight.w800,
+                                color: context.customColors.textSecondary,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -164,12 +214,28 @@ class _CarePlanViewState extends State<CarePlanView> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(context.tr.next_follow_up, style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8))),
-                            Text(data.nextFollowUpLabel, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
+                            Text(
+                              context.tr.next_follow_up,
+                              style: TextStyle(
+                                fontSize: 10.sp,
+                                color: context.customColors.textMuted,
+                              ),
+                            ),
+                            Text(
+                              data.nextFollowUpLabel,
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w800,
+                                color: context.customColors.textPrimary,
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                      const Icon(Icons.arrow_forward, color: Color(0xFF13354E)),
+                      Icon(
+                        Icons.arrow_forward,
+                        color: context.customColors.textPrimary,
+                      ),
                     ],
                   ),
                 ),
@@ -182,16 +248,25 @@ class _CarePlanViewState extends State<CarePlanView> {
     );
   }
 
-  Widget _buildGoalCard(BuildContext context, CarePlanGoal goal, int goalIndex) {
+  Widget _buildGoalCard(
+    BuildContext context,
+    CarePlanGoal goal,
+    int goalIndex,
+  ) {
     final color = Color(goal.color);
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 10)],
+        border: Border.all(color: context.customColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 10,
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -200,9 +275,14 @@ class _CarePlanViewState extends State<CarePlanView> {
             children: [
               Container(
                 padding: EdgeInsets.all(8.r),
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.1), shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
                 child: Icon(
-                  goal.icon == 'run' ? Icons.directions_run : Icons.monitor_heart_outlined,
+                  goal.icon == 'run'
+                      ? Icons.directions_run
+                      : Icons.monitor_heart_outlined,
                   color: color,
                   size: 20,
                 ),
@@ -212,16 +292,42 @@ class _CarePlanViewState extends State<CarePlanView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(goal.title, style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E))),
-                    Text(goal.subtitle, style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8))),
+                    Text(
+                      goal.title,
+                      style: TextStyle(
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
+                    Text(
+                      goal.subtitle,
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        color: context.customColors.textMuted,
+                      ),
+                    ),
                   ],
                 ),
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text('${goal.progressPercent}%', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w800, color: color)),
-                  Text(context.tr.progress_label, style: TextStyle(fontSize: 9.sp, color: const Color(0xFF94A3B8))),
+                  Text(
+                    '${goal.progressPercent}%',
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w800,
+                      color: color,
+                    ),
+                  ),
+                  Text(
+                    context.tr.progress_label,
+                    style: TextStyle(
+                      fontSize: 9.sp,
+                      color: context.customColors.textMuted,
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -232,42 +338,56 @@ class _CarePlanViewState extends State<CarePlanView> {
             child: LinearProgressIndicator(
               value: goal.progressPercent / 100,
               minHeight: 6.h,
-              backgroundColor: const Color(0xFFE2E8F0),
+              backgroundColor: context.customColors.borderStrong,
               color: color,
             ),
           ),
           hGap12,
           Text(
             context.tr.specific_tasks_caps,
-            style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w800, color: const Color(0xFF94A3B8), letterSpacing: 0.5),
+            style: TextStyle(
+              fontSize: 10.sp,
+              fontWeight: FontWeight.w800,
+              color: context.customColors.textMuted,
+              letterSpacing: 0.5,
+            ),
           ),
           hGap8,
-          for (var i = 0; i < goal.tasks.length; i++) _buildTaskRow(context, goal.tasks[i], goalIndex, i),
+          for (var i = 0; i < goal.tasks.length; i++)
+            _buildTaskRow(context, goal.tasks[i], goalIndex, i),
         ],
       ),
     );
   }
 
-  Widget _buildTaskRow(BuildContext context, CarePlanTask task, int goalIndex, int taskIndex) {
+  Widget _buildTaskRow(
+    BuildContext context,
+    CarePlanTask task,
+    int goalIndex,
+    int taskIndex,
+  ) {
     final statusColor = task.status == 'completed'
-        ? const Color(0xFF16A34A)
+        ? context.customColors.success
         : task.status == 'active'
-            ? const Color(0xFF2563EB)
-            : const Color(0xFFD97706);
+        ? context.customColors.accentBlue
+        : context.customColors.warning;
     return Container(
       margin: EdgeInsets.only(bottom: 8.h),
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
         children: [
           GestureDetector(
-            onTap: () => context.read<CarePlanCubit>().toggleTask(goalIndex, taskIndex),
+            onTap: () =>
+                context.read<CarePlanCubit>().toggleTask(goalIndex, taskIndex),
             child: Icon(
               task.completed ? Icons.check_box : Icons.check_box_outline_blank,
-              color: task.completed ? const Color(0xFF16A34A) : const Color(0xFFCBD5E1),
+              color: task.completed
+                  ? context.customColors.success
+                  : context.customColors.hintDisabled,
             ),
           ),
           wGap10,
@@ -280,20 +400,35 @@ class _CarePlanViewState extends State<CarePlanView> {
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF13354E),
-                    decoration: task.completed ? TextDecoration.lineThrough : null,
+                    color: context.customColors.textPrimary,
+                    decoration: task.completed
+                        ? TextDecoration.lineThrough
+                        : null,
                   ),
                 ),
-                Text(task.subtitle, style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8))),
+                Text(
+                  task.subtitle,
+                  style: TextStyle(
+                    fontSize: 10.sp,
+                    color: context.customColors.textMuted,
+                  ),
+                ),
               ],
             ),
           ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-            decoration: BoxDecoration(color: statusColor.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20.r)),
+            decoration: BoxDecoration(
+              color: statusColor.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(20.r),
+            ),
             child: Text(
               task.status.replaceAll('_', ' ').toUpperCase(),
-              style: TextStyle(fontSize: 8.sp, fontWeight: FontWeight.w800, color: statusColor),
+              style: TextStyle(
+                fontSize: 8.sp,
+                fontWeight: FontWeight.w800,
+                color: statusColor,
+              ),
             ),
           ),
         ],
@@ -305,20 +440,28 @@ class _CarePlanViewState extends State<CarePlanView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.trending_up, color: Color(0xFF13354E), size: 18),
+              Icon(
+                Icons.trending_up,
+                color: context.customColors.textPrimary,
+                size: 18,
+              ),
               wGap8,
               Text(
                 context.tr.task_adherence,
-                style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w800, color: const Color(0xFF13354E)),
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.customColors.textPrimary,
+                ),
               ),
             ],
           ),
@@ -340,7 +483,7 @@ class _CarePlanViewState extends State<CarePlanView> {
                           toY: data.adherence[i].value,
                           width: 20.w,
                           borderRadius: BorderRadius.circular(6.r),
-                          color: const Color(0xFF60A5FA),
+                          color: context.customColors.accentBlue,
                         ),
                       ],
                     ),
@@ -352,7 +495,11 @@ class _CarePlanViewState extends State<CarePlanView> {
           Center(
             child: Text(
               '${context.tr.weekly_engagement}: ${data.weeklyEngagementPercent}%',
-              style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: const Color(0xFF64748B)),
+              style: TextStyle(
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w700,
+                color: context.customColors.textSecondary,
+              ),
             ),
           ),
         ],

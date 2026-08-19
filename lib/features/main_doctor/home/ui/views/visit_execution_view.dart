@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,6 +7,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_details_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
+import 'package:image_picker/image_picker.dart';
 
 class VisitExecutionView extends StatefulWidget {
   const VisitExecutionView({required this.visitId, super.key});
@@ -22,12 +25,72 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
   int? _selectedCancellationReasonId;
   List<Map<String, dynamic>> _cancellationReasons = [];
   VisitDetailsData? visitDetails;
+  final _imagePicker = ImagePicker();
+  File? _idPhoto;
+  bool _idPhotoUploaded = false;
 
   @override
   void initState() {
     super.initState();
     context.read<AssignmentsCubit>().getVisitDetails(widget.visitId);
     context.read<AssignmentsCubit>().getCancellationReasons();
+  }
+
+  Future<void> _scanIdPhoto(ImageSource source) async {
+    final image = await _imagePicker.pickImage(
+      source: source,
+      imageQuality: 85,
+    );
+    if (image == null || !mounted) return;
+    setState(() {
+      _idPhoto = File(image.path);
+      _idPhotoUploaded = false;
+    });
+    context.read<AssignmentsCubit>().uploadIdPhoto(widget.visitId, _idPhoto!);
+  }
+
+  Future<void> _showIdScanSheet() async {
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            hGap12,
+            Text(
+              context.tr.scan_patient_id,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w800,
+                color: context.customColors.textPrimary,
+              ),
+            ),
+            hGap8,
+            ListTile(
+              leading: Icon(
+                Icons.qr_code_scanner,
+                color: context.customColors.textPrimary,
+              ),
+              title: Text(context.tr.scan_id_with_camera),
+              onTap: () => Navigator.pop(sheetContext, ImageSource.camera),
+            ),
+            ListTile(
+              leading: Icon(
+                Icons.photo_library_outlined,
+                color: context.customColors.textPrimary,
+              ),
+              title: Text(context.tr.choose_from_gallery),
+              onTap: () => Navigator.pop(sheetContext, ImageSource.gallery),
+            ),
+            hGap12,
+          ],
+        ),
+      ),
+    );
+    if (source != null) await _scanIdPhoto(source);
   }
 
   @override
@@ -55,6 +118,14 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               AppHelper.showToast(message, isError: true),
           getCancellationReasonsSuccess: (reasons) {
             setState(() => _cancellationReasons = reasons);
+          },
+          uploadIdPhotoSuccess: () {
+            setState(() => _idPhotoUploaded = true);
+            AppHelper.showToast(context.tr.id_photo_captured);
+          },
+          uploadIdPhotoError: (message) {
+            setState(() => _idPhotoUploaded = false);
+            AppHelper.showToast(message, isError: true);
           },
           verifyPatientSuccess: () {
             setState(() => _patientVerified = true);
@@ -95,13 +166,20 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
           cannotProceedLoading: () => true,
           orElse: () => false,
         );
+        final isUploadingId = state.maybeWhen(
+          uploadIdPhotoLoading: () => true,
+          orElse: () => false,
+        );
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
@@ -109,13 +187,15 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               style: TextStyle(
                 fontSize: 20.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
           ),
           body: state.maybeWhen(
-            getVisitDetailsLoading: () => const Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            getVisitDetailsLoading: () => Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             ),
             orElse: () => visitDetails == null
                 ? Center(child: Text(context.tr.no_visit_details))
@@ -126,7 +206,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                         _buildStatusHeader(isBusy),
                         hGap24,
                         if (!_patientVerified) ...[
-                          _buildPatientVerification(isBusy),
+                          _buildPatientVerification(isBusy, isUploadingId),
                         ] else ...[
                           _buildTreatmentInfo(isBusy),
                         ],
@@ -134,9 +214,9 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                     ),
                   ),
           ),
-          bottomNavigationBar: visitDetails != null
+          /*bottomNavigationBar: visitDetails != null
               ? _buildBottomButton(isBusy)
-              : null,
+              : null,*/
         );
       },
     );
@@ -146,9 +226,9 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
+        color: context.customColors.surfaceMuted,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.customColors.borderStrong),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -162,7 +242,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                   style: TextStyle(
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -175,7 +255,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ],
@@ -186,14 +266,14 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             SizedBox(
               width: 120.w,
               child: ElevatedButton.icon(
-                onPressed: isBusy ? null : () => _verifyPatient(),
+                onPressed: isBusy ? null : _attemptVerifyPatient,
                 icon: Icon(Icons.location_on, size: 20.sp),
                 label: Text(
                   context.tr.arrived_label,
                   style: TextStyle(fontSize: 14.sp),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF13354E),
+                  backgroundColor: context.customColors.brandPrimary,
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.zero,
                   minimumSize: Size(0, 48.h),
@@ -210,14 +290,24 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     );
   }
 
-  void _verifyPatient() {
+  bool get _idVerificationReady => _idPhoto != null && _idPhotoUploaded;
+
+  void _attemptVerifyPatient() {
+    if (!_idVerificationReady) {
+      AppHelper.showToast(context.tr.scan_id_required, isError: true);
+      return;
+    }
+    if (!_consentConfirmed) {
+      AppHelper.showToast(context.tr.consent_required, isError: true);
+      return;
+    }
     context.read<AssignmentsCubit>().verifyPatient(
       widget.visitId,
       consentConfirmed: _consentConfirmed,
     );
   }
 
-  Widget _buildPatientVerification(bool isBusy) {
+  Widget _buildPatientVerification(bool isBusy, bool isUploadingId) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -226,31 +316,145 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
           style: TextStyle(
             fontSize: 22.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
         hGap16,
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: const Color(0xFFF8FAFC),
+            color: context.customColors.scaffoldBackground,
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: const Color(0xFFF1F5F9)),
+            border: Border.all(
+              color: _idVerificationReady
+                  ? context.customColors.success
+                  : context.customColors.border,
+            ),
           ),
           child: Column(
             children: [
               Padding(
                 padding: EdgeInsets.all(16.r),
-                child: ClipRRect(
+                child: InkWell(
+                  onTap: isUploadingId ? null : _showIdScanSheet,
                   borderRadius: BorderRadius.circular(12.r),
-                  child: Container(
-                    height: 200.h,
-                    color: const Color(0xFFE2E8F0),
-                    child: Center(
-                      child: Icon(
-                        Icons.badge_outlined,
-                        size: 64.sp,
-                        color: const Color(0xFF64748B),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: SizedBox(
+                      height: 200.h,
+                      width: double.infinity,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          if (_idPhoto != null)
+                            Image.file(_idPhoto!, fit: BoxFit.cover)
+                          else
+                            Container(
+                              color: context.customColors.borderStrong,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.badge_outlined,
+                                    size: 48.sp,
+                                    color: context.customColors.textSecondary,
+                                  ),
+                                  hGap8,
+                                  Text(
+                                    context.tr.tap_to_scan_id,
+                                    style: TextStyle(
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w700,
+                                      color: context.customColors.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          if (isUploadingId)
+                            Container(
+                              color: Colors.black.withValues(alpha: 0.4),
+                              child: const Center(
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            )
+                          else if (_idPhoto != null)
+                            Positioned(
+                              top: 10.h,
+                              right: 10.w,
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                  vertical: 4.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: _idPhotoUploaded
+                                      ? context.customColors.success
+                                      : context.customColors.danger,
+                                  borderRadius: BorderRadius.circular(20.r),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      _idPhotoUploaded
+                                          ? Icons.check_circle
+                                          : Icons.error_outline,
+                                      size: 12.sp,
+                                      color: Colors.white,
+                                    ),
+                                    wGap4,
+                                    Text(
+                                      _idPhotoUploaded
+                                          ? context.tr.id_verified_caps
+                                          : context.tr.upload_failed_caps,
+                                      style: TextStyle(
+                                        fontSize: 9.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          if (_idPhoto != null && !isUploadingId)
+                            Positioned(
+                              bottom: 10.h,
+                              right: 10.w,
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 10.w,
+                                  vertical: 6.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.55),
+                                  borderRadius: BorderRadius.circular(20.r),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.replay,
+                                      size: 12,
+                                      color: Colors.white,
+                                    ),
+                                    wGap4,
+                                    Text(
+                                      context.tr.retake_label,
+                                      style: TextStyle(
+                                        fontSize: 10.sp,
+                                        fontWeight: FontWeight.w700,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ),
@@ -270,7 +474,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                             style: TextStyle(
                               fontSize: 18.sp,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF13354E),
+                              color: context.customColors.textPrimary,
                             ),
                           ),
                           hGap4,
@@ -278,22 +482,28 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                             context.tr.photo_id_check_desc,
                             style: TextStyle(
                               fontSize: 14.sp,
-                              color: const Color(0xFF64748B),
+                              color: context.customColors.textSecondary,
                             ),
                           ),
                         ],
                       ),
                     ),
                     wGap16,
-                    Container(
-                      padding: EdgeInsets.all(12.r),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF13354E),
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: const Icon(
-                        Icons.qr_code_scanner,
-                        color: Colors.white,
+                    InkWell(
+                      onTap: isUploadingId ? null : _showIdScanSheet,
+                      borderRadius: BorderRadius.circular(12.r),
+                      child: Container(
+                        padding: EdgeInsets.all(12.r),
+                        decoration: BoxDecoration(
+                          color: context.customColors.brandPrimary,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: Icon(
+                          _idVerificationReady
+                              ? Icons.check
+                              : Icons.qr_code_scanner,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ],
@@ -321,7 +531,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ),
@@ -337,23 +547,26 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: context.customColors.dangerBg,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFFEE2E2)),
+        border: Border.all(color: context.customColors.dangerBg),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.error_outline, color: Color(0xFFEF4444)),
+              Icon(
+                Icons.error_outline,
+                color: context.customColors.danger,
+              ),
               wGap8,
               Text(
                 context.tr.exceptions_label,
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFFEF4444),
+                  color: context.customColors.danger,
                 ),
               ),
             ],
@@ -363,16 +576,16 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             context.tr.exceptions_desc,
             style: TextStyle(
               fontSize: 14.sp,
-              color: const Color(0xFFEF4444).withValues(alpha: 0.8),
+              color: context.customColors.danger.withValues(alpha: 0.8),
             ),
           ),
           hGap16,
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.customColors.surface,
               borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: const Color(0xFFFEE2E2)),
+              border: Border.all(color: context.customColors.dangerBg),
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<int>(
@@ -413,12 +626,15 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
           hGap16,
           OutlinedButton.icon(
             onPressed: isBusy ? null : () => _handleCannotProceed(),
-            icon: const Icon(Icons.cancel_outlined, color: Color(0xFFEF4444)),
+            icon: Icon(
+              Icons.cancel_outlined,
+              color: context.customColors.danger,
+            ),
             label: Text(context.tr.cannot_proceed),
             style: OutlinedButton.styleFrom(
               minimumSize: Size(double.infinity, 50.h),
-              foregroundColor: const Color(0xFFEF4444),
-              side: const BorderSide(color: Color(0xFFEF4444)),
+              foregroundColor: context.customColors.danger,
+              side: BorderSide(color: context.customColors.danger),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
@@ -490,7 +706,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       label: Text(context.tr.start_treatment),
       style: ElevatedButton.styleFrom(
         minimumSize: Size(double.infinity, 56.h),
-        backgroundColor: const Color(0xFF10B981),
+        backgroundColor: context.customColors.success,
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15.r),
@@ -520,7 +736,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       label: Text(context.tr.complete_visit_btn),
       style: ElevatedButton.styleFrom(
         minimumSize: Size(double.infinity, 56.h),
-        backgroundColor: const Color(0xFF13354E),
+        backgroundColor: context.customColors.brandPrimary,
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15.r),
@@ -535,18 +751,18 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 30.r,
-            backgroundColor: const Color(0xFFE2E8F0),
+            backgroundColor: context.customColors.borderStrong,
             child: Icon(
               Icons.person,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
               size: 30.sp,
             ),
           ),
@@ -560,18 +776,18 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                   style: TextStyle(
                     fontSize: 20.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   "${patient?.age ?? ''} ${context.tr.yrs_label} • ${patient?.gender ?? ''}",
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                   ),
                 ),
                 hGap8,
-                Row(
+                /*Row(
                   children: [
                     _buildIconLabel(Icons.phone, context.tr.call_action),
                     wGap16,
@@ -580,7 +796,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                       context.tr.message_action,
                     ),
                   ],
-                ),
+                ),*/
               ],
             ),
           ),
@@ -592,14 +808,14 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
   Widget _buildIconLabel(IconData icon, String label) {
     return Row(
       children: [
-        Icon(icon, size: 14, color: const Color(0xFF13354E)),
+        Icon(icon, size: 14, color: context.customColors.textPrimary),
         wGap4,
         Text(
           label,
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
       ],
@@ -611,7 +827,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     return Container(
       padding: EdgeInsets.all(24.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.customColors.scaffoldBackground,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
@@ -621,7 +837,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
               letterSpacing: 1,
             ),
           ),
@@ -631,7 +847,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             style: TextStyle(
               fontSize: 32.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           hGap8,
@@ -643,8 +859,8 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 height: 8,
                 decoration: BoxDecoration(
                   color: isTreatmentStarted
-                      ? const Color(0xFF10B981)
-                      : const Color(0xFF94A3B8),
+                      ? context.customColors.success
+                      : context.customColors.textMuted,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -653,7 +869,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 isTreatmentStarted
                     ? context.tr.treatment_in_progress
                     : context.tr.awaiting_start,
-                style: const TextStyle(color: Color(0xFF64748B)),
+                style: TextStyle(color: context.customColors.textSecondary),
               ),
             ],
           ),
@@ -667,16 +883,19 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: context.customColors.warningBg,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFFEF3C7)),
+        border: Border.all(color: context.customColors.warningBg),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.warning_amber_rounded, color: Color(0xFFD97706)),
+              Icon(
+                Icons.warning_amber_rounded,
+                color: context.customColors.warning,
+              ),
               wGap8,
               Expanded(
                 child: Text(
@@ -684,7 +903,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFFB45309),
+                    color: context.customColors.warning,
                   ),
                 ),
               ),
@@ -695,7 +914,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             visitDetails?.notes ?? context.tr.no_clinical_notes,
             style: TextStyle(
               fontSize: 14.sp,
-              color: const Color(0xFFB45309),
+              color: context.customColors.warning,
             ),
           ),
         ],
@@ -715,21 +934,21 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       child: Container(
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: context.customColors.border),
         ),
         child: Row(
           children: [
             Container(
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.customColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.assignment_outlined,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             wGap16,
@@ -742,20 +961,23 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   Text(
                     context.tr.visit_report_desc,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: const Color(0xFF94A3B8),
+                      color: context.customColors.textMuted,
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+            Icon(
+              Icons.chevron_right,
+              color: context.customColors.borderStrong,
+            ),
           ],
         ),
       ),
@@ -774,21 +996,21 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       child: Container(
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: context.customColors.border),
         ),
         child: Row(
           children: [
             Container(
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.customColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.assignment_outlined,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             wGap16,
@@ -801,20 +1023,23 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   Text(
                     context.tr.vital_signs_desc,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: const Color(0xFF94A3B8),
+                      color: context.customColors.textMuted,
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.monitor_heart_rounded, color: Color(0xFFE2E8F0)),
+            Icon(
+              Icons.monitor_heart_rounded,
+              color: context.customColors.borderStrong,
+            ),
           ],
         ),
       ),
@@ -833,21 +1058,21 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       child: Container(
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: context.customColors.border),
         ),
         child: Row(
           children: [
             Container(
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.customColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.medication_outlined,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             wGap16,
@@ -860,14 +1085,14 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   Text(
                     context.tr.log_medication_desc,
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: const Color(0xFF94A3B8),
+                      color: context.customColors.textMuted,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -875,7 +1100,10 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+            Icon(
+              Icons.chevron_right,
+              color: context.customColors.borderStrong,
+            ),
           ],
         ),
       ),
@@ -898,21 +1126,21 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       child: Container(
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: context.customColors.border),
         ),
         child: Row(
           children: [
             Container(
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.customColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.auto_awesome_outlined,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             wGap16,
@@ -922,11 +1150,14 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+            Icon(
+              Icons.chevron_right,
+              color: context.customColors.borderStrong,
+            ),
           ],
         ),
       ),
@@ -945,21 +1176,21 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
       child: Container(
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: context.customColors.border),
         ),
         child: Row(
           children: [
             Container(
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.customColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.opacity_outlined,
-                color: Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             wGap16,
@@ -969,11 +1200,14 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFFE2E8F0)),
+            Icon(
+              Icons.chevron_right,
+              color: context.customColors.borderStrong,
+            ),
           ],
         ),
       ),
@@ -984,12 +1218,12 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
+        color: context.customColors.surfaceMuted,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Row(
         children: [
-          const Icon(Icons.location_on, color: Color(0xFF94A3B8)),
+          Icon(Icons.location_on, color: context.customColors.textMuted),
           wGap12,
           Expanded(
             child: Column(
@@ -997,9 +1231,9 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               children: [
                 Text(
                   context.tr.location_status,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
@@ -1008,7 +1242,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                       : context.tr.distance_tracking_active,
                   style: TextStyle(
                     fontSize: 12.sp,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                   ),
                 ),
               ],
@@ -1024,7 +1258,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     VoidCallback? onPressed;
     if (!_patientVerified) {
       label = context.tr.continue_to_assessment;
-      onPressed = isBusy ? null : _verifyPatient;
+      onPressed = isBusy ? null : _attemptVerifyPatient;
     } else if (!isTreatmentStarted) {
       label = context.tr.start_treatment;
       onPressed = isBusy
@@ -1044,14 +1278,16 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: context.customColors.borderStrong),
+        ),
       ),
       child: SafeArea(
         child: ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF13354E),
+            backgroundColor: context.customColors.brandPrimary,
             foregroundColor: Colors.white,
             minimumSize: Size(double.infinity, 60.h),
             shape: RoundedRectangleBorder(

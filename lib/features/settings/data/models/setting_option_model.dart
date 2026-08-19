@@ -40,6 +40,7 @@ List<SettingCategory> getSettingsCategories(BuildContext context) {
   final languageCubit = context.read<LanguageCubit>();
   final currentLocale = languageCubit.state.locale;
   final currentLangCode = currentLocale.languageCode;
+  final isDarkMode = context.watch<ThemeCubit>().state == ThemeMode.dark;
 
   String currentLanguageName;
   if (currentLangCode == 'ar') {
@@ -65,19 +66,23 @@ List<SettingCategory> getSettingsCategories(BuildContext context) {
     SettingCategory(
       title: context.tr.preferences,
       options: [
-        /*SettingOption(
+        SettingOption(
           title: context.tr.dark_mode,
           icon: Icons.nightlight_outlined,
-          onTap: () {},
+          onTap: () => context.read<ThemeCubit>().updateTheme(
+            isDarkMode ? ThemeMode.light : ThemeMode.dark,
+          ),
           trailing: Transform.scale(
             scale: 0.8,
             child: Switch(
-              value: false,
-              onChanged: (v) {},
+              value: isDarkMode,
+              onChanged: (v) => context.read<ThemeCubit>().updateTheme(
+                v ? ThemeMode.dark : ThemeMode.light,
+              ),
               activeThumbColor: AppColors.primaryColor,
             ),
           ),
-        ),*/
+        ),
         SettingOption(
           title: context.tr.notifications,
           subtitle: context.tr.enabled,
@@ -89,13 +94,13 @@ List<SettingCategory> getSettingsCategories(BuildContext context) {
               Text(
                 "${context.tr.enabled} ",
                 style: TextStyle(
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                   fontSize: 12.sp,
                 ),
               ),
               Icon(
                 Icons.chevron_right,
-                color: const Color(0xFF94A3B8),
+                color: context.customColors.textMuted,
                 size: 18.sp,
               ),
             ],
@@ -112,13 +117,13 @@ List<SettingCategory> getSettingsCategories(BuildContext context) {
               Text(
                 "$currentLanguageName ",
                 style: TextStyle(
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                   fontSize: 12.sp,
                 ),
               ),
               Icon(
                 Icons.chevron_right,
-                color: const Color(0xFF94A3B8),
+                color: context.customColors.textMuted,
                 size: 18.sp,
               ),
             ],
@@ -137,8 +142,8 @@ List<SettingCategory> getSettingsCategories(BuildContext context) {
         SettingOption(
           title: context.tr.logout,
           icon: Icons.logout,
-          iconColor: const Color(0xFFE11D48),
-          textColor: const Color(0xFFE11D48),
+          iconColor: context.customColors.dangerStrong,
+          textColor: context.customColors.dangerStrong,
           onTap: () async {
             showDialog(
               context: context,
@@ -180,7 +185,7 @@ List<SettingCategory> getSettingsCategories(BuildContext context) {
                     },
                     child: Text(
                       context.tr.logout,
-                      style: const TextStyle(color: Colors.red),
+                      style: TextStyle(color: context.customColors.danger),
                     ),
                   ),
                 ],
@@ -193,8 +198,8 @@ List<SettingCategory> getSettingsCategories(BuildContext context) {
         SettingOption(
           title: context.tr.delete_account,
           icon: Icons.delete,
-          iconColor: const Color(0xFFE11D48),
-          textColor: const Color(0xFFE11D48),
+          iconColor: context.customColors.dangerStrong,
+          textColor: context.customColors.dangerStrong,
           onTap: () => _showDeleteAccountDialog(context),
         ),
       ],
@@ -242,7 +247,7 @@ void _showDeleteAccountDialog(BuildContext context) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(message),
-                    backgroundColor: const Color(0xFFE11D48),
+                    backgroundColor: context.customColors.dangerStrong,
                     behavior: SnackBarBehavior.floating,
                   ),
                 );
@@ -261,9 +266,9 @@ void _showDeleteAccountDialog(BuildContext context) {
             ),
             title: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.warning_amber_rounded,
-                  color: Color(0xFFE11D48),
+                  color: builderContext.customColors.dangerStrong,
                 ),
                 SizedBox(width: 8.w),
                 Text(
@@ -271,7 +276,7 @@ void _showDeleteAccountDialog(BuildContext context) {
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFFE11D48),
+                    color: builderContext.customColors.dangerStrong,
                   ),
                 ),
               ],
@@ -280,7 +285,7 @@ void _showDeleteAccountDialog(BuildContext context) {
               context.tr.delete_account_desc,
               style: TextStyle(
                 fontSize: 13.sp,
-                color: const Color(0xFF64748B),
+                color: builderContext.customColors.textSecondary,
                 height: 1.5,
               ),
             ),
@@ -291,8 +296,8 @@ void _showDeleteAccountDialog(BuildContext context) {
                     : () => Navigator.of(builderContext).pop(),
                 child: Text(
                   context.tr.cancel,
-                  style: const TextStyle(
-                    color: Color(0xFF64748B),
+                  style: TextStyle(
+                    color: builderContext.customColors.textSecondary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -307,15 +312,15 @@ void _showDeleteAccountDialog(BuildContext context) {
                     ? SizedBox(
                         width: 18.r,
                         height: 18.r,
-                        child: const CircularProgressIndicator(
+                        child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Color(0xFFE11D48),
+                          color: builderContext.customColors.dangerStrong,
                         ),
                       )
                     : Text(
                         context.tr.confirm,
-                        style: const TextStyle(
-                          color: Color(0xFFE11D48),
+                        style: TextStyle(
+                          color: builderContext.customColors.dangerStrong,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -331,7 +336,7 @@ void _showDeleteAccountDialog(BuildContext context) {
 void _showLanguageBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: context.customColors.surface,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
     ),
@@ -347,7 +352,7 @@ void _showLanguageBottomSheet(BuildContext context) {
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
               ),
             ),
             hGap24,
@@ -399,12 +404,14 @@ Widget _buildLanguageItem(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         border: Border.all(
-          color: isSelected ? AppColors.primaryColor : const Color(0xFFE2E8F0),
+          color: isSelected
+              ? context.customColors.brandPrimary
+              : context.customColors.borderStrong,
           width: isSelected ? 2 : 1,
         ),
         borderRadius: BorderRadius.circular(12.r),
         color: isSelected
-            ? AppColors.primaryColor.withValues(alpha: 0.05)
+            ? context.customColors.brandPrimary.withValues(alpha: 0.05)
             : Colors.transparent,
       ),
       child: Row(
@@ -418,21 +425,21 @@ Widget _buildLanguageItem(
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
                   subtitle,
                   style: TextStyle(
                     fontSize: 12.sp,
-                    color: const Color(0xFF94A3B8),
+                    color: context.customColors.textMuted,
                   ),
                 ),
               ],
             ),
           ),
           if (isSelected)
-            const Icon(Icons.check_circle, color: Color(0xFF13354E)),
+            Icon(Icons.check_circle, color: context.customColors.textPrimary),
         ],
       ),
     ),

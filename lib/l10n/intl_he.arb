@@ -1580,6 +1580,7 @@
   "save_as_draft": "שמור כטיוטה",
   "submit_documentation": "שלח תיעוד",
   "documentation_submitted": "התיעוד נשלח בהצלחה",
+  "please_fill_required_fields": "נא למלא את כל השדות הנדרשים לפני שתמשיך",
   "medical_credentials": "תעודות רפואיות",
   "bio_about": "ביוגרפיה / אודות",
   "accepting_new_patients": "מקבל מטופלים חדשים",
@@ -1641,5 +1642,15 @@
   "no_options_available": "אין אפשרויות זמינות",
   "take_photo": "צילום תמונה",
   "choose_from_gallery": "בחירה מהגלריה",
-  "uploading_label": "מעלה..."
+  "uploading_label": "מעלה...",
+  "case_id_label": "מספר תיק",
+  "scan_patient_id": "סריקת תעודת מטופל",
+  "scan_id_with_camera": "סריקה במצלמה",
+  "id_photo_captured": "תמונת התעודה צולמה ונשמרה",
+  "scan_id_required": "יש לסרוק את תעודת המטופל לפני ההמשך",
+  "consent_required": "יש לאשר את הסכמת המטופל לפני ההמשך",
+  "tap_to_scan_id": "הקש לסריקת תעודה",
+  "id_verified_caps": "אומת",
+  "upload_failed_caps": "ההעלאה נכשלה - הקש לניסיון חוזר",
+  "retake_label": "צילום מחדש"
 }

@@ -194,72 +194,107 @@ sealed class AppTheme {
     ),
   );
 
-  /*  static ThemeData darkTheme = ThemeData(
+  static ThemeData darkTheme = ThemeData(
+    appBarTheme: AppBarTheme(
+      elevation: 0,
+      backgroundColor: const Color(0xFF141E2B),
+      titleTextStyle: CustomTextStyle.kTextStyleF14.copyWith(
+        color: const Color(0xFFEAF2FA),
+      ),
+    ),
     brightness: Brightness.dark,
-    fontFamily: FontFamily.roboto,
-    scaffoldBackgroundColor: AppColors.dSurfaceColor,
+    fontFamily: UiConstants.mainFontFamily,
+    scaffoldBackgroundColor: const Color(0xFF0B1420),
     colorScheme: ColorScheme.fromSeed(
       brightness: Brightness.dark,
-      seedColor: AppColors.primaryWhite.shade900,
+      seedColor: AppColors.primaryColor,
+      surface: const Color(0xFF141E2B),
     ),
+    cardColor: const Color(0xFF141E2B),
+    dividerColor: const Color(0xFF1C2836),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
+        elevation: 0,
         padding: EdgeInsets.symmetric(
-          horizontal: Dimensions.p10.w,
-          vertical: Dimensions.p10.h,
+          horizontal: Dimensions.p12.w,
+          vertical: Dimensions.p12.h,
         ),
-        minimumSize: Size(
-          double.infinity,
-          0.07.sh,
-        ),
+        minimumSize: Size(0, 56.h),
         shape: RoundedRectangleBorder(
-          side: const BorderSide(
-            color: AppColors.secondaryDarkBlue,
-          ),
-          borderRadius: BorderRadius.circular(
-            Dimensions.r12,
-          ),
+          borderRadius: BorderRadius.circular(Dimensions.r12),
         ),
-        backgroundColor: AppColors.secondaryDarkBlue,
-        foregroundColor: AppColors.lSurfaceContainerLowest,
-        textStyle: CustomTextStyle.kBtnTextStyle,
-        // alignment: Alignment.center,
+        backgroundColor: const Color(0xFF3B7CA6),
+        foregroundColor: Colors.white,
+        disabledBackgroundColor: const Color(0xFF2B3B4E),
+        textStyle: CustomTextStyle.kBtnTextStyle.copyWith(
+          color: Colors.white,
+          fontWeight: Dimensions.w600SemiBold,
+        ),
       ),
     ),
-      inputDecorationTheme: InputDecorationTheme(
-        isDense: true,
-        labelStyle: CustomTextStyle.kFormFieldTextStyle,
-        hintStyle: CustomTextStyle.kFormFieldTextStyle,
-        errorStyle: CustomTextStyle.kTextStyleF12.copyWith(
-          color: AppColors.errorColor,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(
-            Dimensions.r20,
-          ),
-          borderSide: const BorderSide(
-            color: AppColors.dOutline,
-          ),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Dimensions.r20,),
-          borderSide: const BorderSide(
-            color: AppColors.dOutline,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Dimensions.r20,),
-          borderSide: const BorderSide(
-            color: AppColors.dOutline,
-          ),
-        ),
-        fillColor: WidgetStateColor.resolveWith((states) {
-          if (states.contains(WidgetState.focused)) {
-            return AppColors.primaryWhite.shade700;
-          }
-          return AppColors.dSurfaceContainerLowest;
-        }),
-        filled: true,
+    inputDecorationTheme: InputDecorationTheme(
+      isDense: true,
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: Dimensions.p16.w,
+        vertical: Dimensions.p16.h,
       ),
-  );*/
+      labelStyle: CustomTextStyle.kFormFieldTextStyle.copyWith(
+        color: const Color(0xFF9FB0C3),
+      ),
+      hintStyle: CustomTextStyle.kFormFieldTextStyle.copyWith(
+        color: const Color(0xFF6E7F92),
+      ),
+      errorStyle: CustomTextStyle.kTextStyleF12.copyWith(
+        color: const Color(0xFFF87171),
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(Dimensions.r12),
+        borderSide: const BorderSide(color: Color(0xFF2B3B4E)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(Dimensions.r12),
+        borderSide: const BorderSide(color: Color(0xFF2B3B4E)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(Dimensions.r12),
+        borderSide: const BorderSide(color: Color(0xFF3B7CA6)),
+      ),
+      fillColor: const Color(0xFF1C2836),
+      filled: true,
+    ),
+    checkboxTheme: CheckboxThemeData(
+      overlayColor: WidgetStateColor.resolveWith(
+        (states) => Colors.transparent,
+      ),
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+      side: const BorderSide(color: Color(0xFF2B3B4E)),
+      checkColor: WidgetStateProperty.all(Colors.white),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: ButtonStyle(
+        textStyle: WidgetStatePropertyAll(
+          CustomTextStyle.kTextStyleF16.copyWith(
+            color: const Color(0xFF9FB0C3),
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        elevation: const WidgetStatePropertyAll(0),
+        foregroundColor: const WidgetStatePropertyAll(Color(0xFF9FB0C3)),
+      ),
+    ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: Color(0xFF3B7CA6),
+      foregroundColor: Colors.white,
+    ),
+    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      elevation: 0,
+      showSelectedLabels: true,
+      showUnselectedLabels: true,
+      type: BottomNavigationBarType.fixed,
+      backgroundColor: Colors.transparent,
+      selectedItemColor: Color(0xFF3B7CA6),
+      unselectedItemColor: Color(0xFF6E7F92),
+    ),
+  );
 }

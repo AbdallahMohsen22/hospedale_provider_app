@@ -145,12 +145,15 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
         );
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: context.customColors.scaffoldBackground,
         appBar: AppBar(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: context.customColors.scaffoldBackground,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+            icon: Icon(
+              Icons.arrow_back,
+              color: context.customColors.textPrimary,
+            ),
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
@@ -158,7 +161,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           centerTitle: true,
@@ -215,9 +218,11 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
         .padLeft(2, '0');
     final isCritical = remaining.inSeconds <= 60;
     final color = isCritical
-        ? const Color(0xFFDC2626)
-        : const Color(0xFFD97706);
-    final bg = isCritical ? const Color(0xFFFEF2F2) : const Color(0xFFFFFBEB);
+        ? context.customColors.dangerStrong
+        : context.customColors.warning;
+    final bg = isCritical
+        ? context.customColors.dangerBg
+        : context.customColors.warningBg;
     return Padding(
       padding: EdgeInsets.only(bottom: 20.h),
       child: Container(
@@ -269,22 +274,22 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
             ),
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.access_time,
                   size: 16,
-                  color: Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
                 wGap8,
                 Text(
                   DateFormat('EEE, MMM d • h:mm a').format(scheduledAt),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ],
@@ -296,7 +301,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
           height: 4.h,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: const Color(0xFFE2E8F0),
+            color: context.customColors.borderStrong,
             borderRadius: BorderRadius.circular(2.r),
           ),
           child: FractionallySizedBox(
@@ -304,7 +309,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
             widthFactor: 1,
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF13354E),
+                color: context.customColors.brandPrimary,
                 borderRadius: BorderRadius.circular(2.r),
               ),
             ),
@@ -321,14 +326,18 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
     if (!isHigh) {
       return Row(
         children: [
-          const Icon(Icons.priority_high, color: Color(0xFF13354E), size: 16),
+          Icon(
+            Icons.priority_high,
+            color: context.customColors.textPrimary,
+            size: 16,
+          ),
           wGap8,
           Text(
             "${priority.toUpperCase()} ${context.tr.priority_assignment_caps}",
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
               letterSpacing: 0.5,
             ),
           ),
@@ -339,16 +348,16 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: context.customColors.dangerBg,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: const Color(0xFFFECACA)),
+        border: Border.all(color: context.customColors.dangerBg),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
+          Icon(
             Icons.warning_amber_rounded,
-            color: Color(0xFFDC2626),
+            color: context.customColors.dangerStrong,
             size: 18,
           ),
           wGap8,
@@ -357,7 +366,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFFB91C1C),
+              color: context.customColors.dangerStrong,
               letterSpacing: 0.5,
             ),
           ),
@@ -371,7 +380,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 24.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9).withValues(alpha: 0.6),
+        color: context.customColors.surfaceMuted.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
@@ -380,7 +389,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
             context.tr.estimated_compensation,
             style: TextStyle(
               fontSize: 14.sp,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
             ),
           ),
           hGap8,
@@ -389,7 +398,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
             style: TextStyle(
               fontSize: 36.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
         ],
@@ -400,14 +409,14 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
   Widget _buildSectionHeader(IconData icon, String title) {
     return Row(
       children: [
-        Icon(icon, color: const Color(0xFF13354E), size: 20),
+        Icon(icon, color: context.customColors.textPrimary, size: 20),
         wGap12,
         Text(
           title,
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
       ],
@@ -422,7 +431,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
@@ -444,14 +453,14 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                       style: TextStyle(
                         fontSize: 20.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF13354E),
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     Text(
                       "${patient?.age ?? ''} ${context.tr.yrs_old} • ${patient?.gender ?? ''}",
                       style: TextStyle(
                         fontSize: 14.sp,
-                        color: const Color(0xFF94A3B8),
+                        color: context.customColors.textMuted,
                       ),
                     ),
                   ],
@@ -460,9 +469,9 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
               if (patient?.phone != null)
                 IconButton(
                   onPressed: () {}, // TODO: Implement call
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.phone_in_talk,
-                    color: Color(0xFF10B981),
+                    color: context.customColors.success,
                   ),
                 ),
             ],
@@ -502,10 +511,10 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
         Container(
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
-            color: const Color(0xFFF1F5F9),
+            color: context.customColors.surfaceMuted,
             borderRadius: BorderRadius.circular(10.r),
           ),
-          child: Icon(icon, color: const Color(0xFF13354E), size: 18),
+          child: Icon(icon, color: context.customColors.textPrimary, size: 18),
         ),
         wGap16,
         Expanded(
@@ -516,7 +525,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                 label,
                 style: TextStyle(
                   fontSize: 12.sp,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                 ),
               ),
               Text(
@@ -524,7 +533,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ],
@@ -545,7 +554,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
@@ -609,7 +618,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                               vertical: 8.h,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: context.customColors.surface,
                               borderRadius: BorderRadius.circular(20.r),
                               boxShadow: [
                                 BoxShadow(
@@ -621,10 +630,10 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.near_me_outlined,
                                   size: 14,
-                                  color: Color(0xFF13354E),
+                                  color: context.customColors.textPrimary,
                                 ),
                                 wGap5,
                                 Text(
@@ -632,7 +641,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                                   style: TextStyle(
                                     fontSize: 11.sp,
                                     fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF13354E),
+                                    color: context.customColors.textPrimary,
                                   ),
                                 ),
                               ],
@@ -642,12 +651,12 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                       ],
                     )
                   : Container(
-                      color: const Color(0xFFF1F5F9),
+                      color: context.customColors.surfaceMuted,
                       alignment: Alignment.center,
                       child: Icon(
                         Icons.location_off_outlined,
                         size: 32.sp,
-                        color: const Color(0xFFCBD5E1),
+                        color: context.customColors.hintDisabled,
                       ),
                     ),
             ),
@@ -662,7 +671,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 hGap4,
@@ -670,7 +679,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                   "${address?.city ?? ''}${address?.apartmentNumber != null ? ' • ${context.tr.apartment_label} ${address?.apartmentNumber}' : ''}",
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                   ),
                 ),
               ],
@@ -686,15 +695,15 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.customColors.borderStrong),
       ),
       child: Text(
         notes,
         style: TextStyle(
           fontSize: 14.sp,
-          color: const Color(0xFF13354E),
+          color: context.customColors.textPrimary,
           height: 1.5,
         ),
       ),
@@ -738,7 +747,7 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                 label: Text(context.tr.accept_assignment),
                 style: ElevatedButton.styleFrom(
                   minimumSize: Size(double.infinity, 60.h),
-                  backgroundColor: const Color(0xFF13354E),
+                  backgroundColor: context.customColors.brandPrimary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15.r),
@@ -761,8 +770,8 @@ class _NewAssignmentViewState extends State<NewAssignmentView> {
                 label: Text(context.tr.decline_label),
                 style: TextButton.styleFrom(
                   minimumSize: Size(double.infinity, 60.h),
-                  foregroundColor: const Color(0xFF64748B),
-                  backgroundColor: const Color(0xFFE2E8F0),
+                  foregroundColor: context.customColors.textSecondary,
+                  backgroundColor: context.customColors.borderStrong,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15.r),
                   ),

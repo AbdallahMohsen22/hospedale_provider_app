@@ -23,16 +23,16 @@ class _ChatListViewState extends State<ChatListView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         title: Text(
           context.tr.messages_label,
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w700,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
           ),
         ),
         centerTitle: true,
@@ -49,7 +49,7 @@ class _ChatListViewState extends State<ChatListView> {
         ],*/
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(color: const Color(0xFFE2E8F0), height: 1),
+          child: Container(color: context.customColors.borderStrong, height: 1),
         ),
       ),
       body: BlocBuilder<ChatCubit, ChatState>(
@@ -67,7 +67,10 @@ class _ChatListViewState extends State<ChatListView> {
                 itemCount: chats.length,
                 separatorBuilder: (context, index) => Padding(
                   padding: EdgeInsets.only(left: 92.w, right: 20.w),
-                  child: const Divider(color: Color(0xFFE2E8F0), height: 1),
+                  child: Divider(
+                    color: context.customColors.borderStrong,
+                    height: 1,
+                  ),
                 ),
                 itemBuilder: (context, index) {
                   final chat = chats[index];
@@ -97,7 +100,6 @@ class _ChatListViewState extends State<ChatListView> {
 }
 
 class _ChatListItem extends StatelessWidget {
-
   const _ChatListItem({
     required this.chat,
     required this.onTap,
@@ -117,14 +119,14 @@ class _ChatListItem extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 24.r,
-                  backgroundColor: const Color(0xFFE2E8F0),
+                  backgroundColor: context.customColors.borderStrong,
                   backgroundImage: chat.otherUser?.avatar != null
                       ? NetworkImage(chat.otherUser!.avatar!)
                       : null,
                   child: chat.otherUser?.avatar == null
                       ? Icon(
                           Icons.person,
-                          color: const Color(0xFF64748B),
+                          color: context.customColors.textSecondary,
                           size: 24.sp,
                         )
                       : null,
@@ -145,7 +147,7 @@ class _ChatListItem extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.primaryColor,
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                       Text(
@@ -154,7 +156,7 @@ class _ChatListItem extends StatelessWidget {
                             : "",
                         style: TextStyle(
                           fontSize: 10.sp,
-                          color: const Color(0xFF94A3B8),
+                          color: context.customColors.textMuted,
                         ),
                       ),
                     ],
@@ -170,8 +172,8 @@ class _ChatListItem extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12.sp,
                             color: (chat.unreadCount ?? 0) > 0
-                                ? AppColors.primaryColor
-                                : const Color(0xFF64748B),
+                                ? context.customColors.textPrimary
+                                : context.customColors.textSecondary,
                             fontWeight: (chat.unreadCount ?? 0) > 0
                                 ? FontWeight.w600
                                 : FontWeight.w400,
@@ -182,8 +184,8 @@ class _ChatListItem extends StatelessWidget {
                         Container(
                           margin: EdgeInsets.only(left: 8.w),
                           padding: EdgeInsets.all(7.r),
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF13354E),
+                          decoration: BoxDecoration(
+                            color: context.customColors.brandPrimary,
                             shape: BoxShape.circle,
                           ),
                           child: Text(

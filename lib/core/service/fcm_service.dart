@@ -67,13 +67,16 @@ class FcmService {
     }
   }
 
-  /// Handle notification tap
+  /// Handle notification tap (the app's own locally-shown banner, tapped
+  /// while the app was backgrounded or fully closed).
   static void _handleNotificationTap(NotificationResponse details) {
     debugPrint("🔔 Notification tapped: ${details.payload}");
 
-    final orderId = int.tryParse(details.payload ?? '');
-    if (orderId != null) {
-      _navigateToOrderDetails(orderId);
+    final visitId = int.tryParse(details.payload ?? '');
+    if (visitId != null) {
+      _navigateToVisitTracking(visitId);
+    } else {
+      _navigateToNotifications();
     }
   }
 
@@ -117,9 +120,7 @@ class FcmService {
 
       if (settings.authorizationStatus == AuthorizationStatus.notDetermined) {
         debugPrint("📋 Requesting notification permissions...");
-        final result = await _messaging.requestPermission(
-          
-        );
+        final result = await _messaging.requestPermission();
         _logPermissionResult(result);
       } else {
         _logPermissionResult(settings);
@@ -129,20 +130,25 @@ class FcmService {
       if (Platform.isAndroid) {
         final androidPlugin = _localNotifications
             .resolvePlatformSpecificImplementation<
-                AndroidFlutterLocalNotificationsPlugin>();
+              AndroidFlutterLocalNotificationsPlugin
+            >();
 
         if (androidPlugin != null) {
           final enabled = await androidPlugin.areNotificationsEnabled();
           if (enabled == false) {
-             debugPrint("📱 Requesting Android-specific notification permission...");
-             await androidPlugin.requestNotificationsPermission();
+            debugPrint(
+              "📱 Requesting Android-specific notification permission...",
+            );
+            await androidPlugin.requestNotificationsPermission();
           }
           debugPrint("📱 Android notifications enabled: $enabled");
         }
       }
     } catch (e) {
       if (e.toString().contains('already running')) {
-        debugPrint("⚠️ A permission request is already running; skipping redundant call.");
+        debugPrint(
+          "⚠️ A permission request is already running; skipping redundant call.",
+        );
       } else {
         debugPrint("❌ Permission request failed: $e");
       }
@@ -161,24 +167,36 @@ class FcmService {
   static void _handleForegroundMessage(RemoteMessage message) {
     _logMessage(message, "FOREGROUND");
     _showNotification(message);
-    _handleOrderNavigation(message);
+    _handleForegroundNavigation(message);
   }
 
-  /// Handle app opened from notification
+  /// Handle app opened from notification (the OS/FCM-generated system
+  /// notification tapped while the app was backgrounded or terminated).
   static void _handleAppOpenedFromNotification() {
     // From terminated state
     FirebaseMessaging.instance.getInitialMessage().then((message) {
       if (message != null) {
         debugPrint("🔔 App opened from terminated state: ${message.messageId}");
-        _navigateToNotifications();
+        _navigateFromMessageData(message.data);
       }
     });
 
     // From background state
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
       debugPrint("🔔 App opened from background: ${message.messageId}");
-      _navigateToNotifications();
+      _navigateFromMessageData(message.data);
     });
+  }
+
+  /// Route based on the visit/booking id carried in a push payload's data,
+  /// falling back to the generic notifications list when none is present.
+  static void _navigateFromMessageData(Map<String, dynamic> data) {
+    final visitId = _extractRoutableId(data);
+    if (visitId != null) {
+      _navigateToVisitTracking(visitId);
+    } else {
+      _navigateToNotifications();
+    }
   }
 
   /// Setup token refresh listener
@@ -222,7 +240,7 @@ class FcmService {
         title,
         body,
         notificationDetails,
-        payload: message.data['order_id'],
+        payload: _extractRoutableId(message.data)?.toString(),
       );
       debugPrint("✅ Notification shown successfully!");
     } catch (e) {
@@ -230,14 +248,16 @@ class FcmService {
     }
   }
 
-  /// Handle order navigation for foreground messages
-  static void _handleOrderNavigation(RemoteMessage message) {
-    final orderId = _extractOrderId(message.data['order_id']);
-    if (orderId != null) {
-      debugPrint("🚀 Navigating to order details: $orderId");
-      _navigateToOrderDetails(orderId);
+  /// Handle navigation for a message that arrives while the app is in the
+  /// foreground (tapping the in-app toast/banner isn't required here since
+  /// there's no separate tap event for foreground messages).
+  static void _handleForegroundNavigation(RemoteMessage message) {
+    final visitId = _extractRoutableId(message.data);
+    if (visitId != null) {
+      debugPrint("🚀 Navigating to visit tracking: $visitId");
+      _navigateToVisitTracking(visitId);
     } else {
-      debugPrint("ℹ️ No valid order_id; skipping navigation");
+      debugPrint("ℹ️ No visit_id/booking_id in payload; skipping navigation");
     }
   }
 
@@ -311,28 +331,32 @@ class FcmService {
       message.notification?.body ??
       'لديك إشعار جديد';
 
-  /// Extract and parse order ID
-  static int? _extractOrderId(dynamic rawOrderId) {
-    if (rawOrderId is int) return rawOrderId;
-    if (rawOrderId is String) return int.tryParse(rawOrderId);
+  /// Extract and parse a single numeric id field
+  static int? _parseId(dynamic rawId) {
+    if (rawId is int) return rawId;
+    if (rawId is String) return int.tryParse(rawId);
     return null;
   }
+
+  /// Extract the id to route on from a push payload's data map, preferring
+  /// `visit_id` and falling back to `booking_id` (real doctor payloads use
+  /// one of these - never `order_id`, which is a patient-app-only concept).
+  static int? _extractRoutableId(Map<String, dynamic> data) =>
+      _parseId(data['visit_id']) ?? _parseId(data['booking_id']);
 
   /// Generate unique notification ID
   static int _generateNotificationId() =>
       DateTime.now().millisecondsSinceEpoch.remainder(100000);
 
-  /// Navigate to the notifications list.
-  ///
-  /// Provider push payloads still carry an `order_id` key from the shared
-  /// backend, but this app has no order-details screen (patient-only
-  /// concept) - route to the notifications list instead until the
-  /// provider-specific alert deep-link is defined (see Priority Alerts
-  /// Center in the backend integration report).
-  static void _navigateToOrderDetails(int orderId) {
+  /// Navigate straight to Visit Tracking for the given visit/booking id -
+  /// this is the safe universal target for any assignment/visit push
+  /// notification (new assignment, arrival reminder, urgent alert, etc.),
+  /// matching the in-app notification-card tap behavior.
+  static void _navigateToVisitTracking(int visitId) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       AppNavigator.navigatorKey.currentState?.pushNamed(
-        notificationsPageRoute,
+        visitTrackingPageRoute,
+        arguments: visitId,
       );
     });
   }

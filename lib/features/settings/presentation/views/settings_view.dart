@@ -41,7 +41,7 @@ class _SettingsViewState extends State<SettingsView>
       builder: (context, state) {
         final categories = getSettingsCategories(context);
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.customColors.surface,
           appBar: _buildAppBar(context),
           body: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -49,7 +49,9 @@ class _SettingsViewState extends State<SettingsView>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 hGap16,
-                ...categories.map(_buildCategory),
+                ...categories.map(
+                  (category) => _buildCategory(context, category),
+                ),
                 hGap100,
               ],
             ),
@@ -61,11 +63,11 @@ class _SettingsViewState extends State<SettingsView>
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: context.customColors.surface,
       elevation: 0,
       centerTitle: true,
       leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: AppColors.primaryColor),
+        icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
         onPressed: () => Navigator.pop(context),
       ),
       title: Text(
@@ -73,7 +75,7 @@ class _SettingsViewState extends State<SettingsView>
         style: TextStyle(
           fontSize: 16.sp,
           fontWeight: FontWeight.w800,
-          color: AppColors.primaryColor,
+          color: context.customColors.textPrimary,
         ),
       ),
       /*actions: [
@@ -92,12 +94,12 @@ class _SettingsViewState extends State<SettingsView>
       ],*/
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
-        child: Container(color: const Color(0xFFF1F5F9), height: 1),
+        child: Container(color: context.customColors.border, height: 1),
       ),
     );
   }
 
-  Widget _buildCategory(SettingCategory category) {
+  Widget _buildCategory(BuildContext context, SettingCategory category) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -108,7 +110,7 @@ class _SettingsViewState extends State<SettingsView>
             style: TextStyle(
               fontSize: 11.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
               letterSpacing: 1,
             ),
           ),

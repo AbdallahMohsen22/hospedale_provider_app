@@ -23,12 +23,12 @@ class _AvailabilityViewState extends State<AvailabilityView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -36,7 +36,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
           style: TextStyle(
             fontSize: 17.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
       ),
@@ -44,8 +44,10 @@ class _AvailabilityViewState extends State<AvailabilityView> {
         builder: (context, state) {
           final data = state.data;
           if (state.isLoading && data == null) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             );
           }
           if (data == null) return const SizedBox.shrink();
@@ -67,14 +69,14 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                 Container(
                   padding: EdgeInsets.all(12.r),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: context.customColors.accentBlueBg,
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.sync,
-                        color: Color(0xFF2563EB),
+                        color: context.customColors.accentBlue,
                         size: 16,
                       ),
                       wGap8,
@@ -83,7 +85,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                           data.lastSyncedLabel,
                           style: TextStyle(
                             fontSize: 11.sp,
-                            color: const Color(0xFF2563EB),
+                            color: context.customColors.accentBlue,
                           ),
                         ),
                       ),
@@ -109,7 +111,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                       : const Icon(Icons.save_outlined),
                   label: Text(context.tr.update_availability),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF13354E),
+                    backgroundColor: context.customColors.brandPrimary,
                     foregroundColor: Colors.white,
                     minimumSize: Size(double.infinity, 56.h),
                     shape: RoundedRectangleBorder(
@@ -131,10 +133,10 @@ class _AvailabilityViewState extends State<AvailabilityView> {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF13354E),
+        color: context.customColors.brandPrimary,
         borderRadius: BorderRadius.circular(20.r),
         border: Border(
-          left: BorderSide(color: const Color(0xFFEF4444), width: 4.w),
+          left: BorderSide(color: context.customColors.danger, width: 4.w),
         ),
       ),
       child: Column(
@@ -180,7 +182,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                 onChanged: (v) =>
                     context.read<AvailabilityCubit>().toggleOnCall(v),
                 activeThumbColor: Colors.white,
-                activeTrackColor: const Color(0xFF34D399),
+                activeTrackColor: context.customColors.success,
               ),
             ],
           ),
@@ -193,9 +195,9 @@ class _AvailabilityViewState extends State<AvailabilityView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,9 +207,9 @@ class _AvailabilityViewState extends State<AvailabilityView> {
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.calendar_today_outlined,
-                    color: Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                     size: 18,
                   ),
                   wGap8,
@@ -216,7 +218,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                 ],
@@ -226,7 +228,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF2563EB),
+                  color: context.customColors.accentBlue,
                 ),
               ),
             ],
@@ -249,7 +251,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
             value: day.enabled,
             onChanged: (v) =>
                 context.read<AvailabilityCubit>().toggleDay(index, v ?? false),
-            activeColor: const Color(0xFF13354E),
+            activeColor: context.customColors.brandPrimary,
           ),
           SizedBox(
             width: 78.w,
@@ -259,8 +261,8 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
                 color: day.enabled
-                    ? const Color(0xFF13354E)
-                    : const Color(0xFF94A3B8),
+                    ? context.customColors.textPrimary
+                    : context.customColors.textMuted,
               ),
             ),
           ),
@@ -270,7 +272,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                     context.tr.unavailable_label,
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: const Color(0xFF94A3B8),
+                      color: context.customColors.textMuted,
                     ),
                   )
                 : Text(
@@ -278,7 +280,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
           ),
@@ -291,9 +293,9 @@ class _AvailabilityViewState extends State<AvailabilityView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -306,18 +308,22 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               TextButton.icon(
                 onPressed: () {},
-                icon: const Icon(Icons.add, size: 16, color: Color(0xFF13354E)),
+                icon: Icon(
+                  Icons.add,
+                  size: 16,
+                  color: context.customColors.textPrimary,
+                ),
                 label: Text(
                   context.tr.add_break,
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ),
@@ -331,13 +337,13 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                   Container(
                     padding: EdgeInsets.all(8.r),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: context.customColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(10.r),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.coffee_outlined,
                       size: 16,
-                      color: Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                   wGap12,
@@ -350,14 +356,14 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF13354E),
+                            color: context.customColors.textPrimary,
                           ),
                         ),
                         Text(
                           b.subtitle,
                           style: TextStyle(
                             fontSize: 10.sp,
-                            color: const Color(0xFF94A3B8),
+                            color: context.customColors.textMuted,
                           ),
                         ),
                       ],
@@ -375,9 +381,9 @@ class _AvailabilityViewState extends State<AvailabilityView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -387,17 +393,20 @@ class _AvailabilityViewState extends State<AvailabilityView> {
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           hGap12,
           Container(
             padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: context.customColors.scaffoldBackground,
               borderRadius: BorderRadius.circular(12.r),
               border: Border(
-                left: BorderSide(color: const Color(0xFF2563EB), width: 3.w),
+                left: BorderSide(
+                  color: context.customColors.accentBlue,
+                  width: 3.w,
+                ),
               ),
             ),
             child: Row(
@@ -411,14 +420,14 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                         style: TextStyle(
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF13354E),
+                          color: context.customColors.textPrimary,
                         ),
                       ),
                       Text(
                         timeOff.dateRange,
                         style: TextStyle(
                           fontSize: 11.sp,
-                          color: const Color(0xFF64748B),
+                          color: context.customColors.textSecondary,
                         ),
                       ),
                     ],
@@ -427,15 +436,15 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
+                    color: context.customColors.successBg,
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Text(
                     timeOff.status,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 9,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF15803D),
+                      color: context.customColors.success,
                     ),
                   ),
                 ),
@@ -449,8 +458,8 @@ class _AvailabilityViewState extends State<AvailabilityView> {
             label: Text(context.tr.schedule_new_absence),
             style: OutlinedButton.styleFrom(
               minimumSize: Size(double.infinity, 44.h),
-              foregroundColor: const Color(0xFF64748B),
-              side: const BorderSide(color: Color(0xFFE2E8F0)),
+              foregroundColor: context.customColors.textSecondary,
+              side: BorderSide(color: context.customColors.borderStrong),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
@@ -465,9 +474,9 @@ class _AvailabilityViewState extends State<AvailabilityView> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -480,7 +489,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               Row(
@@ -489,14 +498,14 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                     context.tr.assign_substitute,
                     style: TextStyle(
                       fontSize: 11.sp,
-                      color: const Color(0xFF64748B),
+                      color: context.customColors.textSecondary,
                     ),
                   ),
                   Switch(
                     value: data.coverageEnabled,
                     onChanged: (v) =>
                         context.read<AvailabilityCubit>().toggleCoverage(v),
-                    activeThumbColor: const Color(0xFF13354E),
+                    activeThumbColor: context.customColors.brandPrimary,
                   ),
                 ],
               ),
@@ -506,10 +515,10 @@ class _AvailabilityViewState extends State<AvailabilityView> {
             children: [
               CircleAvatar(
                 radius: 16.r,
-                backgroundColor: const Color(0xFFF1F5F9),
-                child: const Icon(
+                backgroundColor: context.customColors.surfaceMuted,
+                child: Icon(
                   Icons.person,
-                  color: Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                   size: 18,
                 ),
               ),
@@ -523,14 +532,14 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF13354E),
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     Text(
                       data.substitute.specialty,
                       style: TextStyle(
                         fontSize: 10.sp,
-                        color: const Color(0xFF94A3B8),
+                        color: context.customColors.textMuted,
                       ),
                     ),
                   ],
@@ -543,20 +552,20 @@ class _AvailabilityViewState extends State<AvailabilityView> {
             context.tr.substitute_coverage_note,
             style: TextStyle(
               fontSize: 10.sp,
-              color: const Color(0xFF94A3B8),
+              color: context.customColors.textMuted,
               fontStyle: FontStyle.italic,
             ),
           ),
           if (data.coverageZones.isNotEmpty) ...[
             hGap12,
-            const Divider(height: 1, color: Color(0xFFF1F5F9)),
+            Divider(height: 1, color: context.customColors.border),
             hGap12,
             Text(
               context.tr.coverage_zones_label,
               style: TextStyle(
                 fontSize: 11.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF64748B),
+                color: context.customColors.textSecondary,
               ),
             ),
             hGap8,
@@ -572,8 +581,8 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                       ),
                       decoration: BoxDecoration(
                         color: zone.isActive
-                            ? const Color(0xFFEFF6FF)
-                            : const Color(0xFFF1F5F9),
+                            ? context.customColors.accentBlueBg
+                            : context.customColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Text(
@@ -582,8 +591,8 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w700,
                           color: zone.isActive
-                              ? const Color(0xFF2563EB)
-                              : const Color(0xFF94A3B8),
+                              ? context.customColors.accentBlue
+                              : context.customColors.textMuted,
                         ),
                       ),
                     ),

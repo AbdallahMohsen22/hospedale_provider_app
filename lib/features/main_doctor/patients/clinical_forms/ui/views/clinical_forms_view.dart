@@ -24,13 +24,13 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -38,7 +38,7 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
           style: TextStyle(
             fontSize: 20.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
       ),
@@ -57,13 +57,15 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
         },
         builder: (context, state) {
           if (state.isInitialLoading) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             );
           }
 
           return RefreshIndicator(
-            color: const Color(0xFF13354E),
+            color: context.customColors.brandPrimary,
             onRefresh: () =>
                 context.read<ClinicalFormsCubit>().loadClinicalFormsPage(),
             child: ListView(
@@ -81,9 +83,9 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
                       ? SizedBox(
                           width: 18.r,
                           height: 18.r,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Color(0xFF13354E),
+                            color: context.customColors.brandPrimary,
                           ),
                         )
                       : null,
@@ -104,9 +106,9 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
                       ? SizedBox(
                           width: 18.r,
                           height: 18.r,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Color(0xFF13354E),
+                            color: context.customColors.brandPrimary,
                           ),
                         )
                       : null,
@@ -168,9 +170,9 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
         margin: EdgeInsets.only(bottom: 12.h),
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          border: Border.all(color: context.customColors.borderStrong),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -183,8 +185,8 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
           children: [
             _IconBadge(
               icon: Icons.description_outlined,
-              backgroundColor: const Color(0xFFEFF6FF),
-              color: const Color(0xFF2563EB),
+              backgroundColor: context.customColors.accentBlueBg,
+              color: context.customColors.accentBlue,
             ),
             wGap12,
             Expanded(
@@ -196,7 +198,7 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -207,7 +209,7 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
                     style: TextStyle(
                       fontSize: 11.sp,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF94A3B8),
+                      color: context.customColors.textMuted,
                     ),
                   ),
                 ],
@@ -215,7 +217,7 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
             ),
             _StatusPill(status: submission.status ?? 'submitted'),
             wGap8,
-            const Icon(Icons.chevron_right, color: Color(0xFF94A3B8)),
+            Icon(Icons.chevron_right, color: context.customColors.textMuted),
           ],
         ),
       ),
@@ -337,13 +339,16 @@ class _ClinicalFormDetailsViewState extends State<ClinicalFormDetailsView> {
         final title = form.localizedName(locale);
 
         return Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: context.customColors.scaffoldBackground,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             centerTitle: true,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
@@ -351,7 +356,7 @@ class _ClinicalFormDetailsViewState extends State<ClinicalFormDetailsView> {
               style: TextStyle(
                 fontSize: 17.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -370,8 +375,8 @@ class _ClinicalFormDetailsViewState extends State<ClinicalFormDetailsView> {
                   onPressed: state.isSubmitting ? null : () => _submit(form),
                   style: ElevatedButton.styleFrom(
                     minimumSize: Size(double.infinity, 54.h),
-                    backgroundColor: const Color(0xFF13354E),
-                    disabledBackgroundColor: const Color(0xFF94A3B8),
+                    backgroundColor: context.customColors.brandPrimary,
+                    disabledBackgroundColor: context.customColors.textMuted,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14.r),
                     ),
@@ -454,7 +459,7 @@ class _ClinicalFormDetailsViewState extends State<ClinicalFormDetailsView> {
               field.required && (value == null || value.isEmpty)
               ? context.tr.field_is_required
               : null,
-          decoration: _inputDecoration(),
+          decoration: _inputDecoration(context),
         ),
       );
     }
@@ -462,17 +467,17 @@ class _ClinicalFormDetailsViewState extends State<ClinicalFormDetailsView> {
     if (type == 'checkbox' || type == 'boolean') {
       return Container(
         margin: EdgeInsets.only(bottom: 14.h),
-        decoration: _fieldDecoration(),
+        decoration: _fieldDecoration(context),
         child: CheckboxListTile(
           value: _values[key] == true,
           onChanged: (value) => setState(() => _values[key] = value ?? false),
-          activeColor: const Color(0xFF13354E),
+          activeColor: context.customColors.brandPrimary,
           title: Text(
             label,
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           controlAffinity: ListTileControlAffinity.leading,
@@ -499,6 +504,7 @@ class _ClinicalFormDetailsViewState extends State<ClinicalFormDetailsView> {
               ? context.tr.field_is_required
               : null,
           decoration: _inputDecoration(
+            context,
             suffixIcon: const Icon(Icons.calendar_month_outlined),
           ),
         ),
@@ -527,7 +533,7 @@ class _ClinicalFormDetailsViewState extends State<ClinicalFormDetailsView> {
         validator: (value) => field.required && (value?.trim().isEmpty ?? true)
             ? context.tr.field_is_required
             : null,
-        decoration: _inputDecoration(),
+        decoration: _inputDecoration(context),
       ),
     );
   }
@@ -640,13 +646,16 @@ class _ClinicalSubmissionDetailsViewState
             submission.form?.localizedName(locale) ?? 'Clinical Form';
 
         return Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: context.customColors.scaffoldBackground,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: context.customColors.surface,
             elevation: 0,
             centerTitle: true,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+              icon: Icon(
+                Icons.arrow_back,
+                color: context.customColors.textPrimary,
+              ),
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
@@ -654,7 +663,7 @@ class _ClinicalSubmissionDetailsViewState
               style: TextStyle(
                 fontSize: 17.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF13354E),
+                color: context.customColors.textPrimary,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -685,8 +694,8 @@ class _ClinicalSubmissionDetailsViewState
                   label: const Text('Edit Submission'),
                   style: OutlinedButton.styleFrom(
                     minimumSize: Size(double.infinity, 52.h),
-                    foregroundColor: const Color(0xFF13354E),
-                    side: const BorderSide(color: Color(0xFF13354E)),
+                    foregroundColor: context.customColors.textPrimary,
+                    side: BorderSide(color: context.customColors.textPrimary),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14.r),
                     ),
@@ -701,8 +710,8 @@ class _ClinicalSubmissionDetailsViewState
                 label: Text(context.tr.delete),
                 style: OutlinedButton.styleFrom(
                   minimumSize: Size(double.infinity, 52.h),
-                  foregroundColor: const Color(0xFFEF4444),
-                  side: const BorderSide(color: Color(0xFFEF4444)),
+                  foregroundColor: context.customColors.danger,
+                  side: BorderSide(color: context.customColors.danger),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14.r),
                   ),
@@ -758,7 +767,7 @@ class _ClinicalSubmissionDetailsViewState
             },
             child: Text(
               context.tr.delete,
-              style: const TextStyle(color: Color(0xFFEF4444)),
+              style: TextStyle(color: context.customColors.danger),
             ),
           ),
         ],
@@ -781,11 +790,11 @@ class _HeroPanel extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(18.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF13354E),
+        color: context.customColors.brandPrimary,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF13354E).withValues(alpha: 0.18),
+            color: context.customColors.brandPrimary.withValues(alpha: 0.18),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -852,7 +861,7 @@ class _SectionHeader extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w900,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
               letterSpacing: 0.7,
             ),
           ),
@@ -880,9 +889,9 @@ class _FormTemplateCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(14.r),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFDDE7F2)),
+          border: Border.all(color: context.customColors.borderStrong),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.02),
@@ -896,8 +905,11 @@ class _FormTemplateCard extends StatelessWidget {
           children: [
             _IconBadge(
               icon: _iconForForm(form),
-              backgroundColor: _colorForForm(form).withValues(alpha: 0.12),
-              color: _colorForForm(form),
+              backgroundColor: _colorForForm(
+                context,
+                form,
+              ).withValues(alpha: 0.12),
+              color: _colorForForm(context, form),
             ),
             const Spacer(),
             Text(
@@ -905,7 +917,7 @@ class _FormTemplateCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w900,
-                color: const Color(0xFF0F172A),
+                color: context.customColors.textPrimary,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -916,7 +928,7 @@ class _FormTemplateCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11.sp,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF64748B),
+                color: context.customColors.textSecondary,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -939,16 +951,16 @@ class _FormTemplateCard extends StatelessWidget {
     return Icons.description_outlined;
   }
 
-  Color _colorForForm(ClinicalFormModel form) {
+  Color _colorForForm(BuildContext context, ClinicalFormModel form) {
     final key = '${form.key ?? ''} ${form.category ?? ''}'.toLowerCase();
-    if (key.contains('nursing')) return const Color(0xFF2563EB);
-    if (key.contains('rehabilitation')) return const Color(0xFF7C3AED);
-    if (key.contains('geriatric')) return const Color(0xFFDB2777);
-    if (key.contains('cardiac')) return const Color(0xFFE11D48);
-    if (key.contains('wound')) return const Color(0xFF0891B2);
-    if (key.contains('fall')) return const Color(0xFFD97706);
-    if (key.contains('paramedical')) return const Color(0xFF16A34A);
-    return const Color(0xFF13354E);
+    if (key.contains('nursing')) return context.customColors.accentBlue;
+    if (key.contains('rehabilitation')) return context.customColors.purple;
+    if (key.contains('geriatric')) return context.customColors.purple;
+    if (key.contains('cardiac')) return context.customColors.dangerStrong;
+    if (key.contains('wound')) return context.customColors.accentBlue;
+    if (key.contains('fall')) return context.customColors.warning;
+    if (key.contains('paramedical')) return context.customColors.success;
+    return context.customColors.brandPrimary;
   }
 }
 
@@ -963,16 +975,16 @@ class _FormIntroCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(18.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.customColors.borderStrong),
       ),
       child: Row(
         children: [
           _IconBadge(
             icon: Icons.description_outlined,
-            backgroundColor: const Color(0xFFEFF6FF),
-            color: const Color(0xFF2563EB),
+            backgroundColor: context.customColors.accentBlueBg,
+            color: context.customColors.accentBlue,
           ),
           wGap12,
           Expanded(
@@ -984,7 +996,7 @@ class _FormIntroCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w900,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 if (form.description?.isNotEmpty ?? false) ...[
@@ -993,7 +1005,7 @@ class _FormIntroCard extends StatelessWidget {
                     form.description!,
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: const Color(0xFF64748B),
+                      color: context.customColors.textSecondary,
                     ),
                   ),
                 ],
@@ -1018,7 +1030,7 @@ class _SubmissionSummaryCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(18.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF13354E),
+        color: context.customColors.brandPrimary,
         borderRadius: BorderRadius.circular(18.r),
       ),
       child: Column(
@@ -1122,9 +1134,9 @@ class _AnswerRow extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 10.h),
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.customColors.borderStrong),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1134,7 +1146,7 @@ class _AnswerRow extends StatelessWidget {
             style: TextStyle(
               fontSize: 11.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF64748B),
+              color: context.customColors.textSecondary,
             ),
           ),
           hGap5,
@@ -1143,7 +1155,7 @@ class _AnswerRow extends StatelessWidget {
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
         ],
@@ -1177,7 +1189,7 @@ class _FieldShell extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: 14.h),
       padding: EdgeInsets.all(14.r),
-      decoration: _fieldDecoration(),
+      decoration: _fieldDecoration(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1189,12 +1201,15 @@ class _FieldShell extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
               ),
               if (required)
-                const Text(' *', style: TextStyle(color: Color(0xFFEF4444))),
+                Text(
+                  ' *',
+                  style: TextStyle(color: context.customColors.danger),
+                ),
             ],
           ),
           hGap8,
@@ -1221,27 +1236,30 @@ class _EmptyPanel extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(22.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: context.customColors.borderStrong),
       ),
       child: Column(
         children: [
-          Icon(icon, size: 38.sp, color: const Color(0xFF94A3B8)),
+          Icon(icon, size: 38.sp, color: context.customColors.textMuted),
           hGap10,
           Text(
             title,
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           hGap4,
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B)),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.customColors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -1259,7 +1277,7 @@ class _StatusPill extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFDCFCE7),
+        color: context.customColors.successBg,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -1267,7 +1285,7 @@ class _StatusPill extends StatelessWidget {
         style: TextStyle(
           fontSize: 9.sp,
           fontWeight: FontWeight.w900,
-          color: const Color(0xFF15803D),
+          color: context.customColors.success,
         ),
       ),
     );
@@ -1306,14 +1324,16 @@ class _LoadingScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         title: Text(title),
       ),
-      body: const Center(
-        child: CircularProgressIndicator(color: Color(0xFF13354E)),
+      body: Center(
+        child: CircularProgressIndicator(
+          color: context.customColors.brandPrimary,
+        ),
       ),
     );
   }
@@ -1333,9 +1353,9 @@ class _ErrorScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         title: Text(title),
       ),
@@ -1348,7 +1368,7 @@ class _ErrorScaffold extends StatelessWidget {
               Icon(
                 Icons.error_outline,
                 size: 48.sp,
-                color: const Color(0xFFEF4444),
+                color: context.customColors.danger,
               ),
               hGap12,
               Text(
@@ -1356,14 +1376,14 @@ class _ErrorScaffold extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14.sp,
-                  color: const Color(0xFF64748B),
+                  color: context.customColors.textSecondary,
                 ),
               ),
               hGap16,
               ElevatedButton(
                 onPressed: onRetry,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF13354E),
+                  backgroundColor: context.customColors.brandPrimary,
                 ),
                 child: Text(
                   context.tr.retry,
@@ -1378,31 +1398,34 @@ class _ErrorScaffold extends StatelessWidget {
   }
 }
 
-InputDecoration _inputDecoration({Widget? suffixIcon}) {
+InputDecoration _inputDecoration(BuildContext context, {Widget? suffixIcon}) {
   return InputDecoration(
     filled: true,
-    fillColor: const Color(0xFFF8FAFC),
+    fillColor: context.customColors.scaffoldBackground,
     suffixIcon: suffixIcon,
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.r),
-      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+      borderSide: BorderSide(color: context.customColors.borderStrong),
     ),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.r),
-      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+      borderSide: BorderSide(color: context.customColors.borderStrong),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.r),
-      borderSide: const BorderSide(color: Color(0xFF13354E), width: 1.5),
+      borderSide: BorderSide(
+        color: context.customColors.textPrimary,
+        width: 1.5,
+      ),
     ),
     contentPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
   );
 }
 
-BoxDecoration _fieldDecoration() {
+BoxDecoration _fieldDecoration(BuildContext context) {
   return BoxDecoration(
-    color: Colors.white,
+    color: context.customColors.surface,
     borderRadius: BorderRadius.circular(16.r),
-    border: Border.all(color: const Color(0xFFE2E8F0)),
+    border: Border.all(color: context.customColors.borderStrong),
   );
 }

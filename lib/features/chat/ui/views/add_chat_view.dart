@@ -168,7 +168,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
         return GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: Scaffold(
-            backgroundColor: const Color(0xFFF0F4F8),
+            backgroundColor: context.customColors.scaffoldBackground,
             body: CustomScrollView(
               slivers: [
                 _buildSliverAppBar(context),
@@ -213,7 +213,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
     return SliverAppBar(
       expandedHeight: 140.h,
       pinned: true,
-      backgroundColor: AppColors.primaryColor,
+      backgroundColor: context.customColors.brandPrimary,
       automaticallyImplyLeading: false,
       flexibleSpace: FlexibleSpaceBar(
         background: Container(
@@ -222,8 +222,8 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                AppColors.primaryColor,
-                AppColors.primaryColor.withValues(alpha: 0.75),
+                context.customColors.brandPrimary,
+                context.customColors.brandPrimary.withValues(alpha: 0.75),
               ],
             ),
           ),
@@ -286,7 +286,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
     return Container(
       padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
@@ -330,8 +330,8 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
             gradient: isActive
                 ? LinearGradient(
                     colors: [
-                      AppColors.primaryColor,
-                      AppColors.primaryColor.withValues(alpha: 0.8),
+                      context.customColors.brandPrimary,
+                      context.customColors.brandPrimary.withValues(alpha: 0.8),
                     ],
                   )
                 : null,
@@ -339,7 +339,9 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
             boxShadow: isActive
                 ? [
                     BoxShadow(
-                      color: AppColors.primaryColor.withValues(alpha: 0.3),
+                      color: context.customColors.brandPrimary.withValues(
+                        alpha: 0.3,
+                      ),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -352,7 +354,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               Icon(
                 icon,
                 size: 18.sp,
-                color: isActive ? Colors.white : const Color(0xFF94A3B8),
+                color: isActive ? Colors.white : context.customColors.textMuted,
               ),
               wGap8,
               Text(
@@ -360,7 +362,9 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w700,
-                  color: isActive ? Colors.white : const Color(0xFF94A3B8),
+                  color: isActive
+                      ? Colors.white
+                      : context.customColors.textMuted,
                   fontFamily: 'Inter',
                 ),
               ),
@@ -397,7 +401,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
           Container(
             height: 56.h,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.customColors.surface,
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Center(
@@ -406,7 +410,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                 width: 20.h,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: AppColors.primaryColor,
+                  color: context.customColors.brandPrimary,
                 ),
               ),
             ),
@@ -435,7 +439,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
@@ -446,7 +450,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
         ],
         border: Border.all(
           color: dropdownValue != null
-              ? AppColors.primaryColor.withValues(alpha: 0.3)
+              ? context.customColors.brandPrimary.withValues(alpha: 0.3)
               : Colors.transparent,
           width: 1.5,
         ),
@@ -459,7 +463,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
             children: [
               Icon(
                 Icons.person_outline_rounded,
-                color: const Color(0xFF94A3B8),
+                color: context.customColors.textMuted,
                 size: 18.sp,
               ),
               wGap8,
@@ -467,7 +471,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                 context.tr.choose_doctor_hint,
                 style: TextStyle(
                   fontSize: 14.sp,
-                  color: const Color(0xFF94A3B8),
+                  color: context.customColors.textMuted,
                   fontFamily: 'Inter',
                 ),
               ),
@@ -475,10 +479,10 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
           ),
           icon: Icon(
             Icons.keyboard_arrow_down_rounded,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
             size: 22.sp,
           ),
-          dropdownColor: Colors.white,
+          dropdownColor: context.customColors.surface,
           borderRadius: BorderRadius.circular(16.r),
           onChanged: (doctor) {
             setState(() => _selectedDoctor = doctor);
@@ -490,9 +494,10 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                 children: [
                   CircleAvatar(
                     radius: 16.r,
-                    backgroundColor: AppColors.primaryColor.withValues(
-                      alpha: 0.1,
-                    ),
+                    backgroundColor: context.customColors.brandPrimary
+                        .withValues(
+                          alpha: 0.1,
+                        ),
                     backgroundImage: doc.avatar != null
                         ? NetworkImage(doc.avatar!)
                         : null,
@@ -500,7 +505,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                         ? Text(
                             (doc.name ?? 'D')[0].toUpperCase(),
                             style: TextStyle(
-                              color: AppColors.primaryColor,
+                              color: context.customColors.textPrimary,
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w700,
                             ),
@@ -518,7 +523,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.primaryColor,
+                            color: context.customColors.textPrimary,
                             fontFamily: 'Inter',
                           ),
                           overflow: TextOverflow.ellipsis,
@@ -528,7 +533,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                             doc.specialization!,
                             style: TextStyle(
                               fontSize: 10.sp,
-                              color: const Color(0xFF94A3B8),
+                              color: context.customColors.textMuted,
                               fontFamily: 'Inter',
                             ),
                           ),
@@ -553,13 +558,13 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.primaryColor.withValues(alpha: 0.06),
-            AppColors.primaryColor.withValues(alpha: 0.02),
+            context.customColors.brandPrimary.withValues(alpha: 0.06),
+            context.customColors.brandPrimary.withValues(alpha: 0.02),
           ],
         ),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: AppColors.primaryColor.withValues(alpha: 0.15),
+          color: context.customColors.brandPrimary.withValues(alpha: 0.15),
         ),
       ),
       child: Row(
@@ -571,8 +576,8 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  AppColors.primaryColor,
-                  AppColors.primaryColor.withValues(alpha: 0.7),
+                  context.customColors.brandPrimary,
+                  context.customColors.brandPrimary.withValues(alpha: 0.7),
                 ],
               ),
             ),
@@ -598,7 +603,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primaryColor,
+                    color: context.customColors.textPrimary,
                     fontFamily: 'Inter',
                   ),
                 ),
@@ -607,7 +612,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                   doctor.specialization ?? context.tr.general_practitioner,
                   style: TextStyle(
                     fontSize: 12.sp,
-                    color: const Color(0xFF64748B),
+                    color: context.customColors.textSecondary,
                     fontFamily: 'Inter',
                   ),
                 ),
@@ -629,7 +634,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                     Icon(
                       Icons.star_rounded,
                       size: 14.sp,
-                      color: const Color(0xFFF59E0B),
+                      color: context.customColors.warning,
                     ),
                     wGap2,
                     Text(
@@ -637,7 +642,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                       style: TextStyle(
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF475569),
+                        color: context.customColors.textSecondary,
                         fontFamily: 'Inter',
                       ),
                     ),
@@ -648,7 +653,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
           ),
           Icon(
             Icons.check_circle_rounded,
-            color: AppColors.primaryColor,
+            color: context.customColors.textPrimary,
             size: 22.sp,
           ),
         ],
@@ -674,13 +679,13 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color(0xFF0EA5E9).withValues(alpha: 0.08),
-                const Color(0xFF6366F1).withValues(alpha: 0.06),
+                context.customColors.accentBlue.withValues(alpha: 0.08),
+                context.customColors.purple.withValues(alpha: 0.06),
               ],
             ),
             borderRadius: BorderRadius.circular(20.r),
             border: Border.all(
-              color: const Color(0xFF0EA5E9).withValues(alpha: 0.2),
+              color: context.customColors.accentBlue.withValues(alpha: 0.2),
             ),
           ),
           child: Row(
@@ -688,13 +693,18 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               Container(
                 padding: EdgeInsets.all(14.r),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF0EA5E9), Color(0xFF6366F1)],
+                  gradient: LinearGradient(
+                    colors: [
+                      context.customColors.accentBlue,
+                      context.customColors.purple,
+                    ],
                   ),
                   borderRadius: BorderRadius.circular(16.r),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF0EA5E9).withValues(alpha: 0.35),
+                      color: context.customColors.accentBlue.withValues(
+                        alpha: 0.35,
+                      ),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -716,7 +726,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                       style: TextStyle(
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.primaryColor,
+                        color: context.customColors.textPrimary,
                         fontFamily: 'Inter',
                       ),
                     ),
@@ -725,7 +735,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                       context.tr.support_description,
                       style: TextStyle(
                         fontSize: 11.sp,
-                        color: const Color(0xFF64748B),
+                        color: context.customColors.textSecondary,
                         height: 1.4,
                         fontFamily: 'Inter',
                       ),
@@ -736,8 +746,8 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                         Container(
                           width: 8.w,
                           height: 8.w,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF22C55E),
+                          decoration: BoxDecoration(
+                            color: context.customColors.success,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -747,7 +757,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                           style: TextStyle(
                             fontSize: 11.sp,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF22C55E),
+                            color: context.customColors.success,
                             fontFamily: 'Inter',
                           ),
                         ),
@@ -767,7 +777,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
     return Container(
       padding: EdgeInsets.symmetric(vertical: 28.h, horizontal: 20.w),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Center(
@@ -776,7 +786,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
             Icon(
               Icons.person_off_outlined,
               size: 38.sp,
-              color: const Color(0xFFCBD5E1),
+              color: context.customColors.hintDisabled,
             ),
             hGap10,
             Text(
@@ -784,7 +794,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF94A3B8),
+                color: context.customColors.textMuted,
                 fontFamily: 'Inter',
               ),
             ),
@@ -793,7 +803,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               context.tr.no_doctors_description,
               style: TextStyle(
                 fontSize: 12.sp,
-                color: const Color(0xFFCBD5E1),
+                color: context.customColors.hintDisabled,
                 fontFamily: 'Inter',
               ),
               textAlign: TextAlign.center,
@@ -809,7 +819,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                 style: TextStyle(fontSize: 13.sp),
               ),
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.primaryColor,
+                foregroundColor: context.customColors.textPrimary,
               ),
             ),
           ],
@@ -828,10 +838,14 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
         Container(
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
-            color: AppColors.primaryColor.withValues(alpha: 0.1),
+            color: context.customColors.brandPrimary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10.r),
           ),
-          child: Icon(icon, color: AppColors.primaryColor, size: 18.sp),
+          child: Icon(
+            icon,
+            color: context.customColors.textPrimary,
+            size: 18.sp,
+          ),
         ),
         wGap10,
         Column(
@@ -842,7 +856,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.primaryColor,
+                color: context.customColors.textPrimary,
                 fontFamily: 'Inter',
               ),
             ),
@@ -850,7 +864,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               subtitle,
               style: TextStyle(
                 fontSize: 11.sp,
-                color: const Color(0xFF94A3B8),
+                color: context.customColors.textMuted,
                 fontFamily: 'Inter',
               ),
             ),
@@ -872,7 +886,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
         hGap12,
         Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.customColors.surface,
             borderRadius: BorderRadius.circular(20.r),
             boxShadow: [
               BoxShadow(
@@ -888,7 +902,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
             minLines: 4,
             style: TextStyle(
               fontSize: 14.sp,
-              color: const Color(0xFF1E293B),
+              color: context.customColors.textPrimary,
               fontFamily: 'Inter',
               height: 1.5,
             ),
@@ -898,7 +912,7 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
                   : context.tr.message_hint_support,
               hintStyle: TextStyle(
                 fontSize: 13.sp,
-                color: const Color(0xFFCBD5E1),
+                color: context.customColors.hintDisabled,
                 fontFamily: 'Inter',
               ),
               contentPadding: EdgeInsets.symmetric(
@@ -912,11 +926,13 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(20.r),
                 borderSide: BorderSide(
-                  color: AppColors.primaryColor.withValues(alpha: 0.4),
+                  color: context.customColors.brandPrimary.withValues(
+                    alpha: 0.4,
+                  ),
                   width: 1.5,
                 ),
               ),
-              fillColor: Colors.white,
+              fillColor: context.customColors.surface,
               filled: true,
             ),
           ),
@@ -932,13 +948,13 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
       child: ElevatedButton(
         onPressed: isLoading ? null : () => _send(context),
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryColor,
+          backgroundColor: context.customColors.brandPrimary,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.primaryColor.withValues(
+          disabledBackgroundColor: context.customColors.brandPrimary.withValues(
             alpha: 0.5,
           ),
           elevation: 4,
-          shadowColor: AppColors.primaryColor.withValues(alpha: 0.4),
+          shadowColor: context.customColors.brandPrimary.withValues(alpha: 0.4),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18.r),
           ),
@@ -995,11 +1011,11 @@ class _AddChatViewBodyState extends State<_AddChatViewBody>
   Color _availabilityColor(String? status) {
     switch (status?.toLowerCase()) {
       case 'available':
-        return const Color(0xFF22C55E);
+        return context.customColors.success;
       case 'busy':
-        return const Color(0xFFF59E0B);
+        return context.customColors.warning;
       default:
-        return const Color(0xFFCBD5E1);
+        return context.customColors.hintDisabled;
     }
   }
 

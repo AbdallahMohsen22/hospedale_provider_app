@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:hospedale_provider_app/core/service/api_client.dart';
 import 'package:hospedale_provider_app/core/shared/models/base_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
@@ -149,5 +151,12 @@ class AssignmentsRepo {
   ) async {
     final response = await _apiClient.escalateVisit(id, body);
     return response is Map<String, dynamic> ? response : <String, dynamic>{};
+  }
+
+  /// Used for the patient ID-photo capture step during check-in - reuses
+  /// the same visit-photos endpoint the Patient Documentation screen uses
+  /// (there's no separate identity-verification upload endpoint).
+  Future<void> uploadIdPhoto(int id, File photo) async {
+    await _apiClient.addVisitPhoto(id, photo);
   }
 }

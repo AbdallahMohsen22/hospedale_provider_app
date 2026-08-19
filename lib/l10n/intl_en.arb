@@ -1778,6 +1778,7 @@
   "save_as_draft": "Save as Draft",
   "submit_documentation": "Submit Documentation",
   "documentation_submitted": "Documentation submitted successfully",
+  "please_fill_required_fields": "Please fill in all required fields before continuing",
   "medical_credentials": "Medical Credentials",
   "bio_about": "Bio / About",
   "accepting_new_patients": "Accepting New Patients",
@@ -1839,5 +1840,15 @@
   "no_options_available": "No options available",
   "take_photo": "Take Photo",
   "choose_from_gallery": "Choose from Gallery",
-  "uploading_label": "Uploading..."
+  "uploading_label": "Uploading...",
+  "case_id_label": "Case ID",
+  "scan_patient_id": "Scan Patient ID",
+  "scan_id_with_camera": "Scan with Camera",
+  "id_photo_captured": "ID photo captured and saved",
+  "scan_id_required": "Please scan the patient's ID before continuing",
+  "consent_required": "Please confirm patient consent before continuing",
+  "tap_to_scan_id": "Tap to scan ID",
+  "id_verified_caps": "VERIFIED",
+  "upload_failed_caps": "FAILED - TAP TO RETRY",
+  "retake_label": "Retake"
 }

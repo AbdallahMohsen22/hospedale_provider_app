@@ -24,13 +24,13 @@ class _QualityScoreViewState extends State<QualityScoreView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.customColors.surface,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF13354E)),
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -38,7 +38,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF13354E),
+            color: context.customColors.textPrimary,
           ),
         ),
       ),
@@ -46,8 +46,10 @@ class _QualityScoreViewState extends State<QualityScoreView> {
         builder: (context, state) {
           final data = state.data;
           if (state.isLoading && data == null) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xFF13354E)),
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.customColors.brandPrimary,
+              ),
             );
           }
           if (data == null) return const SizedBox.shrink();
@@ -59,7 +61,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(vertical: 14.h),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
+                    color: context.customColors.successBg,
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   child: Column(
@@ -69,7 +71,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                         style: TextStyle(
                           fontSize: 10.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF15803D),
+                          color: context.customColors.success,
                           letterSpacing: 0.5,
                         ),
                       ),
@@ -77,14 +79,18 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.workspace_premium, color: Color(0xFF15803D), size: 18),
+                          Icon(
+                            Icons.workspace_premium,
+                            color: context.customColors.success,
+                            size: 18,
+                          ),
                           wGap8,
                           Text(
                             data.statusLabel,
                             style: TextStyle(
                               fontSize: 15.sp,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFF14532D),
+                              color: context.customColors.success,
                             ),
                           ),
                         ],
@@ -103,7 +109,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                 hGap12,
                 _statCard(
                   icon: Icons.check_circle_outline,
-                  iconColor: const Color(0xFF2563EB),
+                  iconColor: context.customColors.accentBlue,
                   label: context.tr.acceptance_rate,
                   value: '${data.acceptanceRate.toStringAsFixed(1)}%',
                   progress: data.acceptanceRate / 100,
@@ -111,21 +117,29 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                 hGap12,
                 _statCard(
                   icon: Icons.task_alt,
-                  iconColor: const Color(0xFF16A34A),
+                  iconColor: context.customColors.success,
                   label: context.tr.completion_rate,
                   value: '${data.completionRate.toStringAsFixed(0)}%',
                   progress: data.completionRate / 100,
-                  progressColor: const Color(0xFF16A34A),
+                  progressColor: context.customColors.success,
                 ),
                 hGap12,
                 Container(
                   padding: EdgeInsets.all(16.r),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.customColors.surface,
                     borderRadius: BorderRadius.circular(16.r),
-                    border: const Border(left: BorderSide(color: Color(0xFFEF4444), width: 4)),
+                    border: Border(
+                      left: BorderSide(
+                        color: context.customColors.danger,
+                        width: 4,
+                      ),
+                    ),
                     boxShadow: [
-                      BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 8),
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.02),
+                        blurRadius: 8,
+                      ),
                     ],
                   ),
                   child: Row(
@@ -136,11 +150,18 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                           children: [
                             Row(
                               children: [
-                                const Icon(Icons.schedule, color: Color(0xFF64748B), size: 16),
+                                Icon(
+                                  Icons.schedule,
+                                  color: context.customColors.textSecondary,
+                                  size: 16,
+                                ),
                                 wGap8,
                                 Text(
                                   context.tr.late_visits_30d,
-                                  style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B)),
+                                  style: TextStyle(
+                                    fontSize: 12.sp,
+                                    color: context.customColors.textSecondary,
+                                  ),
                                 ),
                               ],
                             ),
@@ -150,28 +171,34 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                               style: TextStyle(
                                 fontSize: 22.sp,
                                 fontWeight: FontWeight.w800,
-                                color: const Color(0xFF13354E),
+                                color: context.customColors.textPrimary,
                               ),
                             ),
                             Text(
                               '↘ ${context.tr.down_from} ${data.lateVisitsPrevious} ${context.tr.last_month}',
-                              style: TextStyle(fontSize: 11.sp, color: const Color(0xFF16A34A)),
+                              style: TextStyle(
+                                fontSize: 11.sp,
+                                color: context.customColors.success,
+                              ),
                             ),
                           ],
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 5.h,
+                        ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDCFCE7),
+                          color: context.customColors.successBg,
                           borderRadius: BorderRadius.circular(20.r),
                         ),
                         child: Text(
                           context.tr.low_risk,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF15803D),
+                            color: context.customColors.success,
                           ),
                         ),
                       ),
@@ -187,7 +214,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF13354E),
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     Text(
@@ -195,7 +222,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF2563EB),
+                        color: context.customColors.accentBlue,
                       ),
                     ),
                   ],
@@ -208,7 +235,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF13354E),
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 hGap12,
@@ -218,15 +245,17 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                   onPressed: () {},
                   style: OutlinedButton.styleFrom(
                     minimumSize: Size(double.infinity, 48.h),
-                    side: const BorderSide(color: Color(0xFFE2E8F0)),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                    side: BorderSide(color: context.customColors.borderStrong),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
                   ),
                   child: Text(
                     context.tr.view_all_reviews,
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF13354E),
+                      color: context.customColors.textPrimary,
                     ),
                   ),
                 ),
@@ -248,14 +277,14 @@ class _QualityScoreViewState extends State<QualityScoreView> {
     required String value,
     String? badge,
     double? progress,
-    Color progressColor = const Color(0xFF13354E),
+    Color? progressColor,
   }) {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,29 +297,35 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
+                    color: context.customColors.successBg,
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Text(
                     badge,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF15803D),
+                      color: context.customColors.success,
                     ),
                   ),
                 ),
             ],
           ),
           hGap8,
-          Text(label, style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B))),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.customColors.textSecondary,
+            ),
+          ),
           hGap4,
           Text(
             value,
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF13354E),
+              color: context.customColors.textPrimary,
             ),
           ),
           if (progress != null) ...[
@@ -300,8 +335,8 @@ class _QualityScoreViewState extends State<QualityScoreView> {
               child: LinearProgressIndicator(
                 value: progress,
                 minHeight: 6.h,
-                backgroundColor: const Color(0xFFE2E8F0),
-                color: progressColor,
+                backgroundColor: context.customColors.borderStrong,
+                color: progressColor ?? context.customColors.brandPrimary,
               ),
             ),
           ],
@@ -315,9 +350,9 @@ class _QualityScoreViewState extends State<QualityScoreView> {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -330,7 +365,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               Text(
@@ -338,7 +373,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
             ],
@@ -349,14 +384,17 @@ class _QualityScoreViewState extends State<QualityScoreView> {
             child: LinearProgressIndicator(
               value: goal.progress,
               minHeight: 6.h,
-              backgroundColor: const Color(0xFFE2E8F0),
-              color: const Color(0xFF13354E),
+              backgroundColor: context.customColors.borderStrong,
+              color: context.customColors.brandPrimary,
             ),
           ),
           hGap6,
           Text(
             goal.note,
-            style: TextStyle(fontSize: 11.sp, color: const Color(0xFF94A3B8)),
+            style: TextStyle(
+              fontSize: 11.sp,
+              color: context.customColors.textMuted,
+            ),
           ),
         ],
       ),
@@ -368,9 +406,9 @@ class _QualityScoreViewState extends State<QualityScoreView> {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: context.customColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -383,7 +421,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               Row(
@@ -392,7 +430,9 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                   (i) => Icon(
                     Icons.star,
                     size: 14,
-                    color: i < fb.rating ? Colors.amber : const Color(0xFFE2E8F0),
+                    color: i < fb.rating
+                        ? Colors.amber
+                        : context.customColors.borderStrong,
                   ),
                 ),
               ),
@@ -401,12 +441,20 @@ class _QualityScoreViewState extends State<QualityScoreView> {
           hGap4,
           Text(
             '"${fb.comment}"',
-            style: TextStyle(fontSize: 12.sp, color: const Color(0xFF64748B), height: 1.4),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.customColors.textSecondary,
+              height: 1.4,
+            ),
           ),
           hGap6,
           Text(
             fb.timeAgo.toUpperCase(),
-            style: TextStyle(fontSize: 9.sp, fontWeight: FontWeight.w700, color: const Color(0xFF94A3B8)),
+            style: TextStyle(
+              fontSize: 9.sp,
+              fontWeight: FontWeight.w700,
+              color: context.customColors.textMuted,
+            ),
           ),
         ],
       ),
@@ -418,7 +466,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
+        color: context.customColors.surfaceMuted,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
@@ -432,12 +480,16 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF13354E),
+                  color: context.customColors.textPrimary,
                 ),
               ),
               Text(
                 context.tr.quarterly_caps,
-                style: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w800, color: const Color(0xFF64748B)),
+                style: TextStyle(
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.customColors.textSecondary,
+                ),
               ),
             ],
           ),
@@ -450,15 +502,22 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                 gridData: const FlGridData(show: false),
                 borderData: FlBorderData(show: false),
                 titlesData: FlTitlesData(
-                  leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  leftTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
                       getTitlesWidget: (value, meta) {
                         final i = value.toInt();
-                        if (i < 0 || i >= trend.length) return const SizedBox.shrink();
+                        if (i < 0 || i >= trend.length)
+                          return const SizedBox.shrink();
                         final isLast = i == trend.length - 1;
                         return Padding(
                           padding: EdgeInsets.only(top: 8.h),
@@ -466,8 +525,12 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                             trend[i].label,
                             style: TextStyle(
                               fontSize: 9.sp,
-                              fontWeight: isLast ? FontWeight.w800 : FontWeight.w600,
-                              color: isLast ? const Color(0xFF13354E) : const Color(0xFF94A3B8),
+                              fontWeight: isLast
+                                  ? FontWeight.w800
+                                  : FontWeight.w600,
+                              color: isLast
+                                  ? context.customColors.textPrimary
+                                  : context.customColors.textMuted,
                             ),
                           ),
                         );
@@ -485,8 +548,8 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                           width: 22.w,
                           borderRadius: BorderRadius.circular(6.r),
                           color: i == trend.length - 1
-                              ? const Color(0xFF13354E)
-                              : const Color(0xFFB9C7D4),
+                              ? context.customColors.brandPrimary
+                              : context.customColors.hintDisabled,
                         ),
                       ],
                     ),

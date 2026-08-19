@@ -1745,6 +1745,7 @@
   "save_as_draft": "حفظ كمسودة",
   "submit_documentation": "إرسال التوثيق",
   "documentation_submitted": "تم إرسال التوثيق بنجاح",
+  "please_fill_required_fields": "يرجى تعبئة جميع الحقول المطلوبة قبل المتابعة",
   "medical_credentials": "المؤهلات الطبية",
   "bio_about": "نبذة / حول",
   "accepting_new_patients": "قبول مرضى جدد",
@@ -1806,5 +1807,15 @@
   "no_options_available": "لا توجد خيارات متاحة",
   "take_photo": "التقاط صورة",
   "choose_from_gallery": "اختيار من المعرض",
-  "uploading_label": "جارٍ الرفع..."
+  "uploading_label": "جارٍ الرفع...",
+  "case_id_label": "رقم الحالة",
+  "scan_patient_id": "مسح هوية المريض",
+  "scan_id_with_camera": "المسح بالكاميرا",
+  "id_photo_captured": "تم التقاط صورة الهوية وحفظها",
+  "scan_id_required": "يرجى مسح هوية المريض قبل المتابعة",
+  "consent_required": "يرجى تأكيد موافقة المريض قبل المتابعة",
+  "tap_to_scan_id": "اضغط لمسح الهوية",
+  "id_verified_caps": "تم التحقق",
+  "upload_failed_caps": "فشل الرفع - اضغط للمحاولة مجددًا",
+  "retake_label": "إعادة الالتقاط"
 }
