@@ -279,6 +279,12 @@ abstract class ApiClient {
   @GET(ApiConstants.doctorLiveAreaApi)
   Future<dynamic> getLiveArea();
 
+  @GET(ApiConstants.doctorWellnessApi)
+  Future<dynamic> getWellness();
+
+  @GET(ApiConstants.doctorRecentActivityApi)
+  Future<dynamic> getRecentActivity();
+
   @GET(ApiConstants.doctorRewardsApi)
   Future<dynamic> getRewards();
 

@@ -9,6 +9,7 @@ import 'package:hospedale_provider_app/features/main_doctor/home/data/models/vis
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class VisitTrackingView extends StatefulWidget {
@@ -169,11 +170,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
             ],
           ),
           body: isLoading && trackingData == null
-              ? Center(
-                  child: CircularProgressIndicator(
-                    color: context.customColors.brandPrimary,
-                  ),
-                )
+              ? _buildTrackingSkeleton()
               : Column(
                   children: [
                     hGap16,
@@ -189,6 +186,81 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                 ),
         );
       },
+    );
+  }
+
+  Widget _buildTrackingSkeleton() {
+    return AppSkeletonizer(
+      enabled: true,
+      child: Column(
+        children: [
+          hGap16,
+          Container(
+            margin: EdgeInsets.symmetric(horizontal: 24.w),
+            padding: EdgeInsets.all(20.r),
+            decoration: BoxDecoration(
+              color: context.customColors.brandPrimary,
+              borderRadius: BorderRadius.circular(24.r),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Bone.text(width: 90),
+                      hGap8,
+                      const Bone.text(width: 160, fontSize: 22),
+                      const Bone.text(width: 110),
+                    ],
+                  ),
+                ),
+                Bone.circle(size: 40.r),
+              ],
+            ),
+          ),
+          hGap16,
+          Expanded(
+            flex: 4,
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 24.w),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24.r),
+                color: context.customColors.surfaceMuted,
+                border: Border.all(color: context.customColors.borderStrong),
+              ),
+              child: Bone(
+                width: double.infinity,
+                height: double.infinity,
+                borderRadius: BorderRadius.circular(24.r),
+              ),
+            ),
+          ),
+          hGap24,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Row(
+              children: [
+                for (var i = 0; i < 5; i++) ...[
+                  if (i > 0)
+                    Expanded(
+                      child: Bone(height: 2.h, width: double.infinity),
+                    ),
+                  Column(
+                    children: [
+                      Bone.circle(size: 20.r),
+                      hGap4,
+                      const Bone.text(width: 40),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const Spacer(),
+          hGap32,
+        ],
+      ),
     );
   }
 

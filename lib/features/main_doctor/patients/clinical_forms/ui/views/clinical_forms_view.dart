@@ -6,6 +6,7 @@ import 'package:hospedale_provider_app/features/main_doctor/patients/clinical_fo
 import 'package:hospedale_provider_app/features/main_doctor/patients/clinical_forms/logic/clinical_forms_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/clinical_forms/logic/clinical_forms_state.dart';
 import 'package:intl/intl.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ClinicalFormsView extends StatefulWidget {
   const ClinicalFormsView({super.key});
@@ -57,11 +58,7 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
         },
         builder: (context, state) {
           if (state.isInitialLoading) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
-              ),
-            );
+            return _buildInitialLoadingSkeleton(context);
           }
 
           return RefreshIndicator(
@@ -120,6 +117,44 @@ class _ClinicalFormsViewState extends State<ClinicalFormsView> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildInitialLoadingSkeleton(BuildContext context) {
+    return AppSkeletonizer(
+      enabled: true,
+      child: ListView(
+        padding: EdgeInsets.all(16.r),
+        children: [
+          const _HeroPanel(templatesCount: 0, submissionsCount: 0),
+          hGap20,
+          const _SectionHeader(title: 'Completed Forms'),
+          hGap12,
+          AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
+          AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
+          hGap24,
+          const _SectionHeader(title: 'Form Templates'),
+          hGap12,
+          Row(
+            children: [
+              Expanded(
+                child: Bone(
+                  height: 140.h,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+              wGap12,
+              Expanded(
+                child: Bone(
+                  height: 140.h,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+            ],
+          ),
+          hGap32,
+        ],
       ),
     );
   }
@@ -1330,9 +1365,56 @@ class _LoadingScaffold extends StatelessWidget {
         elevation: 0,
         title: Text(title),
       ),
-      body: Center(
-        child: CircularProgressIndicator(
-          color: context.customColors.brandPrimary,
+      body: AppSkeletonizer(
+        enabled: true,
+        child: ListView(
+          padding: EdgeInsets.all(16.r),
+          children: [
+            Container(
+              padding: EdgeInsets.all(18.r),
+              decoration: BoxDecoration(
+                color: context.customColors.surface,
+                borderRadius: BorderRadius.circular(18.r),
+                border: Border.all(color: context.customColors.borderStrong),
+              ),
+              child: Row(
+                children: [
+                  Bone.circle(size: 40.r),
+                  wGap12,
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Bone.text(width: 160, fontSize: 16),
+                        Bone.text(width: 100),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            hGap16,
+            for (var i = 0; i < 4; i++)
+              Container(
+                margin: EdgeInsets.only(bottom: 14.h),
+                padding: EdgeInsets.all(14.r),
+                decoration: BoxDecoration(
+                  color: context.customColors.surface,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: context.customColors.borderStrong,
+                  ),
+                ),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Bone.text(width: 90),
+                    SizedBox(height: 8),
+                    Bone(width: double.infinity, height: 40),
+                  ],
+                ),
+              ),
+          ],
         ),
       ),
     );

@@ -8,6 +8,7 @@ import 'package:hospedale_provider_app/features/main_doctor/profile/data/models/
 import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_state.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class EditProfileView extends StatefulWidget {
   const EditProfileView({super.key});
@@ -134,11 +135,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             orElse: () => false,
           );
           if (isLoading && !_hydrated) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
-              ),
-            );
+            return _buildEditProfileSkeleton(context);
           }
           final data = state.maybeWhen(
             success: (data) => data,
@@ -204,6 +201,129 @@ class _EditProfileViewState extends State<EditProfileView> {
           );
         },
       ),
+    );
+  }
+
+  Widget _buildEditProfileSkeleton(BuildContext context) {
+    return ResponsiveScaffoldBody(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: AppSkeletonizer(
+          enabled: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              hGap8,
+              Center(
+                child: Column(
+                  children: [
+                    Bone.circle(size: 88.r),
+                    hGap8,
+                    const Bone.text(width: 120, fontSize: 16),
+                    hGap4,
+                    const Bone.text(width: 100),
+                    hGap8,
+                    const Bone.button(width: 110, height: 28),
+                  ],
+                ),
+              ),
+              hGap20,
+              _buildFieldSkeleton(context.tr.full_name),
+              hGap12,
+              _buildFieldSkeleton(context.tr.medical_credentials),
+              hGap12,
+              _buildFieldSkeleton(context.tr.bio_about, height: 72.h),
+              hGap12,
+              _buildFieldSkeleton(context.tr.languages_spoken),
+              hGap12,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.tr.specializations_label,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
+                      color: context.customColors.textPrimary,
+                    ),
+                  ),
+                  const Bone.text(width: 40),
+                ],
+              ),
+              hGap8,
+              Wrap(
+                spacing: 8.w,
+                runSpacing: 8.h,
+                children: const [
+                  Bone(
+                    width: 90,
+                    height: 28,
+                    borderRadius: BorderRadius.all(Radius.circular(14)),
+                  ),
+                  Bone(
+                    width: 70,
+                    height: 28,
+                    borderRadius: BorderRadius.all(Radius.circular(14)),
+                  ),
+                ],
+              ),
+              hGap12,
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+                decoration: BoxDecoration(
+                  color: context.customColors.scaffoldBackground,
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(color: context.customColors.border),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Bone.text(width: 140),
+                          hGap4,
+                          const Bone.text(width: 180),
+                        ],
+                      ),
+                    ),
+                    Bone(
+                      width: 36.w,
+                      height: 20.h,
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                  ],
+                ),
+              ),
+              hGap20,
+              Bone.button(width: double.infinity, height: 52.h),
+              hGap20,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFieldSkeleton(String label, {double? height}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w700,
+            color: context.customColors.textPrimary,
+          ),
+        ),
+        hGap6,
+        Bone(
+          width: double.infinity,
+          height: height ?? 44.h,
+          borderRadius: BorderRadius.circular(10.r),
+        ),
+      ],
     );
   }
 

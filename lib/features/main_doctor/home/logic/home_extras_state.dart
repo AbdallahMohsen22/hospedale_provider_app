@@ -3,25 +3,25 @@ import 'package:hospedale_provider_app/features/main_doctor/home/data/models/hom
 class HomeExtrasState {
   const HomeExtrasState({
     this.activeCase,
-    this.aiInsight,
+    this.aiInsights = const [],
     this.wellness,
     this.rewards,
   });
 
   final ActiveCaseData? activeCase;
-  final AiInsightData? aiInsight;
+  final List<AiInsightItem> aiInsights;
   final WellnessData? wellness;
   final RewardsData? rewards;
 
   HomeExtrasState copyWith({
     ActiveCaseData? activeCase,
-    AiInsightData? aiInsight,
+    List<AiInsightItem>? aiInsights,
     WellnessData? wellness,
     RewardsData? rewards,
   }) {
     return HomeExtrasState(
       activeCase: activeCase ?? this.activeCase,
-      aiInsight: aiInsight ?? this.aiInsight,
+      aiInsights: aiInsights ?? this.aiInsights,
       wellness: wellness ?? this.wellness,
       rewards: rewards ?? this.rewards,
     );

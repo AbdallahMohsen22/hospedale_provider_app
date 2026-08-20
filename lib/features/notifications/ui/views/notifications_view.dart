@@ -86,11 +86,8 @@ class _NotificationsViewState extends State<NotificationsView> {
           ),
           builder: (context, state) {
             return state.maybeWhen(
-              getNotificationsLoading: () => Center(
-                child: CircularProgressIndicator(
-                  color: context.customColors.brandPrimary,
-                ),
-              ),
+              getNotificationsLoading: () =>
+                  _buildNotificationsSkeleton(context),
               getNotificationsError: (message) => Center(child: Text(message)),
               getNotificationsSuccess: (notifications) {
                 final visible = _unreadOnly
@@ -193,6 +190,83 @@ class _NotificationsViewState extends State<NotificationsView> {
             );
           },
         ),
+      ),
+    );
+  }
+
+  Widget _buildNotificationsSkeleton(BuildContext context) {
+    return ResponsiveScaffoldBody(
+      child: ListView(
+        padding: EdgeInsets.all(16.r),
+        children: [
+          AppSkeletonizer(
+            enabled: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.tr.priority_alerts_center,
+                  style: TextStyle(
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textPrimary,
+                  ),
+                ),
+                hGap4,
+                Text(
+                  context.tr.priority_alerts_desc,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: context.customColors.textSecondary,
+                  ),
+                ),
+                hGap16,
+                GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  crossAxisSpacing: 12.w,
+                  mainAxisSpacing: 12.h,
+                  childAspectRatio: 2.4,
+                  children: [
+                    _statTile(
+                      context,
+                      context.tr.emergency_sos,
+                      0,
+                      context.customColors.dangerStrong,
+                      Icons.warning_amber_rounded,
+                    ),
+                    _statTile(
+                      context,
+                      context.tr.urgent_visits,
+                      0,
+                      context.customColors.danger,
+                      Icons.medical_services_outlined,
+                    ),
+                    _statTile(
+                      context,
+                      context.tr.late_warnings,
+                      0,
+                      context.customColors.warning,
+                      Icons.schedule,
+                    ),
+                    _statTile(
+                      context,
+                      context.tr.missing_reports,
+                      0,
+                      context.customColors.warning,
+                      Icons.description_outlined,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          hGap16,
+          AppSkeletonCard(height: 100, margin: EdgeInsets.only(bottom: 12.h)),
+          AppSkeletonCard(height: 100, margin: EdgeInsets.only(bottom: 12.h)),
+          AppSkeletonCard(height: 100, margin: EdgeInsets.only(bottom: 12.h)),
+        ],
       ),
     );
   }

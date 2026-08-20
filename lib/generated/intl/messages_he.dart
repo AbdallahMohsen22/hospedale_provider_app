@@ -1399,6 +1399,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "location_saved": MessageLookupByLibrary.simpleMessage("המיקום נשמר"),
     "location_status": MessageLookupByLibrary.simpleMessage("סטטוס האתר"),
     "location_status_label": MessageLookupByLibrary.simpleMessage("סטטוס האתר"),
+    "location_unavailable": MessageLookupByLibrary.simpleMessage(
+      "המיקום אינו זמין",
+    ),
     "logIn": MessageLookupByLibrary.simpleMessage("כניסה למערכת"),
     "log_in": MessageLookupByLibrary.simpleMessage("התחברות"),
     "log_medical_findings_desc": MessageLookupByLibrary.simpleMessage(
@@ -2500,6 +2503,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sharedGym": MessageLookupByLibrary.simpleMessage("חדר כושר משותף"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("בריכת שחייה משותפת"),
+    "shift_hours_label": MessageLookupByLibrary.simpleMessage("שעות משמרת"),
     "show_profile_in_discovery": MessageLookupByLibrary.simpleMessage(
       "הצג את הפרופיל שלך בתוצאות החיפוש",
     ),
@@ -2969,6 +2973,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("הנכס שלך נוסף בהצלחה"),
     "your_comment": MessageLookupByLibrary.simpleMessage("ההערה שלך"),
     "your_family": MessageLookupByLibrary.simpleMessage("המשפחה שלך"),
+    "your_live_location": MessageLookupByLibrary.simpleMessage(
+      "המיקום שלך בזמן אמת",
+    ),
     "youtube": MessageLookupByLibrary.simpleMessage("יוטיוב"),
     "yrs_capital": MessageLookupByLibrary.simpleMessage("שנה"),
     "yrs_label": MessageLookupByLibrary.simpleMessage("שנה"),

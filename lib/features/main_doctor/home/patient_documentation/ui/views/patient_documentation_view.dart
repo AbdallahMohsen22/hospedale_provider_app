@@ -13,6 +13,7 @@ import 'package:hospedale_provider_app/features/main_doctor/patients/service_req
 import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:signature/signature.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class PatientDocumentationView extends StatefulWidget {
   const PatientDocumentationView({required this.visitId, super.key});
@@ -164,9 +165,29 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
         if (state.isLoading && ctx == null) {
           return Scaffold(
             backgroundColor: context.customColors.scaffoldBackground,
-            body: Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
+            appBar: AppBar(
+              backgroundColor: context.customColors.surface,
+              elevation: 0,
+              leading: IconButton(
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: context.customColors.textPrimary,
+                ),
+                onPressed: () => Navigator.pop(context),
+              ),
+              title: Text(
+                context.tr.patient_documentation,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.customColors.textPrimary,
+                ),
+              ),
+            ),
+            body: ResponsiveScaffoldBody(
+              child: ListView(
+                padding: EdgeInsets.all(16.r),
+                children: [_buildLoadingSkeleton(context)],
               ),
             ),
           );
@@ -296,6 +317,162 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
       },
       clinicalAssessment: _assessmentController.text,
       isDraft: isDraft,
+    );
+  }
+
+  Widget _buildLoadingSkeleton(BuildContext context) {
+    Widget cardShell({required Widget child}) => Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: context.customColors.border),
+      ),
+      child: child,
+    );
+
+    return AppSkeletonizer(
+      enabled: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Bone.text(words: 6),
+          hGap20,
+          // Vitals card skeleton
+          cardShell(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Bone.circle(size: 20.r),
+                        wGap8,
+                        const Bone.text(width: 140),
+                      ],
+                    ),
+                    const Bone.text(width: 70),
+                  ],
+                ),
+                hGap16,
+                for (var i = 0; i < 4; i++) ...[
+                  Bone(
+                    width: double.infinity,
+                    height: 48.h,
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                  if (i != 3) hGap10,
+                ],
+                hGap16,
+                Bone(
+                  width: double.infinity,
+                  height: 6.h,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+              ],
+            ),
+          ),
+          hGap16,
+          // Media card skeleton
+          cardShell(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Bone.circle(size: 20.r),
+                    wGap8,
+                    const Bone.text(width: 80),
+                  ],
+                ),
+                hGap12,
+                Bone(
+                  width: double.infinity,
+                  height: 80.h,
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
+              ],
+            ),
+          ),
+          hGap16,
+          // Documentation card skeleton
+          cardShell(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Bone.circle(size: 20.r),
+                    wGap8,
+                    const Bone.text(width: 150),
+                  ],
+                ),
+                hGap12,
+                const Bone.button(width: double.infinity),
+                hGap10,
+                const Bone.button(width: double.infinity),
+                hGap16,
+                const Bone.text(width: 130),
+                hGap8,
+                Bone(
+                  width: double.infinity,
+                  height: 90.h,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+              ],
+            ),
+          ),
+          hGap16,
+          // Signature card skeleton
+          cardShell(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Bone.text(width: 160),
+                    Bone.text(width: 60),
+                  ],
+                ),
+                hGap12,
+                Bone(
+                  width: double.infinity,
+                  height: 140.h,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+              ],
+            ),
+          ),
+          hGap16,
+          // Certification skeleton
+          Container(
+            padding: EdgeInsets.all(16.r),
+            decoration: BoxDecoration(
+              color: context.customColors.accentBlueBg,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Bone.circle(size: 20.r),
+                wGap8,
+                const Expanded(child: Bone.text(words: 5)),
+              ],
+            ),
+          ),
+          hGap16,
+          Row(
+            children: [
+              const Expanded(child: Bone.button(width: double.infinity)),
+              wGap12,
+              const Expanded(child: Bone.button(width: double.infinity)),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

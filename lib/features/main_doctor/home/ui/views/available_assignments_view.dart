@@ -68,8 +68,23 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
           ),
           builder: (context, state) {
             return state.maybeWhen(
-              getAvailableAssignmentsLoading: () =>
-                  const Center(child: CircularProgressIndicator()),
+              getAvailableAssignmentsLoading: () => ListView(
+                padding: EdgeInsets.all(24.r),
+                children: [
+                  AppSkeletonCard(
+                    height: 260,
+                    margin: EdgeInsets.only(bottom: 16.h),
+                  ),
+                  AppSkeletonCard(
+                    height: 260,
+                    margin: EdgeInsets.only(bottom: 16.h),
+                  ),
+                  AppSkeletonCard(
+                    height: 260,
+                    margin: EdgeInsets.only(bottom: 16.h),
+                  ),
+                ],
+              ),
               getAvailableAssignmentsError: (message) =>
                   Center(child: Text(message)),
               getAvailableAssignmentsSuccess: (assignments) {

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
+import 'package:hospedale_provider_app/core/service/location_service.dart';
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/available_assignments_response_model.dart';
@@ -19,6 +22,7 @@ import 'package:hospedale_provider_app/features/notifications/data/models/get_no
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart';
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_state.dart';
 import 'package:intl/intl.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HomeDoctorView extends StatefulWidget {
@@ -29,11 +33,16 @@ class HomeDoctorView extends StatefulWidget {
 }
 
 class _HomeDoctorViewState extends State<HomeDoctorView> {
+  bool _myLocationLoading = true;
+  LatLng? _myLocation;
+  String? _myLocationError;
+
   @override
   void initState() {
     super.initState();
     context.read<DoctorHomeCubit>().getDoctorHomeData();
     context.read<HomeExtrasCubit>().loadAll();
+    _loadMyLocation();
   }
 
   Future<void> _handleRefresh() async {
@@ -42,7 +51,32 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       context.read<AssignmentsCubit>().getAvailableAssignments(),
       context.read<AssignmentsCubit>().getActiveAssignment(),
       context.read<HomeExtrasCubit>().loadAll(),
+      _loadMyLocation(),
     ]);
+  }
+
+  Future<void> _loadMyLocation() async {
+    setState(() {
+      _myLocationLoading = true;
+      _myLocationError = null;
+    });
+    try {
+      final locationData = await di<LocationService>().getLocation();
+      if (!mounted) return;
+      if (locationData.latitude == null || locationData.longitude == null) {
+        throw Exception(context.tr.could_not_launch_maps);
+      }
+      setState(() {
+        _myLocation = LatLng(locationData.latitude!, locationData.longitude!);
+        _myLocationLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _myLocationLoading = false;
+        _myLocationError = e.toString();
+      });
+    }
   }
 
   @override
@@ -77,12 +111,21 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     hGap16,
                     BlocBuilder<DoctorHomeCubit, DoctorHomeState>(
                       builder: (context, state) {
+                        final isLoading = state.maybeWhen(
+                          loading: () => true,
+                          orElse: () => false,
+                        );
                         final status = state.maybeWhen(
                           success: (statusData, _) =>
                               statusData?.availabilityStatus ?? "",
                           orElse: () => "",
                         );
-                        return _buildAvailabilityToggle(status);
+                        return AppSkeletonizer(
+                          enabled: isLoading,
+                          child: _buildAvailabilityToggle(
+                            isLoading ? "available" : status,
+                          ),
+                        );
                       },
                     ),
                     hGap16,
@@ -90,11 +133,25 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     hGap16,
                     BlocBuilder<DoctorHomeCubit, DoctorHomeState>(
                       builder: (context, state) {
+                        final isLoading = state.maybeWhen(
+                          loading: () => true,
+                          orElse: () => false,
+                        );
                         final stats = state.maybeWhen(
                           success: (_, statsData) => statsData,
                           orElse: () => null,
                         );
-                        return _buildStatsRow(stats);
+                        return AppSkeletonizer(
+                          enabled: isLoading,
+                          child: _buildStatsRow(
+                            isLoading
+                                ? DoctorStatisticsData(
+                                    totalVisitsCompleted: 12,
+                                    todayGoalPercentage: 60,
+                                  )
+                                : stats,
+                          ),
+                        );
                       },
                     ),
                     hGap16,
@@ -103,10 +160,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     Text(
                       context.tr.active_assignment_caps,
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 16.sp,
                         fontWeight: FontWeight.w800,
-                        color: context.customColors.textMuted,
-                        letterSpacing: 1,
+                        color: context.customColors.textPrimary,
                       ),
                     ),
                     hGap16,
@@ -121,11 +177,8 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                       ),
                       builder: (context, state) {
                         return state.maybeWhen(
-                          getActiveAssignmentLoading: () => Center(
-                            child: CircularProgressIndicator(
-                              color: context.customColors.brandPrimary,
-                            ),
-                          ),
+                          getActiveAssignmentLoading: () =>
+                              _buildActiveAssignmentSkeleton(context),
                           getActiveAssignmentSuccess: (activeAssignment) {
                             if (activeAssignment == null) {
                               return Container(
@@ -229,95 +282,106 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
   Widget _buildHeader(BuildContext context) {
     return BlocBuilder<UserCubit, UserState>(
       builder: (context, state) {
+        final isLoading = state.maybeWhen(
+          loading: () => true,
+          orElse: () => false,
+        );
         final user = state.maybeWhen(
           loaded: (user) => user,
           orElse: () => null,
         );
-        return Row(
-          children: [
-            Stack(
-              children: [
-                CircleAvatar(
-                  radius: 24.r,
-                  backgroundColor: context.customColors.borderStrong,
-                  backgroundImage: user?.avatar != null
-                      ? NetworkImage(user!.avatar!)
-                      : null,
-                  child: user?.avatar == null
-                      ? Icon(
-                          Icons.person,
-                          color: context.customColors.textSecondary,
-                          size: 24.sp,
-                        )
-                      : null,
-                ),
-                Positioned(
-                  right: 2,
-                  bottom: 2,
-                  child: Container(
-                    width: 12,
-                    height: 12,
-                    decoration: BoxDecoration(
-                      color: context.customColors.success,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: context.customColors.surface,
-                        width: 2,
+        return AppSkeletonizer(
+          enabled: isLoading,
+          child: Row(
+            children: [
+              Stack(
+                children: [
+                  CircleAvatar(
+                    radius: 24.r,
+                    backgroundColor: context.customColors.borderStrong,
+                    backgroundImage: user?.avatar != null
+                        ? NetworkImage(user!.avatar!)
+                        : null,
+                    child: user?.avatar == null
+                        ? Icon(
+                            Icons.person,
+                            color: context.customColors.textSecondary,
+                            size: 24.sp,
+                          )
+                        : null,
+                  ),
+                  Positioned(
+                    right: 2,
+                    bottom: 2,
+                    child: Container(
+                      width: 12,
+                      height: 12,
+                      decoration: BoxDecoration(
+                        color: context.customColors.success,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: context.customColors.surface,
+                          width: 2,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            wGap12,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.tr.welcome_back,
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: context.customColors.textSecondary,
-                    ),
-                  ),
-                  Text(
-                    user?.name != null ? user!.name : context.tr.doctor,
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w800,
-                      color: context.customColors.textPrimary,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
                 ],
               ),
-            ),
-            Container(
-              //padding: EdgeInsets.all(10.r),
-              decoration: BoxDecoration(
-                color: context.customColors.surface,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 10,
-                  ),
-                ],
-              ),
-              child: IconButton(
-                icon: Icon(
-                  Icons.notifications_none,
-                  size: 24.sp,
+              wGap12,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr.welcome_back,
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: context.customColors.textSecondary,
+                      ),
+                    ),
+                    Text(
+                      isLoading
+                          ? 'Dr. Loading Name'
+                          : (user?.name != null
+                                ? user!.name
+                                : context.tr.doctor),
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ),
-                color: context.customColors.textPrimary,
-                onPressed: () {
-                  context.pushNamed(notificationsPageRoute);
-                },
               ),
-            ),
-          ],
+              Container(
+                //padding: EdgeInsets.all(10.r),
+                decoration: BoxDecoration(
+                  color: context.customColors.surface,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+                child: IconButton(
+                  icon: Icon(
+                    Icons.notifications_none,
+                    size: 24.sp,
+                  ),
+                  color: context.customColors.textPrimary,
+                  onPressed: () {
+                    context.pushNamed(notificationsPageRoute);
+                  },
+                ),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -502,6 +566,43 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildActiveAssignmentSkeleton(BuildContext context) {
+    return AppSkeletonizer(
+      enabled: true,
+      child: Container(
+        padding: EdgeInsets.all(20.r),
+        decoration: BoxDecoration(
+          color: context.customColors.surface,
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: context.customColors.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [Bone.text(width: 70), Bone.text(width: 60)],
+            ),
+            hGap12,
+            const Bone.text(width: 140, fontSize: 18),
+            hGap8,
+            const Bone.text(width: 100),
+            hGap8,
+            const Bone.text(width: 180),
+            hGap20,
+            Row(
+              children: [
+                const Expanded(child: Bone.button(width: double.infinity)),
+                wGap12,
+                const Expanded(child: Bone.button(width: double.infinity)),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -711,8 +812,18 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       ),
       builder: (context, state) {
         return state.maybeWhen(
-          getAvailableAssignmentsLoading: () =>
-              const Center(child: CircularProgressIndicator()),
+          getAvailableAssignmentsLoading: () => Column(
+            children: [
+              AppSkeletonCard(
+                height: 110,
+                margin: EdgeInsets.only(bottom: 12.h),
+              ),
+              AppSkeletonCard(
+                height: 110,
+                margin: EdgeInsets.only(bottom: 12.h),
+              ),
+            ],
+          ),
           getAvailableAssignmentsError: (message) =>
               Center(child: Text(message)),
           getAvailableAssignmentsSuccess: (assignments) {
@@ -1115,24 +1226,6 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     RecentActivityItem item, {
     required bool isLast,
   }) {
-    final (icon, color) = switch (item.type) {
-      RecentActivityType.prescription => (
-        Icons.medication_outlined,
-        context.customColors.accentBlue,
-      ),
-      RecentActivityType.labResult => (
-        Icons.biotech_outlined,
-        context.customColors.success,
-      ),
-      RecentActivityType.message => (
-        Icons.chat_bubble_outline,
-        context.customColors.purple,
-      ),
-      RecentActivityType.payment => (
-        Icons.account_balance_wallet_outlined,
-        context.customColors.warning,
-      ),
-    };
     return Container(
       padding: EdgeInsets.symmetric(vertical: 12.h),
       decoration: BoxDecoration(
@@ -1147,14 +1240,15 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
           Container(
             width: 8,
             height: 8,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: context.customColors.accentBlue,
+              shape: BoxShape.circle,
+            ),
           ),
           wGap12,
-          Icon(icon, size: 16, color: color),
-          wGap10,
           Expanded(
             child: Text(
-              item.title,
+              item.action,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -1164,13 +1258,14 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
               ),
             ),
           ),
-          Text(
-            item.timeAgo,
-            style: TextStyle(
-              fontSize: 10.sp,
-              color: context.customColors.textMuted,
+          if (item.time != null)
+            Text(
+              item.time!.stringFormat(DateFormatType.timeAgo),
+              style: TextStyle(
+                fontSize: 10.sp,
+                color: context.customColors.textMuted,
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -1181,9 +1276,12 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       builder: (context, state) {
         final activeCase = state.activeCase;
         if (activeCase == null) return const SizedBox.shrink();
-        final progress = activeCase.wellnessPercent != null
-            ? (activeCase.wellnessPercent! / 100).clamp(0, 1).toDouble()
-            : null;
+        final subtitleParts = [
+          '${context.tr.case_id_label}: CP-${activeCase.caseId}',
+          if (activeCase.serviceName != null) activeCase.serviceName!,
+          if (activeCase.scheduledAt != null)
+            activeCase.scheduledAt!.stringFormat(DateFormatType.dayMonthYear),
+        ];
         return Container(
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
@@ -1217,13 +1315,14 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                       ),
                     ),
                   ),
-                  if (progress != null)
+                  if (activeCase.status != null)
                     Text(
-                      '${activeCase.wellnessPercent}%',
+                      activeCase.status!.replaceAll('_', ' ').toUpperCase(),
                       style: TextStyle(
-                        fontSize: 16.sp,
+                        fontSize: 10.sp,
                         fontWeight: FontWeight.w800,
-                        color: context.customColors.textPrimary,
+                        color: context.customColors.textSecondary,
+                        letterSpacing: 0.5,
                       ),
                     ),
                 ],
@@ -1237,33 +1336,13 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   color: context.customColors.textPrimary,
                 ),
               ),
-              if (activeCase.caseId != null ||
-                  activeCase.visitType != null ||
-                  activeCase.dateLabel != null)
-                Text(
-                  [
-                    if (activeCase.caseId != null)
-                      '${context.tr.case_id_label}: ${activeCase.caseId}',
-                    if (activeCase.visitType != null) activeCase.visitType,
-                    if (activeCase.dateLabel != null) activeCase.dateLabel,
-                  ].join(' • '),
-                  style: TextStyle(
-                    fontSize: 11.sp,
-                    color: context.customColors.textSecondary,
-                  ),
+              Text(
+                subtitleParts.join(' • '),
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  color: context.customColors.textSecondary,
                 ),
-              if (progress != null) ...[
-                hGap10,
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(3.r),
-                  child: LinearProgressIndicator(
-                    value: progress,
-                    minHeight: 6.h,
-                    backgroundColor: context.customColors.borderStrong,
-                    color: context.customColors.brandPrimary,
-                  ),
-                ),
-              ],
+              ),
             ],
           ),
         );
@@ -1274,68 +1353,72 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
   Widget _buildAiInsightSection(BuildContext context) {
     return BlocBuilder<HomeExtrasCubit, HomeExtrasState>(
       builder: (context, state) {
-        final insight = state.aiInsight;
-        if (insight == null) return const SizedBox.shrink();
+        if (state.aiInsights.isEmpty) return const SizedBox.shrink();
+        final insight = state.aiInsights.first;
         return Container(
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: context.customColors.purpleBg,
+            color: context.customColors.brandPrimary,
             borderRadius: BorderRadius.circular(18.r),
-            border: Border.all(color: context.customColors.purpleBg),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(
-                    Icons.auto_awesome,
-                    color: context.customColors.purple,
-                    size: 18.sp,
-                  ),
+                  Icon(Icons.auto_awesome, color: Colors.white, size: 16.sp),
                   wGap8,
                   Expanded(
                     child: Text(
                       context.tr.ai_health_insight,
                       style: TextStyle(
-                        fontSize: 13.sp,
+                        fontSize: 12.sp,
                         fontWeight: FontWeight.w800,
-                        color: context.customColors.purple,
+                        color: Colors.white,
                       ),
                     ),
                   ),
-                  Text(
-                    '${context.tr.ai_score_label}: ${insight.score}/${insight.scoreMax}',
-                    style: TextStyle(
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
-                      color: context.customColors.purple,
+                  if (state.aiInsights.length > 1)
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 3.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        '+${state.aiInsights.length - 1}',
+                        style: TextStyle(
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
-                  ),
                 ],
               ),
-              if (insight.currentValue != null &&
-                  insight.rangeLow != null &&
-                  insight.rangeHigh != null) ...[
-                hGap10,
+              hGap10,
+              if (insight.title.isNotEmpty)
                 Text(
-                  '${insight.testCategory ?? ''}${insight.testLabel != null ? ' • ${insight.testLabel}' : ''}',
+                  insight.title,
                   style: TextStyle(
-                    fontSize: 11.sp,
-                    color: context.customColors.purple,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
                   ),
                 ),
-                hGap4,
-                Text(
-                  '${insight.currentValue} (${context.tr.view_label}: ${insight.rangeLow}-${insight.rangeHigh})',
-                  style: TextStyle(
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
-                    color: context.customColors.purple,
-                  ),
+              hGap4,
+              Text(
+                insight.content,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: Colors.white.withValues(alpha: 0.9),
+                  height: 1.4,
                 ),
-              ],
+              ),
             ],
           ),
         );
@@ -1351,148 +1434,257 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
         if (wellness == null && rewards == null) {
           return const SizedBox.shrink();
         }
-        return Row(
-          children: [
-            if (wellness != null)
-              Expanded(
-                child: Container(
-                  padding: EdgeInsets.all(14.r),
-                  decoration: BoxDecoration(
-                    color: context.customColors.surface,
-                    borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: context.customColors.border),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                        Icons.favorite,
-                        color: context.customColors.dangerStrong,
-                        size: 18,
-                      ),
-                      hGap8,
-                      Text(
-                        context.tr.heart_health,
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w800,
-                          color: context.customColors.textPrimary,
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (wellness != null)
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.all(14.r),
+                    decoration: BoxDecoration(
+                      color: context.customColors.surface,
+                      borderRadius: BorderRadius.circular(16.r),
+                      border: Border.all(color: context.customColors.border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.favorite,
+                          color: context.customColors.dangerStrong,
+                          size: 18,
                         ),
-                      ),
-                      Text(
-                        wellness.timeLabel ?? context.tr.read_latest_article,
-                        style: TextStyle(
-                          fontSize: 10.sp,
-                          color: context.customColors.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            if (wellness != null && rewards != null) wGap12,
-            if (rewards != null)
-              Expanded(
-                child: Container(
-                  padding: EdgeInsets.all(14.r),
-                  decoration: BoxDecoration(
-                    color: context.customColors.surface,
-                    borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: context.customColors.border),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                        Icons.emoji_events_outlined,
-                        color: context.customColors.warning,
-                        size: 18,
-                      ),
-                      hGap8,
-                      Text(
-                        '${rewards.points}',
-                        style: TextStyle(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w800,
-                          color: context.customColors.textPrimary,
-                        ),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              context.tr.loyalty_points,
-                              style: TextStyle(
-                                fontSize: 10.sp,
-                                color: context.customColors.textMuted,
-                              ),
+                        hGap8,
+                        if (wellness.shiftHours != null)
+                          Text(
+                            '${wellness.shiftHours}h',
+                            style: TextStyle(
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w800,
+                              color: context.customColors.textPrimary,
                             ),
                           ),
+                        Text(
+                          context.tr.shift_hours_label,
+                          style: TextStyle(
+                            fontSize: 10.sp,
+                            color: context.customColors.textMuted,
+                          ),
+                        ),
+                        if (wellness.restRecommendation != null) ...[
+                          hGap4,
                           Text(
-                            context.tr.redeem_label,
+                            wellness.restRecommendation!,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 10.sp,
-                              fontWeight: FontWeight.w800,
-                              color: context.customColors.accentBlue,
+                              color: context.customColors.textSecondary,
                             ),
                           ),
                         ],
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-          ],
+              if (wellness != null && rewards != null) wGap12,
+              if (rewards != null)
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.all(14.r),
+                    decoration: BoxDecoration(
+                      color: context.customColors.surface,
+                      borderRadius: BorderRadius.circular(16.r),
+                      border: Border.all(color: context.customColors.border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.emoji_events_outlined,
+                          color: context.customColors.warning,
+                          size: 18,
+                        ),
+                        hGap8,
+                        Text(
+                          '${rewards.points}',
+                          style: TextStyle(
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w800,
+                            color: context.customColors.textPrimary,
+                          ),
+                        ),
+                        Text(
+                          context.tr.loyalty_points,
+                          style: TextStyle(
+                            fontSize: 10.sp,
+                            color: context.customColors.textMuted,
+                          ),
+                        ),
+                        if (rewards.tier != null) ...[
+                          hGap4,
+                          Text(
+                            rewards.tier!,
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w800,
+                              color: context.customColors.warning,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
         );
       },
     );
   }
 
+  /// this card to view live map area
   Widget _buildLiveMapCard(BuildContext context) {
-    return GestureDetector(
-      onTap: () => context.pushNamed(schedulePageRoute),
-      child: Container(
-        height: 100.h,
-        width: double.infinity,
-        decoration: BoxDecoration(
+    final height = 160.h;
+
+    if (_myLocationLoading) {
+      return AppSkeletonizer(
+        enabled: true,
+        child: Bone(
+          width: double.infinity,
+          height: height,
           borderRadius: BorderRadius.circular(20.r),
-          gradient: LinearGradient(
-            colors: [
-              context.customColors.hintDisabled,
-              context.customColors.textMuted,
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
         ),
-        child: Stack(
-          alignment: Alignment.center,
+      );
+    }
+
+    if (_myLocationError != null || _myLocation == null) {
+      return Container(
+        height: height,
+        width: double.infinity,
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: context.customColors.surfaceMuted,
+          borderRadius: BorderRadius.circular(20.r),
+          border: Border.all(color: context.customColors.border),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              Icons.map_outlined,
-              size: 32.sp,
-              color: Colors.white.withValues(alpha: 0.7),
+              Icons.location_off_outlined,
+              size: 28.sp,
+              color: context.customColors.textMuted,
             ),
-            Positioned(
-              bottom: 12.h,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
-                decoration: BoxDecoration(
-                  color: context.customColors.surface,
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                child: Text(
-                  context.tr.view_live_area_map,
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                    color: context.customColors.textPrimary,
-                  ),
+            hGap8,
+            Text(
+              context.tr.location_unavailable,
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+                color: context.customColors.textSecondary,
+              ),
+            ),
+            hGap6,
+            TextButton(
+              onPressed: _loadMyLocation,
+              child: Text(
+                context.tr.retry,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                  color: context.customColors.accentBlue,
                 ),
               ),
             ),
           ],
+        ),
+      );
+    }
+
+    final myLocation = _myLocation!;
+    return GestureDetector(
+      onTap: () => _launchMap(
+        myLocation.latitude.toString(),
+        myLocation.longitude.toString(),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20.r),
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: Stack(
+            children: [
+              IgnorePointer(
+                child: GoogleMap(
+                  initialCameraPosition: CameraPosition(
+                    target: myLocation,
+                    zoom: 15.5,
+                  ),
+                  myLocationEnabled: true,
+                  myLocationButtonEnabled: false,
+                  zoomControlsEnabled: false,
+                  zoomGesturesEnabled: false,
+                  scrollGesturesEnabled: false,
+                  rotateGesturesEnabled: false,
+                  tiltGesturesEnabled: false,
+                  mapToolbarEnabled: false,
+                  markers: {
+                    Marker(
+                      markerId: const MarkerId('me'),
+                      position: myLocation,
+                      icon: BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueAzure,
+                      ),
+                    ),
+                  },
+                ),
+              ),
+              Positioned(
+                bottom: 12.h,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 14.w,
+                      vertical: 8.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: context.customColors.surface,
+                      borderRadius: BorderRadius.circular(20.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.1),
+                          blurRadius: 8,
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.my_location,
+                          size: 14.sp,
+                          color: context.customColors.accentBlue,
+                        ),
+                        wGap5,
+                        Text(
+                          context.tr.your_live_location,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
+                            color: context.customColors.textPrimary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

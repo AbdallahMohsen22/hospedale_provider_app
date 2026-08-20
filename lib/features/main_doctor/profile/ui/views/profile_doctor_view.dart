@@ -25,22 +25,43 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
     return BlocBuilder<DoctorProfileCubit, DoctorProfileState>(
       builder: (context, state) {
         return state.maybeWhen(
-          loading: () => const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+          loading: () => _buildProfileContent(
+            context,
+            _placeholderProfile,
+            isSkeleton: true,
           ),
           success: (profile) => _buildProfileContent(context, profile),
           error: (message) => Scaffold(
             body: Center(child: Text(message)),
           ),
-          orElse: () => const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+          orElse: () => _buildProfileContent(
+            context,
+            _placeholderProfile,
+            isSkeleton: true,
           ),
         );
       },
     );
   }
 
-  Widget _buildProfileContent(BuildContext context, DoctorProfileData profile) {
+  DoctorProfileData get _placeholderProfile => DoctorProfileData(
+    name: 'Dr. Jane Doe',
+    specialization: 'General Medicine',
+    licenseNumber: 'LIC-000000',
+    bio: 'A short professional biography will appear here once loaded.',
+    yearsOfExperience: 5,
+    totalVisits: 120,
+    reviewsCount: 24,
+    reviewsAvg: 4.8,
+    earnings: 0,
+    recentReviews: const [],
+  );
+
+  Widget _buildProfileContent(
+    BuildContext context,
+    DoctorProfileData profile, {
+    bool isSkeleton = false,
+  }) {
     return Scaffold(
       backgroundColor: context.customColors.scaffoldBackground,
       appBar: AppBar(
@@ -72,68 +93,75 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
       ),
       body: ResponsiveScaffoldBody(
         child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildProfileCard(context, profile),
-              hGap12,
-              _buildStatsCards(profile),
-              hGap12,
-              _buildProviderToolsSection(context),
-              hGap12,
-              Padding(
-                padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 80.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildSectionTitle(context.tr.about_label),
-                    hGap8,
-                    Text(
-                      profile.bio ?? context.tr.no_bio_available,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color: context.customColors.textSecondary,
-                        height: 1.5,
-                      ),
-                    ),
-                    hGap16,
-                    _buildSectionTitle(context.tr.specialization_label),
-                    hGap8,
-                    Wrap(
-                      spacing: 8.w,
-                      runSpacing: 8.h,
-                      children: [
-                        _buildSpecialtyTag(
-                          profile.specialization ?? context.tr.no_data,
+          child: AppSkeletonizer(
+            enabled: isSkeleton,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildProfileCard(context, profile),
+                hGap12,
+                _buildStatsCards(profile),
+                hGap12,
+                _buildProviderToolsSection(context),
+                hGap12,
+                Padding(
+                  padding: EdgeInsets.only(
+                    left: 16.w,
+                    right: 16.w,
+                    bottom: 80.h,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildSectionTitle(context.tr.about_label),
+                      hGap8,
+                      Text(
+                        profile.bio ?? context.tr.no_bio_available,
+                        style: TextStyle(
+                          fontSize: 11.sp,
+                          color: context.customColors.textSecondary,
+                          height: 1.5,
                         ),
-                      ],
-                    ),
-                    if (profile.recentReviews != null &&
-                        profile.recentReviews!.isNotEmpty) ...[
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      ),
+                      hGap16,
+                      _buildSectionTitle(context.tr.specialization_label),
+                      hGap8,
+                      Wrap(
+                        spacing: 8.w,
+                        runSpacing: 8.h,
                         children: [
-                          _buildSectionTitle(context.tr.recent_reviews),
+                          _buildSpecialtyTag(
+                            profile.specialization ?? context.tr.no_data,
+                          ),
                         ],
                       ),
-                      hGap12,
-                      ListView.separated(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: profile.recentReviews!.length,
-                        separatorBuilder: (context, index) => hGap12,
-                        itemBuilder: (context, index) {
-                          return _buildReviewCard(
-                            profile.recentReviews![index],
-                          );
-                        },
-                      ),
+                      if (profile.recentReviews != null &&
+                          profile.recentReviews!.isNotEmpty) ...[
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _buildSectionTitle(context.tr.recent_reviews),
+                          ],
+                        ),
+                        hGap12,
+                        ListView.separated(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: profile.recentReviews!.length,
+                          separatorBuilder: (context, index) => hGap12,
+                          itemBuilder: (context, index) {
+                            return _buildReviewCard(
+                              profile.recentReviews![index],
+                            );
+                          },
+                        ),
+                      ],
+                      hGap24,
                     ],
-                    hGap24,
-                  ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

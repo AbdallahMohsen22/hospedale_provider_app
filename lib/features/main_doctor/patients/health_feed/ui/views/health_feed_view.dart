@@ -79,9 +79,23 @@ class _HealthFeedViewState extends State<HealthFeedView> {
       body: BlocBuilder<HealthFeedCubit, HealthFeedState>(
         builder: (context, state) {
           if (state.isLoading && state.events.isEmpty) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
+            return ResponsiveScaffoldBody(
+              child: ListView(
+                padding: EdgeInsets.all(16.r),
+                children: [
+                  AppSkeletonCard(
+                    height: 120,
+                    margin: EdgeInsets.only(bottom: 16.h),
+                  ),
+                  AppSkeletonCard(
+                    height: 120,
+                    margin: EdgeInsets.only(bottom: 16.h),
+                  ),
+                  AppSkeletonCard(
+                    height: 120,
+                    margin: EdgeInsets.only(bottom: 16.h),
+                  ),
+                ],
               ),
             );
           }

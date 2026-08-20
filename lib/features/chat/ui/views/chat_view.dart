@@ -74,8 +74,7 @@ class _ChatViewState extends State<ChatView> {
               },
               builder: (context, state) {
                 return state.maybeWhen(
-                  getMessagesLoading: () =>
-                      const Center(child: CircularProgressIndicator()),
+                  getMessagesLoading: () => _buildMessagesSkeleton(context),
                   getMessagesError: (message) => Center(child: Text(message)),
                   getMessagesSuccess: (messages) {
                     if (messages.isEmpty) {
@@ -153,6 +152,40 @@ class _ChatViewState extends State<ChatView> {
             ),
           ),
           _buildMessageInput(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMessagesSkeleton(BuildContext context) {
+    return AppSkeletonizer(
+      enabled: true,
+      child: ListView(
+        padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 20.h),
+        children: [
+          _buildEncryptionBadge(),
+          hGap24,
+          Padding(
+            padding: EdgeInsets.only(top: 12.h),
+            child: _buildDoctorMessage(
+              'Loading incoming message placeholder',
+              '00:00',
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(top: 12.h),
+            child: _buildUserMessage(
+              'Loading reply placeholder',
+              '00:00',
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(top: 12.h),
+            child: _buildDoctorMessage(
+              'Another placeholder message line here',
+              '00:00',
+            ),
+          ),
         ],
       ),
     );

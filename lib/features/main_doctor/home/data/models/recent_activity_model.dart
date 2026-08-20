@@ -1,33 +1,15 @@
-enum RecentActivityType { prescription, labResult, message, payment }
-
-RecentActivityType _typeFromString(String? v) {
-  switch (v) {
-    case 'lab_result':
-      return RecentActivityType.labResult;
-    case 'message':
-      return RecentActivityType.message;
-    case 'payment':
-      return RecentActivityType.payment;
-    default:
-      return RecentActivityType.prescription;
-  }
-}
-
+/// The backend only returns a free-text `action` string and a raw
+/// timestamp - no `type`/category field - so there's no honest way to
+/// pick a per-category icon/color; every row renders identically.
 class RecentActivityItem {
-  const RecentActivityItem({
-    required this.type,
-    required this.title,
-    required this.timeAgo,
-  });
+  const RecentActivityItem({required this.action, this.time});
 
   factory RecentActivityItem.fromJson(Map<String, dynamic> json) =>
       RecentActivityItem(
-        type: _typeFromString(json['type'] as String?),
-        title: (json['title'] ?? '').toString(),
-        timeAgo: (json['time_ago'] ?? json['created_at'] ?? '').toString(),
+        action: (json['action'] ?? '').toString(),
+        time: DateTime.tryParse(json['time']?.toString() ?? ''),
       );
 
-  final RecentActivityType type;
-  final String title;
-  final String timeAgo;
+  final String action;
+  final DateTime? time;
 }

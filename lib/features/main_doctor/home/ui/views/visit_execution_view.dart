@@ -8,6 +8,7 @@ import 'package:hospedale_provider_app/features/main_doctor/home/data/models/vis
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class VisitExecutionView extends StatefulWidget {
   const VisitExecutionView({required this.visitId, super.key});
@@ -198,11 +199,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
             ),
           ),
           body: state.maybeWhen(
-            getVisitDetailsLoading: () => Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
-              ),
-            ),
+            getVisitDetailsLoading: _buildVisitDetailsSkeleton,
             orElse: () => visitDetails == null
                 ? Center(child: Text(context.tr.no_visit_details))
                 : SingleChildScrollView(
@@ -225,6 +222,91 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               : null,
         );
       },
+    );
+  }
+
+  Widget _buildVisitDetailsSkeleton() {
+    return AppSkeletonizer(
+      enabled: true,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.all(24.w),
+        child: Column(
+          children: [
+            Container(
+              padding: EdgeInsets.all(20.r),
+              decoration: BoxDecoration(
+                color: context.customColors.surfaceMuted,
+                borderRadius: BorderRadius.circular(20.r),
+                border: Border.all(color: context.customColors.borderStrong),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Bone.text(width: 70),
+                        hGap8,
+                        const Bone.text(width: 160, fontSize: 18),
+                      ],
+                    ),
+                  ),
+                  wGap16,
+                  SizedBox(
+                    width: 120.w,
+                    height: 48.h,
+                    child: const Bone.button(width: double.infinity),
+                  ),
+                ],
+              ),
+            ),
+            hGap24,
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(16.r),
+              decoration: BoxDecoration(
+                color: context.customColors.scaffoldBackground,
+                borderRadius: BorderRadius.circular(20.r),
+                border: Border.all(color: context.customColors.border),
+              ),
+              child: Row(
+                children: [
+                  Bone.circle(size: 60.r),
+                  wGap16,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Bone.text(width: 140, fontSize: 20),
+                        hGap8,
+                        const Bone.text(width: 100),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            hGap24,
+            Container(
+              padding: EdgeInsets.all(24.r),
+              decoration: BoxDecoration(
+                color: context.customColors.scaffoldBackground,
+                borderRadius: BorderRadius.circular(20.r),
+              ),
+              child: Column(
+                children: [
+                  const Bone.text(width: 140),
+                  hGap8,
+                  const Bone.text(width: 90, fontSize: 32),
+                  hGap8,
+                  const Bone.text(width: 140),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

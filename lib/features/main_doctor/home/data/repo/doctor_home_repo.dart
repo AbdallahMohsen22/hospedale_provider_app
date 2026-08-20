@@ -1,4 +1,5 @@
 import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/utils/json_extract.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/doctor_home_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/recent_activity_model.dart';
 import 'package:injectable/injectable.dart';
@@ -20,12 +21,10 @@ class DoctorHomeRepo {
     return _apiClient.getDoctorStatistics();
   }
 
-  /// `GET doctor/recent-activity` is in the Postman collection but 404s on
-  /// the live backend - not implemented server-side yet. Returning an
-  /// empty list instead of calling it (rather than reintroducing mock
-  /// data) until the route ships.
   Future<List<RecentActivityItem>> getRecentActivity() async {
-    return const [];
+    final result = await _apiClient.getRecentActivity();
+    final list = extractJsonList(result, keys: const ['activities']);
+    return list?.map(RecentActivityItem.fromJson).toList() ?? const [];
   }
 
   Future<Map<String, dynamic>> getActiveCase() async {
@@ -43,9 +42,10 @@ class DoctorHomeRepo {
     return result as Map<String, dynamic>;
   }
 
-  /*Future<Map<String, dynamic>> getWellness() async {
-    return _apiClient.getWellness();
-  }*/
+  Future<Map<String, dynamic>> getWellness() async {
+    final result = await _apiClient.getWellness();
+    return result as Map<String, dynamic>;
+  }
 
   Future<Map<String, dynamic>> getRewards() async {
     final result = await _apiClient.getRewards();

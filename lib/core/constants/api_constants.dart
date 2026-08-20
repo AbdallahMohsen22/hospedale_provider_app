@@ -92,7 +92,8 @@ class ApiConstants {
   static const doctorActiveCaseApi = "doctor/active-case"; // GET
   static const doctorAiInsightsApi = "doctor/ai-insights"; // GET
   static const doctorLiveAreaApi = "doctor/live-area"; // GET
-  //static const doctorWellnessApi = "doctor/wellness"; // GET
+  static const doctorWellnessApi = "doctor/wellness"; // GET
+  static const doctorRecentActivityApi = "doctor/recent-activity"; // GET
   static const doctorRewardsApi = "doctor/rewards"; // GET
   static const doctorRedeemRewardApi = "doctor/rewards/redeem"; // POST
   static const doctorPriorityAlertsApi = "doctor/priority-alerts"; // GET

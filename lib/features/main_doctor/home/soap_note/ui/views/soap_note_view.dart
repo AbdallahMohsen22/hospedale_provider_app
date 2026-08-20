@@ -6,6 +6,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/soap_note/data/models/soap_note_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/soap_note/logic/soap_note_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/soap_note/logic/soap_note_state.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class SoapNoteView extends StatefulWidget {
   const SoapNoteView({
@@ -75,9 +76,10 @@ class _SoapNoteViewState extends State<SoapNoteView> {
         builder: (context, state) {
           final draft = state.draft;
           if (state.isLoading && draft == null) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
+            return ResponsiveScaffoldBody(
+              child: ListView(
+                padding: EdgeInsets.all(16.r),
+                children: [_buildLoadingSkeleton(context)],
               ),
             );
           }
@@ -259,6 +261,89 @@ class _SoapNoteViewState extends State<SoapNoteView> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildLoadingSkeleton(BuildContext context) {
+    Widget cardShell({required Widget child}) => Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: context.customColors.border),
+      ),
+      child: child,
+    );
+
+    return AppSkeletonizer(
+      enabled: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Bone.text(width: 140),
+          hGap16,
+          // SOAP draft card skeleton
+          cardShell(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Bone.circle(size: 18.r),
+                        wGap8,
+                        const Bone.text(width: 110),
+                      ],
+                    ),
+                    const Bone.text(width: 70),
+                  ],
+                ),
+                hGap12,
+                for (var i = 0; i < 4; i++) ...[
+                  const Bone.text(width: 90),
+                  hGap4,
+                  const Bone.text(words: 6),
+                  if (i != 3) hGap15,
+                ],
+              ],
+            ),
+          ),
+          hGap16,
+          // Clinical insights card skeleton
+          cardShell(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Bone.circle(size: 18.r),
+                    wGap8,
+                    const Bone.text(width: 150),
+                  ],
+                ),
+                hGap12,
+                const Bone.text(width: 100),
+                hGap8,
+                Bone(
+                  width: double.infinity,
+                  height: 70.h,
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                hGap8,
+                const Bone.text(words: 5),
+                hGap16,
+                const Bone.text(width: 100),
+                hGap8,
+                const Bone.text(words: 4),
+                hGap6,
+                const Bone.text(words: 3),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

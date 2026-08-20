@@ -6,6 +6,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/quality_score/data/models/quality_score_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/quality_score/logic/quality_score_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/quality_score/logic/quality_score_state.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class QualityScoreView extends StatefulWidget {
   const QualityScoreView({super.key});
@@ -46,11 +47,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
         builder: (context, state) {
           final data = state.data;
           if (state.isLoading && data == null) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
-              ),
-            );
+            return _buildQualityScoreSkeleton();
           }
           if (data == null) return const SizedBox.shrink();
           return ResponsiveScaffoldBody(
@@ -266,6 +263,186 @@ class _QualityScoreViewState extends State<QualityScoreView> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildQualityScoreSkeleton() {
+    return AppSkeletonizer(
+      enabled: true,
+      child: ResponsiveScaffoldBody(
+        child: ListView(
+          padding: EdgeInsets.all(16.r),
+          children: [
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(vertical: 14.h),
+              decoration: BoxDecoration(
+                color: context.customColors.successBg,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Column(
+                children: [
+                  const Bone.text(width: 90),
+                  hGap4,
+                  const Bone.text(width: 120, fontSize: 15),
+                ],
+              ),
+            ),
+            hGap16,
+            _skeletonStatCard(),
+            hGap12,
+            _skeletonStatCard(hasProgress: true),
+            hGap12,
+            _skeletonStatCard(hasProgress: true),
+            hGap12,
+            Container(
+              padding: EdgeInsets.all(16.r),
+              decoration: BoxDecoration(
+                color: context.customColors.surface,
+                borderRadius: BorderRadius.circular(16.r),
+                border: Border(
+                  left: BorderSide(
+                    color: context.customColors.danger,
+                    width: 4,
+                  ),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Bone.text(width: 110),
+                        hGap4,
+                        const Bone.text(width: 40, fontSize: 22),
+                        const Bone.text(width: 140),
+                      ],
+                    ),
+                  ),
+                  const Bone.button(width: 70, height: 24),
+                ],
+              ),
+            ),
+            hGap20,
+            const Bone.text(width: 110, fontSize: 14),
+            hGap12,
+            _skeletonGoalRow(),
+            _skeletonGoalRow(),
+            hGap20,
+            const Bone.text(width: 120, fontSize: 14),
+            hGap12,
+            _skeletonFeedbackCard(),
+            hGap20,
+            Container(
+              width: double.infinity,
+              height: 180.h,
+              padding: EdgeInsets.all(20.r),
+              decoration: BoxDecoration(
+                color: context.customColors.surfaceMuted,
+                borderRadius: BorderRadius.circular(20.r),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Bone.text(width: 160),
+                  hGap16,
+                  const Expanded(child: Bone(width: double.infinity)),
+                ],
+              ),
+            ),
+            hGap40,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _skeletonStatCard({bool hasProgress = false}) {
+    return Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: context.customColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Bone.circle(size: 20.r),
+          hGap8,
+          const Bone.text(width: 90),
+          hGap4,
+          const Bone.text(width: 60, fontSize: 20),
+          if (hasProgress) ...[
+            hGap8,
+            Bone(
+              height: 6.h,
+              width: double.infinity,
+              borderRadius: BorderRadius.circular(10.r),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _skeletonGoalRow() {
+    return Container(
+      margin: EdgeInsets.only(bottom: 12.h),
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: context.customColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Bone.text(width: 100),
+              Bone.text(width: 50),
+            ],
+          ),
+          hGap8,
+          Bone(
+            height: 6.h,
+            width: double.infinity,
+            borderRadius: BorderRadius.circular(10.r),
+          ),
+          hGap6,
+          const Bone.text(width: 130),
+        ],
+      ),
+    );
+  }
+
+  Widget _skeletonFeedbackCard() {
+    return Container(
+      padding: EdgeInsets.all(14.r),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: context.customColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Bone.text(width: 90),
+              Bone.text(width: 80),
+            ],
+          ),
+          hGap4,
+          const Bone.text(width: double.infinity),
+          hGap6,
+          const Bone.text(width: 60),
+        ],
       ),
     );
   }

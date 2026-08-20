@@ -11,7 +11,11 @@ class RecentActivityCubit extends Cubit<RecentActivityState> {
 
   Future<void> getRecentActivity() async {
     emit(state.copyWith(isLoading: true));
-    final items = await _repo.getRecentActivity();
-    emit(state.copyWith(isLoading: false, items: items));
+    try {
+      final items = await _repo.getRecentActivity();
+      emit(state.copyWith(isLoading: false, items: items));
+    } catch (_) {
+      emit(state.copyWith(isLoading: false));
+    }
   }
 }

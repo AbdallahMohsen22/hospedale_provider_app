@@ -6,6 +6,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/care_plan/data/models/care_plan_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/care_plan/logic/care_plan_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/care_plan/logic/care_plan_state.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class CarePlanView extends StatefulWidget {
   const CarePlanView({required this.patientId, super.key});
@@ -45,11 +46,7 @@ class _CarePlanViewState extends State<CarePlanView> {
         builder: (context, state) {
           final data = state.data;
           if (state.isLoading && data == null) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
-              ),
-            );
+            return _buildCarePlanSkeleton(context);
           }
           if (data == null) return const SizedBox.shrink();
           return ResponsiveScaffoldBody(
@@ -244,6 +241,100 @@ class _CarePlanViewState extends State<CarePlanView> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildCarePlanSkeleton(BuildContext context) {
+    return ResponsiveScaffoldBody(
+      child: AppSkeletonizer(
+        enabled: true,
+        child: ListView(
+          padding: EdgeInsets.all(16.r),
+          children: [
+            const Bone.text(width: 180, fontSize: 24),
+            hGap12,
+            Row(
+              children: [
+                const Bone.button(width: 110),
+                wGap12,
+                const Bone.button(width: 130),
+              ],
+            ),
+            hGap20,
+            _buildGoalCardSkeleton(context),
+            _buildGoalCardSkeleton(context),
+            Container(
+              padding: EdgeInsets.all(16.r),
+              decoration: BoxDecoration(
+                color: context.customColors.brandPrimary,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Bone.text(width: 100),
+                      Bone.text(width: 40),
+                    ],
+                  ),
+                  hGap8,
+                  const Bone.text(width: double.infinity),
+                  hGap8,
+                  const Bone.text(width: 100),
+                  hGap12,
+                  const Bone.button(width: double.infinity),
+                ],
+              ),
+            ),
+            hGap16,
+            Bone(height: 180.h, borderRadius: BorderRadius.circular(16.r)),
+            hGap16,
+            Bone(height: 70.h, borderRadius: BorderRadius.circular(14.r)),
+            hGap40,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGoalCardSkeleton(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(bottom: 16.h),
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: context.customColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Bone.circle(size: 36.r),
+              wGap12,
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Bone.text(width: 120),
+                    Bone.text(width: 80),
+                  ],
+                ),
+              ),
+              const Bone.text(width: 40),
+            ],
+          ),
+          hGap10,
+          Bone(height: 6.h, borderRadius: BorderRadius.circular(10.r)),
+          hGap12,
+          const Bone.text(width: 100),
+          hGap8,
+          Bone(height: 40.h, borderRadius: BorderRadius.circular(12.r)),
+        ],
       ),
     );
   }

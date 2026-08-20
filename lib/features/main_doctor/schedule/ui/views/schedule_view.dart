@@ -7,6 +7,7 @@ import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models
 import 'package:hospedale_provider_app/features/main_doctor/schedule/logic/schedule_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/logic/schedule_state.dart';
 import 'package:intl/intl.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ScheduleView extends StatefulWidget {
   const ScheduleView({super.key});
@@ -120,8 +121,7 @@ class _ScheduleViewState extends State<ScheduleView> {
           ),
           builder: (context, state) {
             return state.maybeWhen(
-              getScheduleLoading: () =>
-                  const Center(child: CircularProgressIndicator()),
+              getScheduleLoading: _buildScheduleSkeleton,
               getScheduleError: (message) =>
                   Center(child: Text("Error: $message")),
               getScheduleSuccess: (schedule) {
@@ -221,6 +221,87 @@ class _ScheduleViewState extends State<ScheduleView> {
             ),
           ),
         ),*/
+      ),
+    );
+  }
+
+  Widget _buildScheduleSkeleton() {
+    return AppSkeletonizer(
+      enabled: true,
+      child: ResponsiveScaffoldBody(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: EdgeInsets.all(20.r),
+                decoration: BoxDecoration(
+                  color: context.customColors.surface,
+                  borderRadius: BorderRadius.circular(24.r),
+                ),
+                child: Bone(
+                  width: double.infinity,
+                  height: 220.h,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+              ),
+              hGap16,
+              const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Bone.text(width: 130, fontSize: 16),
+                  Bone.text(width: 60),
+                ],
+              ),
+              hGap12,
+              _skeletonSlotItem(),
+              hGap12,
+              _skeletonSlotItem(),
+              hGap100,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _skeletonSlotItem() {
+    return Container(
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Row(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Bone.text(width: 40),
+              hGap4,
+              const Bone.text(width: 30),
+            ],
+          ),
+          wGap16,
+          Container(
+            width: 1,
+            height: 30.h,
+            color: context.customColors.borderStrong,
+          ),
+          wGap16,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Bone.text(width: 90, fontSize: 14),
+                hGap4,
+                const Bone.text(width: 60),
+              ],
+            ),
+          ),
+          Bone.circle(size: 24.r),
+        ],
       ),
     );
   }

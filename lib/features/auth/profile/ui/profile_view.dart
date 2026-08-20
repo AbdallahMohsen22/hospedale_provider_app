@@ -9,11 +9,13 @@ import 'package:hospedale_provider_app/core/extensions/context_extensions.dart';
 import 'package:hospedale_provider_app/core/extensions/localization_extension.dart';
 import 'package:hospedale_provider_app/core/extensions/theme_extensions.dart';
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:hospedale_provider_app/core/shared/widgets/app_skeletonizer.dart';
 import 'package:hospedale_provider_app/core/shared/widgets/custom_form_field.dart';
 import 'package:hospedale_provider_app/core/shared/widgets/gaps.dart';
 import 'package:hospedale_provider_app/core/theme/app_colors.dart';
 import 'package:hospedale_provider_app/core/utils/dimensions.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:toastification/toastification.dart';
 
 class ProfileView extends StatefulWidget {
@@ -155,11 +157,9 @@ class _ProfileViewState extends State<ProfileView> {
                                 imageUrl:
                                     '${ApiConstants.imageUrl}$_currentAvatarUrl',
                                 fit: BoxFit.cover,
-                                placeholder: (context, url) => ColoredBox(
-                                  color: AppColors.grey.shade200,
-                                  child: const Center(
-                                    child: CircularProgressIndicator(),
-                                  ),
+                                placeholder: (context, url) => AppSkeletonizer(
+                                  enabled: true,
+                                  child: Bone.circle(size: 120.w),
                                 ),
                                 errorWidget: (context, url, error) => Icon(
                                   Icons.person,

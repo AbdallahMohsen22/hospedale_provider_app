@@ -1545,6 +1545,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "location_status_label": MessageLookupByLibrary.simpleMessage(
       "Location Status",
     ),
+    "location_unavailable": MessageLookupByLibrary.simpleMessage(
+      "Location unavailable",
+    ),
     "logIn": MessageLookupByLibrary.simpleMessage("Log in"),
     "log_in": MessageLookupByLibrary.simpleMessage("Log In"),
     "log_medical_findings_desc": MessageLookupByLibrary.simpleMessage(
@@ -2765,6 +2768,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sharedGym": MessageLookupByLibrary.simpleMessage("Shared Gym"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("Shared Pool"),
+    "shift_hours_label": MessageLookupByLibrary.simpleMessage("Shift Hours"),
     "show_profile_in_discovery": MessageLookupByLibrary.simpleMessage(
       "Show your profile in discovery results",
     ),
@@ -3288,6 +3292,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "your_comment": MessageLookupByLibrary.simpleMessage("Your Comment"),
     "your_family": MessageLookupByLibrary.simpleMessage("Your Family"),
+    "your_live_location": MessageLookupByLibrary.simpleMessage(
+      "Your Live Location",
+    ),
     "youtube": MessageLookupByLibrary.simpleMessage("YouTube"),
     "yrs_capital": MessageLookupByLibrary.simpleMessage("YRS"),
     "yrs_label": MessageLookupByLibrary.simpleMessage("yrs"),

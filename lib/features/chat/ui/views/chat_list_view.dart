@@ -5,6 +5,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/chat/data/models/chat_model.dart';
 import 'package:hospedale_provider_app/features/chat/logic/chat_cubit.dart';
 import 'package:hospedale_provider_app/features/chat/logic/chat_state.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ChatListView extends StatefulWidget {
   const ChatListView({super.key});
@@ -55,8 +56,7 @@ class _ChatListViewState extends State<ChatListView> {
       body: BlocBuilder<ChatCubit, ChatState>(
         builder: (context, state) {
           return state.maybeWhen(
-            getChatsLoading: () =>
-                const Center(child: CircularProgressIndicator()),
+            getChatsLoading: () => _buildChatsSkeleton(context),
             getChatsError: (message) => Center(child: Text(message)),
             getChatsSuccess: (chats) {
               if (chats.isEmpty) {
@@ -94,6 +94,48 @@ class _ChatListViewState extends State<ChatListView> {
             orElse: () => const SizedBox.shrink(),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildChatsSkeleton(BuildContext context) {
+    return AppSkeletonizer(
+      enabled: true,
+      child: ListView.separated(
+        padding: EdgeInsets.only(top: 10.h, bottom: 200.h),
+        itemCount: 6,
+        separatorBuilder: (context, index) => Padding(
+          padding: EdgeInsets.only(left: 92.w, right: 20.w),
+          child: Divider(
+            color: context.customColors.borderStrong,
+            height: 1,
+          ),
+        ),
+        itemBuilder: (context, index) => Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          child: Row(
+            children: [
+              Bone.circle(size: 48.r),
+              wGap16,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Bone.text(width: 100),
+                        Bone.text(width: 40),
+                      ],
+                    ),
+                    hGap8,
+                    const Bone.text(width: 180),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

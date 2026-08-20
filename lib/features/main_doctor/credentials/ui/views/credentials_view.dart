@@ -59,11 +59,7 @@ class _CredentialsViewState extends State<CredentialsView> {
         builder: (context, state) {
           final data = state.data;
           if (state.isLoading && data == null) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
-              ),
-            );
+            return _buildCredentialsSkeleton(context);
           }
           if (data == null) return const SizedBox.shrink();
           return ResponsiveScaffoldBody(
@@ -157,6 +153,113 @@ class _CredentialsViewState extends State<CredentialsView> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildCredentialsSkeleton(BuildContext context) {
+    const placeholder = CredentialsData(
+      documents: [
+        CredentialDocument(
+          id: '1',
+          title: 'Medical License',
+          status: 'verified',
+          expiresLabel: 'Expires: 01/01/2030',
+        ),
+        CredentialDocument(
+          id: '2',
+          title: 'Malpractice Insurance',
+          status: 'pending',
+        ),
+      ],
+      history: [
+        VerificationEvent(title: 'Document submitted', date: '01/01/2026'),
+        VerificationEvent(title: 'Verification complete', date: '02/01/2026'),
+      ],
+    );
+    return ResponsiveScaffoldBody(
+      child: AppSkeletonizer(
+        enabled: true,
+        child: ListView(
+          padding: EdgeInsets.all(16.r),
+          children: [
+            Text(
+              context.tr.professional_credentials,
+              style: TextStyle(
+                fontSize: 22.sp,
+                fontWeight: FontWeight.w800,
+                color: context.customColors.textPrimary,
+              ),
+            ),
+            hGap6,
+            Text(
+              context.tr.credentials_subtitle,
+              style: TextStyle(
+                fontSize: 13.sp,
+                color: context.customColors.textSecondary,
+              ),
+            ),
+            hGap24,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  context.tr.active_documents,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                    color: context.customColors.textPrimary,
+                  ),
+                ),
+                Text(
+                  '${placeholder.documents.length} ${context.tr.total_caps}',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: context.customColors.textMuted,
+                  ),
+                ),
+              ],
+            ),
+            hGap12,
+            ...placeholder.documents.map(_buildDocumentCard),
+            hGap16,
+            DottedContainer(
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 28.h),
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.upload_file_outlined,
+                      color: context.customColors.textMuted,
+                      size: 28,
+                    ),
+                    hGap8,
+                    Text(
+                      context.tr.upload_new_document,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w700,
+                        color: context.customColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            hGap24,
+            Text(
+              context.tr.verification_history,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w800,
+                color: context.customColors.textPrimary,
+              ),
+            ),
+            hGap16,
+            _buildHistoryTimeline(placeholder.history),
+            hGap100,
+          ],
+        ),
       ),
     );
   }

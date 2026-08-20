@@ -5,6 +5,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/availability/data/models/availability_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/availability/logic/availability_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/availability/logic/availability_state.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class AvailabilityView extends StatefulWidget {
   const AvailabilityView({super.key});
@@ -44,11 +45,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
         builder: (context, state) {
           final data = state.data;
           if (state.isLoading && data == null) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
-              ),
-            );
+            return _buildAvailabilitySkeleton(context);
           }
           if (data == null) return const SizedBox.shrink();
           return ResponsiveScaffoldBody(
@@ -125,6 +122,63 @@ class _AvailabilityViewState extends State<AvailabilityView> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildAvailabilitySkeleton(BuildContext context) {
+    final placeholder = AvailabilityData(
+      availabilityStatus: 'available',
+      onCall: true,
+      days: [
+        DaySchedule(day: 'Monday', enabled: true, start: '09:00', end: '17:00'),
+        DaySchedule(
+          day: 'Tuesday',
+          enabled: true,
+          start: '09:00',
+          end: '17:00',
+        ),
+        DaySchedule(
+          day: 'Wednesday',
+          enabled: true,
+          start: '09:00',
+          end: '17:00',
+        ),
+        DaySchedule(day: 'Thursday', enabled: false, start: '--', end: '--'),
+        DaySchedule(day: 'Friday', enabled: true, start: '09:00', end: '13:00'),
+      ],
+      breaks: const [
+        ScheduledBreak(title: 'Lunch Break', subtitle: '12:00 - 13:00'),
+      ],
+      timeOff: null,
+      substitute: const SubstituteProvider(
+        name: 'Dr. Placeholder',
+        specialty: 'General Medicine',
+      ),
+      coverageEnabled: true,
+      coverageZones: const [
+        CoverageZone(city: 'Downtown', radiusKm: 10, isActive: true),
+      ],
+      lastSyncedLabel: 'Synced just now',
+    );
+    return ResponsiveScaffoldBody(
+      child: AppSkeletonizer(
+        enabled: true,
+        child: ListView(
+          padding: EdgeInsets.all(16.r),
+          children: [
+            _buildOnCallCard(context, placeholder),
+            hGap16,
+            _buildWorkingHoursCard(context, placeholder),
+            hGap16,
+            _buildBreaksCard(context, placeholder),
+            hGap16,
+            _buildCoverageCard(context, placeholder),
+            hGap16,
+            Bone.button(width: double.infinity, height: 56.h),
+            hGap40,
+          ],
+        ),
       ),
     );
   }

@@ -73,8 +73,31 @@ class _PatientsViewState extends State<PatientsView> {
               child: BlocBuilder<DoctorPatientsCubit, DoctorPatientsState>(
                 builder: (context, state) {
                   return state.maybeWhen(
-                    loading: () =>
-                        const Center(child: CircularProgressIndicator()),
+                    loading: () => Column(
+                      children: [
+                        AppSkeletonCard(
+                          margin: EdgeInsets.only(
+                            left: 16.w,
+                            right: 16.w,
+                            bottom: 16.h,
+                          ),
+                        ),
+                        AppSkeletonCard(
+                          margin: EdgeInsets.only(
+                            left: 16.w,
+                            right: 16.w,
+                            bottom: 16.h,
+                          ),
+                        ),
+                        AppSkeletonCard(
+                          margin: EdgeInsets.only(
+                            left: 16.w,
+                            right: 16.w,
+                            bottom: 16.h,
+                          ),
+                        ),
+                      ],
+                    ),
                     success: (patients) {
                       if (patients.isEmpty) {
                         return Center(

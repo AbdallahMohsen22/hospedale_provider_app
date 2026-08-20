@@ -9681,6 +9681,26 @@ class S {
     );
   }
 
+  /// `Your Live Location`
+  String get your_live_location {
+    return Intl.message(
+      'Your Live Location',
+      name: 'your_live_location',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location unavailable`
+  String get location_unavailable {
+    return Intl.message(
+      'Location unavailable',
+      name: 'location_unavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Profile updated successfully!`
   String get profile_updated_successfully {
     return Intl.message(
@@ -13616,6 +13636,16 @@ class S {
     return Intl.message(
       'Loyalty Points',
       name: 'loyalty_points',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shift Hours`
+  String get shift_hours_label {
+    return Intl.message(
+      'Shift Hours',
+      name: 'shift_hours_label',
       desc: '',
       args: [],
     );

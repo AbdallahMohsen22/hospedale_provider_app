@@ -34,6 +34,8 @@ class CustomColors {
     required this.onPrimary,
     required this.onSecondary,
     required this.onPrimaryVariant,
+    required this.skeletonBase,
+    required this.skeletonHighlight,
   });
 
   factory CustomColors._light() {
@@ -65,6 +67,8 @@ class CustomColors {
       onPrimary: Color(0xFFFFFFFF),
       onSecondary: Color(0xFFD09B28),
       onPrimaryVariant: Color(0xFFEBEBF5),
+      skeletonBase: Color(0xFFEDF1F5),
+      skeletonHighlight: Color(0xFFFFFFFF),
     );
   }
 
@@ -97,6 +101,8 @@ class CustomColors {
       onPrimary: Color(0xFFFFFFFF),
       onSecondary: Color(0xFFD09B28),
       onPrimaryVariant: Color(0xFFEBEBF5),
+      skeletonBase: Color(0xFF1E2A38),
+      skeletonHighlight: Color(0xFF2E3F52),
     );
   }
 
@@ -177,6 +183,10 @@ class CustomColors {
   final Color onPrimary;
   final Color onSecondary;
   final Color onPrimaryVariant;
+
+  /// Base/highlight pair for skeleton-loading shimmer (see [AppSkeletonizer]).
+  final Color skeletonBase;
+  final Color skeletonHighlight;
 }
 
 extension CustomColorsExtension on ThemeData {

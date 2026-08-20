@@ -1478,6 +1478,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "location_status_label": MessageLookupByLibrary.simpleMessage(
       "حالة الموقع",
     ),
+    "location_unavailable": MessageLookupByLibrary.simpleMessage(
+      "الموقع غير متاح",
+    ),
     "logIn": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "log_in": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "log_medical_findings_desc": MessageLookupByLibrary.simpleMessage(
@@ -2649,6 +2652,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sharedGym": MessageLookupByLibrary.simpleMessage("صالة رياضية مشتركة"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("مسبح مشترك"),
+    "shift_hours_label": MessageLookupByLibrary.simpleMessage("ساعات الوردية"),
     "show_profile_in_discovery": MessageLookupByLibrary.simpleMessage(
       "إظهار ملفك الشخصي في نتائج البحث",
     ),
@@ -3137,6 +3141,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("تمت إضافة عقارك بنجاح"),
     "your_comment": MessageLookupByLibrary.simpleMessage("تعليقك"),
     "your_family": MessageLookupByLibrary.simpleMessage("عائلتك"),
+    "your_live_location": MessageLookupByLibrary.simpleMessage("موقعك الحالي"),
     "youtube": MessageLookupByLibrary.simpleMessage("يوتيوب"),
     "yrs_capital": MessageLookupByLibrary.simpleMessage("سنة"),
     "yrs_label": MessageLookupByLibrary.simpleMessage("سنة"),

@@ -7,6 +7,7 @@ import 'package:hospedale_provider_app/features/main_doctor/earnings/data/models
 import 'package:hospedale_provider_app/features/main_doctor/earnings/logic/earnings_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/earnings/logic/earnings_state.dart';
 import 'package:hospedale_provider_app/features/main_doctor/earnings/ui/views/request_payout_view.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class EarningsView extends StatefulWidget {
   const EarningsView({super.key});
@@ -48,11 +49,7 @@ class _EarningsViewState extends State<EarningsView> {
       body: BlocBuilder<EarningsCubit, EarningsState>(
         builder: (context, state) {
           if (state.isLoading && state.summary == null) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
-              ),
-            );
+            return _buildEarningsSkeleton(context);
           }
           final summary = state.summary;
           if (summary == null) return const SizedBox.shrink();
@@ -112,6 +109,89 @@ class _EarningsViewState extends State<EarningsView> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildEarningsSkeleton(BuildContext context) {
+    return ResponsiveScaffoldBody(
+      child: ListView(
+        padding: EdgeInsets.all(16.r),
+        children: [
+          AppSkeletonizer(
+            enabled: true,
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(20.r),
+              decoration: BoxDecoration(
+                color: context.customColors.brandPrimary,
+                borderRadius: BorderRadius.circular(24.r),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Bone.text(width: 130),
+                      Bone.circle(size: 32.r),
+                    ],
+                  ),
+                  hGap8,
+                  const Bone.text(width: 160, fontSize: 32),
+                  hGap16,
+                  Container(
+                    height: 1,
+                    color: Colors.white.withValues(alpha: 0.1),
+                  ),
+                  hGap16,
+                  Row(
+                    children: [
+                      const Bone.text(width: 90),
+                      wGap8,
+                      const Bone.text(width: 70),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          hGap16,
+          AppSkeletonizer(
+            enabled: true,
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(20.r),
+              decoration: BoxDecoration(
+                color: context.customColors.surface,
+                borderRadius: BorderRadius.circular(24.r),
+                border: Border.all(color: context.customColors.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Bone.text(width: 140),
+                  hGap20,
+                  Bone(
+                    width: double.infinity,
+                    height: 140.h,
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          hGap16,
+          AppSkeletonCard(height: 90, margin: EdgeInsets.only(bottom: 12.h)),
+          AppSkeletonCard(height: 90, margin: EdgeInsets.only(bottom: 12.h)),
+          AppSkeletonCard(height: 90, margin: EdgeInsets.only(bottom: 12.h)),
+          hGap12,
+          AppSkeletonizer(
+            enabled: true,
+            child: Bone.button(width: double.infinity, height: 56.h),
+          ),
+          hGap40,
+        ],
       ),
     );
   }

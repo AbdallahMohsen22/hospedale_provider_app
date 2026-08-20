@@ -27,19 +27,64 @@ class _PatientProfileViewState extends State<PatientProfileView> {
     return BlocBuilder<PatientProfileCubit, PatientProfileState>(
       builder: (context, state) {
         return state.maybeWhen(
-          loading: () => const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          ),
+          loading: () => _buildProfileSkeleton(context),
           success: (profile, extras) =>
               _buildProfileContent(context, profile, extras),
           error: (message) => Scaffold(
             body: Center(child: Text(message)),
           ),
-          orElse: () => const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          ),
+          orElse: () => _buildProfileSkeleton(context),
         );
       },
+    );
+  }
+
+  Widget _buildProfileSkeleton(BuildContext context) {
+    final placeholderPatient = DoctorPatientDetail(
+      fullName: 'Loading Patient Name',
+      id: 0,
+      age: 0,
+      bloodType: 'A+',
+    );
+    return Scaffold(
+      backgroundColor: context.customColors.scaffoldBackground,
+      appBar: AppBar(
+        backgroundColor: context.customColors.surface,
+        centerTitle: true,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text(
+          context.tr.patient_profile_title,
+          style: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w800,
+            color: context.customColors.textPrimary,
+          ),
+        ),
+      ),
+      body: ResponsiveScaffoldBody(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(16.w),
+          child: AppSkeletonizer(
+            enabled: true,
+            child: Column(
+              children: [
+                _buildProfileHeader(placeholderPatient),
+                hGap16,
+                _buildPatientInfo(placeholderPatient),
+                hGap16,
+                _buildCareTools(context),
+                hGap16,
+                AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
+                AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 

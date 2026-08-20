@@ -5,6 +5,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/medication_administration/data/models/medication_admin_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/medication_administration/logic/medication_admin_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/medication_administration/logic/medication_admin_state.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class MedicationAdministrationView extends StatefulWidget {
   const MedicationAdministrationView({required this.visitId, super.key});
@@ -57,9 +58,29 @@ class _MedicationAdministrationViewState
         if (state.isLoading && ctx == null) {
           return Scaffold(
             backgroundColor: context.customColors.scaffoldBackground,
-            body: Center(
-              child: CircularProgressIndicator(
-                color: context.customColors.brandPrimary,
+            appBar: AppBar(
+              backgroundColor: context.customColors.surface,
+              elevation: 0,
+              leading: IconButton(
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: context.customColors.textPrimary,
+                ),
+                onPressed: () => Navigator.pop(context),
+              ),
+              title: Text(
+                context.tr.medication_administration,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.customColors.textPrimary,
+                ),
+              ),
+            ),
+            body: ResponsiveScaffoldBody(
+              child: ListView(
+                padding: EdgeInsets.all(16.r),
+                children: [_buildLoadingSkeleton(context)],
               ),
             ),
           );
@@ -137,6 +158,133 @@ class _MedicationAdministrationViewState
       route: _selectedRoute!,
       reactions: _reactions.toList(),
       notes: _notesController.text,
+    );
+  }
+
+  Widget _buildLoadingSkeleton(BuildContext context) {
+    return AppSkeletonizer(
+      enabled: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Bone.text(words: 6),
+          hGap20,
+          // Form card skeleton
+          Container(
+            padding: EdgeInsets.all(16.r),
+            decoration: BoxDecoration(
+              color: context.customColors.surface,
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(color: context.customColors.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Bone.circle(size: 20.r),
+                    wGap8,
+                    const Bone.text(width: 140),
+                  ],
+                ),
+                const Divider(height: 24),
+                const Bone.text(width: 100),
+                hGap8,
+                Bone(
+                  width: double.infinity,
+                  height: 44.h,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                hGap16,
+                const Bone.text(width: 100),
+                hGap8,
+                Bone(
+                  width: double.infinity,
+                  height: 44.h,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                hGap16,
+                const Bone.text(width: 100),
+                hGap8,
+                Bone(
+                  width: double.infinity,
+                  height: 44.h,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                hGap16,
+                const Bone.text(width: 100),
+                hGap8,
+                Bone(
+                  width: double.infinity,
+                  height: 70.h,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                hGap20,
+                const Bone.button(width: double.infinity),
+              ],
+            ),
+          ),
+          hGap16,
+          // Patient card skeleton
+          Container(
+            decoration: BoxDecoration(
+              color: context.customColors.surface,
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(color: context.customColors.border),
+            ),
+            child: Column(
+              children: [
+                Container(
+                  height: 60.h,
+                  decoration: BoxDecoration(
+                    color: context.customColors.surfaceMuted,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(20),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.all(16.r),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Bone.text(width: 140, fontSize: 16),
+                      hGap8,
+                      const Bone.text(width: 200),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          hGap16,
+          // History card skeleton
+          Container(
+            padding: EdgeInsets.all(16.r),
+            decoration: BoxDecoration(
+              color: context.customColors.surface,
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(color: context.customColors.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Bone.circle(size: 18.r),
+                    wGap8,
+                    const Bone.text(width: 120),
+                  ],
+                ),
+                hGap12,
+                const Bone.text(words: 3),
+                hGap8,
+                const Bone.text(words: 2),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
