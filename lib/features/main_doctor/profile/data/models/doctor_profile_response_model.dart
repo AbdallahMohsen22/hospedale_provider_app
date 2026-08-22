@@ -19,8 +19,11 @@ class DoctorProfileData {
     this.id,
     this.name,
     this.avatar,
+    this.phone,
     this.specialization,
+    this.credentials,
     this.bio,
+    this.languages,
     this.yearsOfExperience,
     this.licenseNumber,
     this.totalVisits,
@@ -36,8 +39,11 @@ class DoctorProfileData {
   final int? id;
   final String? name;
   final String? avatar;
+  final String? phone;
   final String? specialization;
+  final String? credentials;
   final String? bio;
+  final List<String>? languages;
   @JsonKey(name: 'years_of_experience')
   final int? yearsOfExperience;
   @JsonKey(name: 'license_number')
@@ -74,4 +80,3 @@ class RecentReview {
   @JsonKey(name: 'created_at')
   final String? createdAt;
 }
-

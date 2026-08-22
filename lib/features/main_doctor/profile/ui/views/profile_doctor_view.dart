@@ -220,7 +220,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
             ),
           ),
           Text(
-            profile.licenseNumber?.toUpperCase() ?? context.tr.doctor,
+            profile.credentials ?? profile.licenseNumber ?? context.tr.doctor,
             style: TextStyle(
               fontSize: 9.sp,
               color: context.customColors.textSecondary,
@@ -254,7 +254,17 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
           ),
           hGap10,
           ElevatedButton(
-            onPressed: () => context.pushNamed(editProfilePageRoute),
+            onPressed: () async {
+              // Router's onGenerateRoute always builds an untyped
+              // MaterialPageRoute<dynamic> (see _buildRoute in
+              // router_generator.dart) - pushNamed<bool> would make
+              // Navigator try to cast that to Route<bool?> and crash, so
+              // this stays untyped and compares the dynamic result instead.
+              final result = await context.pushNamed(editProfilePageRoute);
+              if (result == true && context.mounted) {
+                context.read<DoctorProfileCubit>().getDoctorProfile();
+              }
+            },
             style: ElevatedButton.styleFrom(
               backgroundColor: context.customColors.brandPrimary,
               foregroundColor: context.customColors.onBrandPrimary,
@@ -289,7 +299,12 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
           ),
           _buildStatBox(context.tr.visits_label, "${profile.totalVisits ?? 0}"),
           //_buildStatBox("LICENSE", profile.licenseNumber ?? "N/A"),
-          _buildStatBox(context.tr.lang_label, "EN, AR"),
+          _buildStatBox(
+            context.tr.lang_label,
+            (profile.languages != null && profile.languages!.isNotEmpty)
+                ? profile.languages!.join(', ')
+                : context.tr.no_data,
+          ),
           _buildStatBox(context.tr.earnings_label, "${profile.earnings ?? 0}"),
         ],
       ),

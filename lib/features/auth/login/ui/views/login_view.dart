@@ -81,22 +81,22 @@ class _LoginViewState extends State<LoginView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  hGap40,
+                  hGap24,
                   Center(
                     child: Container(
                       padding: EdgeInsets.all(16.r),
                       decoration: BoxDecoration(
-                        color: context.customColors.surfaceMuted,
+                        //color: context.customColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Image.asset(
                         AppImages.images.appIconAndroid.path,
-                        height: 50.h,
-                        fit: BoxFit.contain,
+                        height: 120.h,
+                        fit: BoxFit.cover,
                       ),
                     ),
                   ),
-                  hGap24,
+                  hGap16,
                   Center(
                     child: Column(
                       children: [

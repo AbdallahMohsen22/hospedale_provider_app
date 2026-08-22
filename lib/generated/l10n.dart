@@ -9421,6 +9421,16 @@ class S {
     );
   }
 
+  /// `No recent payouts`
+  String get no_recent_payouts {
+    return Intl.message(
+      'No recent payouts',
+      name: 'no_recent_payouts',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `View on Map`
   String get view_on_map {
     return Intl.message('View on Map', name: 'view_on_map', desc: '', args: []);
@@ -10609,6 +10619,26 @@ class S {
   /// `Retry`
   String get retry {
     return Intl.message('Retry', name: 'retry', desc: '', args: []);
+  }
+
+  /// `Visit Not Found`
+  String get visit_not_found_title {
+    return Intl.message(
+      'Visit Not Found',
+      name: 'visit_not_found_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This visit could not be found. It may have been removed, cancelled, or is not assigned to you.`
+  String get visit_not_found_desc {
+    return Intl.message(
+      'This visit could not be found. It may have been removed, cancelled, or is not assigned to you.',
+      name: 'visit_not_found_desc',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Write your first message`
@@ -12001,11 +12031,31 @@ class S {
     );
   }
 
+  /// `Pending`
+  String get pending_payout_label {
+    return Intl.message(
+      'Pending',
+      name: 'pending_payout_label',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Weekly Performance`
   String get weekly_performance {
     return Intl.message(
       'Weekly Performance',
       name: 'weekly_performance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Daily breakdown not available yet`
+  String get no_daily_breakdown_yet {
+    return Intl.message(
+      'Daily breakdown not available yet',
+      name: 'no_daily_breakdown_yet',
       desc: '',
       args: [],
     );
@@ -12286,6 +12336,61 @@ class S {
     return Intl.message(
       'PROVIDER STATUS',
       name: 'provider_status_caps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Excellent Provider`
+  String get excellent_provider {
+    return Intl.message(
+      'Excellent Provider',
+      name: 'excellent_provider',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Great Provider`
+  String get great_provider {
+    return Intl.message(
+      'Great Provider',
+      name: 'great_provider',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good Provider`
+  String get good_provider {
+    return Intl.message(
+      'Good Provider',
+      name: 'good_provider',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Provider`
+  String get provider {
+    return Intl.message('Provider', name: 'provider', desc: '', args: []);
+  }
+
+  /// `{count} ratings`
+  String ratings_count(Object count) {
+    return Intl.message(
+      '$count ratings',
+      name: 'ratings_count',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `No patient reviews yet`
+  String get no_reviews_yet {
+    return Intl.message(
+      'No patient reviews yet',
+      name: 'no_reviews_yet',
       desc: '',
       args: [],
     );
@@ -13551,6 +13656,26 @@ class S {
     );
   }
 
+  /// `e.g. MBBS, MD Cardiology`
+  String get medical_credentials_hint {
+    return Intl.message(
+      'e.g. MBBS, MD Cardiology',
+      name: 'medical_credentials_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Years of Experience`
+  String get years_of_experience_label {
+    return Intl.message(
+      'Years of Experience',
+      name: 'years_of_experience_label',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Bio / About`
   String get bio_about {
     return Intl.message('Bio / About', name: 'bio_about', desc: '', args: []);
@@ -13646,6 +13771,16 @@ class S {
     return Intl.message(
       'Shift Hours',
       name: 'shift_hours_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rest Tip`
+  String get rest_recommendation_label {
+    return Intl.message(
+      'Rest Tip',
+      name: 'rest_recommendation_label',
       desc: '',
       args: [],
     );

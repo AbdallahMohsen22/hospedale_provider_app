@@ -240,7 +240,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
             ),
           ),
         ),
-        wGap12,
+        /*wGap12,
         Expanded(
           child: _careToolButton(
             context,
@@ -251,7 +251,7 @@ class _PatientProfileViewState extends State<PatientProfileView> {
               arguments: widget.patientId,
             ),
           ),
-        ),
+        ),*/
       ],
     );
   }

@@ -1,7 +1,11 @@
 import 'package:hospedale_provider_app/features/main_doctor/quality_score/data/models/quality_score_model.dart';
 
 class QualityScoreState {
-  const QualityScoreState({this.isLoading = false, this.data, this.errorMessage});
+  const QualityScoreState({
+    this.isLoading = false,
+    this.data,
+    this.errorMessage,
+  });
 
   final bool isLoading;
   final QualityScoreData? data;

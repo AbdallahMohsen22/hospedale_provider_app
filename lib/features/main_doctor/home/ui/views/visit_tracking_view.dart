@@ -26,6 +26,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
   String currentStatus = 'en_route';
   GoogleMapController? _mapController;
   Set<Marker> _markers = {};
+  String? _loadError;
 
   String _normStatus() {
     // Use visitDetails.status as primary source (tracking API deserialization fails)
@@ -42,6 +43,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
   }
 
   void _refreshData() {
+    setState(() => _loadError = null);
     context.read<AssignmentsCubit>().getVisitTracking(widget.visitId);
     context.read<AssignmentsCubit>().getVisitDetails(widget.visitId);
   }
@@ -111,6 +113,16 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
           startTreatmentError: (msg) => AppHelper.showToast(msg, isError: true),
           completeTreatmentError: (msg) =>
               AppHelper.showToast(msg, isError: true),
+          // The visit either couldn't be found or isn't assigned to this
+          // doctor - there's nothing useful to keep polling for, so stop
+          // and show a clear explanation instead of leaving the screen on
+          // "---" placeholders indefinitely.
+          getVisitTrackingError: (msg) {
+            if (visitDetails == null) setState(() => _loadError = msg);
+          },
+          getVisitDetailsError: (msg) {
+            setState(() => _loadError = msg);
+          },
           orElse: () {},
         );
       },
@@ -169,7 +181,9 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
               wGap8,
             ],
           ),
-          body: isLoading && trackingData == null
+          body: _loadError != null && visitDetails == null
+              ? _buildNotFoundState()
+              : isLoading && trackingData == null
               ? _buildTrackingSkeleton()
               : Column(
                   children: [
@@ -186,6 +200,81 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                 ),
         );
       },
+    );
+  }
+
+  Widget _buildNotFoundState() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.search_off_rounded,
+              size: 56.sp,
+              color: context.customColors.hintDisabled,
+            ),
+            hGap16,
+            Text(
+              context.tr.visit_not_found_title,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
+                color: context.customColors.textPrimary,
+              ),
+            ),
+            hGap8,
+            Text(
+              context.tr.visit_not_found_desc,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13.sp,
+                color: context.customColors.textSecondary,
+                height: 1.4,
+              ),
+            ),
+            hGap24,
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _refreshData,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: Size(double.infinity, 48.h),
+                      foregroundColor: context.customColors.textPrimary,
+                      side: BorderSide(
+                        color: context.customColors.borderStrong,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                    ),
+                    child: Text(context.tr.retry),
+                  ),
+                ),
+                wGap12,
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () => Navigator.pop(context),
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: Size(double.infinity, 48.h),
+                      backgroundColor: context.customColors.brandPrimary,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                    ),
+                    child: Text(context.tr.back_label),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 

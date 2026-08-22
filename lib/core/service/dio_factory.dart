@@ -218,6 +218,11 @@ class DioFactory {
           // only delays the error toast by up to 90s for nothing.
           if (statusCode == 413) return false;
 
+          // 404 Not Found is never transient either - the resource either
+          // exists or it doesn't, so retrying just delays surfacing
+          // "not found" to the user by up to 90s.
+          if (statusCode == 404) return false;
+
           final path = error.requestOptions.path;
           final isAuthPath =
               path.contains(ApiConstants.loginAppleApi) ||

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/data/models/doctor_profile_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_state.dart';
@@ -19,7 +21,10 @@ class EditProfileView extends StatefulWidget {
 
 class _EditProfileViewState extends State<EditProfileView> {
   final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _specializationController = TextEditingController();
   final _credentialsController = TextEditingController();
+  final _yearsOfExperienceController = TextEditingController();
   final _bioController = TextEditingController();
   final _languagesController = TextEditingController();
   final _imagePicker = ImagePicker();
@@ -28,6 +33,7 @@ class _EditProfileViewState extends State<EditProfileView> {
   bool _isSaving = false;
   bool _isUploadingAvatar = false;
   bool _hydrated = false;
+  bool _profileChanged = false;
   File? _pickedAvatar;
 
   @override
@@ -53,14 +59,21 @@ class _EditProfileViewState extends State<EditProfileView> {
     if (!mounted) return;
     setState(() {
       _isUploadingAvatar = false;
-      if (!ok) _pickedAvatar = null;
+      if (!ok) {
+        _pickedAvatar = null;
+      } else {
+        _profileChanged = true;
+      }
     });
   }
 
   @override
   void dispose() {
     _nameController.dispose();
+    _phoneController.dispose();
+    _specializationController.dispose();
     _credentialsController.dispose();
+    _yearsOfExperienceController.dispose();
     _bioController.dispose();
     _languagesController.dispose();
     super.dispose();
@@ -84,7 +97,11 @@ class _EditProfileViewState extends State<EditProfileView> {
     setState(() => _isSaving = true);
     final ok = await context.read<DoctorProfileCubit>().updateDoctorProfile({
       'name': _nameController.text.trim(),
-      'specialization': _credentialsController.text.trim(),
+      'phone': _phoneController.text.trim(),
+      'specialization': _specializationController.text.trim(),
+      'credentials': _credentialsController.text.trim(),
+      'years_of_experience':
+          int.tryParse(_yearsOfExperienceController.text.trim()) ?? 0,
       'bio': _bioController.text.trim(),
       'languages': _languagesController.text.trim(),
       'specializations': _specializations,
@@ -92,114 +109,165 @@ class _EditProfileViewState extends State<EditProfileView> {
     });
     if (!mounted) return;
     setState(() => _isSaving = false);
-    if (ok) Navigator.pop(context);
+    if (ok) Navigator.pop(context, true);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.customColors.surface,
-      appBar: AppBar(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        Navigator.pop(context, _profileChanged);
+      },
+      child: Scaffold(
         backgroundColor: context.customColors.surface,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: context.customColors.textPrimary),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          context.tr.edit_profile,
-          style: TextStyle(
-            fontSize: 17.sp,
-            fontWeight: FontWeight.w800,
-            color: context.customColors.textPrimary,
+        appBar: AppBar(
+          backgroundColor: context.customColors.surface,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(
+              Icons.arrow_back,
+              color: context.customColors.textPrimary,
+            ),
+            onPressed: () => Navigator.pop(context, _profileChanged),
           ),
+          title: Text(
+            context.tr.edit_profile,
+            style: TextStyle(
+              fontSize: 17.sp,
+              fontWeight: FontWeight.w800,
+              color: context.customColors.textPrimary,
+            ),
+          ),
+          centerTitle: true,
         ),
-        centerTitle: true,
-      ),
-      body: BlocConsumer<DoctorProfileCubit, DoctorProfileState>(
-        listener: (context, state) {
-          state.whenOrNull(
-            success: (data) {
-              if (!_hydrated) {
-                _hydrated = true;
-                _nameController.text = data.name ?? '';
-                _credentialsController.text = data.specialization ?? '';
-                _bioController.text = data.bio ?? '';
-              }
-            },
-          );
-        },
-        builder: (context, state) {
-          final isLoading = state.maybeWhen(
-            loading: () => true,
-            orElse: () => false,
-          );
-          if (isLoading && !_hydrated) {
-            return _buildEditProfileSkeleton(context);
-          }
-          final data = state.maybeWhen(
-            success: (data) => data,
-            orElse: () => null,
-          );
-          return ResponsiveScaffoldBody(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  hGap8,
-                  _buildPhotoSection(data),
-                  hGap20,
-                  _buildInputField(context.tr.full_name, _nameController),
-                  hGap12,
-                  _buildInputField(
-                    context.tr.medical_credentials,
-                    _credentialsController,
-                  ),
-                  hGap12,
-                  _buildInputField(
-                    context.tr.bio_about,
-                    _bioController,
-                    maxLines: 3,
-                  ),
-                  hGap12,
-                  _buildInputField(
-                    context.tr.languages_spoken,
-                    _languagesController,
-                  ),
-                  hGap12,
-                  _buildSpecializationsSection(),
-                  hGap12,
-                  _buildAcceptingPatientsSwitch(),
-                  hGap20,
-                  ElevatedButton.icon(
-                    onPressed: _isSaving ? null : _save,
-                    icon: _isSaving
-                        ? SizedBox(
-                            width: 18.r,
-                            height: 18.r,
-                            child: const CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
-                            ),
-                          )
-                        : const Icon(Icons.save_alt_outlined, size: 18),
-                    label: Text(context.tr.save_changes),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: context.customColors.brandPrimary,
-                      foregroundColor: context.customColors.onBrandPrimary,
-                      minimumSize: Size(double.infinity, 52.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14.r),
+        body: BlocConsumer<DoctorProfileCubit, DoctorProfileState>(
+          listener: (context, state) {
+            state.whenOrNull(
+              success: (data) {
+                if (!_hydrated) {
+                  _hydrated = true;
+                  _nameController.text = data.name ?? '';
+                  _phoneController.text = data.phone ?? '';
+                  _specializationController.text = data.specialization ?? '';
+                  _credentialsController.text = data.credentials ?? '';
+                  _yearsOfExperienceController.text =
+                      data.yearsOfExperience?.toString() ?? '';
+                  _bioController.text = data.bio ?? '';
+                  _languagesController.text = data.languages?.join(', ') ?? '';
+                }
+                // Keep the app-wide UserCubit (read by the Home header and
+                // anywhere else avatar/name is shown) in sync whenever the
+                // profile is refetched, so a saved edit or avatar upload
+                // shows up immediately instead of only after re-login.
+                final userCubit = context.read<UserCubit>();
+                userCubit.state.whenOrNull(
+                  loaded: (user) {
+                    final nameChanged =
+                        data.name != null && data.name != user.name;
+                    final avatarChanged =
+                        data.avatar != null && data.avatar != user.avatar;
+                    if (nameChanged || avatarChanged) {
+                      userCubit.updateUser(
+                        user.copyWith(name: data.name, avatar: data.avatar),
+                      );
+                    }
+                  },
+                );
+              },
+            );
+          },
+          builder: (context, state) {
+            final isLoading = state.maybeWhen(
+              loading: () => true,
+              orElse: () => false,
+            );
+            if (isLoading && !_hydrated) {
+              return _buildEditProfileSkeleton(context);
+            }
+            final data = state.maybeWhen(
+              success: (data) => data,
+              orElse: () => null,
+            );
+            return ResponsiveScaffoldBody(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    hGap8,
+                    _buildPhotoSection(data),
+                    hGap20,
+                    _buildInputField(context.tr.full_name, _nameController),
+                    hGap12,
+                    _buildInputField(
+                      context.tr.phone_label,
+                      _phoneController,
+                      keyboardType: TextInputType.phone,
+                    ),
+                    hGap12,
+                    _buildInputField(
+                      context.tr.specialization_label,
+                      _specializationController,
+                    ),
+                    hGap12,
+                    _buildInputField(
+                      context.tr.medical_credentials,
+                      _credentialsController,
+                      hint: context.tr.medical_credentials_hint,
+                    ),
+                    hGap12,
+                    _buildInputField(
+                      context.tr.years_of_experience_label,
+                      _yearsOfExperienceController,
+                      keyboardType: TextInputType.number,
+                    ),
+                    hGap12,
+                    _buildInputField(
+                      context.tr.bio_about,
+                      _bioController,
+                      maxLines: 3,
+                    ),
+                    hGap12,
+                    _buildInputField(
+                      context.tr.languages_spoken,
+                      _languagesController,
+                    ),
+                    /*hGap12,
+                    _buildSpecializationsSection(),*/
+                    hGap12,
+                    _buildAcceptingPatientsSwitch(),
+                    hGap20,
+                    ElevatedButton.icon(
+                      onPressed: _isSaving ? null : _save,
+                      icon: _isSaving
+                          ? SizedBox(
+                              width: 18.r,
+                              height: 18.r,
+                              child: const CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : const Icon(Icons.save_alt_outlined, size: 18),
+                      label: Text(context.tr.save_changes),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: context.customColors.brandPrimary,
+                        foregroundColor: context.customColors.onBrandPrimary,
+                        minimumSize: Size(double.infinity, 52.h),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14.r),
+                        ),
                       ),
                     ),
-                  ),
-                  hGap20,
-                ],
+                    hGap20,
+                  ],
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -431,6 +499,8 @@ class _EditProfileViewState extends State<EditProfileView> {
     String label,
     TextEditingController controller, {
     int maxLines = 1,
+    TextInputType? keyboardType,
+    String? hint,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -447,11 +517,17 @@ class _EditProfileViewState extends State<EditProfileView> {
         TextField(
           maxLines: maxLines,
           controller: controller,
+          keyboardType: keyboardType,
           style: TextStyle(
             fontSize: 14.sp,
             color: context.customColors.textPrimary,
           ),
           decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(
+              fontSize: 13.sp,
+              color: context.customColors.hintDisabled,
+            ),
             isDense: true,
             contentPadding: EdgeInsets.symmetric(
               horizontal: 12.w,

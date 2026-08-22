@@ -69,9 +69,18 @@ class _EarningsViewState extends State<EarningsView> {
                   _buildTabs(),
                   hGap12,
                   if (_showRecentPayouts)
-                    ...summary.recentPayouts.map(_buildPayoutItem)
+                    if (summary.recentPayouts.isEmpty)
+                      _buildEmptyListNote(context.tr.no_recent_payouts)
+                    else
+                      ...summary.recentPayouts.map(
+                        (p) => _buildPayoutItem(p, summary.currency),
+                      )
+                  else if (summary.recentVisits.isEmpty)
+                    _buildEmptyListNote(context.tr.no_recent_visits)
                   else
-                    ...summary.recentVisits.map(_buildVisitItem),
+                    ...summary.recentVisits.map(
+                      (v) => _buildVisitItem(v, summary.currency),
+                    ),
                   hGap24,
                   ElevatedButton.icon(
                     onPressed: () async {
@@ -235,13 +244,23 @@ class _EarningsViewState extends State<EarningsView> {
           ),
           hGap8,
           Text(
-            '\$${summary.availableForPayout.toStringAsFixed(2)}',
+            '${summary.currency}${summary.availableForPayout.toStringAsFixed(2)}',
             style: TextStyle(
               fontSize: 32.sp,
               fontWeight: FontWeight.w800,
               color: Colors.white,
             ),
           ),
+          if (summary.pendingPayout > 0) ...[
+            hGap4,
+            Text(
+              '${context.tr.pending_payout_label}: ${summary.currency}${summary.pendingPayout.toStringAsFixed(2)}',
+              style: TextStyle(
+                fontSize: 11.sp,
+                color: Colors.white.withValues(alpha: 0.6),
+              ),
+            ),
+          ],
           hGap16,
           Container(height: 1, color: Colors.white.withValues(alpha: 0.1)),
           hGap16,
@@ -256,7 +275,7 @@ class _EarningsViewState extends State<EarningsView> {
               ),
               wGap8,
               Text(
-                '\$${summary.totalEarningsMtd.toStringAsFixed(2)}',
+                '${summary.currency}${summary.totalEarningsMtd.toStringAsFixed(2)}',
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
@@ -264,21 +283,27 @@ class _EarningsViewState extends State<EarningsView> {
                 ),
               ),
               const Spacer(),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-                decoration: BoxDecoration(
-                  color: context.customColors.success.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                child: Text(
-                  '+${summary.mtdChangePercent.toStringAsFixed(1)}%',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: context.customColors.success,
+              if (summary.mtdChangePercent != 0)
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 8.w,
+                    vertical: 3.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: context.customColors.success.withValues(
+                      alpha: 0.2,
+                    ),
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  child: Text(
+                    '${summary.mtdChangePercent > 0 ? '+' : ''}${summary.mtdChangePercent.toStringAsFixed(1)}%',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: context.customColors.success,
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ],
@@ -311,64 +336,81 @@ class _EarningsViewState extends State<EarningsView> {
             ),
           ),
           hGap20,
-          SizedBox(
-            height: 140.h,
-            child: BarChart(
-              BarChartData(
-                maxY: (maxY <= 0 ? 100 : maxY) * 1.3,
-                gridData: const FlGridData(show: false),
-                borderData: FlBorderData(show: false),
-                titlesData: FlTitlesData(
-                  leftTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  rightTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  topTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        final i = value.toInt();
-                        if (i < 0 || i >= data.length)
-                          return const SizedBox.shrink();
-                        return Padding(
-                          padding: EdgeInsets.only(top: 8.h),
-                          child: Text(
-                            data[i].label,
-                            style: TextStyle(
-                              fontSize: 9.sp,
-                              fontWeight: FontWeight.w700,
-                              color: context.customColors.textMuted,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+          // The backend only returns rolled-up totals so far, not a
+          // day-by-day breakdown - show an honest placeholder instead of a
+          // fabricated chart until that data exists.
+          if (data.isEmpty)
+            SizedBox(
+              height: 140.h,
+              child: Center(
+                child: Text(
+                  context.tr.no_daily_breakdown_yet,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: context.customColors.textMuted,
                   ),
                 ),
-                barGroups: [
-                  for (var i = 0; i < data.length; i++)
-                    BarChartGroupData(
-                      x: i,
-                      barRods: [
-                        BarChartRodData(
-                          toY: data[i].amount,
-                          width: 20.w,
-                          borderRadius: BorderRadius.circular(6.r),
-                          color: i == highlightIndex
-                              ? context.customColors.brandPrimary
-                              : context.customColors.borderStrong,
-                        ),
-                      ],
+              ),
+            )
+          else
+            SizedBox(
+              height: 140.h,
+              child: BarChart(
+                BarChartData(
+                  maxY: (maxY <= 0 ? 100 : maxY) * 1.3,
+                  gridData: const FlGridData(show: false),
+                  borderData: FlBorderData(show: false),
+                  titlesData: FlTitlesData(
+                    leftTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
                     ),
-                ],
+                    rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        getTitlesWidget: (value, meta) {
+                          final i = value.toInt();
+                          if (i < 0 || i >= data.length)
+                            return const SizedBox.shrink();
+                          return Padding(
+                            padding: EdgeInsets.only(top: 8.h),
+                            child: Text(
+                              data[i].label,
+                              style: TextStyle(
+                                fontSize: 9.sp,
+                                fontWeight: FontWeight.w700,
+                                color: context.customColors.textMuted,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  barGroups: [
+                    for (var i = 0; i < data.length; i++)
+                      BarChartGroupData(
+                        x: i,
+                        barRods: [
+                          BarChartRodData(
+                            toY: data[i].amount,
+                            width: 20.w,
+                            borderRadius: BorderRadius.circular(6.r),
+                            color: i == highlightIndex
+                                ? context.customColors.brandPrimary
+                                : context.customColors.borderStrong,
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -422,7 +464,22 @@ class _EarningsViewState extends State<EarningsView> {
     );
   }
 
-  Widget _buildPayoutItem(RecentPayout payout) {
+  Widget _buildEmptyListNote(String message) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 24.h),
+      child: Center(
+        child: Text(
+          message,
+          style: TextStyle(
+            fontSize: 13.sp,
+            color: context.customColors.textMuted,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPayoutItem(RecentPayout payout, String currency) {
     final completed = payout.status == 'completed';
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
@@ -477,7 +534,7 @@ class _EarningsViewState extends State<EarningsView> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '\$${payout.amount.toStringAsFixed(2)}',
+                '$currency${payout.amount.toStringAsFixed(2)}',
                 style: TextStyle(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
@@ -501,7 +558,7 @@ class _EarningsViewState extends State<EarningsView> {
     );
   }
 
-  Widget _buildVisitItem(RecentVisitEarning visit) {
+  Widget _buildVisitItem(RecentVisitEarning visit, String currency) {
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(14.r),
@@ -541,7 +598,7 @@ class _EarningsViewState extends State<EarningsView> {
             ),
           ),
           Text(
-            '+\$${visit.amount.toStringAsFixed(2)}',
+            '+$currency${visit.amount.toStringAsFixed(2)}',
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w800,

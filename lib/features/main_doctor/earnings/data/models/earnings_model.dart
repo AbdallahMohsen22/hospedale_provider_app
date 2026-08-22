@@ -80,6 +80,8 @@ class EarningsSummary {
     required this.availableForPayout,
     required this.totalEarningsMtd,
     required this.mtdChangePercent,
+    required this.pendingPayout,
+    required this.currency,
     required this.weeklyPerformance,
     required this.payoutMethods,
     required this.recentPayouts,
@@ -93,11 +95,24 @@ class EarningsSummary {
         data['available_for_payout'] ?? data['available_balance'],
       ),
       totalEarningsMtd: _asDouble(
-        data['total_earnings_mtd'] ?? data['month_earnings'],
+        data['total_mtd'] ??
+            data['total_earnings_mtd'] ??
+            data['total_earnings'] ??
+            data['month_earnings'],
       ),
       mtdChangePercent: _asDouble(
-        data['mtd_change_percent'] ?? data['change_percent'],
+        data['mtd_growth_percentage'] ??
+            data['growth_percentage'] ??
+            data['mtd_change_percent'] ??
+            data['change_percent'],
       ),
+      pendingPayout: _asDouble(data['pending_payout']),
+      currency: data['currency']?.toString().isNotEmpty ?? false
+          ? data['currency'].toString()
+          : r'$',
+      // The backend doesn't return a day-by-day breakdown yet (only rolled
+      // up totals) - this stays empty until it does, rather than fabricating
+      // a fake chart.
       weeklyPerformance:
           extractJsonList(
             data,
@@ -119,7 +134,7 @@ class EarningsSummary {
       recentVisits:
           extractJsonList(
             data,
-            keys: const ['recent_visits'],
+            keys: const ['recent_visits', 'payments'],
           )?.map(RecentVisitEarning.fromJson).toList() ??
           const [],
     );
@@ -127,6 +142,8 @@ class EarningsSummary {
   final double availableForPayout;
   final double totalEarningsMtd;
   final double mtdChangePercent;
+  final double pendingPayout;
+  final String currency;
   final List<DayEarning> weeklyPerformance;
   final List<PayoutMethod> payoutMethods;
   final List<RecentPayout> recentPayouts;

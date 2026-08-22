@@ -23,15 +23,37 @@ class QualityScoreRepo {
       reviewsJson,
       keys: const ['reviews'],
     )?.map(PatientFeedback.fromJson).toList();
-    final trendList = extractJsonList(
-      trendJson,
-      keys: const ['trend'],
-    )?.map(MonthlyTrendPoint.fromJson).toList();
 
     return QualityScoreData.fromJson(
       scoreJson,
       reviewsOverride: reviewsList,
-      trendOverride: trendList,
+      trendOverride: _parseTrend(trendJson),
     );
+  }
+
+  /// `GET doctor/performance-trend` returns two parallel arrays -
+  /// `{months: [...], scores: [...]}` - rather than a list of
+  /// `{label, value}` objects, so it needs its own zip instead of the
+  /// generic list extractor.
+  List<MonthlyTrendPoint>? _parseTrend(dynamic trendJson) {
+    final data =
+        (trendJson is Map<String, dynamic>
+            ? trendJson['data'] as Map<String, dynamic>?
+            : null) ??
+        (trendJson is Map<String, dynamic> ? trendJson : null);
+    if (data == null) return null;
+    final months = data['months'];
+    final scores = data['scores'];
+    if (months is! List || scores is! List) return null;
+    final length = months.length < scores.length
+        ? months.length
+        : scores.length;
+    return [
+      for (var i = 0; i < length; i++)
+        MonthlyTrendPoint(
+          label: months[i].toString(),
+          value: (scores[i] as num?)?.toDouble() ?? 0,
+        ),
+    ];
   }
 }

@@ -131,6 +131,8 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     hGap16,
                     _buildActiveCaseSection(context),
                     hGap16,
+                    _buildWellnessGoalCards(context),
+                    hGap16,
                     BlocBuilder<DoctorHomeCubit, DoctorHomeState>(
                       builder: (context, state) {
                         final isLoading = state.maybeWhen(
@@ -263,7 +265,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     hGap24,
                     _buildRecentActivitySection(context),
                     hGap24,
-                    _buildWellnessRewardsRow(context),
+                    _buildRewardsCard(context),
                     hGap24,
                     _buildLiveMapCard(context),
                     hGap16,
@@ -898,11 +900,16 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
 
     return GestureDetector(
       onTap: () async {
-        final changed = await context.pushNamed<bool>(
+        // Router's onGenerateRoute always builds an untyped
+        // MaterialPageRoute<dynamic> (see _buildRoute in
+        // router_generator.dart) - pushNamed<bool> would make Navigator
+        // try to cast that to Route<bool?> and crash, so this stays
+        // untyped and compares the dynamic result instead.
+        final result = await context.pushNamed(
           newAssignmentPageRoute,
           arguments: assignment,
         );
-        if (changed == true && context.mounted) {
+        if (result == true && context.mounted) {
           context.read<AssignmentsCubit>().getAvailableAssignments();
           context.read<AssignmentsCubit>().getActiveAssignment();
         }
@@ -1183,10 +1190,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 Text(
                   context.tr.recent_activity_caps,
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
-                    color: context.customColors.textMuted,
-                    letterSpacing: 1,
+                    color: context.customColors.textPrimary,
                   ),
                 ),
                 Text(
@@ -1426,73 +1432,35 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     );
   }
 
-  Widget _buildWellnessRewardsRow(BuildContext context) {
+  /// Two `_buildGoalCard`-styled tiles fed by `GET doctor/wellness`
+  /// (`shift_hours` + `rest_recommendation`). Note: the backend has no
+  /// concept of "Family Wellness visit allowance" or a "General Checkup"
+  /// appointment - this endpoint only returns shift-tracking data - so
+  /// those are shown here instead of fabricating data that doesn't exist.
+  Widget _buildWellnessGoalCards(BuildContext context) {
     return BlocBuilder<HomeExtrasCubit, HomeExtrasState>(
       builder: (context, state) {
         final wellness = state.wellness;
-        final rewards = state.rewards;
-        if (wellness == null && rewards == null) {
-          return const SizedBox.shrink();
-        }
+        if (wellness == null) return const SizedBox.shrink();
         return IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (wellness != null)
+              if (wellness.shiftHours != null)
                 Expanded(
-                  child: Container(
-                    padding: EdgeInsets.all(14.r),
-                    decoration: BoxDecoration(
-                      color: context.customColors.surface,
-                      borderRadius: BorderRadius.circular(16.r),
-                      border: Border.all(color: context.customColors.border),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          Icons.favorite,
-                          color: context.customColors.dangerStrong,
-                          size: 18,
-                        ),
-                        hGap8,
-                        if (wellness.shiftHours != null)
-                          Text(
-                            '${wellness.shiftHours}h',
-                            style: TextStyle(
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w800,
-                              color: context.customColors.textPrimary,
-                            ),
-                          ),
-                        Text(
-                          context.tr.shift_hours_label,
-                          style: TextStyle(
-                            fontSize: 10.sp,
-                            color: context.customColors.textMuted,
-                          ),
-                        ),
-                        if (wellness.restRecommendation != null) ...[
-                          hGap4,
-                          Text(
-                            wellness.restRecommendation!,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              color: context.customColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
+                  child: _buildGoalCard(
+                    label: context.tr.shift_hours_label.toUpperCase(),
+                    value: '${wellness.shiftHours}h',
+                    percentage: (wellness.shiftHours! / 8).clamp(0, 1),
                   ),
                 ),
-              if (wellness != null && rewards != null) wGap12,
-              if (rewards != null)
+              if (wellness.shiftHours != null &&
+                  wellness.restRecommendation != null)
+                wGap16,
+              if (wellness.restRecommendation != null)
                 Expanded(
                   child: Container(
-                    padding: EdgeInsets.all(14.r),
+                    padding: EdgeInsets.all(16.r),
                     decoration: BoxDecoration(
                       color: context.customColors.surface,
                       borderRadius: BorderRadius.circular(16.r),
@@ -1501,44 +1469,92 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(
-                          Icons.emoji_events_outlined,
-                          color: context.customColors.warning,
-                          size: 18,
+                        Text(
+                          context.tr.rest_recommendation_label.toUpperCase(),
+                          style: TextStyle(
+                            fontSize: 9.sp,
+                            fontWeight: FontWeight.w800,
+                            color: context.customColors.textMuted,
+                            letterSpacing: 0.5,
+                          ),
                         ),
                         hGap8,
                         Text(
-                          '${rewards.points}',
+                          wellness.restRecommendation!,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 15.sp,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
                             color: context.customColors.textPrimary,
                           ),
                         ),
-                        Text(
-                          context.tr.loyalty_points,
-                          style: TextStyle(
-                            fontSize: 10.sp,
-                            color: context.customColors.textMuted,
-                          ),
-                        ),
-                        if (rewards.tier != null) ...[
-                          hGap4,
-                          Text(
-                            rewards.tier!,
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w800,
-                              color: context.customColors.warning,
-                            ),
-                          ),
-                        ],
                       ],
                     ),
                   ),
                 ),
             ],
           ),
+        );
+      },
+    );
+  }
+
+  Widget _buildRewardsCard(BuildContext context) {
+    return BlocBuilder<HomeExtrasCubit, HomeExtrasState>(
+      builder: (context, state) {
+        final rewards = state.rewards;
+        if (rewards == null) return const SizedBox.shrink();
+        return Row(
+          children: [
+            Expanded(
+              child: Container(
+                padding: EdgeInsets.all(14.r),
+                decoration: BoxDecoration(
+                  color: context.customColors.surface,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(color: context.customColors.border),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.emoji_events_outlined,
+                      color: context.customColors.warning,
+                      size: 18,
+                    ),
+                    hGap8,
+                    Text(
+                      '${rewards.points}',
+                      style: TextStyle(
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
+                    Text(
+                      context.tr.loyalty_points,
+                      style: TextStyle(
+                        fontSize: 10.sp,
+                        color: context.customColors.textMuted,
+                      ),
+                    ),
+                    if (rewards.tier != null) ...[
+                      hGap4,
+                      Text(
+                        rewards.tier!,
+                        style: TextStyle(
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.w800,
+                          color: context.customColors.warning,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
         );
       },
     );

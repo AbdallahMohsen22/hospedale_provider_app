@@ -54,178 +54,9 @@ class _QualityScoreViewState extends State<QualityScoreView> {
             child: ListView(
               padding: EdgeInsets.all(16.r),
               children: [
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  decoration: BoxDecoration(
-                    color: context.customColors.successBg,
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
-                  child: Column(
-                    children: [
-                      Text(
-                        context.tr.provider_status_caps,
-                        style: TextStyle(
-                          fontSize: 10.sp,
-                          fontWeight: FontWeight.w800,
-                          color: context.customColors.success,
-                          letterSpacing: 0.5,
-                        ),
-                      ),
-                      hGap4,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.workspace_premium,
-                            color: context.customColors.success,
-                            size: 18,
-                          ),
-                          wGap8,
-                          Text(
-                            data.statusLabel,
-                            style: TextStyle(
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w800,
-                              color: context.customColors.success,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+                _buildStatusBanner(data),
                 hGap16,
-                _statCard(
-                  icon: Icons.star,
-                  iconColor: Colors.amber,
-                  label: context.tr.average_rating,
-                  value: data.averageRating.toStringAsFixed(2),
-                  badge: '+${data.ratingChangePercent.toStringAsFixed(1)}%',
-                ),
-                hGap12,
-                _statCard(
-                  icon: Icons.check_circle_outline,
-                  iconColor: context.customColors.accentBlue,
-                  label: context.tr.acceptance_rate,
-                  value: '${data.acceptanceRate.toStringAsFixed(1)}%',
-                  progress: data.acceptanceRate / 100,
-                ),
-                hGap12,
-                _statCard(
-                  icon: Icons.task_alt,
-                  iconColor: context.customColors.success,
-                  label: context.tr.completion_rate,
-                  value: '${data.completionRate.toStringAsFixed(0)}%',
-                  progress: data.completionRate / 100,
-                  progressColor: context.customColors.success,
-                ),
-                hGap12,
-                Container(
-                  padding: EdgeInsets.all(16.r),
-                  decoration: BoxDecoration(
-                    color: context.customColors.surface,
-                    borderRadius: BorderRadius.circular(16.r),
-                    border: Border(
-                      left: BorderSide(
-                        color: context.customColors.danger,
-                        width: 4,
-                      ),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.02),
-                        blurRadius: 8,
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Icon(
-                                  Icons.schedule,
-                                  color: context.customColors.textSecondary,
-                                  size: 16,
-                                ),
-                                wGap8,
-                                Text(
-                                  context.tr.late_visits_30d,
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
-                                    color: context.customColors.textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            hGap4,
-                            Text(
-                              '${data.lateVisits30d}',
-                              style: TextStyle(
-                                fontSize: 22.sp,
-                                fontWeight: FontWeight.w800,
-                                color: context.customColors.textPrimary,
-                              ),
-                            ),
-                            Text(
-                              '↘ ${context.tr.down_from} ${data.lateVisitsPrevious} ${context.tr.last_month}',
-                              style: TextStyle(
-                                fontSize: 11.sp,
-                                color: context.customColors.success,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 5.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: context.customColors.successBg,
-                          borderRadius: BorderRadius.circular(20.r),
-                        ),
-                        child: Text(
-                          context.tr.low_risk,
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                            color: context.customColors.success,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                hGap20,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.tr.weekly_goals,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w800,
-                        color: context.customColors.textPrimary,
-                      ),
-                    ),
-                    Text(
-                      context.tr.adjust_goals,
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                        color: context.customColors.accentBlue,
-                      ),
-                    ),
-                  ],
-                ),
-                hGap12,
-                ...data.weeklyGoals.map(_buildGoalRow),
+                _buildRatingCard(data),
                 hGap20,
                 Text(
                   context.tr.patient_feedback,
@@ -236,33 +67,213 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                   ),
                 ),
                 hGap12,
-                ...data.feedback.map(_buildFeedbackCard),
-                hGap12,
-                OutlinedButton(
-                  onPressed: () {},
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: Size(double.infinity, 48.h),
-                    side: BorderSide(color: context.customColors.borderStrong),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                  ),
-                  child: Text(
-                    context.tr.view_all_reviews,
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w700,
-                      color: context.customColors.textPrimary,
-                    ),
-                  ),
-                ),
-                hGap20,
-                _buildTrendCard(data.trend),
+                if (data.feedback.isEmpty)
+                  _buildEmptyFeedbackNote()
+                else
+                  ...data.feedback.map(_buildFeedbackCard),
+                if (data.trend.isNotEmpty) ...[
+                  hGap20,
+                  _buildTrendCard(data.trend),
+                ],
                 hGap40,
               ],
             ),
           );
         },
+      ),
+    );
+  }
+
+  (Color, Color, IconData) _tierColors(QualityTier tier) {
+    switch (tier) {
+      case QualityTier.excellent:
+      case QualityTier.great:
+        return (
+          context.customColors.success,
+          context.customColors.successBg,
+          Icons.workspace_premium,
+        );
+      case QualityTier.good:
+        return (
+          context.customColors.accentBlue,
+          context.customColors.accentBlueBg,
+          Icons.verified_outlined,
+        );
+      case QualityTier.standard:
+        return (
+          context.customColors.textSecondary,
+          context.customColors.surfaceMuted,
+          Icons.person_outline,
+        );
+    }
+  }
+
+  String _tierLabel(QualityTier tier) {
+    switch (tier) {
+      case QualityTier.excellent:
+        return context.tr.excellent_provider;
+      case QualityTier.great:
+        return context.tr.great_provider;
+      case QualityTier.good:
+        return context.tr.good_provider;
+      case QualityTier.standard:
+        return context.tr.provider;
+    }
+  }
+
+  Widget _buildStatusBanner(QualityScoreData data) {
+    final (color, bgColor, icon) = _tierColors(data.tier);
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: color, size: 16),
+              wGap8,
+              Text(
+                context.tr.provider_status_caps,
+                style: TextStyle(
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.w800,
+                  color: color,
+                  letterSpacing: 0.5,
+                ),
+              ),
+            ],
+          ),
+          hGap6,
+          Text(
+            _tierLabel(data.tier),
+            style: TextStyle(
+              fontSize: 18.sp,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRatingCard(QualityScoreData data) {
+    final changePercent = data.ratingChangePercent;
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: context.customColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Icon(Icons.star, color: Colors.amber, size: 20),
+              if (changePercent != null && changePercent != 0)
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  decoration: BoxDecoration(
+                    color: changePercent > 0
+                        ? context.customColors.successBg
+                        : context.customColors.dangerBg,
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  child: Text(
+                    '${changePercent > 0 ? '+' : ''}${changePercent.toStringAsFixed(1)}%',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      color: changePercent > 0
+                          ? context.customColors.success
+                          : context.customColors.danger,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          hGap8,
+          Text(
+            context.tr.average_rating,
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: context.customColors.textSecondary,
+            ),
+          ),
+          hGap4,
+          Row(
+            children: [
+              Text(
+                data.averageRating.toStringAsFixed(2),
+                style: TextStyle(
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.customColors.textPrimary,
+                ),
+              ),
+              wGap8,
+              _buildStarRow(data.averageRating),
+            ],
+          ),
+          if (data.ratingCount > 0) ...[
+            hGap4,
+            Text(
+              context.tr.ratings_count(data.ratingCount),
+              style: TextStyle(
+                fontSize: 11.sp,
+                color: context.customColors.textMuted,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStarRow(double rating) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(5, (i) {
+        final threshold = i + 1;
+        IconData icon;
+        if (rating >= threshold) {
+          icon = Icons.star;
+        } else if (rating >= threshold - 0.5) {
+          icon = Icons.star_half;
+        } else {
+          icon = Icons.star_border;
+        }
+        return Icon(icon, size: 14, color: Colors.amber);
+      }),
+    );
+  }
+
+  Widget _buildEmptyFeedbackNote() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 24.h),
+      decoration: BoxDecoration(
+        color: context.customColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: context.customColors.border),
+      ),
+      child: Center(
+        child: Text(
+          context.tr.no_reviews_yet,
+          style: TextStyle(
+            fontSize: 13.sp,
+            color: context.customColors.textMuted,
+          ),
+        ),
       ),
     );
   }
@@ -291,45 +302,6 @@ class _QualityScoreViewState extends State<QualityScoreView> {
             ),
             hGap16,
             _skeletonStatCard(),
-            hGap12,
-            _skeletonStatCard(hasProgress: true),
-            hGap12,
-            _skeletonStatCard(hasProgress: true),
-            hGap12,
-            Container(
-              padding: EdgeInsets.all(16.r),
-              decoration: BoxDecoration(
-                color: context.customColors.surface,
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border(
-                  left: BorderSide(
-                    color: context.customColors.danger,
-                    width: 4,
-                  ),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Bone.text(width: 110),
-                        hGap4,
-                        const Bone.text(width: 40, fontSize: 22),
-                        const Bone.text(width: 140),
-                      ],
-                    ),
-                  ),
-                  const Bone.button(width: 70, height: 24),
-                ],
-              ),
-            ),
-            hGap20,
-            const Bone.text(width: 110, fontSize: 14),
-            hGap12,
-            _skeletonGoalRow(),
-            _skeletonGoalRow(),
             hGap20,
             const Bone.text(width: 120, fontSize: 14),
             hGap12,
@@ -359,7 +331,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
     );
   }
 
-  Widget _skeletonStatCard({bool hasProgress = false}) {
+  Widget _skeletonStatCard() {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -374,47 +346,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
           hGap8,
           const Bone.text(width: 90),
           hGap4,
-          const Bone.text(width: 60, fontSize: 20),
-          if (hasProgress) ...[
-            hGap8,
-            Bone(
-              height: 6.h,
-              width: double.infinity,
-              borderRadius: BorderRadius.circular(10.r),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _skeletonGoalRow() {
-    return Container(
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: context.customColors.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: context.customColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Bone.text(width: 100),
-              Bone.text(width: 50),
-            ],
-          ),
-          hGap8,
-          Bone(
-            height: 6.h,
-            width: double.infinity,
-            borderRadius: BorderRadius.circular(10.r),
-          ),
-          hGap6,
-          const Bone.text(width: 130),
+          const Bone.text(width: 60, fontSize: 24),
         ],
       ),
     );
@@ -447,138 +379,10 @@ class _QualityScoreViewState extends State<QualityScoreView> {
     );
   }
 
-  Widget _statCard({
-    required IconData icon,
-    required Color iconColor,
-    required String label,
-    required String value,
-    String? badge,
-    double? progress,
-    Color? progressColor,
-  }) {
-    return Container(
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: context.customColors.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: context.customColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Icon(icon, color: iconColor, size: 20),
-              if (badge != null)
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-                  decoration: BoxDecoration(
-                    color: context.customColors.successBg,
-                    borderRadius: BorderRadius.circular(20.r),
-                  ),
-                  child: Text(
-                    badge,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      color: context.customColors.success,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          hGap8,
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12.sp,
-              color: context.customColors.textSecondary,
-            ),
-          ),
-          hGap4,
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 20.sp,
-              fontWeight: FontWeight.w800,
-              color: context.customColors.textPrimary,
-            ),
-          ),
-          if (progress != null) ...[
-            hGap8,
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10.r),
-              child: LinearProgressIndicator(
-                value: progress,
-                minHeight: 6.h,
-                backgroundColor: context.customColors.borderStrong,
-                color: progressColor ?? context.customColors.brandPrimary,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildGoalRow(WeeklyGoal goal) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: context.customColors.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: context.customColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                goal.label,
-                style: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w800,
-                  color: context.customColors.textPrimary,
-                ),
-              ),
-              Text(
-                '${goal.current} / ${goal.target}',
-                style: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w800,
-                  color: context.customColors.textPrimary,
-                ),
-              ),
-            ],
-          ),
-          hGap8,
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10.r),
-            child: LinearProgressIndicator(
-              value: goal.progress,
-              minHeight: 6.h,
-              backgroundColor: context.customColors.borderStrong,
-              color: context.customColors.brandPrimary,
-            ),
-          ),
-          hGap6,
-          Text(
-            goal.note,
-            style: TextStyle(
-              fontSize: 11.sp,
-              color: context.customColors.textMuted,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildFeedbackCard(PatientFeedback fb) {
+    final timeAgoStr = fb.createdAt != null
+        ? fb.createdAt!.stringFormat(DateFormatType.timeAgo)
+        : '';
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(14.r),
@@ -615,24 +419,28 @@ class _QualityScoreViewState extends State<QualityScoreView> {
               ),
             ],
           ),
-          hGap4,
-          Text(
-            '"${fb.comment}"',
-            style: TextStyle(
-              fontSize: 12.sp,
-              color: context.customColors.textSecondary,
-              height: 1.4,
+          if (fb.comment.isNotEmpty) ...[
+            hGap4,
+            Text(
+              '"${fb.comment}"',
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: context.customColors.textSecondary,
+                height: 1.4,
+              ),
             ),
-          ),
-          hGap6,
-          Text(
-            fb.timeAgo.toUpperCase(),
-            style: TextStyle(
-              fontSize: 9.sp,
-              fontWeight: FontWeight.w700,
-              color: context.customColors.textMuted,
+          ],
+          if (timeAgoStr.isNotEmpty) ...[
+            hGap6,
+            Text(
+              timeAgoStr.toUpperCase(),
+              style: TextStyle(
+                fontSize: 9.sp,
+                fontWeight: FontWeight.w700,
+                color: context.customColors.textMuted,
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -649,52 +457,35 @@ class _QualityScoreViewState extends State<QualityScoreView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                context.tr.service_performance_trend,
-                style: TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w800,
-                  color: context.customColors.textPrimary,
-                ),
-              ),
-              Text(
-                context.tr.quarterly_caps,
-                style: TextStyle(
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w800,
-                  color: context.customColors.textSecondary,
-                ),
-              ),
-            ],
+          Text(
+            context.tr.service_performance_trend,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w800,
+              color: context.customColors.textPrimary,
+            ),
           ),
           hGap16,
           SizedBox(
             height: 120.h,
             child: BarChart(
               BarChartData(
-                maxY: 1.1,
+                // Ratings are out of 5, not a 0-1 fraction.
+                maxY: 5,
                 gridData: const FlGridData(show: false),
                 borderData: FlBorderData(show: false),
                 titlesData: FlTitlesData(
-                  leftTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  rightTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  topTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
+                  leftTitles: const AxisTitles(),
+                  rightTitles: const AxisTitles(),
+                  topTitles: const AxisTitles(),
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
                       getTitlesWidget: (value, meta) {
                         final i = value.toInt();
-                        if (i < 0 || i >= trend.length)
+                        if (i < 0 || i >= trend.length) {
                           return const SizedBox.shrink();
+                        }
                         final isLast = i == trend.length - 1;
                         return Padding(
                           padding: EdgeInsets.only(top: 8.h),
@@ -729,8 +520,28 @@ class _QualityScoreViewState extends State<QualityScoreView> {
                               : context.customColors.hintDisabled,
                         ),
                       ],
+                      showingTooltipIndicators: [0],
                     ),
                 ],
+                barTouchData: BarTouchData(
+                  enabled: false,
+                  touchTooltipData: BarTouchTooltipData(
+                    getTooltipColor: (_) => Colors.transparent,
+                    tooltipPadding: EdgeInsets.zero,
+                    tooltipMargin: 4,
+                    getTooltipItem: (group, groupIndex, rod, rodIndex) =>
+                        BarTooltipItem(
+                          rod.toY.toStringAsFixed(1),
+                          TextStyle(
+                            fontSize: 9.sp,
+                            fontWeight: FontWeight.w800,
+                            color: groupIndex == trend.length - 1
+                                ? context.customColors.brandPrimary
+                                : context.customColors.textMuted,
+                          ),
+                        ),
+                  ),
+                ),
               ),
             ),
           ),

@@ -53,33 +53,35 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m15(ratingCount) => "${ratingCount} Rating";
 
-  static String m16(name) =>
+  static String m16(count) => "${count} ratings";
+
+  static String m17(name) =>
       "Are you sure you want to remove ${name} from your family list?";
 
-  static String m17(count) => "(${count} reviews)";
+  static String m18(count) => "(${count} reviews)";
 
-  static String m18(productId) =>
+  static String m19(productId) =>
       "check out this ad https://akark.coddiv.com/product/${productId}";
 
-  static String m19(date) => "Signed on ${date}";
+  static String m20(date) => "Signed on ${date}";
 
-  static String m20(count) => "${count} SLOTS";
-
-  static String m21(count) =>
-      "${Intl.plural(count, zero: 'just now', one: '1 second ago', other: '${count} seconds ago')}";
+  static String m21(count) => "${count} SLOTS";
 
   static String m22(count) =>
-      "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
+      "${Intl.plural(count, zero: 'just now', one: '1 second ago', other: '${count} seconds ago')}";
 
   static String m23(count) =>
-      "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
+      "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
 
   static String m24(count) =>
+      "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
+
+  static String m25(count) =>
       "${Intl.plural(count, one: '1 minute ago', other: '${count} minutes ago')}";
 
-  static String m25(date) => "Uploaded at ${date}";
+  static String m26(date) => "Uploaded at ${date}";
 
-  static String m26(description, price, id) =>
+  static String m27(description, price, id) =>
       "Hello, I\'m interested in your property *${description}* listed at *${price} IQD*. Could you please provide more details? \nhttps://akark.coddiv.com/product/${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -1195,6 +1197,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "evaluations": MessageLookupByLibrary.simpleMessage("Evaluations"),
     "eventSpaces": MessageLookupByLibrary.simpleMessage("Event Spaces"),
     "excellent": MessageLookupByLibrary.simpleMessage("Excellent"),
+    "excellent_provider": MessageLookupByLibrary.simpleMessage(
+      "Excellent Provider",
+    ),
     "exceptions_desc": MessageLookupByLibrary.simpleMessage(
       "If you are unable to proceed with this visit, please select a reason below.",
     ),
@@ -1314,10 +1319,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "glucose_hint": MessageLookupByLibrary.simpleMessage("e.g. 110"),
     "gold_member": MessageLookupByLibrary.simpleMessage("GOLD MEMBER"),
     "good": MessageLookupByLibrary.simpleMessage("Good"),
+    "good_provider": MessageLookupByLibrary.simpleMessage("Good Provider"),
     "grandTotal": MessageLookupByLibrary.simpleMessage("Grand Total"),
     "grand_total": MessageLookupByLibrary.simpleMessage(
       "Grand Total (VAT included)",
     ),
+    "great_provider": MessageLookupByLibrary.simpleMessage("Great Provider"),
     "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
       "Green Building Certification (LEED, ENERGY STAR)",
     ),
@@ -1588,6 +1595,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "medical_credentials": MessageLookupByLibrary.simpleMessage(
       "Medical Credentials",
     ),
+    "medical_credentials_hint": MessageLookupByLibrary.simpleMessage(
+      "e.g. MBBS, MD Cardiology",
+    ),
     "medical_data": MessageLookupByLibrary.simpleMessage("Medical Data"),
     "medical_data_title": MessageLookupByLibrary.simpleMessage("Medical data"),
     "medical_disclaimer_content": MessageLookupByLibrary.simpleMessage(
@@ -1751,6 +1761,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_clinical_records_found": MessageLookupByLibrary.simpleMessage(
       "No clinical records found",
     ),
+    "no_daily_breakdown_yet": MessageLookupByLibrary.simpleMessage(
+      "Daily breakdown not available yet",
+    ),
     "no_data": MessageLookupByLibrary.simpleMessage("N/A"),
     "no_description": MessageLookupByLibrary.simpleMessage("No description"),
     "no_doctor_accepted": MessageLookupByLibrary.simpleMessage(
@@ -1792,8 +1805,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_primary_address": MessageLookupByLibrary.simpleMessage(
       "No primary address selected",
     ),
+    "no_recent_payouts": MessageLookupByLibrary.simpleMessage(
+      "No recent payouts",
+    ),
     "no_recent_visits": MessageLookupByLibrary.simpleMessage(
       "No recent visits",
+    ),
+    "no_reviews_yet": MessageLookupByLibrary.simpleMessage(
+      "No patient reviews yet",
     ),
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "No saved locations yet.",
@@ -2063,6 +2082,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "payout_to_bank": MessageLookupByLibrary.simpleMessage("Payout to Bank"),
     "pending": MessageLookupByLibrary.simpleMessage("Pending"),
     "pending_label": MessageLookupByLibrary.simpleMessage("Pending"),
+    "pending_payout_label": MessageLookupByLibrary.simpleMessage("Pending"),
     "pending_verification": MessageLookupByLibrary.simpleMessage(
       "Verification Pending",
     ),
@@ -2327,6 +2347,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "provide_reason": MessageLookupByLibrary.simpleMessage(
       "Please provide a reason for the visit",
     ),
+    "provider": MessageLookupByLibrary.simpleMessage("Provider"),
     "provider_digital_signature": MessageLookupByLibrary.simpleMessage(
       "Provider Digital Signature",
     ),
@@ -2363,6 +2384,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "rating": m15,
     "ratings": MessageLookupByLibrary.simpleMessage("Ratings"),
+    "ratings_count": m16,
     "reaction_desc_label": MessageLookupByLibrary.simpleMessage(
       "Reaction Description",
     ),
@@ -2496,7 +2518,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "remove": MessageLookupByLibrary.simpleMessage("Remove"),
     "remove_member": MessageLookupByLibrary.simpleMessage("Remove Member"),
-    "remove_member_confirm": m16,
+    "remove_member_confirm": m17,
     "rent": MessageLookupByLibrary.simpleMessage("Rent"),
     "rentalPrice": MessageLookupByLibrary.simpleMessage("Rental price"),
     "report_description": MessageLookupByLibrary.simpleMessage(
@@ -2544,6 +2566,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "respiratory_rate": MessageLookupByLibrary.simpleMessage(
       "Respiratory Rate",
     ),
+    "rest_recommendation_label": MessageLookupByLibrary.simpleMessage(
+      "Rest Tip",
+    ),
     "restrooms": MessageLookupByLibrary.simpleMessage("Restrooms"),
     "retake_label": MessageLookupByLibrary.simpleMessage("Retake"),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
@@ -2558,7 +2583,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "review_submitted": MessageLookupByLibrary.simpleMessage(
       "Review submitted successfully",
     ),
-    "reviews_count": m17,
+    "reviews_count": m18,
     "role": MessageLookupByLibrary.simpleMessage("Role"),
     "rooftopDeck": MessageLookupByLibrary.simpleMessage("Rooftop Deck"),
     "route_label": MessageLookupByLibrary.simpleMessage("Route"),
@@ -2759,7 +2784,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "severity_title": MessageLookupByLibrary.simpleMessage("Severity"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("Sewage System"),
     "share": MessageLookupByLibrary.simpleMessage("Share"),
-    "shareLink": m18,
+    "shareLink": m19,
     "share_love": MessageLookupByLibrary.simpleMessage(
       "Share the love, get rewards",
     ),
@@ -2797,12 +2822,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "signature_is_required": MessageLookupByLibrary.simpleMessage(
       "Signature is required",
     ),
-    "signed_on": m19,
+    "signed_on": m20,
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
     "slots_added_success": MessageLookupByLibrary.simpleMessage(
       "Slots added successfully",
     ),
-    "slots_count_caps": m20,
+    "slots_count_caps": m21,
     "slots_label_caps": MessageLookupByLibrary.simpleMessage("SLOTS"),
     "smartHomeFeatures": MessageLookupByLibrary.simpleMessage(
       "Smart Home Features",
@@ -2958,10 +2983,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("Third Step"),
     "thu_short": MessageLookupByLibrary.simpleMessage("THU"),
     "tiktok": MessageLookupByLibrary.simpleMessage("TikTok"),
-    "timeAgo": m21,
-    "timeAgoDay": m22,
-    "timeAgoHour": m23,
-    "timeAgoMinute": m24,
+    "timeAgo": m22,
+    "timeAgoDay": m23,
+    "timeAgoHour": m24,
+    "timeAgoMinute": m25,
     "time_future": MessageLookupByLibrary.simpleMessage(
       "Selected time must be in the future",
     ),
@@ -3066,7 +3091,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload_symptom_photo": MessageLookupByLibrary.simpleMessage(
       "Upload Symptom Photo",
     ),
-    "uploaded_at_label": m25,
+    "uploaded_at_label": m26,
     "uploading_label": MessageLookupByLibrary.simpleMessage("Uploading..."),
     "urgent_alerts_caps": MessageLookupByLibrary.simpleMessage("URGENT ALERTS"),
     "urgent_label": MessageLookupByLibrary.simpleMessage("Urgent"),
@@ -3157,6 +3182,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "visit_in_progress": MessageLookupByLibrary.simpleMessage(
       "Visit in progress",
     ),
+    "visit_not_found_desc": MessageLookupByLibrary.simpleMessage(
+      "This visit could not be found. It may have been removed, cancelled, or is not assigned to you.",
+    ),
+    "visit_not_found_title": MessageLookupByLibrary.simpleMessage(
+      "Visit Not Found",
+    ),
     "visit_outcome": MessageLookupByLibrary.simpleMessage("Visit Outcome"),
     "visit_progress": MessageLookupByLibrary.simpleMessage("Visit Progress"),
     "visit_progress_label": MessageLookupByLibrary.simpleMessage(
@@ -3243,7 +3274,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wellness_score": MessageLookupByLibrary.simpleMessage("Wellness Score"),
     "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("Whatsapp Chat"),
-    "whatsappMessage": m26,
+    "whatsappMessage": m27,
     "whatsapp_label": MessageLookupByLibrary.simpleMessage("WhatsApp"),
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "Wheelchair Accessibility",
@@ -3275,6 +3306,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "write_your_allergy_hint": MessageLookupByLibrary.simpleMessage(
       "Write your allergy...",
+    ),
+    "years_of_experience_label": MessageLookupByLibrary.simpleMessage(
+      "Years of Experience",
     ),
     "years_old": MessageLookupByLibrary.simpleMessage("years old"),
     "years_old_suffix": MessageLookupByLibrary.simpleMessage("years old"),

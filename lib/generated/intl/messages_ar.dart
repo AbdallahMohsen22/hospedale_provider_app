@@ -54,33 +54,35 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m15(ratingCount) => "${ratingCount} تقييم";
 
-  static String m16(name) =>
+  static String m16(count) => "${count} تقييم";
+
+  static String m17(name) =>
       "هل أنت متأكد أنك تريد إزالة ${name} من قائمة عائلتك؟";
 
-  static String m17(count) => "(${count} مراجعات)";
+  static String m18(count) => "(${count} مراجعات)";
 
-  static String m18(productId) =>
+  static String m19(productId) =>
       "اطلع على هذا الإعلان https://akark.coddiv.com/product/${productId}";
 
-  static String m19(date) => "تم التوقيع في ${date}";
+  static String m20(date) => "تم التوقيع في ${date}";
 
-  static String m20(count) => "${count} فترات";
-
-  static String m21(count) =>
-      "${Intl.plural(count, zero: 'الآن', one: 'منذ ثانية واحدة', two: 'منذ ثانيتين', other: 'منذ ${count} ثوانٍ')}";
+  static String m21(count) => "${count} فترات";
 
   static String m22(count) =>
-      "${Intl.plural(count, one: 'منذ يوم واحد', two: 'منذ يومين', other: 'منذ ${count} أيام')}";
+      "${Intl.plural(count, zero: 'الآن', one: 'منذ ثانية واحدة', two: 'منذ ثانيتين', other: 'منذ ${count} ثوانٍ')}";
 
   static String m23(count) =>
-      "${Intl.plural(count, one: 'منذ ساعة واحدة', two: 'منذ ساعتين', other: 'منذ ${count} ساعات')}";
+      "${Intl.plural(count, one: 'منذ يوم واحد', two: 'منذ يومين', other: 'منذ ${count} أيام')}";
 
   static String m24(count) =>
+      "${Intl.plural(count, one: 'منذ ساعة واحدة', two: 'منذ ساعتين', other: 'منذ ${count} ساعات')}";
+
+  static String m25(count) =>
       "${Intl.plural(count, one: 'منذ دقيقة واحدة', two: 'منذ دقيقتين', other: 'منذ ${count} دقائق')}";
 
-  static String m25(date) => "تم الرفع في ${date}";
+  static String m26(date) => "تم الرفع في ${date}";
 
-  static String m26(description, price, id) =>
+  static String m27(description, price, id) =>
       "مرحبًا، أنا مهتم بالعقار *${description}* المعروض بسعر *${price} دينار عراقي*. هل يمكنك تقديم المزيد من التفاصيل؟\nhttps://akark.coddiv.com/product/${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -1139,6 +1141,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "evaluations": MessageLookupByLibrary.simpleMessage("التقييمات"),
     "eventSpaces": MessageLookupByLibrary.simpleMessage("مساحات للفعاليات"),
     "excellent": MessageLookupByLibrary.simpleMessage("ممتاز"),
+    "excellent_provider": MessageLookupByLibrary.simpleMessage(
+      "مقدم رعاية ممتاز",
+    ),
     "exceptions_desc": MessageLookupByLibrary.simpleMessage(
       "إذا كنت غير قادر على متابعة هذه الزيارة، يرجى تحديد السبب أدناه.",
     ),
@@ -1254,10 +1259,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "glucose_hint": MessageLookupByLibrary.simpleMessage("مثال: 110"),
     "gold_member": MessageLookupByLibrary.simpleMessage("عضو ذهبي"),
     "good": MessageLookupByLibrary.simpleMessage("جيد"),
+    "good_provider": MessageLookupByLibrary.simpleMessage("مقدم رعاية جيد"),
     "grandTotal": MessageLookupByLibrary.simpleMessage("المجموع الكلي"),
     "grand_total": MessageLookupByLibrary.simpleMessage(
       "الإجمالي (شامل الضريبة)",
     ),
+    "great_provider": MessageLookupByLibrary.simpleMessage("مقدم رعاية رائع"),
     "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
       "شهادة البناء الأخضر (LEED، ENERGY STAR)",
     ),
@@ -1523,6 +1530,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "medical_credentials": MessageLookupByLibrary.simpleMessage(
       "المؤهلات الطبية",
     ),
+    "medical_credentials_hint": MessageLookupByLibrary.simpleMessage(
+      "مثال: بكالوريوس طب، دكتوراه أمراض القلب",
+    ),
     "medical_data": MessageLookupByLibrary.simpleMessage("البيانات الطبية"),
     "medical_data_title": MessageLookupByLibrary.simpleMessage(
       "البيانات الطبية",
@@ -1680,6 +1690,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_clinical_records_found": MessageLookupByLibrary.simpleMessage(
       "لم يتم العثور على سجلات سريرية",
     ),
+    "no_daily_breakdown_yet": MessageLookupByLibrary.simpleMessage(
+      "التفصيل اليومي غير متاح حالياً",
+    ),
     "no_data": MessageLookupByLibrary.simpleMessage("غير متوفر"),
     "no_description": MessageLookupByLibrary.simpleMessage("لا يوجد وصف"),
     "no_doctor_accepted": MessageLookupByLibrary.simpleMessage(
@@ -1725,8 +1738,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_primary_address": MessageLookupByLibrary.simpleMessage(
       "لم يتم اختيار عنوان رئيسي",
     ),
+    "no_recent_payouts": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مدفوعات حديثة",
+    ),
     "no_recent_visits": MessageLookupByLibrary.simpleMessage(
-      "لا توجد زيارات أخيرة",
+      "لا توجد زيارات حديثة",
+    ),
+    "no_reviews_yet": MessageLookupByLibrary.simpleMessage(
+      "لا توجد تقييمات للمرضى بعد",
     ),
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "لا توجد مواقع محفوظة بعد.",
@@ -1976,6 +1995,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "payout_to_bank": MessageLookupByLibrary.simpleMessage("تحويل إلى البنك"),
     "pending": MessageLookupByLibrary.simpleMessage("قيد المراجعة"),
     "pending_label": MessageLookupByLibrary.simpleMessage("قيد الانتظار"),
+    "pending_payout_label": MessageLookupByLibrary.simpleMessage(
+      "قيد الانتظار",
+    ),
     "pending_verification": MessageLookupByLibrary.simpleMessage(
       "التحقق قيد الانتظار",
     ),
@@ -2232,6 +2254,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "provide_reason": MessageLookupByLibrary.simpleMessage(
       "يرجى تقديم سبب للزيارة",
     ),
+    "provider": MessageLookupByLibrary.simpleMessage("مقدم رعاية"),
     "provider_digital_signature": MessageLookupByLibrary.simpleMessage(
       "التوقيع الرقمي لمقدم الرعاية",
     ),
@@ -2266,6 +2289,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rate_experience": MessageLookupByLibrary.simpleMessage("قيم تجربتك"),
     "rating": m15,
     "ratings": MessageLookupByLibrary.simpleMessage("تقييمات"),
+    "ratings_count": m16,
     "reaction_desc_label": MessageLookupByLibrary.simpleMessage("وصف رد الفعل"),
     "reaction_label": MessageLookupByLibrary.simpleMessage("رد الفعل: "),
     "reaction_not_specified": MessageLookupByLibrary.simpleMessage(
@@ -2395,7 +2419,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "remove": MessageLookupByLibrary.simpleMessage("إزالة"),
     "remove_member": MessageLookupByLibrary.simpleMessage("إزالة الفرد"),
-    "remove_member_confirm": m16,
+    "remove_member_confirm": m17,
     "rent": MessageLookupByLibrary.simpleMessage("إيجار"),
     "rentalPrice": MessageLookupByLibrary.simpleMessage("سعر الإيجار"),
     "report_description": MessageLookupByLibrary.simpleMessage(
@@ -2437,6 +2461,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "تعيين كلمة مرور جديدة",
     ),
     "respiratory_rate": MessageLookupByLibrary.simpleMessage("معدل التنفس"),
+    "rest_recommendation_label": MessageLookupByLibrary.simpleMessage(
+      "نصيحة الراحة",
+    ),
     "restrooms": MessageLookupByLibrary.simpleMessage("دورات مياه"),
     "retake_label": MessageLookupByLibrary.simpleMessage("إعادة الالتقاط"),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
@@ -2450,7 +2477,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "review_submitted": MessageLookupByLibrary.simpleMessage(
       "تم إرسال التقييم بنجاح",
     ),
-    "reviews_count": m17,
+    "reviews_count": m18,
     "role": MessageLookupByLibrary.simpleMessage("الدور"),
     "rooftopDeck": MessageLookupByLibrary.simpleMessage("سطح علوي"),
     "route_label": MessageLookupByLibrary.simpleMessage("الطريق"),
@@ -2643,7 +2670,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "severity_title": MessageLookupByLibrary.simpleMessage("الشدة"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("نظام الصرف الصحي"),
     "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
-    "shareLink": m18,
+    "shareLink": m19,
     "share_love": MessageLookupByLibrary.simpleMessage(
       "شارك التطبيق، واحصل على مكافآت",
     ),
@@ -2681,12 +2708,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "signature_is_required": MessageLookupByLibrary.simpleMessage(
       "التوقيع مطلوب",
     ),
-    "signed_on": m19,
+    "signed_on": m20,
     "skip": MessageLookupByLibrary.simpleMessage("تخطى"),
     "slots_added_success": MessageLookupByLibrary.simpleMessage(
       "تم إضافة الفترات بنجاح",
     ),
-    "slots_count_caps": m20,
+    "slots_count_caps": m21,
     "slots_label_caps": MessageLookupByLibrary.simpleMessage("فترات"),
     "smartHomeFeatures": MessageLookupByLibrary.simpleMessage(
       "ميزات المنزل الذكي",
@@ -2818,10 +2845,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("خطوه 3"),
     "thu_short": MessageLookupByLibrary.simpleMessage("الخميس"),
     "tiktok": MessageLookupByLibrary.simpleMessage("تيك توك"),
-    "timeAgo": m21,
-    "timeAgoDay": m22,
-    "timeAgoHour": m23,
-    "timeAgoMinute": m24,
+    "timeAgo": m22,
+    "timeAgoDay": m23,
+    "timeAgoHour": m24,
+    "timeAgoMinute": m25,
     "time_future": MessageLookupByLibrary.simpleMessage(
       "يجب أن يكون الوقت المحدد في المستقبل",
     ),
@@ -2922,7 +2949,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload_symptom_photo": MessageLookupByLibrary.simpleMessage(
       "رفع صورة العرض",
     ),
-    "uploaded_at_label": m25,
+    "uploaded_at_label": m26,
     "uploading_label": MessageLookupByLibrary.simpleMessage("جارٍ الرفع..."),
     "urgent_alerts_caps": MessageLookupByLibrary.simpleMessage("تنبيهات عاجلة"),
     "urgent_label": MessageLookupByLibrary.simpleMessage("عاجل"),
@@ -3002,6 +3029,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "visit_id_label": MessageLookupByLibrary.simpleMessage("معرف الزيارة"),
     "visit_in_progress": MessageLookupByLibrary.simpleMessage(
       "الزيارة قيد التنفيذ",
+    ),
+    "visit_not_found_desc": MessageLookupByLibrary.simpleMessage(
+      "تعذر العثور على هذه الزيارة. ربما تم حذفها أو إلغاؤها أو أنها غير مخصصة لك.",
+    ),
+    "visit_not_found_title": MessageLookupByLibrary.simpleMessage(
+      "الزيارة غير موجودة",
     ),
     "visit_outcome": MessageLookupByLibrary.simpleMessage("نتيجة الزيارة"),
     "visit_progress": MessageLookupByLibrary.simpleMessage("تقدم الزيارة"),
@@ -3094,7 +3127,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wellness_score": MessageLookupByLibrary.simpleMessage("درجة العافية"),
     "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("محادثة واتساب"),
-    "whatsappMessage": m26,
+    "whatsappMessage": m27,
     "whatsapp_label": MessageLookupByLibrary.simpleMessage("واتساب"),
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "إمكانية الوصول للكراسي المتحركة",
@@ -3126,6 +3159,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "write_your_allergy_hint": MessageLookupByLibrary.simpleMessage(
       "اكتب الحساسية التي تعاني منها...",
+    ),
+    "years_of_experience_label": MessageLookupByLibrary.simpleMessage(
+      "سنوات الخبرة",
     ),
     "years_old": MessageLookupByLibrary.simpleMessage("سنة"),
     "years_old_suffix": MessageLookupByLibrary.simpleMessage("سنة"),
