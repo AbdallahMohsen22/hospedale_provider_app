@@ -140,6 +140,42 @@ class _LoginViewState extends State<LoginView> {
                           _countryCode = code.dialCode;
                         });
                       },
+                      dialogBackgroundColor: context.customColors.surface,
+                      headerTextStyle: TextStyle(
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                      dialogTextStyle: TextStyle(
+                        fontSize: 14.sp,
+                        color: context.customColors.textPrimary,
+                      ),
+                      closeIcon: Icon(
+                        Icons.close,
+                        color: context.customColors.textPrimary,
+                      ),
+                      searchStyle: TextStyle(
+                        fontSize: 14.sp,
+                        color: context.customColors.textPrimary,
+                      ),
+                      searchDecoration: InputDecoration(
+                        hintText: context.tr.search,
+                        hintStyle: TextStyle(
+                          color: context.customColors.hintDisabled,
+                        ),
+                        prefixIcon: Icon(
+                          Icons.search,
+                          color: context.customColors.textMuted,
+                        ),
+                        filled: true,
+                        fillColor: context.customColors.scaffoldBackground,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                          borderSide: BorderSide(
+                            color: context.customColors.borderStrong,
+                          ),
+                        ),
+                      ),
                       favorite: const [
                         '+970',
                         'PS',

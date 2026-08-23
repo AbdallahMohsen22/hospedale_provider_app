@@ -213,7 +213,7 @@ class _QualityScoreViewState extends State<QualityScoreView> {
           Row(
             children: [
               Text(
-                data.averageRating.toStringAsFixed(2),
+                data.averageRating.toStringAsFixed(1),
                 style: TextStyle(
                   fontSize: 24.sp,
                   fontWeight: FontWeight.w800,

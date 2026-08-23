@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -10,6 +11,7 @@ import 'package:hospedale_provider_app/core/config/app_navigator.dart';
 import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
 import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
+import 'package:hospedale_provider_app/features/chat/data/models/chat_model.dart';
 
 // Background message handler - extracted to top level
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -68,11 +70,21 @@ class FcmService {
   }
 
   /// Handle notification tap (the app's own locally-shown banner, tapped
-  /// while the app was backgrounded or fully closed).
+  /// while the app was backgrounded or fully closed). By this point the
+  /// original `RemoteMessage.data` map is gone, so all routing info has to
+  /// survive as the local notification's string `payload` (see
+  /// [_buildPayload]).
   static void _handleNotificationTap(NotificationResponse details) {
     debugPrint("🔔 Notification tapped: ${details.payload}");
 
-    final visitId = int.tryParse(details.payload ?? '');
+    final payload = details.payload;
+    final chat = _decodeChatPayload(payload);
+    if (chat != null) {
+      _navigateToChat(chat);
+      return;
+    }
+
+    final visitId = int.tryParse(payload ?? '');
     if (visitId != null) {
       _navigateToVisitTracking(visitId);
     } else {
@@ -188,9 +200,16 @@ class FcmService {
     });
   }
 
-  /// Route based on the visit/booking id carried in a push payload's data,
-  /// falling back to the generic notifications list when none is present.
+  /// Route based on a push payload's data - a chat message (`event_type:
+  /// chat` / `type: chat` with a `conversation_id`) goes to the chat, a
+  /// visit/booking id goes to visit tracking, otherwise falls back to the
+  /// generic notifications list.
   static void _navigateFromMessageData(Map<String, dynamic> data) {
+    final chat = _extractChatModel(data);
+    if (chat != null) {
+      _navigateToChat(chat);
+      return;
+    }
     final visitId = _extractRoutableId(data);
     if (visitId != null) {
       _navigateToVisitTracking(visitId);
@@ -240,7 +259,7 @@ class FcmService {
         title,
         body,
         notificationDetails,
-        payload: _extractRoutableId(message.data)?.toString(),
+        payload: _buildPayload(message.data),
       );
       debugPrint("✅ Notification shown successfully!");
     } catch (e) {
@@ -252,12 +271,20 @@ class FcmService {
   /// foreground (tapping the in-app toast/banner isn't required here since
   /// there's no separate tap event for foreground messages).
   static void _handleForegroundNavigation(RemoteMessage message) {
+    final chat = _extractChatModel(message.data);
+    if (chat != null) {
+      debugPrint("🚀 Navigating to chat: ${chat.id}");
+      _navigateToChat(chat);
+      return;
+    }
     final visitId = _extractRoutableId(message.data);
     if (visitId != null) {
       debugPrint("🚀 Navigating to visit tracking: $visitId");
       _navigateToVisitTracking(visitId);
     } else {
-      debugPrint("ℹ️ No visit_id/booking_id in payload; skipping navigation");
+      debugPrint(
+        "ℹ️ No visit_id/booking_id/conversation_id in payload; skipping navigation",
+      );
     }
   }
 
@@ -344,6 +371,63 @@ class FcmService {
   static int? _extractRoutableId(Map<String, dynamic> data) =>
       _parseId(data['visit_id']) ?? _parseId(data['booking_id']);
 
+  /// Build a minimal [ChatModel] from a chat push payload's data
+  /// (`event_type`/`type: chat`, `conversation_id`, `sender_id`,
+  /// `sender_name`). `ChatView` only ever reads `chat.id` and
+  /// `chat.otherUser`, so this is enough to open straight into the
+  /// conversation without a separate chat-list fetch.
+  static ChatModel? _extractChatModel(Map<String, dynamic> data) {
+    final isChat = data['event_type'] == 'chat' || data['type'] == 'chat';
+    final conversationId = _parseId(data['conversation_id']);
+    if (!isChat || conversationId == null) return null;
+    return ChatModel(
+      id: conversationId,
+      otherUser: ChatUserModel(
+        id: _parseId(data['sender_id']),
+        name: data['sender_name']?.toString(),
+      ),
+    );
+  }
+
+  /// Encode the routing info a local notification's tap needs to survive as
+  /// a plain string payload, since by tap time the original push `data` map
+  /// is gone. Chat pushes are JSON-encoded; visit/booking pushes stay a bare
+  /// id string for backward compatibility with [_handleNotificationTap].
+  static String? _buildPayload(Map<String, dynamic> data) {
+    final chat = _extractChatModel(data);
+    if (chat != null) {
+      return jsonEncode({
+        'type': 'chat',
+        'conversation_id': chat.id,
+        'sender_id': chat.otherUser?.id,
+        'sender_name': chat.otherUser?.name,
+      });
+    }
+    return _extractRoutableId(data)?.toString();
+  }
+
+  /// Reverse of [_buildPayload]'s chat branch.
+  static ChatModel? _decodeChatPayload(String? payload) {
+    if (payload == null || payload.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(payload);
+      if (decoded is! Map<String, dynamic> || decoded['type'] != 'chat') {
+        return null;
+      }
+      final conversationId = _parseId(decoded['conversation_id']);
+      if (conversationId == null) return null;
+      return ChatModel(
+        id: conversationId,
+        otherUser: ChatUserModel(
+          id: _parseId(decoded['sender_id']),
+          name: decoded['sender_name']?.toString(),
+        ),
+      );
+    } on FormatException {
+      return null;
+    }
+  }
+
   /// Generate unique notification ID
   static int _generateNotificationId() =>
       DateTime.now().millisecondsSinceEpoch.remainder(100000);
@@ -357,6 +441,18 @@ class FcmService {
       AppNavigator.navigatorKey.currentState?.pushNamed(
         visitTrackingPageRoute,
         arguments: visitId,
+      );
+    });
+  }
+
+  /// Navigate straight into the chat conversation for a chat push
+  /// notification - matches the in-app notification-card tap behavior for
+  /// `NewMessageNotification` items.
+  static void _navigateToChat(ChatModel chat) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AppNavigator.navigatorKey.currentState?.pushNamed(
+        chatPageRoute,
+        arguments: chat,
       );
     });
   }

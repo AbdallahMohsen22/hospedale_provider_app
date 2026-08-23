@@ -103,7 +103,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                 _buildStatsCards(profile),
                 hGap12,
                 _buildProviderToolsSection(context),
-                hGap12,
+                hGap16,
                 Padding(
                   padding: EdgeInsets.only(
                     left: 16.w,
@@ -135,6 +135,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
                           ),
                         ],
                       ),
+                      hGap16,
                       if (profile.recentReviews != null &&
                           profile.recentReviews!.isNotEmpty) ...[
                         Row(

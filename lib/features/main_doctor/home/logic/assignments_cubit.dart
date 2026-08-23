@@ -71,7 +71,7 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
         );
       }
     } catch (e) {
-      emit(AssignmentsState.acceptAssignmentError(e.toString()));
+      emit(AssignmentsState.acceptAssignmentError(_errorMessage(e)));
     }
   }
 

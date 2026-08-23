@@ -77,6 +77,9 @@ class NotificationData {
     this.service,
     this.scheduledAt,
     this.priority,
+    this.conversationId,
+    this.messageId,
+    this.senderId,
   });
 
   factory NotificationData.fromJson(Map<String, dynamic> json) =>
@@ -93,6 +96,14 @@ class NotificationData {
   @JsonKey(name: 'scheduled_at')
   final String? scheduledAt;
   final String? priority;
+  // Present on `NewMessageNotification` items - routes to the chat instead
+  // of a visit when set.
+  @JsonKey(name: 'conversation_id')
+  final int? conversationId;
+  @JsonKey(name: 'message_id')
+  final int? messageId;
+  @JsonKey(name: 'sender_id')
+  final int? senderId;
 
   Map<String, dynamic> toJson() => _$NotificationDataToJson(this);
 }

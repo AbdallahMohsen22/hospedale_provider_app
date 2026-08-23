@@ -192,7 +192,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                     hGap16,
                     _buildMapSection(),
                     hGap24,
-                    _buildTrackingTimeline(),
+                    _buildTrackingTimeline(isLoading),
                     const Spacer(),
                     _buildBottomActions(isLoading),
                     hGap32,
@@ -686,7 +686,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
     );
   }
 
-  Widget _buildTrackingTimeline() {
+  Widget _buildTrackingTimeline(bool isLoading) {
     final status = _normStatus();
     const isAssigned = true;
     final isEnRoute =
@@ -700,6 +700,36 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
         status == 'completed';
     final isTreating = status == 'in treatment' || status == 'completed';
     final isCompleted = status == 'completed';
+
+    // Only one step is ever the immediate next manual transition - you
+    // can't jump ahead (e.g. straight to "Completed" from "Assigned").
+    // "Assigned"/"En Route" have no separate manual action: accepting the
+    // assignment already implies en route, so there's nothing to confirm.
+    final VoidCallback? nextAction;
+    final bool arrivedIsNext;
+    final bool treatingIsNext;
+    final bool completedIsNext;
+    if (!isArrived) {
+      nextAction = isLoading ? null : _confirmMarkArrived;
+      arrivedIsNext = true;
+      treatingIsNext = false;
+      completedIsNext = false;
+    } else if (!isTreating) {
+      nextAction = isLoading ? null : _confirmStartTreatment;
+      arrivedIsNext = false;
+      treatingIsNext = true;
+      completedIsNext = false;
+    } else if (!isCompleted) {
+      nextAction = isLoading ? null : _confirmCompleteTreatment;
+      arrivedIsNext = false;
+      treatingIsNext = false;
+      completedIsNext = true;
+    } else {
+      nextAction = null;
+      arrivedIsNext = false;
+      treatingIsNext = false;
+      completedIsNext = false;
+    }
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -737,33 +767,63 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
           Row(
             children: [
               _buildTimelineStep(
-                Icons.check_circle,
-                context.tr.assigned_label,
-                isAssigned,
+                icon: Icons.check_circle,
+                label: context.tr.assigned_label,
+                isActive: isAssigned,
+                onTap: () => AppHelper.showToast(
+                  context.tr.status_updates_automatically,
+                ),
               ),
               _buildTimelineProgress(isEnRoute),
               _buildTimelineStep(
-                Icons.directions_car,
-                context.tr.en_route_label,
-                isEnRoute,
+                icon: Icons.directions_car,
+                label: context.tr.en_route_label,
+                isActive: isEnRoute,
+                onTap: () => AppHelper.showToast(
+                  context.tr.status_updates_automatically,
+                ),
               ),
               _buildTimelineProgress(isArrived),
               _buildTimelineStep(
-                Icons.location_on,
-                context.tr.arrived_label,
-                isArrived,
+                icon: Icons.location_on,
+                label: context.tr.arrived_label,
+                isActive: isArrived,
+                isNext: arrivedIsNext,
+                onTap: isArrived
+                    ? null
+                    : (arrivedIsNext
+                          ? nextAction
+                          : () => AppHelper.showToast(
+                              context.tr.complete_previous_step_first,
+                            )),
               ),
               _buildTimelineProgress(isTreating),
               _buildTimelineStep(
-                Icons.medical_services,
-                context.tr.treating_label,
-                isTreating,
+                icon: Icons.medical_services,
+                label: context.tr.treating_label,
+                isActive: isTreating,
+                isNext: treatingIsNext,
+                onTap: isTreating
+                    ? null
+                    : (treatingIsNext
+                          ? nextAction
+                          : () => AppHelper.showToast(
+                              context.tr.complete_previous_step_first,
+                            )),
               ),
               _buildTimelineProgress(isCompleted),
               _buildTimelineStep(
-                Icons.check_circle_outline,
-                context.tr.completed_label,
-                isCompleted,
+                icon: Icons.check_circle_outline,
+                label: context.tr.completed_label,
+                isActive: isCompleted,
+                isNext: completedIsNext,
+                onTap: isCompleted
+                    ? null
+                    : (completedIsNext
+                          ? nextAction
+                          : () => AppHelper.showToast(
+                              context.tr.complete_previous_step_first,
+                            )),
               ),
             ],
           ),
@@ -772,29 +832,136 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
     );
   }
 
-  Widget _buildTimelineStep(IconData icon, String label, bool isActive) {
-    return Column(
-      children: [
-        Icon(
-          icon,
-          size: 20,
-          color: isActive
-              ? context.customColors.brandPrimary
-              : context.customColors.borderStrong,
+  Widget _buildTimelineStep({
+    required IconData icon,
+    required String label,
+    required bool isActive,
+    bool isNext = false,
+    VoidCallback? onTap,
+  }) {
+    final color = isActive
+        ? context.customColors.brandPrimary
+        : (isNext
+              ? context.customColors.accentBlue
+              : context.customColors.borderStrong);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12.r),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+        child: Column(
+          children: [
+            Container(
+              padding: EdgeInsets.all(isNext ? 4.r : 0),
+              decoration: isNext
+                  ? BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: context.customColors.accentBlue,
+                        width: 1.5,
+                      ),
+                    )
+                  : null,
+              child: Icon(icon, size: 20, color: color),
+            ),
+            hGap4,
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w800,
+                color: isActive
+                    ? context.customColors.textPrimary
+                    : (isNext
+                          ? context.customColors.accentBlue
+                          : context.customColors.textMuted),
+              ),
+            ),
+          ],
         ),
-        hGap4,
-        Text(
-          label,
+      ),
+    );
+  }
+
+  Future<bool> _confirmDialog(String title, String desc) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: context.customColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        title: Text(
+          title,
           style: TextStyle(
-            fontSize: 10.sp,
+            fontSize: 16.sp,
             fontWeight: FontWeight.w800,
-            color: isActive
-                ? context.customColors.textPrimary
-                : context.customColors.textMuted,
+            color: context.customColors.textPrimary,
           ),
         ),
-      ],
+        content: Text(
+          desc,
+          style: TextStyle(
+            fontSize: 13.sp,
+            color: context.customColors.textSecondary,
+          ),
+        ),
+        actionsPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(
+              context.tr.cancel,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: context.customColors.textSecondary,
+              ),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.customColors.brandPrimary,
+              foregroundColor: Colors.white,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+            ),
+            child: Text(context.tr.confirm),
+          ),
+        ],
+      ),
     );
+    return confirmed ?? false;
+  }
+
+  Future<void> _confirmMarkArrived() async {
+    final confirmed = await _confirmDialog(
+      context.tr.mark_arrived,
+      context.tr.confirm_mark_arrived_desc,
+    );
+    if (confirmed) await _markArrived();
+  }
+
+  Future<void> _confirmStartTreatment() async {
+    final confirmed = await _confirmDialog(
+      context.tr.start_treatment,
+      context.tr.confirm_start_treatment_desc,
+    );
+    if (confirmed && mounted) {
+      context.read<AssignmentsCubit>().startTreatment(widget.visitId);
+    }
+  }
+
+  Future<void> _confirmCompleteTreatment() async {
+    final confirmed = await _confirmDialog(
+      context.tr.complete_assessment,
+      context.tr.confirm_complete_treatment_desc,
+    );
+    if (confirmed && mounted) {
+      context.read<AssignmentsCubit>().completeTreatment(widget.visitId);
+    }
   }
 
   Widget _buildTimelineProgress(bool isActive) {
@@ -887,6 +1054,27 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                 elevation: 0,
               ),
             ),
+          if (_normStatus() == 'arrived' ||
+              _normStatus() == 'in treatment') ...[
+            ElevatedButton.icon(
+              onPressed: () => context.pushNamed(
+                visitExecutionPageRoute,
+                arguments: widget.visitId,
+              ),
+              icon: const Icon(Icons.medical_information_outlined),
+              label: Text(context.tr.visit_execution_title),
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(double.infinity, 56.h),
+                backgroundColor: context.customColors.brandPrimary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15.r),
+                ),
+                elevation: 0,
+              ),
+            ),
+            hGap16,
+          ],
           if (_normStatus() == 'arrived')
             ElevatedButton.icon(
               onPressed: isLoading

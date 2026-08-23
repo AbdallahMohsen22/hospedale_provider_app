@@ -71,7 +71,7 @@ class _CustomFormFieldState extends State<CustomFormField> {
           style: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
             fontSize: 14.sp,
             fontWeight: FontWeight.normal,
-            color: Colors.black,
+            color: context.customColors.textPrimary,
           ),
           decoration: InputDecoration(
             alignLabelWithHint: true,
@@ -88,7 +88,7 @@ class _CustomFormFieldState extends State<CustomFormField> {
             hintStyle: CustomTextStyle.kBlack700BoldTextStyle.copyWith(
               fontSize: 14.sp,
               fontWeight: FontWeight.normal,
-              color: AppColors.greyColor,
+              color: context.customColors.hintDisabled,
             ),
             errorText: snapShot.hasError ? snapShot.error.toString() : null,
           ),

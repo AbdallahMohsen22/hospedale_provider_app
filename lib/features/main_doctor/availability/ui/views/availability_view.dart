@@ -365,7 +365,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                   color: context.customColors.textPrimary,
                 ),
               ),
-              TextButton.icon(
+              /*TextButton.icon(
                 onPressed: () {},
                 icon: Icon(
                   Icons.add,
@@ -380,7 +380,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                     color: context.customColors.textPrimary,
                   ),
                 ),
-              ),
+              ),*/
             ],
           ),
           for (final b in data.breaks)
@@ -506,7 +506,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
             ),
           ),
           hGap12,
-          OutlinedButton.icon(
+          /*OutlinedButton.icon(
             onPressed: () {},
             icon: const Icon(Icons.add, size: 16),
             label: Text(context.tr.schedule_new_absence),
@@ -518,7 +518,7 @@ class _AvailabilityViewState extends State<AvailabilityView> {
                 borderRadius: BorderRadius.circular(12.r),
               ),
             ),
-          ),
+          ),*/
         ],
       ),
     );

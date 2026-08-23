@@ -295,6 +295,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "additional_clinical_notes": MessageLookupByLibrary.simpleMessage(
       "ملاحظات سريرية إضافية حول التفاعل أو خصوصيات الإعطاء...",
     ),
+    "additional_notes_hint": MessageLookupByLibrary.simpleMessage(
+      "أدخل أي ملاحظات إضافية...",
+    ),
     "address": MessageLookupByLibrary.simpleMessage("العنوان"),
     "addressDetails": MessageLookupByLibrary.simpleMessage("تفاصيل العنوان"),
     "address_details": MessageLookupByLibrary.simpleMessage("تفاصيل العنوان"),
@@ -489,6 +492,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bookmarks": MessageLookupByLibrary.simpleMessage("المفضلة"),
     "bp_diastolic_hint": MessageLookupByLibrary.simpleMessage("مثال: 80"),
     "bp_systolic_hint": MessageLookupByLibrary.simpleMessage("مثال: 120"),
+    "bpm_unit": MessageLookupByLibrary.simpleMessage("نبضة/د"),
     "brief": MessageLookupByLibrary.simpleMessage("ملخص"),
     "buildingNumber": MessageLookupByLibrary.simpleMessage("رقم المبنى"),
     "busy": MessageLookupByLibrary.simpleMessage("مشغول"),
@@ -659,6 +663,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "complete_booking": MessageLookupByLibrary.simpleMessage(
       "اتمام عمليه الحجز",
     ),
+    "complete_previous_step_first": MessageLookupByLibrary.simpleMessage(
+      "يرجى إكمال الخطوة السابقة أولاً.",
+    ),
     "complete_request": MessageLookupByLibrary.simpleMessage("أكمل طلبك"),
     "complete_visit_btn": MessageLookupByLibrary.simpleMessage("إنهاء الزيارة"),
     "completed_label": MessageLookupByLibrary.simpleMessage("مكتمل"),
@@ -678,8 +685,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm_administration": MessageLookupByLibrary.simpleMessage(
       "تأكيد الإعطاء",
     ),
+    "confirm_complete_treatment_desc": MessageLookupByLibrary.simpleMessage(
+      "سيؤدي هذا إلى وضع علامة على العلاج كمكتمل لهذه الزيارة.",
+    ),
     "confirm_continue": MessageLookupByLibrary.simpleMessage("تأكيد ومتابعة"),
     "confirm_location": MessageLookupByLibrary.simpleMessage("تأكيد الموقع"),
+    "confirm_mark_arrived_desc": MessageLookupByLibrary.simpleMessage(
+      "سيؤدي هذا إلى تسجيلك كوصلت إلى موقع المريض.",
+    ),
     "confirm_new_password_hint": MessageLookupByLibrary.simpleMessage(
       "كرر كلمة المرور الجديدة",
     ),
@@ -698,6 +711,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "أؤكد أنني قرأت وأوافق على ",
     ),
     "confirm_request": MessageLookupByLibrary.simpleMessage("تأكيد الطلب"),
+    "confirm_start_treatment_desc": MessageLookupByLibrary.simpleMessage(
+      "سيؤدي هذا إلى بدء مؤقت العلاج لهذه الزيارة.",
+    ),
     "consent_confirmed": MessageLookupByLibrary.simpleMessage(
       "تم تأكيد الموافقة على العلاج وتوقيعها",
     ),
@@ -842,6 +858,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detect_location_error": m3,
     "diabetes": MessageLookupByLibrary.simpleMessage("السكري"),
     "diastolic": MessageLookupByLibrary.simpleMessage("الانبساطي"),
+    "diastolic_label": MessageLookupByLibrary.simpleMessage("الانبساطي"),
     "didntReceiveTheVerificationCoderesendTheVerificationCode":
         MessageLookupByLibrary.simpleMessage(
           "لم تستلم رمز التحقق؟ <a>أعد إرسال رمز التحقق</a>",
@@ -857,6 +874,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "distance_tracking_active": MessageLookupByLibrary.simpleMessage(
       "تتبع المسافة نشط.",
     ),
+    "dizziness_option": MessageLookupByLibrary.simpleMessage("دوخة"),
     "doNotLetTheCostStopYou": MessageLookupByLibrary.simpleMessage(
       "لاتخلي التكلفة توقفك .. مع كارك قسطناهالك",
     ),
@@ -890,6 +908,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ليس لديك حساب؟ ",
     ),
     "dose_administered": MessageLookupByLibrary.simpleMessage("الجرعة المعطاة"),
+    "dose_hint": MessageLookupByLibrary.simpleMessage("مثال: 40 ملغ"),
     "down_from": MessageLookupByLibrary.simpleMessage("أقل من"),
     "download_pdf": MessageLookupByLibrary.simpleMessage("تحميل PDF"),
     "drip_rate_caps": MessageLookupByLibrary.simpleMessage(
@@ -1257,6 +1276,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "general_label": MessageLookupByLibrary.simpleMessage("عام"),
     "general_practitioner": MessageLookupByLibrary.simpleMessage("طبيب عام"),
     "glucose_hint": MessageLookupByLibrary.simpleMessage("مثال: 110"),
+    "glucose_mgdl_label": MessageLookupByLibrary.simpleMessage(
+      "الجلوكوز (mg/dL)",
+    ),
     "gold_member": MessageLookupByLibrary.simpleMessage("عضو ذهبي"),
     "good": MessageLookupByLibrary.simpleMessage("جيد"),
     "good_provider": MessageLookupByLibrary.simpleMessage("مقدم رعاية جيد"),
@@ -1288,6 +1310,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "heart_disease": MessageLookupByLibrary.simpleMessage("أمراض القلب"),
     "heart_health": MessageLookupByLibrary.simpleMessage("صحة القلب"),
     "heart_oxygen": MessageLookupByLibrary.simpleMessage("القلب والأكسجين"),
+    "heart_rate_bpm_label": MessageLookupByLibrary.simpleMessage(
+      "معدل ضربات القلب (BPM)",
+    ),
     "heart_rate_hint": MessageLookupByLibrary.simpleMessage("مثال: 75"),
     "heart_rate_label": MessageLookupByLibrary.simpleMessage(
       "معدل ضربات القلب",
@@ -1390,6 +1415,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "دعوة الأصدقاء",
     ),
     "iqd": MessageLookupByLibrary.simpleMessage("د.ع"),
+    "itching_option": MessageLookupByLibrary.simpleMessage("حكة"),
     "iv_fluid_type_caps": MessageLookupByLibrary.simpleMessage(
       "نوع السائل الوريدي",
     ),
@@ -1563,6 +1589,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم تأكيد إعطاء الدواء",
     ),
     "medication_name": MessageLookupByLibrary.simpleMessage("اسم الدواء"),
+    "medication_name_hint": MessageLookupByLibrary.simpleMessage(
+      "مثال: فوروسيميد",
+    ),
     "medication_reconciliation": MessageLookupByLibrary.simpleMessage(
       "مطابقة الأدوية",
     ),
@@ -1605,6 +1634,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "minutes_label": MessageLookupByLibrary.simpleMessage("دقيقة"),
     "missing_report_label": MessageLookupByLibrary.simpleMessage("تقرير ناقص"),
     "missing_reports": MessageLookupByLibrary.simpleMessage("تقارير ناقصة"),
+    "moderate_pain_label": MessageLookupByLibrary.simpleMessage("متوسط"),
     "modernKitchen": MessageLookupByLibrary.simpleMessage("مطبخ حديث"),
     "mon_short": MessageLookupByLibrary.simpleMessage("الإثنين"),
     "month": MessageLookupByLibrary.simpleMessage("شهر"),
@@ -1625,6 +1655,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "national_id_number": MessageLookupByLibrary.simpleMessage(
       "رقم الهوية الوطنية",
     ),
+    "nausea_option": MessageLookupByLibrary.simpleMessage("غثيان"),
     "navigate_action": MessageLookupByLibrary.simpleMessage("التنقل"),
     "navigate_label": MessageLookupByLibrary.simpleMessage("التنقل"),
     "need_help_contact": MessageLookupByLibrary.simpleMessage(
@@ -1732,11 +1763,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_options_available": MessageLookupByLibrary.simpleMessage(
       "لا توجد خيارات متاحة",
     ),
+    "no_pain_label": MessageLookupByLibrary.simpleMessage("لا ألم"),
     "no_patients_found": MessageLookupByLibrary.simpleMessage(
       "لم يتم العثور على مرضى",
     ),
     "no_primary_address": MessageLookupByLibrary.simpleMessage(
       "لم يتم اختيار عنوان رئيسي",
+    ),
+    "no_reaction_option": MessageLookupByLibrary.simpleMessage(
+      "لا توجد استجابة",
     ),
     "no_recent_payouts": MessageLookupByLibrary.simpleMessage(
       "لا توجد مدفوعات حديثة",
@@ -1851,6 +1886,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pain_label": MessageLookupByLibrary.simpleMessage("مستوى الألم"),
     "pain_score_label": MessageLookupByLibrary.simpleMessage("درجة الألم"),
+    "pain_score_required": MessageLookupByLibrary.simpleMessage(
+      "الرجاء اختيار درجة الألم",
+    ),
     "parking": MessageLookupByLibrary.simpleMessage(
       "موقف سيارات (مرآب، ممر خاص، مغطى)",
     ),
@@ -2761,6 +2799,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "status": MessageLookupByLibrary.simpleMessage("الحالة"),
     "status_label": MessageLookupByLibrary.simpleMessage("الحالة"),
     "status_label_caps": MessageLookupByLibrary.simpleMessage("الحالة"),
+    "status_updates_automatically": MessageLookupByLibrary.simpleMessage(
+      "يتم تحديث هذه الخطوة تلقائيًا ولا يمكن تغييرها يدويًا.",
+    ),
     "stc_pay": MessageLookupByLibrary.simpleMessage("دفع stc"),
     "step1": MessageLookupByLibrary.simpleMessage(
       "الخطوة 1 - اتمام عملية الحجز",
@@ -2807,6 +2848,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "support_team_title": MessageLookupByLibrary.simpleMessage("فريق الدعم"),
     "swimmingPool": MessageLookupByLibrary.simpleMessage("مسبح"),
     "systolic": MessageLookupByLibrary.simpleMessage("الانقباضي"),
+    "systolic_label": MessageLookupByLibrary.simpleMessage("الانقباضي"),
     "take_photo": MessageLookupByLibrary.simpleMessage("التقاط صورة"),
     "tap_for_directions": MessageLookupByLibrary.simpleMessage(
       "اضغط للحصول على الاتجاهات",
@@ -2824,6 +2866,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tell_us_more": MessageLookupByLibrary.simpleMessage("أخبرنا المزيد..."),
     "temp_bp": MessageLookupByLibrary.simpleMessage("درجة الحرارة وضغط الدم"),
+    "temp_celsius_label": MessageLookupByLibrary.simpleMessage("الحرارة (°C)"),
     "temp_hint": MessageLookupByLibrary.simpleMessage("مثال: 37.5"),
     "temp_short": MessageLookupByLibrary.simpleMessage("الحرارة"),
     "temperature": MessageLookupByLibrary.simpleMessage("درجة الحرارة"),
@@ -3118,6 +3161,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weight_glucose": MessageLookupByLibrary.simpleMessage("الوزن والجلوكوز"),
     "weight_hint": MessageLookupByLibrary.simpleMessage("مثال: 70.5"),
+    "weight_kg_label": MessageLookupByLibrary.simpleMessage("الوزن (كجم)"),
     "weight_label": MessageLookupByLibrary.simpleMessage("الوزن"),
     "welcome": MessageLookupByLibrary.simpleMessage("مرحبًا بك في hospedale"),
     "welcome_back": MessageLookupByLibrary.simpleMessage("مرحباً بعودتك"),
@@ -3148,6 +3192,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawal_amount_caps": MessageLookupByLibrary.simpleMessage(
       "مبلغ السحب",
     ),
+    "worst_pain_label": MessageLookupByLibrary.simpleMessage("أسوأ ألم"),
     "would_recommend": MessageLookupByLibrary.simpleMessage(
       "هل توصي بهذا الطبيب؟",
     ),

@@ -26,6 +26,15 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
   int? _selectedCancellationReasonId;
   List<Map<String, dynamic>> _cancellationReasons = [];
   VisitDetailsData? visitDetails;
+  // Tracked separately from the cubit's `getVisitDetailsLoading` state:
+  // initState() fires getVisitDetails() and getCancellationReasons() back
+  // to back on the same shared AssignmentsCubit, and the latter's loading
+  // state overwrites the former's almost immediately (both emit
+  // synchronously before either network call resolves) - so relying on
+  // `state.maybeWhen(getVisitDetailsLoading: ...)` made the skeleton
+  // disappear and briefly show "no_visit_details" before the real response
+  // arrived.
+  bool _visitDetailsLoading = true;
   final _imagePicker = ImagePicker();
   File? _idPhoto;
   bool _idPhotoUploaded = false;
@@ -108,6 +117,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
           getVisitDetailsSuccess: (details) {
             setState(() {
               visitDetails = details;
+              _visitDetailsLoading = false;
               isArrived =
                   details.status == 'arrived' ||
                   details.status == 'in_treatment' ||
@@ -121,8 +131,10 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               if (isTreatmentStarted) _patientVerified = true;
             });
           },
-          getVisitDetailsError: (message) =>
-              AppHelper.showToast(message, isError: true),
+          getVisitDetailsError: (message) {
+            setState(() => _visitDetailsLoading = false);
+            AppHelper.showToast(message, isError: true);
+          },
           getCancellationReasonsSuccess: (reasons) {
             setState(() => _cancellationReasons = reasons);
           },
@@ -198,25 +210,24 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               ),
             ),
           ),
-          body: state.maybeWhen(
-            getVisitDetailsLoading: _buildVisitDetailsSkeleton,
-            orElse: () => visitDetails == null
-                ? Center(child: Text(context.tr.no_visit_details))
-                : SingleChildScrollView(
-                    padding: EdgeInsets.all(24.w),
-                    child: Column(
-                      children: [
-                        _buildStatusHeader(isBusy),
-                        hGap24,
-                        if (!_patientVerified) ...[
-                          _buildPatientVerification(isBusy, isUploadingId),
-                        ] else ...[
-                          _buildTreatmentInfo(isBusy),
-                        ],
+          body: _visitDetailsLoading
+              ? _buildVisitDetailsSkeleton()
+              : visitDetails == null
+              ? Center(child: Text(context.tr.no_visit_details))
+              : SingleChildScrollView(
+                  padding: EdgeInsets.all(24.w),
+                  child: Column(
+                    children: [
+                      _buildStatusHeader(isBusy),
+                      hGap24,
+                      if (!_patientVerified) ...[
+                        _buildPatientVerification(isBusy, isUploadingId),
+                      ] else ...[
+                        _buildTreatmentInfo(isBusy),
                       ],
-                    ),
+                    ],
                   ),
-          ),
+                ),
           bottomNavigationBar: visitDetails != null
               ? _buildBottomButton(isBusy)
               : null,
@@ -754,7 +765,8 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
         _buildVitalInstructionsCard(),
         hGap24,
         if (!isTreatmentStarted) ...[
-          _buildStartTreatmentPrompt(isBusy),
+          //_buildStartTreatmentPrompt(isBusy),
+          const SizedBox.shrink(),
         ] else ...[
           _buildVitalsButton(),
           hGap16,
@@ -1355,7 +1367,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               widget.visitId,
             );
     } else {
-      label = context.tr.start_assessment;
+      label = context.tr.patient_documentation;
       onPressed = () {
         context.pushNamed(
           patientDocumentationPageRoute,

@@ -4651,6 +4651,121 @@ class S {
     );
   }
 
+  /// `Temp (°C)`
+  String get temp_celsius_label {
+    return Intl.message(
+      'Temp (°C)',
+      name: 'temp_celsius_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Systolic`
+  String get systolic_label {
+    return Intl.message('Systolic', name: 'systolic_label', desc: '', args: []);
+  }
+
+  /// `Diastolic`
+  String get diastolic_label {
+    return Intl.message(
+      'Diastolic',
+      name: 'diastolic_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Heart Rate (BPM)`
+  String get heart_rate_bpm_label {
+    return Intl.message(
+      'Heart Rate (BPM)',
+      name: 'heart_rate_bpm_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `SpO2`
+  String get spo2_label {
+    return Intl.message('SpO2', name: 'spo2_label', desc: '', args: []);
+  }
+
+  /// `Weight (kg)`
+  String get weight_kg_label {
+    return Intl.message(
+      'Weight (kg)',
+      name: 'weight_kg_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Glucose (mg/dL)`
+  String get glucose_mgdl_label {
+    return Intl.message(
+      'Glucose (mg/dL)',
+      name: 'glucose_mgdl_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter any additional notes...`
+  String get additional_notes_hint {
+    return Intl.message(
+      'Enter any additional notes...',
+      name: 'additional_notes_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pain Score`
+  String get pain_score_label {
+    return Intl.message(
+      'Pain Score',
+      name: 'pain_score_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NO PAIN`
+  String get no_pain_label {
+    return Intl.message('NO PAIN', name: 'no_pain_label', desc: '', args: []);
+  }
+
+  /// `MODERATE`
+  String get moderate_pain_label {
+    return Intl.message(
+      'MODERATE',
+      name: 'moderate_pain_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `WORST PAIN`
+  String get worst_pain_label {
+    return Intl.message(
+      'WORST PAIN',
+      name: 'worst_pain_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a pain score`
+  String get pain_score_required {
+    return Intl.message(
+      'Please select a pain score',
+      name: 'pain_score_required',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Patient Assessment`
   String get patient_assessment {
     return Intl.message(
@@ -9066,6 +9181,56 @@ class S {
     );
   }
 
+  /// `This will mark you as arrived at the patient's location.`
+  String get confirm_mark_arrived_desc {
+    return Intl.message(
+      'This will mark you as arrived at the patient\'s location.',
+      name: 'confirm_mark_arrived_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This will start the treatment timer for this visit.`
+  String get confirm_start_treatment_desc {
+    return Intl.message(
+      'This will start the treatment timer for this visit.',
+      name: 'confirm_start_treatment_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This will mark the treatment as complete for this visit.`
+  String get confirm_complete_treatment_desc {
+    return Intl.message(
+      'This will mark the treatment as complete for this visit.',
+      name: 'confirm_complete_treatment_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This step updates automatically and can't be changed manually.`
+  String get status_updates_automatically {
+    return Intl.message(
+      'This step updates automatically and can\'t be changed manually.',
+      name: 'status_updates_automatically',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please complete the previous step first.`
+  String get complete_previous_step_first {
+    return Intl.message(
+      'Please complete the previous step first.',
+      name: 'complete_previous_step_first',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Scheduled For`
   String get scheduled_for {
     return Intl.message(
@@ -11121,11 +11286,6 @@ class S {
     );
   }
 
-  /// `SpO2`
-  String get spo2_label {
-    return Intl.message('SpO2', name: 'spo2_label', desc: '', args: []);
-  }
-
   /// `Weight`
   String get weight_label {
     return Intl.message('Weight', name: 'weight_label', desc: '', args: []);
@@ -11136,16 +11296,6 @@ class S {
     return Intl.message(
       'Blood Glucose',
       name: 'blood_glucose',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Pain Score`
-  String get pain_score_label {
-    return Intl.message(
-      'Pain Score',
-      name: 'pain_score_label',
       desc: '',
       args: [],
     );
@@ -13121,6 +13271,16 @@ class S {
     );
   }
 
+  /// `e.g. Furosemide`
+  String get medication_name_hint {
+    return Intl.message(
+      'e.g. Furosemide',
+      name: 'medication_name_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Dose Administered`
   String get dose_administered {
     return Intl.message(
@@ -13129,6 +13289,11 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `e.g. 40mg`
+  String get dose_hint {
+    return Intl.message('e.g. 40mg', name: 'dose_hint', desc: '', args: []);
   }
 
   /// `Route`
@@ -13144,6 +13309,41 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `No reaction`
+  String get no_reaction_option {
+    return Intl.message(
+      'No reaction',
+      name: 'no_reaction_option',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dizziness`
+  String get dizziness_option {
+    return Intl.message(
+      'Dizziness',
+      name: 'dizziness_option',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nausea`
+  String get nausea_option {
+    return Intl.message('Nausea', name: 'nausea_option', desc: '', args: []);
+  }
+
+  /// `Itching`
+  String get itching_option {
+    return Intl.message('Itching', name: 'itching_option', desc: '', args: []);
+  }
+
+  /// `BPM`
+  String get bpm_unit {
+    return Intl.message('BPM', name: 'bpm_unit', desc: '', args: []);
   }
 
   /// `Additional clinical notes regarding reaction or administration quirks...`

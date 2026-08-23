@@ -18,18 +18,27 @@ class MedicationAdministrationView extends StatefulWidget {
 
 class _MedicationAdministrationViewState
     extends State<MedicationAdministrationView> {
-  String? _selectedMedication;
   String? _selectedRoute;
+  final _medicationController = TextEditingController();
   final _doseController = TextEditingController();
   final _notesController = TextEditingController();
   final Set<String> _reactions = {};
   final _formKey = GlobalKey<FormState>();
 
-  static const _reactionOptions = [
+  // Stable values sent to the backend - never translated, so the request
+  // payload stays the same regardless of the app's display language.
+  static const _reactionKeys = [
     'No reaction',
     'Dizziness',
     'Nausea',
     'Itching',
+  ];
+
+  List<String> get _reactionLabels => [
+    context.tr.no_reaction_option,
+    context.tr.dizziness_option,
+    context.tr.nausea_option,
+    context.tr.itching_option,
   ];
 
   @override
@@ -40,6 +49,7 @@ class _MedicationAdministrationViewState
 
   @override
   void dispose() {
+    _medicationController.dispose();
     _doseController.dispose();
     _notesController.dispose();
     super.dispose();
@@ -86,9 +96,6 @@ class _MedicationAdministrationViewState
           );
         }
         if (ctx == null) return const SizedBox.shrink();
-        if (_selectedMedication == null && ctx.medicationOptions.isNotEmpty) {
-          _selectedMedication = ctx.medicationOptions.first;
-        }
         if (_selectedRoute == null && ctx.routeOptions.isNotEmpty) {
           _selectedRoute = ctx.routeOptions.first;
         }
@@ -153,7 +160,7 @@ class _MedicationAdministrationViewState
     }
     context.read<MedicationAdminCubit>().confirmAdministration(
       visitId: widget.visitId,
-      medication: _selectedMedication!,
+      medication: _medicationController.text,
       dose: _doseController.text,
       route: _selectedRoute!,
       reactions: _reactions.toList(),
@@ -319,10 +326,13 @@ class _MedicationAdministrationViewState
           ),
           const Divider(height: 24),
           _label(context.tr.medication_name),
-          _dropdown(
-            _selectedMedication,
-            ctx.medicationOptions,
-            (v) => setState(() => _selectedMedication = v),
+          TextFormField(
+            controller: _medicationController,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            validator: (v) => (v == null || v.trim().isEmpty)
+                ? context.tr.required_field
+                : null,
+            decoration: _inputDecoration(context.tr.medication_name_hint),
           ),
           hGap16,
           _label(context.tr.dose_administered),
@@ -332,7 +342,7 @@ class _MedicationAdministrationViewState
             validator: (v) => (v == null || v.trim().isEmpty)
                 ? context.tr.required_field
                 : null,
-            decoration: _inputDecoration('e.g. 40mg'),
+            decoration: _inputDecoration(context.tr.dose_hint),
           ),
           hGap16,
           _label(context.tr.route_label),
@@ -347,11 +357,13 @@ class _MedicationAdministrationViewState
           Wrap(
             spacing: 8.w,
             runSpacing: 8.h,
-            children: _reactionOptions.map((r) {
-              final selected = _reactions.contains(r);
+            children: List.generate(_reactionKeys.length, (i) {
+              final key = _reactionKeys[i];
+              final label = _reactionLabels[i];
+              final selected = _reactions.contains(key);
               return GestureDetector(
                 onTap: () => setState(
-                  () => selected ? _reactions.remove(r) : _reactions.add(r),
+                  () => selected ? _reactions.remove(key) : _reactions.add(key),
                 ),
                 child: Container(
                   padding: EdgeInsets.symmetric(
@@ -370,7 +382,7 @@ class _MedicationAdministrationViewState
                     ),
                   ),
                   child: Text(
-                    r,
+                    label,
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w700,
@@ -381,7 +393,7 @@ class _MedicationAdministrationViewState
                   ),
                 ),
               );
-            }).toList(),
+            }),
           ),
           hGap16,
           TextFormField(
@@ -395,10 +407,7 @@ class _MedicationAdministrationViewState
           ),
           hGap20,
           ElevatedButton.icon(
-            onPressed:
-                (state.isSubmitting ||
-                    _selectedMedication == null ||
-                    _selectedRoute == null)
+            onPressed: (state.isSubmitting || _selectedRoute == null)
                 ? null
                 : () => _submit(context),
             icon: state.isSubmitting
@@ -574,7 +583,7 @@ class _MedicationAdministrationViewState
                   children: [
                     _vitalStat(
                       context.tr.heart_rate_label,
-                      '${ctx.heartRate} BPM',
+                      '${ctx.heartRate} ${context.tr.bpm_unit}',
                     ),
                     _vitalStat(
                       context.tr.blood_pressure_label,

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hospedale_provider_app/core/core.dart';
+import 'package:hospedale_provider_app/features/chat/data/models/chat_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
 import 'package:hospedale_provider_app/features/notifications/data/models/get_notifications_response_model.dart';
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart';
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_state.dart';
@@ -19,6 +22,10 @@ class _NotificationsViewState extends State<NotificationsView> {
   final PaginationScrollController _paginationController =
       PaginationScrollController();
   bool _unreadOnly = false;
+  // The assignment being accepted before navigating to Visit Tracking -
+  // `acceptAssignmentSuccess` only carries a message, not the id, so this
+  // is how the listener knows where to navigate once acceptance succeeds.
+  int? _pendingAcceptVisitId;
 
   @override
   void initState() {
@@ -62,18 +69,63 @@ class _NotificationsViewState extends State<NotificationsView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<NotificationsCubit, NotificationsState>(
-      listener: (context, state) {
-        state.maybeWhen(
-          deleteNotificationSuccess: AppHelper.showToast,
-          deleteNotificationError: (message) =>
-              AppHelper.showToast(message, isError: true),
-          markAsReadSuccess: AppHelper.showToast,
-          markAsReadError: (message) =>
-              AppHelper.showToast(message, isError: true),
-          orElse: () {},
-        );
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<NotificationsCubit, NotificationsState>(
+          listener: (context, state) {
+            state.maybeWhen(
+              deleteNotificationSuccess: AppHelper.showToast,
+              deleteNotificationError: (message) =>
+                  AppHelper.showToast(message, isError: true),
+              markAsReadSuccess: AppHelper.showToast,
+              markAsReadError: (message) =>
+                  AppHelper.showToast(message, isError: true),
+              orElse: () {},
+            );
+          },
+        ),
+        BlocListener<AssignmentsCubit, AssignmentsState>(
+          listener: (context, state) {
+            state.maybeWhen(
+              // A visit only becomes trackable once its assignment is
+              // accepted - visitTrackingPageRoute 404s ("Visit not
+              // found") otherwise, so accept first and navigate only on
+              // success.
+              acceptAssignmentSuccess: (message) {
+                AppHelper.showToast(message);
+                final visitId = _pendingAcceptVisitId;
+                _pendingAcceptVisitId = null;
+                if (visitId != null) {
+                  context.pushNamed(
+                    visitTrackingPageRoute,
+                    arguments: visitId,
+                  );
+                }
+              },
+              acceptAssignmentError: (message) {
+                final visitId = _pendingAcceptVisitId;
+                _pendingAcceptVisitId = null;
+                // The doctor may have already accepted this assignment
+                // through another path (or tapped an already-handled
+                // notification again) - the visit is still trackable in
+                // that case, so don't dead-end on the error.
+                final alreadyAccepted =
+                    message.toLowerCase().contains('no pending assignment') ||
+                    message.toLowerCase().contains('already');
+                if (alreadyAccepted && visitId != null) {
+                  context.pushNamed(
+                    visitTrackingPageRoute,
+                    arguments: visitId,
+                  );
+                  return;
+                }
+                AppHelper.showToast(message, isError: true);
+              },
+              orElse: () {},
+            );
+          },
+        ),
+      ],
       child: Scaffold(
         backgroundColor: context.customColors.scaffoldBackground,
         appBar: _buildAppBar(context),
@@ -558,6 +610,32 @@ class _NotificationsViewState extends State<NotificationsView> {
     );
   }
 
+  /// "New Message from X" notifications carry a `conversation_id` instead
+  /// of a visit/booking id - route straight to the chat rather than through
+  /// the visit-tracking flow used by every other alert kind.
+  ChatModel? _chatModelFrom(NotificationItem notification) {
+    final conversationId = notification.data?.conversationId;
+    final type = (notification.type ?? '').toLowerCase();
+    final isMessage =
+        type.contains('message') || notification.data?.conversationId != null;
+    if (!isMessage || conversationId == null) return null;
+    return ChatModel(
+      id: conversationId,
+      otherUser: ChatUserModel(
+        id: notification.data?.senderId,
+        name: _senderNameFromTitle(
+          notification.title ?? notification.data?.title,
+        ),
+      ),
+    );
+  }
+
+  String? _senderNameFromTitle(String? title) {
+    if (title == null) return null;
+    const prefix = 'New Message from ';
+    return title.startsWith(prefix) ? title.substring(prefix.length) : title;
+  }
+
   void _onCardTap(
     BuildContext context,
     NotificationItem notification,
@@ -567,6 +645,11 @@ class _NotificationsViewState extends State<NotificationsView> {
     if (notification.readAt == null && notification.id != null) {
       context.read<NotificationsCubit>().markOneAsRead(notification.id!);
     }
+    final chat = _chatModelFrom(notification);
+    if (chat != null) {
+      context.pushNamed(chatPageRoute, arguments: chat);
+      return;
+    }
     _handleAction(context, kind, visitId);
   }
 
@@ -574,8 +657,16 @@ class _NotificationsViewState extends State<NotificationsView> {
     switch (kind) {
       case _AlertKind.urgent:
       case _AlertKind.late:
+      case _AlertKind.general:
+        // Covers e.g. "New Booking Assigned" system notifications, which
+        // carry a booking_id (merged into visitId by the caller) but don't
+        // get their own _AlertKind - treated the same as an urgent visit.
+        // The assignment must be accepted before the visit is trackable,
+        // so accept first and navigate once that succeeds (see the
+        // AssignmentsCubit listener above).
         if (visitId != null) {
-          context.pushNamed(visitTrackingPageRoute, arguments: visitId);
+          _pendingAcceptVisitId = visitId;
+          context.read<AssignmentsCubit>().acceptAssignment(visitId);
         }
       case _AlertKind.missing:
         if (visitId != null) {
@@ -583,13 +674,6 @@ class _NotificationsViewState extends State<NotificationsView> {
         }
       case _AlertKind.sos:
         break;
-      case _AlertKind.general:
-        // Covers e.g. "New Booking Assigned" system notifications, which
-        // carry a booking_id (merged into visitId by the caller) but don't
-        // get their own _AlertKind - route the same as an urgent visit.
-        if (visitId != null) {
-          context.pushNamed(visitTrackingPageRoute, arguments: visitId);
-        }
     }
   }
 }

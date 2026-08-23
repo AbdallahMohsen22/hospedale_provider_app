@@ -34,22 +34,74 @@ class NavBar extends StatefulWidget {
 class _NavBarState extends State<NavBar> {
   int _selectedIndex = 0;
 
+  // Owned here (rather than by a BlocProvider's `create:` inside
+  // IndexedStack) so _onItemTapped can refresh each one directly - every
+  // tab view is built once at NavBar mount time and kept alive by
+  // IndexedStack, so a view's own initState() fetch only fires that one
+  // time and never again on later tab visits.
+  final DoctorHomeCubit _doctorHomeCubit = di<DoctorHomeCubit>();
+  final AssignmentsCubit _assignmentsCubit = di<AssignmentsCubit>();
+  final NotificationsCubit _notificationsCubit = di<NotificationsCubit>();
+  final RecentActivityCubit _recentActivityCubit = di<RecentActivityCubit>();
+  final HomeExtrasCubit _homeExtrasCubit = di<HomeExtrasCubit>();
+  final ScheduleCubit _scheduleCubit = di<ScheduleCubit>();
+  final DoctorPatientsCubit _doctorPatientsCubit = di<DoctorPatientsCubit>();
+  final ChatCubit _chatCubit = di<ChatCubit>();
+
+  @override
+  void initState() {
+    super.initState();
+    // Matches the eager loads the old per-tab BlocProvider `create:`
+    // cascades used to do at NavBar's first build.
+    _assignmentsCubit
+      ..getAvailableAssignments()
+      ..getActiveAssignment();
+    _notificationsCubit.getNotifications();
+    _recentActivityCubit.getRecentActivity();
+  }
+
+  @override
+  void dispose() {
+    _doctorHomeCubit.close();
+    _assignmentsCubit.close();
+    _notificationsCubit.close();
+    _recentActivityCubit.close();
+    _homeExtrasCubit.close();
+    _scheduleCubit.close();
+    _doctorPatientsCubit.close();
+    _chatCubit.close();
+    super.dispose();
+  }
+
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
     });
 
-    // Refresh user data when profile tab is selected (index 4)
-    if (index == 4) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          try {
-            context.read<UserCubit>().loadUser();
-          } catch (e) {
-            // Silently handle errors
+    switch (index) {
+      case 0:
+        _doctorHomeCubit.getDoctorHomeData();
+        _assignmentsCubit
+          ..getAvailableAssignments()
+          ..getActiveAssignment();
+        _homeExtrasCubit.loadAll();
+      case 1:
+        _scheduleCubit.getDoctorSchedule();
+      case 2:
+        _chatCubit.getChats();
+      case 3:
+        _doctorPatientsCubit.getDoctorPatients();
+      case 4:
+        // Refresh user data when profile tab is selected
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            try {
+              context.read<UserCubit>().loadUser();
+            } catch (e) {
+              // Silently handle errors
+            }
           }
-        }
-      });
+        });
     }
   }
 
@@ -93,38 +145,24 @@ class _NavBarState extends State<NavBar> {
                   children: [
                     MultiBlocProvider(
                       providers: [
-                        BlocProvider(
-                          create: (context) => di<DoctorHomeCubit>(),
-                        ),
-                        BlocProvider(
-                          create: (context) => di<AssignmentsCubit>()
-                            ..getAvailableAssignments()
-                            ..getActiveAssignment(),
-                        ),
-                        BlocProvider(
-                          create: (context) =>
-                              di<NotificationsCubit>()..getNotifications(),
-                        ),
-                        BlocProvider(
-                          create: (context) =>
-                              di<RecentActivityCubit>()..getRecentActivity(),
-                        ),
-                        BlocProvider(
-                          create: (context) => di<HomeExtrasCubit>(),
-                        ),
+                        BlocProvider.value(value: _doctorHomeCubit),
+                        BlocProvider.value(value: _assignmentsCubit),
+                        BlocProvider.value(value: _notificationsCubit),
+                        BlocProvider.value(value: _recentActivityCubit),
+                        BlocProvider.value(value: _homeExtrasCubit),
                       ],
                       child: const HomeDoctorView(),
                     ),
-                    BlocProvider(
-                      create: (context) => di<ScheduleCubit>(),
+                    BlocProvider.value(
+                      value: _scheduleCubit,
                       child: const ScheduleView(),
                     ),
-                    BlocProvider(
-                      create: (context) => di<ChatCubit>(),
+                    BlocProvider.value(
+                      value: _chatCubit,
                       child: const ChatListView(),
                     ),
-                    BlocProvider(
-                      create: (context) => di<DoctorPatientsCubit>(),
+                    BlocProvider.value(
+                      value: _doctorPatientsCubit,
                       child: const PatientsView(),
                     ),
                     BlocProvider(

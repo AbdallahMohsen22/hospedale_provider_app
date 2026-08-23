@@ -98,10 +98,10 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
               children: [
                 _buildOutcomeSection(),
                 hGap24,
-                if (!_isComplete) ...[
-                  _buildReasonDropdown(),
-                  hGap24,
-                ],
+
+                _buildReasonDropdown(),
+                hGap24,
+
                 Text(
                   context.tr.notes_label,
                   style: TextStyle(

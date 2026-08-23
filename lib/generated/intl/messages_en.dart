@@ -310,6 +310,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "additional_clinical_notes": MessageLookupByLibrary.simpleMessage(
       "Additional clinical notes regarding reaction or administration quirks...",
     ),
+    "additional_notes_hint": MessageLookupByLibrary.simpleMessage(
+      "Enter any additional notes...",
+    ),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
     "addressDetails": MessageLookupByLibrary.simpleMessage("Address Details"),
     "address_details": MessageLookupByLibrary.simpleMessage("Address Details"),
@@ -512,6 +515,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bookmarks": MessageLookupByLibrary.simpleMessage("Favorites"),
     "bp_diastolic_hint": MessageLookupByLibrary.simpleMessage("e.g. 80"),
     "bp_systolic_hint": MessageLookupByLibrary.simpleMessage("e.g. 120"),
+    "bpm_unit": MessageLookupByLibrary.simpleMessage("BPM"),
     "brief": MessageLookupByLibrary.simpleMessage("Brief"),
     "buildingNumber": MessageLookupByLibrary.simpleMessage("Building Number"),
     "busy": MessageLookupByLibrary.simpleMessage("Busy"),
@@ -693,6 +697,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "complete_payment": MessageLookupByLibrary.simpleMessage(
       "Complete Payment",
     ),
+    "complete_previous_step_first": MessageLookupByLibrary.simpleMessage(
+      "Please complete the previous step first.",
+    ),
     "complete_request": MessageLookupByLibrary.simpleMessage(
       "Complete Your Request",
     ),
@@ -720,11 +727,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm_administration": MessageLookupByLibrary.simpleMessage(
       "Confirm Administration",
     ),
+    "confirm_complete_treatment_desc": MessageLookupByLibrary.simpleMessage(
+      "This will mark the treatment as complete for this visit.",
+    ),
     "confirm_continue": MessageLookupByLibrary.simpleMessage(
       "Confirm & Continue",
     ),
     "confirm_location": MessageLookupByLibrary.simpleMessage(
       "Confirm Location",
+    ),
+    "confirm_mark_arrived_desc": MessageLookupByLibrary.simpleMessage(
+      "This will mark you as arrived at the patient\'s location.",
     ),
     "confirm_new_password_hint": MessageLookupByLibrary.simpleMessage(
       "Repeat new password",
@@ -744,6 +757,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "I confirm that I have read and agree to the ",
     ),
     "confirm_request": MessageLookupByLibrary.simpleMessage("Confirm Request"),
+    "confirm_start_treatment_desc": MessageLookupByLibrary.simpleMessage(
+      "This will start the treatment timer for this visit.",
+    ),
     "consent_confirmed": MessageLookupByLibrary.simpleMessage(
       "Consent for treatment confirmed and signed",
     ),
@@ -892,6 +908,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detect_location_error": m3,
     "diabetes": MessageLookupByLibrary.simpleMessage("Diabetes"),
     "diastolic": MessageLookupByLibrary.simpleMessage("Diastolic"),
+    "diastolic_label": MessageLookupByLibrary.simpleMessage("Diastolic"),
     "didntReceiveTheVerificationCoderesendTheVerificationCode":
         MessageLookupByLibrary.simpleMessage(
           "Didn\'t receive the verification code? <a>Resend the verification code</a>",
@@ -907,6 +924,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "distance_tracking_active": MessageLookupByLibrary.simpleMessage(
       "Distance tracking active.",
     ),
+    "dizziness_option": MessageLookupByLibrary.simpleMessage("Dizziness"),
     "doNotLetTheCostStopYou": MessageLookupByLibrary.simpleMessage(
       "Don\'t let the cost stop you... with Cark, we\'ve fixed it for you",
     ),
@@ -942,6 +960,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "dose_administered": MessageLookupByLibrary.simpleMessage(
       "Dose Administered",
     ),
+    "dose_hint": MessageLookupByLibrary.simpleMessage("e.g. 40mg"),
     "down_from": MessageLookupByLibrary.simpleMessage("Down from"),
     "download_pdf": MessageLookupByLibrary.simpleMessage("Download PDF"),
     "drip_rate_caps": MessageLookupByLibrary.simpleMessage(
@@ -1317,6 +1336,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "General Practitioner",
     ),
     "glucose_hint": MessageLookupByLibrary.simpleMessage("e.g. 110"),
+    "glucose_mgdl_label": MessageLookupByLibrary.simpleMessage(
+      "Glucose (mg/dL)",
+    ),
     "gold_member": MessageLookupByLibrary.simpleMessage("GOLD MEMBER"),
     "good": MessageLookupByLibrary.simpleMessage("Good"),
     "good_provider": MessageLookupByLibrary.simpleMessage("Good Provider"),
@@ -1348,6 +1370,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "heart_disease": MessageLookupByLibrary.simpleMessage("Heart Disease"),
     "heart_health": MessageLookupByLibrary.simpleMessage("Heart Health"),
     "heart_oxygen": MessageLookupByLibrary.simpleMessage("Heart & Oxygen"),
+    "heart_rate_bpm_label": MessageLookupByLibrary.simpleMessage(
+      "Heart Rate (BPM)",
+    ),
     "heart_rate_hint": MessageLookupByLibrary.simpleMessage("e.g. 75"),
     "heart_rate_label": MessageLookupByLibrary.simpleMessage("Heart Rate"),
     "heating": MessageLookupByLibrary.simpleMessage("Heating"),
@@ -1452,6 +1477,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Invite Friends",
     ),
     "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
+    "itching_option": MessageLookupByLibrary.simpleMessage("Itching"),
     "iv_fluid_type_caps": MessageLookupByLibrary.simpleMessage("IV FLUID TYPE"),
     "iv_report_submitted": MessageLookupByLibrary.simpleMessage(
       "IV report submitted successfully",
@@ -1630,6 +1656,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Medication administration confirmed",
     ),
     "medication_name": MessageLookupByLibrary.simpleMessage("Medication Name"),
+    "medication_name_hint": MessageLookupByLibrary.simpleMessage(
+      "e.g. Furosemide",
+    ),
     "medication_reconciliation": MessageLookupByLibrary.simpleMessage(
       "Medication Reconciliation",
     ),
@@ -1676,6 +1705,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Missing Report",
     ),
     "missing_reports": MessageLookupByLibrary.simpleMessage("Missing Reports"),
+    "moderate_pain_label": MessageLookupByLibrary.simpleMessage("MODERATE"),
     "modernKitchen": MessageLookupByLibrary.simpleMessage("Modern Kitchen"),
     "mon_short": MessageLookupByLibrary.simpleMessage("MON"),
     "month": MessageLookupByLibrary.simpleMessage("Month"),
@@ -1700,6 +1730,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "national_id_number": MessageLookupByLibrary.simpleMessage(
       "National ID Number",
     ),
+    "nausea_option": MessageLookupByLibrary.simpleMessage("Nausea"),
     "navigate_action": MessageLookupByLibrary.simpleMessage("Navigate"),
     "navigate_label": MessageLookupByLibrary.simpleMessage("Navigate"),
     "need_help_contact": MessageLookupByLibrary.simpleMessage(
@@ -1799,12 +1830,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_options_available": MessageLookupByLibrary.simpleMessage(
       "No options available",
     ),
+    "no_pain_label": MessageLookupByLibrary.simpleMessage("NO PAIN"),
     "no_patients_found": MessageLookupByLibrary.simpleMessage(
       "No patients found",
     ),
     "no_primary_address": MessageLookupByLibrary.simpleMessage(
       "No primary address selected",
     ),
+    "no_reaction_option": MessageLookupByLibrary.simpleMessage("No reaction"),
     "no_recent_payouts": MessageLookupByLibrary.simpleMessage(
       "No recent payouts",
     ),
@@ -1927,6 +1960,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pain_hint": MessageLookupByLibrary.simpleMessage("0 (none) – 10 (worst)"),
     "pain_label": MessageLookupByLibrary.simpleMessage("Pain Level"),
     "pain_score_label": MessageLookupByLibrary.simpleMessage("Pain Score"),
+    "pain_score_required": MessageLookupByLibrary.simpleMessage(
+      "Please select a pain score",
+    ),
     "parking": MessageLookupByLibrary.simpleMessage(
       "Parking (Garage, Driveway, Covered Parking)",
     ),
@@ -2881,6 +2917,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "status": MessageLookupByLibrary.simpleMessage("Status"),
     "status_label": MessageLookupByLibrary.simpleMessage("Status"),
     "status_label_caps": MessageLookupByLibrary.simpleMessage("STATUS"),
+    "status_updates_automatically": MessageLookupByLibrary.simpleMessage(
+      "This step updates automatically and can\'t be changed manually.",
+    ),
     "stc_pay": MessageLookupByLibrary.simpleMessage("STC Pay"),
     "step1": MessageLookupByLibrary.simpleMessage("Step 1 - Complete Booking"),
     "step2": MessageLookupByLibrary.simpleMessage("Step 2 - Select Location"),
@@ -2929,6 +2968,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "support_team_title": MessageLookupByLibrary.simpleMessage("Support Team"),
     "swimmingPool": MessageLookupByLibrary.simpleMessage("Swimming Pool"),
     "systolic": MessageLookupByLibrary.simpleMessage("Systolic"),
+    "systolic_label": MessageLookupByLibrary.simpleMessage("Systolic"),
     "take_photo": MessageLookupByLibrary.simpleMessage("Take Photo"),
     "tap_for_directions": MessageLookupByLibrary.simpleMessage(
       "Tap for directions",
@@ -2952,6 +2992,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "temp_bp": MessageLookupByLibrary.simpleMessage(
       "Temperature & Blood Pressure",
     ),
+    "temp_celsius_label": MessageLookupByLibrary.simpleMessage("Temp (°C)"),
     "temp_hint": MessageLookupByLibrary.simpleMessage("e.g. 37.5"),
     "temp_short": MessageLookupByLibrary.simpleMessage("TEMP"),
     "temperature": MessageLookupByLibrary.simpleMessage("Temperature"),
@@ -3264,6 +3305,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weight_glucose": MessageLookupByLibrary.simpleMessage("Weight & Glucose"),
     "weight_hint": MessageLookupByLibrary.simpleMessage("e.g. 70.5"),
+    "weight_kg_label": MessageLookupByLibrary.simpleMessage("Weight (kg)"),
     "weight_label": MessageLookupByLibrary.simpleMessage("Weight"),
     "welcome": MessageLookupByLibrary.simpleMessage("Welcome to Carak"),
     "welcomeToCarak": MessageLookupByLibrary.simpleMessage("Welcome To Carak"),
@@ -3295,6 +3337,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawal_amount_caps": MessageLookupByLibrary.simpleMessage(
       "WITHDRAWAL AMOUNT",
     ),
+    "worst_pain_label": MessageLookupByLibrary.simpleMessage("WORST PAIN"),
     "would_recommend": MessageLookupByLibrary.simpleMessage(
       "Would you recommend this doctor?",
     ),

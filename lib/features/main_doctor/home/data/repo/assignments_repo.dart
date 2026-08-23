@@ -130,7 +130,10 @@ class AssignmentsRepo {
 
   Future<List<Map<String, dynamic>>> getVisitOutcomeReasons() async {
     final response = await _apiClient.getVisitOutcomeReasons();
-    final raw = response is Map<String, dynamic> ? response['data'] : response;
+    final data = response is Map<String, dynamic> ? response['data'] : null;
+    // Real shape is `{data: {outcomes: [...]}}` - a nested object, not a
+    // bare list directly under `data`.
+    final raw = data is Map<String, dynamic> ? data['outcomes'] : data;
     if (raw is List) {
       return raw.whereType<Map<String, dynamic>>().toList();
     }

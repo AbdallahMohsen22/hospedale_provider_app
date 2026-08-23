@@ -69,6 +69,9 @@ NotificationData _$NotificationDataFromJson(Map<String, dynamic> json) =>
       service: json['service'] as String?,
       scheduledAt: json['scheduled_at'] as String?,
       priority: json['priority'] as String?,
+      conversationId: (json['conversation_id'] as num?)?.toInt(),
+      messageId: (json['message_id'] as num?)?.toInt(),
+      senderId: (json['sender_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$NotificationDataToJson(NotificationData instance) =>
@@ -80,4 +83,7 @@ Map<String, dynamic> _$NotificationDataToJson(NotificationData instance) =>
       'service': instance.service,
       'scheduled_at': instance.scheduledAt,
       'priority': instance.priority,
+      'conversation_id': instance.conversationId,
+      'message_id': instance.messageId,
+      'sender_id': instance.senderId,
     };

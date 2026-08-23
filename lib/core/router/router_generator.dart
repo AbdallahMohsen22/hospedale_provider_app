@@ -165,8 +165,14 @@ class AppRouters {
 
       case notificationsPageRoute:
         return _buildRoute(
-          BlocProvider(
-            create: (context) => di<NotificationsCubit>()..getNotifications(),
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    di<NotificationsCubit>()..getNotifications(),
+              ),
+              BlocProvider(create: (context) => di<AssignmentsCubit>()),
+            ],
             child: const NotificationsView(),
           ),
           isIOS,
