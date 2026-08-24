@@ -5,7 +5,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
-		<string>Hospedale</string>
+		<string>Hospedale Provider</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>
@@ -48,13 +48,22 @@
 		<key>UIStatusBarHidden</key>
 		<false/>
 		<key>NSLocationWhenInUseUsageDescription</key>
-		<string>Hospedale uses your location to show nearby healthcare services and help providers reach you during bookings.</string>
+		<string>Hospedale Provider requires location access to connect you with nearby patients, optimize appointment routing, and track service locations.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-		<string>Hospedale uses your location to show nearby healthcare services and help providers reach you during bookings.</string>
+		<string>Hospedale Provider requires location access to connect you with nearby patients, optimize appointment routing, and update real-time service status.</string>
 		<key>NSLocationAlwaysUsageDescription</key>
-		<string>Hospedale uses your location to show nearby healthcare services and help providers reach you during bookings.</string>
+		<string>Hospedale Provider requires location access to connect you with nearby patients and provide navigation during active provider visits.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Hospedale needs access to your photo library so you can choose a profile picture.</string>
+		<string>Hospedale Provider requires access to your photo library so you can select profile photos and upload verification documents.</string>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>Hospedale Provider requires permission to save photos and generated reports to your photo library.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>Hospedale Provider requires access to your camera to take profile pictures, scan documents, and capture medical attachments.</string>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>fetch</string>
+			<string>remote-notification</string>
+		</array>
 		<key>CFBundleURLTypes</key>
 		<array>
 			<dict>

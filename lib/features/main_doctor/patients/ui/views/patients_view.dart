@@ -108,7 +108,7 @@ class _PatientsViewState extends State<PatientsView> {
                         padding: EdgeInsets.only(
                           left: 16.w,
                           right: 16.w,
-                          bottom: 150.w,
+                          bottom: 100.h,
                         ),
                         itemCount: patients.length,
                         itemBuilder: (context, index) {

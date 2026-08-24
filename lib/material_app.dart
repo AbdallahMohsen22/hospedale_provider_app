@@ -44,54 +44,62 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: Size(
-        Dimensions.designDeviceWidth,
-        Dimensions.designDeviceHeight,
-      ),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (ctx, child) {
-        return MultiBlocProvider(
-          providers: [
-            BlocProvider(create: (_) => di<LocationCubit>()..getLocation()),
-            BlocProvider(create: (_) => di<LanguageCubit>()),
-            BlocProvider(create: (_) => di<UserCubit>()),
-            BlocProvider(create: (_) => di<ThemeCubit>()),
-          ],
-          child: BlocBuilder<LanguageCubit, LanguageState>(
-            builder: (context, langState) {
-              return BlocBuilder<ThemeCubit, ThemeMode>(
-                builder: (context, themeMode) {
-                  return ToastificationWrapper(
-                    child: MaterialApp(
-                      navigatorKey: navigatorKey,
-                      debugShowCheckedModeBanner: false,
-                      theme: AppTheme.lightTheme,
-                      darkTheme: AppTheme.darkTheme,
-                      themeMode: themeMode,
-                      locale: langState.locale,
-                      localizationsDelegates: const [
-                        S.delegate,
-                        CountryLocalizations.delegate,
-                        GlobalMaterialLocalizations.delegate,
-                        GlobalWidgetsLocalizations.delegate,
-                        GlobalCupertinoLocalizations.delegate,
-                      ],
-                      supportedLocales: S.delegate.supportedLocales,
-                      title: UiConstants.appName,
-                      onGenerateRoute: AppRouters.routeGenerator,
-                      navigatorObservers: [RouteLogger()],
-                      home: child,
-                    ),
-                  );
-                },
-              );
-            },
-          ),
-        );
-      },
-      child: widget.mainView,
+    final isTablet =
+        MediaQueryData.fromView(
+          WidgetsBinding.instance.platformDispatcher.views.first,
+        ).size.shortestSide >=
+        600;
+
+      return ScreenUtilInit(
+        designSize: isTablet
+            ? const Size(768, 1024)
+            : Size(
+                Dimensions.designDeviceWidth,
+                Dimensions.designDeviceHeight,
+              ),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (ctx, child) {
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => di<LocationCubit>()..getLocation()),
+              BlocProvider(create: (_) => di<LanguageCubit>()),
+              BlocProvider(create: (_) => di<UserCubit>()),
+              BlocProvider(create: (_) => di<ThemeCubit>()),
+            ],
+            child: BlocBuilder<LanguageCubit, LanguageState>(
+              builder: (context, langState) {
+                return BlocBuilder<ThemeCubit, ThemeMode>(
+                  builder: (context, themeMode) {
+                    return ToastificationWrapper(
+                      child: MaterialApp(
+                        navigatorKey: navigatorKey,
+                        debugShowCheckedModeBanner: false,
+                        theme: AppTheme.lightTheme,
+                        darkTheme: AppTheme.darkTheme,
+                        themeMode: themeMode,
+                        locale: langState.locale,
+                        localizationsDelegates: const [
+                          S.delegate,
+                          CountryLocalizations.delegate,
+                          GlobalMaterialLocalizations.delegate,
+                          GlobalWidgetsLocalizations.delegate,
+                          GlobalCupertinoLocalizations.delegate,
+                        ],
+                        supportedLocales: S.delegate.supportedLocales,
+                        title: UiConstants.appName,
+                        onGenerateRoute: AppRouters.routeGenerator,
+                        navigatorObservers: [RouteLogger()],
+                        home: child,
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          );
+        },
+        child: widget.mainView,
     );
   }
 }

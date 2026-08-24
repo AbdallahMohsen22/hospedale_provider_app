@@ -140,20 +140,25 @@ class _ScheduleViewState extends State<ScheduleView> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              DateFormat('EEEE, MMM d').format(
-                                DateTime(
-                                  _currentMonth.year,
-                                  _currentMonth.month,
-                                  _selectedDay,
+                            Expanded(
+                              child: Text(
+                                DateFormat('EEEE, MMM d').format(
+                                  DateTime(
+                                    _currentMonth.year,
+                                    _currentMonth.month,
+                                    _selectedDay,
+                                  ),
                                 ),
-                              ),
-                              style: TextStyle(
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w800,
-                                color: context.customColors.textPrimary,
+                                style: TextStyle(
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: context.customColors.textPrimary,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
+                            wGap8,
                             InkWell(
                               onTap: () {},
                               child: Text(

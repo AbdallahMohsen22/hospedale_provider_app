@@ -24,7 +24,7 @@ class Responsive {
 class ResponsiveScaffoldBody extends StatelessWidget {
   const ResponsiveScaffoldBody({
     required this.child,
-    this.maxWidth = 480,
+    this.maxWidth = 680,
     super.key,
   });
 

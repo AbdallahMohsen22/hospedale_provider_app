@@ -292,21 +292,36 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStatBox(
-            context.tr.exp_label,
-            "${profile.yearsOfExperience ?? 0} ${context.tr.yrs_capital}",
+          Expanded(
+            child: _buildStatBox(
+              context.tr.exp_label,
+              "${profile.yearsOfExperience ?? 0} ${context.tr.yrs_capital}",
+            ),
           ),
-          _buildStatBox(context.tr.visits_label, "${profile.totalVisits ?? 0}"),
-          //_buildStatBox("LICENSE", profile.licenseNumber ?? "N/A"),
-          _buildStatBox(
-            context.tr.lang_label,
-            (profile.languages != null && profile.languages!.isNotEmpty)
-                ? profile.languages!.join(', ')
-                : context.tr.no_data,
+          wGap8,
+          Expanded(
+            child: _buildStatBox(
+              context.tr.visits_label,
+              "${profile.totalVisits ?? 0}",
+            ),
           ),
-          _buildStatBox(context.tr.earnings_label, "${profile.earnings ?? 0}"),
+          wGap8,
+          Expanded(
+            child: _buildStatBox(
+              context.tr.lang_label,
+              (profile.languages != null && profile.languages!.isNotEmpty)
+                  ? profile.languages!.join(', ')
+                  : context.tr.no_data,
+            ),
+          ),
+          wGap8,
+          Expanded(
+            child: _buildStatBox(
+              context.tr.earnings_label,
+              "${profile.earnings ?? 0}",
+            ),
+          ),
         ],
       ),
     );
@@ -314,8 +329,7 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
 
   Widget _buildStatBox(String label, String value) {
     return Container(
-      width: 75.w,
-      padding: EdgeInsets.symmetric(vertical: 16.h),
+      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 4.w),
       decoration: BoxDecoration(
         color: context.customColors.surface,
         borderRadius: BorderRadius.circular(16.r),
@@ -335,6 +349,8 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
               fontWeight: FontWeight.w800,
               color: context.customColors.textMuted,
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           hGap4,
           Text(
@@ -344,6 +360,8 @@ class _ProfileDoctorViewState extends State<ProfileDoctorView> {
               fontWeight: FontWeight.w800,
               color: context.customColors.textPrimary,
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

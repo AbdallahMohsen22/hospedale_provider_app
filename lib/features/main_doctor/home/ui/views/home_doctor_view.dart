@@ -1274,13 +1274,17 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     ),
                   ),
                   if (activeCase.status != null)
-                    Text(
-                      activeCase.status!.replaceAll('_', ' ').toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w800,
-                        color: context.customColors.textSecondary,
-                        letterSpacing: 0.5,
+                    Flexible(
+                      child: Text(
+                        activeCase.status!.replaceAll('_', ' ').toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.w800,
+                          color: context.customColors.textSecondary,
+                          letterSpacing: 0.5,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                 ],

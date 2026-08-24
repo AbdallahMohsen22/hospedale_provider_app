@@ -38,7 +38,7 @@ class DeviceUtils {
     return MediaQueryData.fromView(
               WidgetsBinding.instance.platformDispatcher.views.first,
             ).size.shortestSide <
-            Dimensions.phoneMaxWidth
+            600
         ? DeviceType.mobile
         : DeviceType.tablet;
   }
