@@ -1295,6 +1295,8 @@
   "active_assignment_caps": "ACTIVE ASSIGNMENT",
   "urgent_alerts_caps": "URGENT ALERTS",
   "recent_activity_caps": "RECENT ACTIVITY",
+  "recent_activity_title": "Recent Activity",
+  "no_recent_activity": "No recent activity yet",
   "no_active_assignment": "No active assignment",
   "available_assignments_caps": "AVAILABLE ASSIGNMENTS",
   "view_all": "View All",

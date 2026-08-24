@@ -424,11 +424,15 @@ class _NotificationsViewState extends State<NotificationsView> {
 
   Widget _buildAlertCard(BuildContext context, NotificationItem notification) {
     final kind = _kindOf(notification);
+    final locale = Localizations.localeOf(context).languageCode;
     final title =
-        notification.title ??
-        notification.data?.title ??
+        notification.localizedTitle(locale) ??
+        notification.data?.localizedTitle(locale) ??
         context.tr.notification;
-    final body = notification.body ?? notification.data?.body ?? '';
+    final body =
+        notification.localizedBody(locale) ??
+        notification.data?.localizedBody(locale) ??
+        '';
     final time = notification.createdAt != null
         ? DateTime.parse(
             notification.createdAt!,

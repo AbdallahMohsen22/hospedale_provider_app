@@ -31,7 +31,14 @@ class NotificationItem {
     this.id,
     this.type,
     this.title,
+    this.titleEn,
+    this.titleAr,
+    this.titleHe,
     this.body,
+    this.bodyEn,
+    this.bodyAr,
+    this.bodyHe,
+    this.actionType,
     this.notifiableType,
     this.notifiableId,
     this.data,
@@ -45,7 +52,22 @@ class NotificationItem {
   final String? id;
   final String? type;
   final String? title;
+  @JsonKey(name: 'title_en')
+  final String? titleEn;
+  @JsonKey(name: 'title_ar')
+  final String? titleAr;
+  @JsonKey(name: 'title_he')
+  final String? titleHe;
   final String? body;
+  @JsonKey(name: 'body_en')
+  final String? bodyEn;
+  @JsonKey(name: 'body_ar')
+  final String? bodyAr;
+  @JsonKey(name: 'body_he')
+  final String? bodyHe;
+
+  @JsonKey(name: 'action_type')
+  final String? actionType;
 
   @JsonKey(name: 'notifiable_type')
   final String? notifiableType;
@@ -65,13 +87,50 @@ class NotificationItem {
   final String? updatedAt;
 
   Map<String, dynamic> toJson() => _$NotificationItemToJson(this);
+
+  String? localizedTitle(String languageCode) => _localizeText(
+    languageCode,
+    ar: titleAr,
+    he: titleHe,
+    en: titleEn,
+    fallback: title,
+  );
+
+  String? localizedBody(String languageCode) => _localizeText(
+    languageCode,
+    ar: bodyAr,
+    he: bodyHe,
+    en: bodyEn,
+    fallback: body,
+  );
+}
+
+/// Picks the response's `_ar`/`_he` variant for the given app language,
+/// falling back to `_en` and then the bare (backend-default) field.
+String? _localizeText(
+  String languageCode, {
+  required String? ar,
+  required String? he,
+  required String? en,
+  required String? fallback,
+}) {
+  if (languageCode == 'ar' && (ar?.isNotEmpty ?? false)) return ar;
+  if (languageCode == 'he' && (he?.isNotEmpty ?? false)) return he;
+  if (en?.isNotEmpty ?? false) return en;
+  return fallback;
 }
 
 @JsonSerializable()
 class NotificationData {
   NotificationData({
     this.title,
+    this.titleEn,
+    this.titleAr,
+    this.titleHe,
     this.body,
+    this.bodyEn,
+    this.bodyAr,
+    this.bodyHe,
     this.visitId,
     this.bookingId,
     this.service,
@@ -85,7 +144,19 @@ class NotificationData {
   factory NotificationData.fromJson(Map<String, dynamic> json) =>
       _$NotificationDataFromJson(json);
   final String? title;
+  @JsonKey(name: 'title_en')
+  final String? titleEn;
+  @JsonKey(name: 'title_ar')
+  final String? titleAr;
+  @JsonKey(name: 'title_he')
+  final String? titleHe;
   final String? body;
+  @JsonKey(name: 'body_en')
+  final String? bodyEn;
+  @JsonKey(name: 'body_ar')
+  final String? bodyAr;
+  @JsonKey(name: 'body_he')
+  final String? bodyHe;
   @JsonKey(name: 'visit_id')
   final int? visitId;
   // "New Booking Assigned" system notifications key the same concept
@@ -106,4 +177,20 @@ class NotificationData {
   final int? senderId;
 
   Map<String, dynamic> toJson() => _$NotificationDataToJson(this);
+
+  String? localizedTitle(String languageCode) => _localizeText(
+    languageCode,
+    ar: titleAr,
+    he: titleHe,
+    en: titleEn,
+    fallback: title,
+  );
+
+  String? localizedBody(String languageCode) => _localizeText(
+    languageCode,
+    ar: bodyAr,
+    he: bodyHe,
+    en: bodyEn,
+    fallback: body,
+  );
 }

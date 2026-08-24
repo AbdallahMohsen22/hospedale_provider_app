@@ -37,6 +37,7 @@ const String visitReportPageRoute = '/visitReport';
 const String ivTreatmentReportPageRoute = '/ivTreatmentReport';
 const String patientProfilePageRoute = '/patientProfile';
 const String availableAssignmentsPageRoute = '/availableAssignments';
+const String recentActivityPageRoute = '/recentActivity';
 const String visitsPageRoute = '/visits';
 const String visitCompletionPageRoute = '/visitCompletion';
 const String visitSummaryPageRoute = '/visitSummary';

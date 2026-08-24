@@ -1773,6 +1773,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_reaction_option": MessageLookupByLibrary.simpleMessage(
       "لا توجد استجابة",
     ),
+    "no_recent_activity": MessageLookupByLibrary.simpleMessage(
+      "لا يوجد نشاط حديث بعد",
+    ),
     "no_recent_payouts": MessageLookupByLibrary.simpleMessage(
       "لا توجد مدفوعات حديثة",
     ),
@@ -2364,6 +2367,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "reasoning_label": MessageLookupByLibrary.simpleMessage("التبرير"),
     "recent_activity_caps": MessageLookupByLibrary.simpleMessage(
+      "النشاط الأخير",
+    ),
+    "recent_activity_title": MessageLookupByLibrary.simpleMessage(
       "النشاط الأخير",
     ),
     "recent_documents": MessageLookupByLibrary.simpleMessage(

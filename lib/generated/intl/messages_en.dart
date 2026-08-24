@@ -1838,6 +1838,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "No primary address selected",
     ),
     "no_reaction_option": MessageLookupByLibrary.simpleMessage("No reaction"),
+    "no_recent_activity": MessageLookupByLibrary.simpleMessage(
+      "No recent activity yet",
+    ),
     "no_recent_payouts": MessageLookupByLibrary.simpleMessage(
       "No recent payouts",
     ),
@@ -2460,6 +2463,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "reasoning_label": MessageLookupByLibrary.simpleMessage("Reasoning"),
     "recent_activity_caps": MessageLookupByLibrary.simpleMessage(
       "RECENT ACTIVITY",
+    ),
+    "recent_activity_title": MessageLookupByLibrary.simpleMessage(
+      "Recent Activity",
     ),
     "recent_documents": MessageLookupByLibrary.simpleMessage(
       "Recent Documents",

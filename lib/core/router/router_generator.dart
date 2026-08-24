@@ -23,6 +23,7 @@ import 'package:hospedale_provider_app/features/main_doctor/home/logic/doctor_ho
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/home_extras_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/recent_activity_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/ui/views/available_assignments_view.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/ui/views/recent_activity_list_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/ui/views/home_doctor_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/logic/schedule_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/logic/doctor_patients_cubit.dart';
@@ -184,6 +185,16 @@ class AppRouters {
           BlocProvider(
             create: (context) => di<AssignmentsCubit>(),
             child: const AvailableAssignmentsView(),
+          ),
+          isIOS,
+          settings,
+        );
+
+      case recentActivityPageRoute:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<RecentActivityCubit>(),
+            child: const RecentActivityListView(),
           ),
           isIOS,
           settings,

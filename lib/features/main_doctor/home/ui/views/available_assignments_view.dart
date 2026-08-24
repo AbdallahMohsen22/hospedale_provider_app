@@ -132,6 +132,9 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
     final patient = visit?.patient;
     final service = visit?.service;
     final address = visit?.address;
+    final serviceName =
+        service?.localizedName(Localizations.localeOf(context).languageCode) ??
+        context.tr.service_label;
 
     DateTime? scheduledAt;
     if (visit?.scheduledAt != null) {
@@ -166,7 +169,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
-                  service?.name ?? context.tr.service_label,
+                  serviceName,
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w800,

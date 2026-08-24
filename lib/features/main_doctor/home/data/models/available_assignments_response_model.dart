@@ -131,15 +131,37 @@ class AddressModel {
 
 @JsonSerializable()
 class ServiceModel {
-  ServiceModel({this.name, this.price, this.durationMinutes});
+  ServiceModel({
+    this.name,
+    this.nameEn,
+    this.nameAr,
+    this.nameHe,
+    this.price,
+    this.durationMinutes,
+  });
 
   factory ServiceModel.fromJson(Map<String, dynamic> json) =>
       _$ServiceModelFromJson(json);
   final String? name;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_he')
+  final String? nameHe;
   @JsonKey(fromJson: servicePriceFromJson)
   final String? price;
   @JsonKey(name: 'duration_minutes')
   final int? durationMinutes;
+
+  /// Picks the response's `_ar`/`_he` variant for the given app language,
+  /// falling back to `_en` and then the bare (backend-default) `name`.
+  String? localizedName(String languageCode) {
+    if (languageCode == 'ar' && (nameAr?.isNotEmpty ?? false)) return nameAr;
+    if (languageCode == 'he' && (nameHe?.isNotEmpty ?? false)) return nameHe;
+    if (nameEn?.isNotEmpty ?? false) return nameEn;
+    return name;
+  }
 }
 
 /// The backend returns `price` as either a JSON number or a string

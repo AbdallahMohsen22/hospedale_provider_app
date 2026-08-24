@@ -61,6 +61,8 @@
   "active_assignment_caps": "משימה פעילה",
   "urgent_alerts_caps": "התראות דחופות",
   "recent_activity_caps": "פעילות אחרונה",
+  "recent_activity_title": "פעילות אחרונה",
+  "no_recent_activity": "אין פעילות אחרונה עדיין",
   "active_bookings": "הזמנות אקטיביות",
   "active_label": "פעיל",
   "ad": "פרסומת",

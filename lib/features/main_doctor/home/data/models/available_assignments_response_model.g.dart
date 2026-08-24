@@ -134,6 +134,9 @@ Map<String, dynamic> _$AddressModelToJson(AddressModel instance) =>
 
 ServiceModel _$ServiceModelFromJson(Map<String, dynamic> json) => ServiceModel(
   name: json['name'] as String?,
+  nameEn: json['name_en'] as String?,
+  nameAr: json['name_ar'] as String?,
+  nameHe: json['name_he'] as String?,
   price: servicePriceFromJson(json['price']),
   durationMinutes: (json['duration_minutes'] as num?)?.toInt(),
 );
@@ -141,6 +144,9 @@ ServiceModel _$ServiceModelFromJson(Map<String, dynamic> json) => ServiceModel(
 Map<String, dynamic> _$ServiceModelToJson(ServiceModel instance) =>
     <String, dynamic>{
       'name': instance.name,
+      'name_en': instance.nameEn,
+      'name_ar': instance.nameAr,
+      'name_he': instance.nameHe,
       'price': instance.price,
       'duration_minutes': instance.durationMinutes,
     };

@@ -9481,6 +9481,26 @@ class S {
     );
   }
 
+  /// `Recent Activity`
+  String get recent_activity_title {
+    return Intl.message(
+      'Recent Activity',
+      name: 'recent_activity_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No recent activity yet`
+  String get no_recent_activity {
+    return Intl.message(
+      'No recent activity yet',
+      name: 'no_recent_activity',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `No active assignment`
   String get no_active_assignment {
     return Intl.message(

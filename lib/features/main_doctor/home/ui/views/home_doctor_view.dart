@@ -17,7 +17,7 @@ import 'package:hospedale_provider_app/features/main_doctor/home/logic/home_extr
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/home_extras_state.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/recent_activity_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/recent_activity_state.dart';
-import 'package:hospedale_provider_app/features/main_doctor/home/data/models/recent_activity_model.dart';
+import 'package:hospedale_provider_app/features/main_doctor/home/ui/views/recent_activity_list_view.dart';
 import 'package:hospedale_provider_app/features/notifications/data/models/get_notifications_response_model.dart';
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart';
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_state.dart';
@@ -617,6 +617,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     final patient = visit?.patient;
     final service = visit?.service;
     final address = visit?.address;
+    final serviceName =
+        service?.localizedName(Localizations.localeOf(context).languageCode) ??
+        context.tr.service_label;
 
     DateTime? scheduledAt;
     if (visit?.scheduledAt != null) {
@@ -687,7 +690,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
           Row(
             children: [
               Text(
-                service?.name ?? context.tr.service_label,
+                serviceName,
                 style: TextStyle(
                   fontSize: 14.sp,
                   color: Colors.white.withValues(alpha: 0.8),
@@ -892,6 +895,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     final visit = assignment.visit;
     final patient = visit?.patient;
     final service = visit?.service;
+    final serviceName =
+        service?.localizedName(Localizations.localeOf(context).languageCode) ??
+        context.tr.service_label;
 
     DateTime? scheduledAt;
     if (visit?.scheduledAt != null) {
@@ -964,7 +970,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         ),
                       ),
                       Text(
-                        service?.name ?? context.tr.service_label,
+                        serviceName,
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: context.customColors.textSecondary,
@@ -1181,6 +1187,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     return BlocBuilder<RecentActivityCubit, RecentActivityState>(
       builder: (context, state) {
         if (state.items.isEmpty) return const SizedBox.shrink();
+        final visible = state.items.take(5).toList();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1195,85 +1202,30 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     color: context.customColors.textPrimary,
                   ),
                 ),
-                Text(
-                  context.tr.view_all,
-                  style: TextStyle(
-                    color: context.customColors.textPrimary,
-                    fontSize: 12.sp,
+                GestureDetector(
+                  onTap: () => context.pushNamed(recentActivityPageRoute),
+                  child: Text(
+                    context.tr.view_all,
+                    style: TextStyle(
+                      color: context.customColors.textPrimary,
+                      fontSize: 12.sp,
+                    ),
                   ),
                 ),
               ],
             ),
             hGap12,
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.r),
-              decoration: BoxDecoration(
-                color: context.customColors.surface,
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(color: context.customColors.border),
-              ),
-              child: Column(
-                children: [
-                  for (var i = 0; i < state.items.length; i++)
-                    _buildRecentActivityRow(
-                      state.items[i],
-                      isLast: i == state.items.length - 1,
-                    ),
+            Column(
+              children: [
+                for (final item in visible) ...[
+                  RecentActivityCard(item: item),
+                  if (item != visible.last) hGap12,
                 ],
-              ),
+              ],
             ),
           ],
         );
       },
-    );
-  }
-
-  Widget _buildRecentActivityRow(
-    RecentActivityItem item, {
-    required bool isLast,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 12.h),
-      decoration: BoxDecoration(
-        border: isLast
-            ? null
-            : Border(
-                bottom: BorderSide(color: context.customColors.border),
-              ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(
-              color: context.customColors.accentBlue,
-              shape: BoxShape.circle,
-            ),
-          ),
-          wGap12,
-          Expanded(
-            child: Text(
-              item.action,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
-                color: context.customColors.textPrimary,
-              ),
-            ),
-          ),
-          if (item.time != null)
-            Text(
-              item.time!.stringFormat(DateFormatType.timeAgo),
-              style: TextStyle(
-                fontSize: 10.sp,
-                color: context.customColors.textMuted,
-              ),
-            ),
-        ],
-      ),
     );
   }
 
@@ -1361,6 +1313,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       builder: (context, state) {
         if (state.aiInsights.isEmpty) return const SizedBox.shrink();
         final insight = state.aiInsights.first;
+        final locale = Localizations.localeOf(context).languageCode;
+        final title = insight.localizedTitle(locale);
+        final content = insight.localizedContent(locale);
         return Container(
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
@@ -1407,9 +1362,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 ],
               ),
               hGap10,
-              if (insight.title.isNotEmpty)
+              if (title.isNotEmpty)
                 Text(
-                  insight.title,
+                  title,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
@@ -1418,7 +1373,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                 ),
               hGap4,
               Text(
-                insight.content,
+                content,
                 style: TextStyle(
                   fontSize: 13.sp,
                   color: Colors.white.withValues(alpha: 0.9),
@@ -1442,6 +1397,10 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
       builder: (context, state) {
         final wellness = state.wellness;
         if (wellness == null) return const SizedBox.shrink();
+        final locale = Localizations.localeOf(context).languageCode;
+        final restRecommendation = wellness.localizedRestRecommendation(
+          locale,
+        );
         return IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1455,9 +1414,9 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                   ),
                 ),
               if (wellness.shiftHours != null &&
-                  wellness.restRecommendation != null)
+                  (restRecommendation?.isNotEmpty ?? false))
                 wGap16,
-              if (wellness.restRecommendation != null)
+              if (restRecommendation?.isNotEmpty ?? false)
                 Expanded(
                   child: Container(
                     padding: EdgeInsets.all(16.r),
@@ -1480,7 +1439,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         ),
                         hGap8,
                         Text(
-                          wellness.restRecommendation!,
+                          restRecommendation!,
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

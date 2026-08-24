@@ -1676,6 +1676,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "לא נבחרה כתובת ראשית",
     ),
     "no_reaction_option": MessageLookupByLibrary.simpleMessage("ללא תגובה"),
+    "no_recent_activity": MessageLookupByLibrary.simpleMessage(
+      "אין פעילות אחרונה עדיין",
+    ),
     "no_recent_payouts": MessageLookupByLibrary.simpleMessage(
       "אין תשלומים אחרונים",
     ),
@@ -2238,6 +2241,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "reasoning_label": MessageLookupByLibrary.simpleMessage("נימוק"),
     "recent_activity_caps": MessageLookupByLibrary.simpleMessage(
+      "פעילות אחרונה",
+    ),
+    "recent_activity_title": MessageLookupByLibrary.simpleMessage(
       "פעילות אחרונה",
     ),
     "recent_documents": MessageLookupByLibrary.simpleMessage("מסמכים אחרונים"),
