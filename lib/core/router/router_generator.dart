@@ -67,6 +67,7 @@ import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/sc
 import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/visit_completion_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/visit_summary_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/visits_view.dart';
+import 'package:hospedale_provider_app/features/main_nurse/visits/data/models/nurse_visit_model.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_cubit.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/ui/views/nurse_visit_detail_view.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/ui/views/schedule_home_visit_view.dart';
@@ -487,10 +488,30 @@ class AppRouters {
 
       /// Nurse Role Routes
       case scheduleHomeVisitPageRoute:
+        final args = settings.arguments;
+        int? patientId;
+        String? patientName;
+        String? serviceName;
+        String? address;
+        if (args is NurseWaitingPatientItem) {
+          patientId = args.id;
+          patientName = args.fullName;
+          serviceName = args.serviceName;
+        } else if (args is Map<String, dynamic>) {
+          patientId = args['patient_id'] as int?;
+          patientName = args['patient_name'] as String?;
+          serviceName = args['service_name'] as String?;
+          address = args['address'] as String?;
+        }
         return _buildRoute(
           BlocProvider(
             create: (context) => di<NurseVisitsCubit>(),
-            child: const ScheduleHomeVisitView(),
+            child: ScheduleHomeVisitView(
+              initialPatientId: patientId,
+              initialPatientName: patientName,
+              initialServiceName: serviceName,
+              initialAddress: address,
+            ),
           ),
           isIOS,
           settings,
