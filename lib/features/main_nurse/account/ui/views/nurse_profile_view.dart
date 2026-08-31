@@ -166,10 +166,10 @@ class _NurseProfileViewState extends State<NurseProfileView> {
                             _buildAvailabilityCard(context),
                             hGap16,
                             _buildSettingsRow(
-                              Icons.notifications_none,
-                              context.tr.notification_preferences_label,
+                              Icons.settings,
+                              context.tr.settings,
                             ),
-                            _buildSettingsRow(
+                            /*_buildSettingsRow(
                               Icons.fingerprint,
                               context.tr.security_biometrics_label,
                             ),
@@ -177,7 +177,7 @@ class _NurseProfileViewState extends State<NurseProfileView> {
                               Icons.help_outline,
                               context.tr.help_support_label,
                               isLast: true,
-                            ),
+                            ),*/
                             hGap100,
                           ],
                         );
@@ -1120,13 +1120,15 @@ class _NurseProfileViewState extends State<NurseProfileView> {
         if (mounted) context.read<NurseProfileCubit>().getProfile();
       },
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 14.h),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           border: isLast
               ? null
               : Border(
                   bottom: BorderSide(color: context.customColors.border),
                 ),
+          borderRadius: BorderRadius.circular(10),
+          color: context.customColors.surface,
         ),
         child: Row(
           children: [
