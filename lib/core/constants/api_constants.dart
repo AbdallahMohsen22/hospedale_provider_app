@@ -258,4 +258,74 @@ class ApiConstants {
   static const doctorSpecializationsApi = "doctor/specializations"; // POST
   static const doctorDeleteSpecializationApi =
       "doctor/specializations/{id}"; // DELETE
+
+  /// Nurse Endpoints
+  // Profile & Shifts
+  static const nurseProfileApi = "nurse/profile"; // GET/PUT
+  static const nurseShiftStatusApi = "nurse/shift/status"; // GET
+  static const nurseShiftClockInApi = "nurse/shift/clock-in"; // POST
+  static const nurseShiftClockOutApi = "nurse/shift/clock-out"; // POST
+  static const nurseAvailabilityApi = "nurse/availability"; // GET/POST
+
+  // Dashboard & Map Route
+  static const nurseDashboardStatsApi = "nurse/dashboard-stats"; // GET
+  static const nurseLiveAreaApi = "nurse/live-area"; // GET
+
+  // Waiting Patients & Quota
+  static const nurseWaitingPatientsApi = "nurse/waiting-patients"; // GET
+  static const nursePatientSearchApi = "nurse/patients/search"; // GET
+  static const nursePatientPackagesApi = "nurse/patients/{id}/packages"; // GET
+  static const nursePatientVerifyIdentityApi =
+      "nurse/patients/{id}/verify-identity"; // POST
+
+  // Visit Scheduling & List
+  static const nurseScheduleVisitApi = "nurse/visits/schedule"; // POST
+  static const nurseVisitsApi = "nurse/visits"; // GET
+  static const nurseVisitCancellationReasonsApi =
+      "nurse/visits/cancellation-reasons"; // GET
+  static const nurseVisitCannotProceedApi =
+      "nurse/visits/{id}/cannot-proceed"; // POST
+
+  // Patient 360 & Pre-Visit
+  static const nurseVisitDetailApi = "nurse/visits/{id}"; // GET
+  static const nursePatientAllergyCrosscheckApi =
+      "nurse/patients/{id}/allergy-crosscheck"; // GET
+  static const nursePatientVitalsHistoryApi =
+      "nurse/patients/{id}/vitals-history"; // GET
+
+  // Workflow State & GPS Tracking
+  static const nurseVisitStatusApi = "nurse/visits/{id}/status"; // PATCH
+  static const nurseVisitLocationApi = "nurse/visits/{id}/location"; // PUT
+
+  // Clinical Documentation & Procedures
+  static const nurseVisitVitalsApi = "nurse/visits/{id}/vitals"; // POST
+  static const nurseVisitTasksApi = "nurse/visits/{id}/tasks"; // GET
+  static const nurseVisitCompleteTaskApi =
+      "nurse/visits/{id}/tasks/{taskId}"; // PATCH
+  static const nurseCataloguesApi = "nurse/catalogues"; // GET
+  static const nurseVisitCannulationApi =
+      "nurse/visits/{id}/cannulation"; // POST
+  static const nurseVisitMedicationsAdministerApi =
+      "nurse/visits/{id}/medications/administer"; // POST
+  static const nurseVisitWoundCareApi = "nurse/visits/{id}/wound-care"; // POST
+  static const nurseVisitPhotosApi = "nurse/visits/{id}/photos"; // GET/POST
+  static const nurseVisitDeletePhotoApi =
+      "nurse/visits/{id}/photos/{photoId}"; // DELETE
+
+  // Emergency SOS & Escalation
+  static const nurseVisitEmergencyApi = "nurse/visits/{id}/emergency"; // POST
+  static const nurseVisitEscalateApi = "nurse/visits/{id}/escalate"; // POST
+
+  // Completion & Quota Deduction
+  static const nurseVisitCompletionStatusApi =
+      "nurse/visits/{id}/completion-status"; // GET
+  static const nurseVisitCompleteApi = "nurse/visits/{id}/complete"; // POST
+  static const nurseVisitReportApi = "nurse/visits/{id}/report"; // POST
+  static const nurseVisitFollowUpApi = "nurse/visits/{id}/follow-up"; // POST
+
+  // Journals & Offline Sync
+  static const nurseJournalFiltersApi = "nurse/journal-filters"; // GET
+  static const nurseJournalsApi = "nurse/journals"; // GET/POST
+  static const nurseJournalDetailApi = "nurse/journals/{id}"; // GET
+  static const nurseSyncOfflineApi = "nurse/sync-offline"; // POST
 }

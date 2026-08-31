@@ -7276,10 +7276,10 @@ class S {
     );
   }
 
-  /// `Search patients by name or ID`
+  /// `Search patients...`
   String get search_patients_hint {
     return Intl.message(
-      'Search patients by name or ID',
+      'Search patients...',
       name: 'search_patients_hint',
       desc: '',
       args: [],
@@ -8176,9 +8176,9 @@ class S {
     );
   }
 
-  /// `CALL`
+  /// `Call`
   String get call_label {
-    return Intl.message('CALL', name: 'call_label', desc: '', args: []);
+    return Intl.message('Call', name: 'call_label', desc: '', args: []);
   }
 
   /// `Message`
@@ -8616,9 +8616,9 @@ class S {
     );
   }
 
-  /// `ID: #HOSP-`
+  /// `ID`
   String get id_prefix {
-    return Intl.message('ID: #HOSP-', name: 'id_prefix', desc: '', args: []);
+    return Intl.message('ID', name: 'id_prefix', desc: '', args: []);
   }
 
   /// `N/A`
@@ -14579,6 +14579,1241 @@ class S {
   /// `Retake`
   String get retake_label {
     return Intl.message('Retake', name: 'retake_label', desc: '', args: []);
+  }
+
+  /// `Dashboard`
+  String get nurse_dashboard_tab {
+    return Intl.message(
+      'Dashboard',
+      name: 'nurse_dashboard_tab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Routes`
+  String get nurse_routes_tab {
+    return Intl.message('Routes', name: 'nurse_routes_tab', desc: '', args: []);
+  }
+
+  /// `Visits`
+  String get nurse_visits_tab {
+    return Intl.message('Visits', name: 'nurse_visits_tab', desc: '', args: []);
+  }
+
+  /// `Clinical`
+  String get nurse_clinical_tab {
+    return Intl.message(
+      'Clinical',
+      name: 'nurse_clinical_tab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account`
+  String get nurse_account_tab {
+    return Intl.message(
+      'Account',
+      name: 'nurse_account_tab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nurse Dashboard`
+  String get nurse_dashboard_title {
+    return Intl.message(
+      'Nurse Dashboard',
+      name: 'nurse_dashboard_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting Patients`
+  String get nurse_dashboard_waiting_patients {
+    return Intl.message(
+      'Waiting Patients',
+      name: 'nurse_dashboard_waiting_patients',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Active Visit`
+  String get nurse_dashboard_active_visit {
+    return Intl.message(
+      'Active Visit',
+      name: 'nurse_dashboard_active_visit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today's Routes`
+  String get nurse_dashboard_todays_routes {
+    return Intl.message(
+      'Today\'s Routes',
+      name: 'nurse_dashboard_todays_routes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not yet available`
+  String get stat_not_available {
+    return Intl.message(
+      'Not yet available',
+      name: 'stat_not_available',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In Progress`
+  String get active_visit_yes {
+    return Intl.message(
+      'In Progress',
+      name: 'active_visit_yes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `None`
+  String get active_visit_none {
+    return Intl.message('None', name: 'active_visit_none', desc: '', args: []);
+  }
+
+  /// `Today's Route`
+  String get routes_title {
+    return Intl.message(
+      'Today\'s Route',
+      name: 'routes_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No visits scheduled for this day`
+  String get no_routes_today {
+    return Intl.message(
+      'No visits scheduled for this day',
+      name: 'no_routes_today',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting Patients`
+  String get waiting_patients_title {
+    return Intl.message(
+      'Waiting Patients',
+      name: 'waiting_patients_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today's queue`
+  String get waiting_patients_subtitle {
+    return Intl.message(
+      'Today\'s queue',
+      name: 'waiting_patients_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Patients Waiting`
+  String get patients_waiting_count {
+    return Intl.message(
+      'Patients Waiting',
+      name: 'patients_waiting_count',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scheduled`
+  String get scheduled_prefix {
+    return Intl.message(
+      'Scheduled',
+      name: 'scheduled_prefix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting`
+  String get waiting_status_label {
+    return Intl.message(
+      'Waiting',
+      name: 'waiting_status_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No patients waiting right now`
+  String get no_waiting_patients {
+    return Intl.message(
+      'No patients waiting right now',
+      name: 'no_waiting_patients',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Schedule a Home Visit`
+  String get schedule_home_visit_title {
+    return Intl.message(
+      'Schedule a Home Visit',
+      name: 'schedule_home_visit_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the details below to schedule a new visit for the patient.`
+  String get schedule_home_visit_subtitle {
+    return Intl.message(
+      'Enter the details below to schedule a new visit for the patient.',
+      name: 'schedule_home_visit_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Visit Details`
+  String get schedule_home_visit_button {
+    return Intl.message(
+      'Save Visit Details',
+      name: 'schedule_home_visit_button',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Patient Name`
+  String get home_visit_patient_label {
+    return Intl.message(
+      'Patient Name',
+      name: 'home_visit_patient_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select or type patient name`
+  String get home_visit_select_patient {
+    return Intl.message(
+      'Select or type patient name',
+      name: 'home_visit_select_patient',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Date`
+  String get home_visit_date_label {
+    return Intl.message(
+      'Start Date',
+      name: 'home_visit_date_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `mm/dd/yyyy`
+  String get home_visit_date_hint {
+    return Intl.message(
+      'mm/dd/yyyy',
+      name: 'home_visit_date_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Time`
+  String get home_visit_time_label {
+    return Intl.message(
+      'Start Time',
+      name: 'home_visit_time_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `--:-- --`
+  String get home_visit_time_hint {
+    return Intl.message(
+      '--:-- --',
+      name: 'home_visit_time_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Visit Notes`
+  String get home_visit_notes_label {
+    return Intl.message(
+      'Visit Notes',
+      name: 'home_visit_notes_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Any specific requirements or preparations...`
+  String get home_visit_notes_hint {
+    return Intl.message(
+      'Any specific requirements or preparations...',
+      name: 'home_visit_notes_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a patient`
+  String get home_visit_select_patient_required {
+    return Intl.message(
+      'Please select a patient',
+      name: 'home_visit_select_patient_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a date`
+  String get home_visit_date_required {
+    return Intl.message(
+      'Please select a date',
+      name: 'home_visit_date_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a time`
+  String get home_visit_time_required {
+    return Intl.message(
+      'Please select a time',
+      name: 'home_visit_time_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home visit scheduling isn't connected to the backend yet - check back soon.`
+  String get home_visit_not_available_yet {
+    return Intl.message(
+      'Home visit scheduling isn\'t connected to the backend yet - check back soon.',
+      name: 'home_visit_not_available_yet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Journal`
+  String get select_journal_title {
+    return Intl.message(
+      'Select Journal',
+      name: 'select_journal_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search and manage patient journals, policies, and departmental records across clinical sites.`
+  String get select_journal_subtitle {
+    return Intl.message(
+      'Search and manage patient journals, policies, and departmental records across clinical sites.',
+      name: 'select_journal_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Site`
+  String get journal_site_label {
+    return Intl.message('Site', name: 'journal_site_label', desc: '', args: []);
+  }
+
+  /// `Department`
+  String get journal_department_label {
+    return Intl.message(
+      'Department',
+      name: 'journal_department_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Site`
+  String get select_site_hint {
+    return Intl.message(
+      'Select Site',
+      name: 'select_site_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Department`
+  String get select_department_hint {
+    return Intl.message(
+      'Select Department',
+      name: 'select_department_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search Results`
+  String get journal_search_results_label {
+    return Intl.message(
+      'Search Results',
+      name: 'journal_search_results_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search by journal name, patient, or policy...`
+  String get clinical_search_hint {
+    return Intl.message(
+      'Search by journal name, patient, or policy...',
+      name: 'clinical_search_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No journals available yet - this feature is coming soon.`
+  String get clinical_not_available_yet {
+    return Intl.message(
+      'No journals available yet - this feature is coming soon.',
+      name: 'clinical_not_available_yet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Logged in as {name}`
+  String nurse_dashboard_greeting(Object name) {
+    return Intl.message(
+      'Logged in as $name',
+      name: 'nurse_dashboard_greeting',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Waiting for a Visit`
+  String get waiting_for_visit_label {
+    return Intl.message(
+      'Waiting for a Visit',
+      name: 'waiting_for_visit_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today's Schedule`
+  String get todays_schedule_label {
+    return Intl.message(
+      'Today\'s Schedule',
+      name: 'todays_schedule_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Patient File`
+  String get patient_file_label {
+    return Intl.message(
+      'Patient File',
+      name: 'patient_file_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search & Records`
+  String get search_records_label {
+    return Intl.message(
+      'Search & Records',
+      name: 'search_records_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Critical`
+  String get critical_label {
+    return Intl.message('Critical', name: 'critical_label', desc: '', args: []);
+  }
+
+  /// `Hospedale Nurse`
+  String get app_brand_name {
+    return Intl.message(
+      'Hospedale Nurse',
+      name: 'app_brand_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search Patient Name, ID, or Case...`
+  String get search_patient_case_hint {
+    return Intl.message(
+      'Search Patient Name, ID, or Case...',
+      name: 'search_patient_case_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Note`
+  String get new_note_label {
+    return Intl.message('New Note', name: 'new_note_label', desc: '', args: []);
+  }
+
+  /// `Scan Meds`
+  String get scan_meds_label {
+    return Intl.message(
+      'Scan Meds',
+      name: 'scan_meds_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No active visit right now`
+  String get no_active_visit_for_action {
+    return Intl.message(
+      'No active visit right now',
+      name: 'no_active_visit_for_action',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today's Tasks`
+  String get todays_tasks_label {
+    return Intl.message(
+      'Today\'s Tasks',
+      name: 'todays_tasks_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Documentation`
+  String get documentation_label {
+    return Intl.message(
+      'Documentation',
+      name: 'documentation_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View All`
+  String get view_all_label {
+    return Intl.message('View All', name: 'view_all_label', desc: '', args: []);
+  }
+
+  /// `Recent Activity`
+  String get recent_activity_label {
+    return Intl.message(
+      'Recent Activity',
+      name: 'recent_activity_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Active Patient Workspace`
+  String get active_patient_workspace_label {
+    return Intl.message(
+      'Active Patient Workspace',
+      name: 'active_patient_workspace_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chart`
+  String get chart_label {
+    return Intl.message('Chart', name: 'chart_label', desc: '', args: []);
+  }
+
+  /// `No active patient right now`
+  String get no_active_patient {
+    return Intl.message(
+      'No active patient right now',
+      name: 'no_active_patient',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Critical Allergies`
+  String get critical_allergies_label {
+    return Intl.message(
+      'Critical Allergies',
+      name: 'critical_allergies_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Current Status`
+  String get current_status_label {
+    return Intl.message(
+      'Current Status',
+      name: 'current_status_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clinical Timeline`
+  String get clinical_timeline_label {
+    return Intl.message(
+      'Clinical Timeline',
+      name: 'clinical_timeline_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not available yet`
+  String get not_available_from_backend {
+    return Intl.message(
+      'Not available yet',
+      name: 'not_available_from_backend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Assigned Patients`
+  String get assigned_patients_label {
+    return Intl.message(
+      'Assigned Patients',
+      name: 'assigned_patients_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total`
+  String get total_suffix {
+    return Intl.message('Total', name: 'total_suffix', desc: '', args: []);
+  }
+
+  /// `ACTIVE`
+  String get active_badge {
+    return Intl.message('ACTIVE', name: 'active_badge', desc: '', args: []);
+  }
+
+  /// `PENDING`
+  String get pending_badge {
+    return Intl.message('PENDING', name: 'pending_badge', desc: '', args: []);
+  }
+
+  /// `My Route`
+  String get my_route_label {
+    return Intl.message('My Route', name: 'my_route_label', desc: '', args: []);
+  }
+
+  /// `Tracking Active`
+  String get tracking_active_label {
+    return Intl.message(
+      'Tracking Active',
+      name: 'tracking_active_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tracking Inactive`
+  String get tracking_inactive_label {
+    return Intl.message(
+      'Tracking Inactive',
+      name: 'tracking_inactive_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Optimize`
+  String get optimize_label {
+    return Intl.message('Optimize', name: 'optimize_label', desc: '', args: []);
+  }
+
+  /// `Route optimization isn't available yet`
+  String get route_optimize_not_available {
+    return Intl.message(
+      'Route optimization isn\'t available yet',
+      name: 'route_optimize_not_available',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Route Progress`
+  String get route_progress_label {
+    return Intl.message(
+      'Route Progress',
+      name: 'route_progress_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Visits`
+  String get total_visits_label {
+    return Intl.message(
+      'Total Visits',
+      name: 'total_visits_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remaining`
+  String get remaining_label {
+    return Intl.message(
+      'Remaining',
+      name: 'remaining_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Est. Time`
+  String get est_time_label {
+    return Intl.message(
+      'Est. Time',
+      name: 'est_time_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Distance`
+  String get total_distance_label {
+    return Intl.message(
+      'Total Distance',
+      name: 'total_distance_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next Visit`
+  String get next_visit_label {
+    return Intl.message(
+      'Next Visit',
+      name: 'next_visit_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This visit may have been removed, reassigned, or is no longer available.`
+  String get visit_not_found_subtitle {
+    return Intl.message(
+      'This visit may have been removed, reassigned, or is no longer available.',
+      name: 'visit_not_found_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something Went Wrong`
+  String get something_went_wrong_label {
+    return Intl.message(
+      'Something Went Wrong',
+      name: 'something_went_wrong_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pending Reports`
+  String get pending_reports_label {
+    return Intl.message(
+      'Pending Reports',
+      name: 'pending_reports_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Urgent Alerts`
+  String get urgent_alerts_label {
+    return Intl.message(
+      'Urgent Alerts',
+      name: 'urgent_alerts_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Active Patients`
+  String get active_patients_label {
+    return Intl.message(
+      'Active Patients',
+      name: 'active_patients_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Patient Files`
+  String get patient_files_label {
+    return Intl.message(
+      'Patient Files',
+      name: 'patient_files_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Completed Visits`
+  String get completed_visits_label {
+    return Intl.message(
+      'Completed Visits',
+      name: 'completed_visits_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `#{position} in Route`
+  String in_route_position(Object position) {
+    return Intl.message(
+      '#$position in Route',
+      name: 'in_route_position',
+      desc: '',
+      args: [position],
+    );
+  }
+
+  /// `Start Visit`
+  String get start_visit_label {
+    return Intl.message(
+      'Start Visit',
+      name: 'start_visit_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View Details`
+  String get view_details_label {
+    return Intl.message(
+      'View Details',
+      name: 'view_details_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get today_tab {
+    return Intl.message('Today', name: 'today_tab', desc: '', args: []);
+  }
+
+  /// `Urgent`
+  String get urgent_tab {
+    return Intl.message('Urgent', name: 'urgent_tab', desc: '', args: []);
+  }
+
+  /// `mi away`
+  String get mi_away_suffix {
+    return Intl.message('mi away', name: 'mi_away_suffix', desc: '', args: []);
+  }
+
+  /// `Scheduled`
+  String get scheduled_status_label {
+    return Intl.message(
+      'Scheduled',
+      name: 'scheduled_status_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No visits match this filter`
+  String get no_stops_for_filter {
+    return Intl.message(
+      'No visits match this filter',
+      name: 'no_stops_for_filter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In Progress`
+  String get in_progress_tab {
+    return Intl.message(
+      'In Progress',
+      name: 'in_progress_tab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Completed`
+  String get completed_tab {
+    return Intl.message('Completed', name: 'completed_tab', desc: '', args: []);
+  }
+
+  /// `Case`
+  String get case_prefix {
+    return Intl.message('Case', name: 'case_prefix', desc: '', args: []);
+  }
+
+  /// `Active Status`
+  String get active_status_label {
+    return Intl.message(
+      'Active Status',
+      name: 'active_status_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Patient Rating`
+  String get patient_rating_label {
+    return Intl.message(
+      'Patient Rating',
+      name: 'patient_rating_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On-Time Rate`
+  String get on_time_rate_label {
+    return Intl.message(
+      'On-Time Rate',
+      name: 'on_time_rate_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Professional Info`
+  String get professional_info_label {
+    return Intl.message(
+      'Professional Info',
+      name: 'professional_info_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Specialties`
+  String get specialties_label {
+    return Intl.message(
+      'Specialties',
+      name: 'specialties_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Experience`
+  String get experience_label {
+    return Intl.message(
+      'Experience',
+      name: 'experience_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{years} Years in Clinical Practice`
+  String years_in_practice(Object years) {
+    return Intl.message(
+      '$years Years in Clinical Practice',
+      name: 'years_in_practice',
+      desc: '',
+      args: [years],
+    );
+  }
+
+  /// `Credentials`
+  String get credentials_label {
+    return Intl.message(
+      'Credentials',
+      name: 'credentials_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage`
+  String get manage_label {
+    return Intl.message('Manage', name: 'manage_label', desc: '', args: []);
+  }
+
+  /// `License`
+  String get license_label {
+    return Intl.message('License', name: 'license_label', desc: '', args: []);
+  }
+
+  /// `Unverified`
+  String get unverified_label {
+    return Intl.message(
+      'Unverified',
+      name: 'unverified_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Availability`
+  String get availability_status_label {
+    return Intl.message(
+      'Availability',
+      name: 'availability_status_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Earnings`
+  String get earnings_section_label {
+    return Intl.message(
+      'Earnings',
+      name: 'earnings_section_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Current Balance`
+  String get current_balance_label {
+    return Intl.message(
+      'Current Balance',
+      name: 'current_balance_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment History`
+  String get payment_history_label {
+    return Intl.message(
+      'Payment History',
+      name: 'payment_history_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notification Preferences`
+  String get notification_preferences_label {
+    return Intl.message(
+      'Notification Preferences',
+      name: 'notification_preferences_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Security & Biometrics`
+  String get security_biometrics_label {
+    return Intl.message(
+      'Security & Biometrics',
+      name: 'security_biometrics_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Help & Support`
+  String get help_support_label {
+    return Intl.message(
+      'Help & Support',
+      name: 'help_support_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `RN`
+  String get nurse_credential_suffix {
+    return Intl.message(
+      'RN',
+      name: 'nurse_credential_suffix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live map isn't available yet`
+  String get map_not_available_yet {
+    return Intl.message(
+      'Live map isn\'t available yet',
+      name: 'map_not_available_yet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address`
+  String get home_visit_address_label {
+    return Intl.message(
+      'Address',
+      name: 'home_visit_address_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This field is required`
+  String get field_required {
+    return Intl.message(
+      'This field is required',
+      name: 'field_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shift`
+  String get shift_label {
+    return Intl.message('Shift', name: 'shift_label', desc: '', args: []);
+  }
+
+  /// `Clock In`
+  String get clock_in_label {
+    return Intl.message('Clock In', name: 'clock_in_label', desc: '', args: []);
+  }
+
+  /// `Clock Out`
+  String get clock_out_label {
+    return Intl.message(
+      'Clock Out',
+      name: 'clock_out_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clocked In`
+  String get clocked_in_label {
+    return Intl.message(
+      'Clocked In',
+      name: 'clocked_in_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clocked Out`
+  String get clocked_out_label {
+    return Intl.message(
+      'Clocked Out',
+      name: 'clocked_out_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No emergency contact on file`
+  String get no_emergency_contact {
+    return Intl.message(
+      'No emergency contact on file',
+      name: 'no_emergency_contact',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On-Call`
+  String get on_call_label {
+    return Intl.message('On-Call', name: 'on_call_label', desc: '', args: []);
+  }
+
+  /// `Available`
+  String get available_label {
+    return Intl.message(
+      'Available',
+      name: 'available_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Record Vitals`
+  String get record_vitals_label {
+    return Intl.message(
+      'Record Vitals',
+      name: 'record_vitals_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Temperature`
+  String get temperature_label {
+    return Intl.message(
+      'Temperature',
+      name: 'temperature_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Oxygen Saturation`
+  String get oxygen_saturation_label {
+    return Intl.message(
+      'Oxygen Saturation',
+      name: 'oxygen_saturation_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get save_label {
+    return Intl.message('Save', name: 'save_label', desc: '', args: []);
+  }
+
+  /// `Cannot Proceed`
+  String get cannot_proceed_label {
+    return Intl.message(
+      'Cannot Proceed',
+      name: 'cannot_proceed_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complete Visit`
+  String get complete_visit_label {
+    return Intl.message(
+      'Complete Visit',
+      name: 'complete_visit_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks`
+  String get tasks_label {
+    return Intl.message('Tasks', name: 'tasks_label', desc: '', args: []);
   }
 }
 

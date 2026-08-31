@@ -11,7 +11,7 @@ import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dar
 import 'package:hospedale_provider_app/features/auth/register/data/models/register_request_body.dart';
 import 'package:hospedale_provider_app/features/auth/register/logic/register_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/register/logic/register_state.dart';
-import 'package:hospedale_provider_app/features/auth/ui/widgets/social_auth_buttons.dart';
+// import 'package:hospedale_provider_app/features/auth/ui/widgets/social_auth_buttons.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -148,15 +148,15 @@ class _RegisterViewState extends State<RegisterView> {
                 children: [
                   Center(
                     child: Container(
-                      padding: EdgeInsets.all(16.r),
+                      //padding: EdgeInsets.all(16.r),
                       decoration: BoxDecoration(
-                        color: context.customColors.surfaceMuted,
+                        //color: context.customColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Image.asset(
                         AppImages.images.appIconAndroid.path,
-                        height: 50.h,
-                        fit: BoxFit.contain,
+                        height: 120.h,
+                        fit: BoxFit.cover,
                       ),
                     ),
                   ),
@@ -249,30 +249,31 @@ class _RegisterViewState extends State<RegisterView> {
                       ),
                     ),
                   ),
-                  hGap20,
-                  Row(
-                    children: [
-                      const Expanded(child: Divider()),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: Text(
-                          context.tr.or_continue_with,
-                          style: CustomTextStyle.kGreyTextStyle.copyWith(
-                            fontSize: 9.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      const Expanded(child: Divider()),
-                    ],
-                  ),
-                  hGap20,
-                  SocialAuthButtons(
-                    appleLabel: context.tr.sign_up_apple,
-                    googleLabel: context.tr.sign_up_google,
-                    appleFirst: false,
-                  ),
-                  hGap24,
+                  // Sign up with Google / Apple - temporarily disabled.
+                  // hGap20,
+                  // Row(
+                  //   children: [
+                  //     const Expanded(child: Divider()),
+                  //     Padding(
+                  //       padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  //       child: Text(
+                  //         context.tr.or_continue_with,
+                  //         style: CustomTextStyle.kGreyTextStyle.copyWith(
+                  //           fontSize: 9.sp,
+                  //           fontWeight: FontWeight.w600,
+                  //         ),
+                  //       ),
+                  //     ),
+                  //     const Expanded(child: Divider()),
+                  //   ],
+                  // ),
+                  // hGap20,
+                  // SocialAuthButtons(
+                  //   appleLabel: context.tr.sign_up_apple,
+                  //   googleLabel: context.tr.sign_up_google,
+                  //   appleFirst: false,
+                  // ),
+                  hGap50,
                 ],
               ),
             ),

@@ -39,50 +39,56 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m8(userName) => "Hello\n<a>${userName}</a>";
 
-  static String m9(date) => "Member since ${date}";
+  static String m9(position) => "#${position} in Route";
 
-  static String m10(name, mins) => "Nurse ${name} is ${mins} mins away";
+  static String m10(date) => "Member since ${date}";
 
-  static String m11(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
+  static String m11(name, mins) => "Nurse ${name} is ${mins} mins away";
 
-  static String m12(dateTime) => "Booked on ${dateTime}";
+  static String m12(name) => "Logged in as ${name}";
 
-  static String m13(id) => "#BK-${id}";
+  static String m13(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
 
-  static String m14(price) => "${price} <a>/Month</a>";
+  static String m14(dateTime) => "Booked on ${dateTime}";
 
-  static String m15(ratingCount) => "${ratingCount} Rating";
+  static String m15(id) => "#BK-${id}";
 
-  static String m16(count) => "${count} ratings";
+  static String m16(price) => "${price} <a>/Month</a>";
 
-  static String m17(name) =>
+  static String m17(ratingCount) => "${ratingCount} Rating";
+
+  static String m18(count) => "${count} ratings";
+
+  static String m19(name) =>
       "Are you sure you want to remove ${name} from your family list?";
 
-  static String m18(count) => "(${count} reviews)";
+  static String m20(count) => "(${count} reviews)";
 
-  static String m19(productId) =>
+  static String m21(productId) =>
       "check out this ad https://akark.coddiv.com/product/${productId}";
 
-  static String m20(date) => "Signed on ${date}";
+  static String m22(date) => "Signed on ${date}";
 
-  static String m21(count) => "${count} SLOTS";
-
-  static String m22(count) =>
-      "${Intl.plural(count, zero: 'just now', one: '1 second ago', other: '${count} seconds ago')}";
-
-  static String m23(count) =>
-      "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
+  static String m23(count) => "${count} SLOTS";
 
   static String m24(count) =>
-      "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
+      "${Intl.plural(count, zero: 'just now', one: '1 second ago', other: '${count} seconds ago')}";
 
   static String m25(count) =>
+      "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
+
+  static String m26(count) =>
+      "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
+
+  static String m27(count) =>
       "${Intl.plural(count, one: '1 minute ago', other: '${count} minutes ago')}";
 
-  static String m26(date) => "Uploaded at ${date}";
+  static String m28(date) => "Uploaded at ${date}";
 
-  static String m27(description, price, id) =>
+  static String m29(description, price, id) =>
       "Hello, I\'m interested in your property *${description}* listed at *${price} IQD*. Could you please provide more details? \nhttps://akark.coddiv.com/product/${id}";
+
+  static String m30(years) => "${years} Years in Clinical Practice";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -241,6 +247,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "active_assignment_caps": MessageLookupByLibrary.simpleMessage(
       "ACTIVE ASSIGNMENT",
     ),
+    "active_badge": MessageLookupByLibrary.simpleMessage("ACTIVE"),
     "active_bookings": MessageLookupByLibrary.simpleMessage("Active Bookings"),
     "active_care_plan": MessageLookupByLibrary.simpleMessage(
       "ACTIVE CARE PLAN",
@@ -250,6 +257,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "Active Documents",
     ),
     "active_label": MessageLookupByLibrary.simpleMessage("ACTIVE"),
+    "active_patient_workspace_label": MessageLookupByLibrary.simpleMessage(
+      "Active Patient Workspace",
+    ),
+    "active_patients_label": MessageLookupByLibrary.simpleMessage(
+      "Active Patients",
+    ),
+    "active_status_label": MessageLookupByLibrary.simpleMessage(
+      "Active Status",
+    ),
+    "active_visit_none": MessageLookupByLibrary.simpleMessage("None"),
+    "active_visit_yes": MessageLookupByLibrary.simpleMessage("In Progress"),
     "ad": MessageLookupByLibrary.simpleMessage("ad"),
     "adDescription": MessageLookupByLibrary.simpleMessage("Ad Description"),
     "adTitle": MessageLookupByLibrary.simpleMessage("Ad Title"),
@@ -374,6 +392,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Apartment Number",
     ),
     "apartment_number_hint": MessageLookupByLibrary.simpleMessage("Apart. #"),
+    "app_brand_name": MessageLookupByLibrary.simpleMessage("Hospedale Nurse"),
     "app_version": MessageLookupByLibrary.simpleMessage("App Version"),
     "appointments_history": MessageLookupByLibrary.simpleMessage(
       "Appointments History",
@@ -410,6 +429,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Assign Substitute",
     ),
     "assigned_label": MessageLookupByLibrary.simpleMessage("Assigned"),
+    "assigned_patients_label": MessageLookupByLibrary.simpleMessage(
+      "Assigned Patients",
+    ),
     "assigned_provider": MessageLookupByLibrary.simpleMessage(
       "Assigned Provider",
     ),
@@ -426,6 +448,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "availability_available": MessageLookupByLibrary.simpleMessage("Available"),
     "availability_busy": MessageLookupByLibrary.simpleMessage("Busy"),
     "availability_offline": MessageLookupByLibrary.simpleMessage("Offline"),
+    "availability_status_label": MessageLookupByLibrary.simpleMessage(
+      "Availability",
+    ),
     "availability_title": MessageLookupByLibrary.simpleMessage("Availability"),
     "available": MessageLookupByLibrary.simpleMessage("Available"),
     "available_assignments_caps": MessageLookupByLibrary.simpleMessage(
@@ -438,6 +463,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "available_for_payout_caps": MessageLookupByLibrary.simpleMessage(
       "AVAILABLE FOR PAYOUT",
     ),
+    "available_label": MessageLookupByLibrary.simpleMessage("Available"),
     "available_label_caps": MessageLookupByLibrary.simpleMessage("AVAILABLE"),
     "available_services": MessageLookupByLibrary.simpleMessage(
       "Available Services",
@@ -535,7 +561,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Call now on Whatsapp",
     ),
     "call_action": MessageLookupByLibrary.simpleMessage("CALL"),
-    "call_label": MessageLookupByLibrary.simpleMessage("CALL"),
+    "call_label": MessageLookupByLibrary.simpleMessage("Call"),
     "call_patient": MessageLookupByLibrary.simpleMessage("Call Patient"),
     "call_patient_button": MessageLookupByLibrary.simpleMessage("Call Patient"),
     "cancel": MessageLookupByLibrary.simpleMessage("cancel"),
@@ -543,6 +569,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cancel_button": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cannot_proceed": MessageLookupByLibrary.simpleMessage("Cannot Proceed"),
     "cannot_proceed_button": MessageLookupByLibrary.simpleMessage(
+      "Cannot Proceed",
+    ),
+    "cannot_proceed_label": MessageLookupByLibrary.simpleMessage(
       "Cannot Proceed",
     ),
     "carChargingStations": MessageLookupByLibrary.simpleMessage(
@@ -556,6 +585,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "card_number": MessageLookupByLibrary.simpleMessage("Card Number"),
     "care_plan_label": MessageLookupByLibrary.simpleMessage("Care Plan"),
     "case_id_label": MessageLookupByLibrary.simpleMessage("Case ID"),
+    "case_prefix": MessageLookupByLibrary.simpleMessage("Case"),
     "cash_label": MessageLookupByLibrary.simpleMessage("Cash"),
     "cash_method": MessageLookupByLibrary.simpleMessage("Cash"),
     "cash_method_desc": MessageLookupByLibrary.simpleMessage(
@@ -580,6 +610,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "change_language": MessageLookupByLibrary.simpleMessage("Change Language"),
     "change_photo": MessageLookupByLibrary.simpleMessage("Change Photo"),
     "changedMyMind": MessageLookupByLibrary.simpleMessage("Changed my mind"),
+    "chart_label": MessageLookupByLibrary.simpleMessage("Chart"),
     "chat": MessageLookupByLibrary.simpleMessage("Chat"),
     "chat_with_doctor": MessageLookupByLibrary.simpleMessage("My Doctor"),
     "chat_with_support": MessageLookupByLibrary.simpleMessage("Support"),
@@ -646,6 +677,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "clinical_insights_history": MessageLookupByLibrary.simpleMessage(
       "Clinical Insights & History",
     ),
+    "clinical_not_available_yet": MessageLookupByLibrary.simpleMessage(
+      "No journals available yet - this feature is coming soon.",
+    ),
     "clinical_notes": MessageLookupByLibrary.simpleMessage("Clinical Notes"),
     "clinical_notes_label": MessageLookupByLibrary.simpleMessage(
       "Clinical Notes",
@@ -657,9 +691,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Access your official medical records, clinical observations, and active prescriptions signed by your clinician.",
     ),
     "clinical_report": MessageLookupByLibrary.simpleMessage("Clinical Report"),
+    "clinical_search_hint": MessageLookupByLibrary.simpleMessage(
+      "Search by journal name, patient, or policy...",
+    ),
+    "clinical_timeline_label": MessageLookupByLibrary.simpleMessage(
+      "Clinical Timeline",
+    ),
     "clinically_signed": MessageLookupByLibrary.simpleMessage(
       "Clinically Signed",
     ),
+    "clock_in_label": MessageLookupByLibrary.simpleMessage("Clock In"),
+    "clock_out_label": MessageLookupByLibrary.simpleMessage("Clock Out"),
+    "clocked_in_label": MessageLookupByLibrary.simpleMessage("Clocked In"),
+    "clocked_out_label": MessageLookupByLibrary.simpleMessage("Clocked Out"),
     "clubhouse": MessageLookupByLibrary.simpleMessage("Clubhouse"),
     "codeResend": MessageLookupByLibrary.simpleMessage(
       "Code Resend Successfully",
@@ -710,7 +754,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "complete_visit_confirm_desc": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to mark this visit as completed? This action cannot be undone.",
     ),
+    "complete_visit_label": MessageLookupByLibrary.simpleMessage(
+      "Complete Visit",
+    ),
     "completed_label": MessageLookupByLibrary.simpleMessage("Completed"),
+    "completed_tab": MessageLookupByLibrary.simpleMessage("Completed"),
+    "completed_visits_label": MessageLookupByLibrary.simpleMessage(
+      "Completed Visits",
+    ),
     "completion_rate": MessageLookupByLibrary.simpleMessage("Completion Rate"),
     "compliance_version": MessageLookupByLibrary.simpleMessage(
       "Compliance Version 4.2.0 • Last updated: October 24, 2023",
@@ -833,14 +884,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Create New Password",
     ),
     "created_at_label": MessageLookupByLibrary.simpleMessage("Created at"),
+    "credentials_label": MessageLookupByLibrary.simpleMessage("Credentials"),
     "credentials_subtitle": MessageLookupByLibrary.simpleMessage(
       "Manage your medical licenses, certifications, and compliance documentation.",
     ),
     "credentials_title": MessageLookupByLibrary.simpleMessage(
       "Professional Credentials",
     ),
+    "critical_allergies_label": MessageLookupByLibrary.simpleMessage(
+      "Critical Allergies",
+    ),
     "critical_lab_result": MessageLookupByLibrary.simpleMessage(
       "Critical Lab Result",
+    ),
+    "critical_label": MessageLookupByLibrary.simpleMessage("Critical"),
+    "current_balance_label": MessageLookupByLibrary.simpleMessage(
+      "Current Balance",
     ),
     "current_medications": MessageLookupByLibrary.simpleMessage(
       "Current Medications",
@@ -849,6 +908,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Current Medications",
     ),
     "current_orders": MessageLookupByLibrary.simpleMessage("Current Orders"),
+    "current_status_label": MessageLookupByLibrary.simpleMessage(
+      "Current Status",
+    ),
     "custom_allergy_name": MessageLookupByLibrary.simpleMessage(
       "Custom Allergy Name",
     ),
@@ -945,6 +1007,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "documentation_forms": MessageLookupByLibrary.simpleMessage(
       "Documentation & Forms",
     ),
+    "documentation_label": MessageLookupByLibrary.simpleMessage(
+      "Documentation",
+    ),
     "documentation_submitted": MessageLookupByLibrary.simpleMessage(
       "Documentation submitted successfully",
     ),
@@ -971,6 +1036,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "earnings_label_caps": MessageLookupByLibrary.simpleMessage(
       "EARNINGS FOR THIS VISIT",
     ),
+    "earnings_section_label": MessageLookupByLibrary.simpleMessage("Earnings"),
     "earnings_stat": MessageLookupByLibrary.simpleMessage("EARNINGS ↗"),
     "earnings_this_visit_caps": MessageLookupByLibrary.simpleMessage(
       "EARNINGS FOR THIS VISIT",
@@ -1198,6 +1264,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "escalation_required_label": MessageLookupByLibrary.simpleMessage(
       "Escalation Required",
     ),
+    "est_time_label": MessageLookupByLibrary.simpleMessage("Est. Time"),
     "estimated_arrival": MessageLookupByLibrary.simpleMessage(
       "Estimated Arrival",
     ),
@@ -1225,6 +1292,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "exceptions_label": MessageLookupByLibrary.simpleMessage("Exceptions"),
     "exp_label": MessageLookupByLibrary.simpleMessage("EXP."),
     "exp_stat": MessageLookupByLibrary.simpleMessage("EXP."),
+    "experience_label": MessageLookupByLibrary.simpleMessage("Experience"),
     "expiring_soon": MessageLookupByLibrary.simpleMessage("Expiring Soon"),
     "expiring_soon_caps": MessageLookupByLibrary.simpleMessage("EXPIRING SOON"),
     "expiry_date": MessageLookupByLibrary.simpleMessage("Expiry Date"),
@@ -1260,6 +1328,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Fetching clinical records...",
     ),
     "field_is_required": MessageLookupByLibrary.simpleMessage(
+      "This field is required",
+    ),
+    "field_required": MessageLookupByLibrary.simpleMessage(
       "This field is required",
     ),
     "file_required": MessageLookupByLibrary.simpleMessage("File is required"),
@@ -1380,6 +1451,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "helloFillInTheDetailsOfYourProperty": MessageLookupByLibrary.simpleMessage(
       "Hello, Fill in the details of your <a>property</a>",
     ),
+    "help_support_label": MessageLookupByLibrary.simpleMessage(
+      "Help & Support",
+    ),
     "help_us_better_care_desc": MessageLookupByLibrary.simpleMessage(
       "Help us provide better care by completing your health profile. This information is kept strictly confidential.",
     ),
@@ -1408,7 +1482,36 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_hospitalization": MessageLookupByLibrary.simpleMessage(
       "Home hospitalization",
     ),
+    "home_visit_address_label": MessageLookupByLibrary.simpleMessage("Address"),
+    "home_visit_date_hint": MessageLookupByLibrary.simpleMessage("mm/dd/yyyy"),
+    "home_visit_date_label": MessageLookupByLibrary.simpleMessage("Start Date"),
+    "home_visit_date_required": MessageLookupByLibrary.simpleMessage(
+      "Please select a date",
+    ),
     "home_visit_label": MessageLookupByLibrary.simpleMessage("Home Visit"),
+    "home_visit_not_available_yet": MessageLookupByLibrary.simpleMessage(
+      "Home visit scheduling isn\'t connected to the backend yet - check back soon.",
+    ),
+    "home_visit_notes_hint": MessageLookupByLibrary.simpleMessage(
+      "Any specific requirements or preparations...",
+    ),
+    "home_visit_notes_label": MessageLookupByLibrary.simpleMessage(
+      "Visit Notes",
+    ),
+    "home_visit_patient_label": MessageLookupByLibrary.simpleMessage(
+      "Patient Name",
+    ),
+    "home_visit_select_patient": MessageLookupByLibrary.simpleMessage(
+      "Select or type patient name",
+    ),
+    "home_visit_select_patient_required": MessageLookupByLibrary.simpleMessage(
+      "Please select a patient",
+    ),
+    "home_visit_time_hint": MessageLookupByLibrary.simpleMessage("--:-- --"),
+    "home_visit_time_label": MessageLookupByLibrary.simpleMessage("Start Time"),
+    "home_visit_time_required": MessageLookupByLibrary.simpleMessage(
+      "Please select a time",
+    ),
     "hospedale_platform": MessageLookupByLibrary.simpleMessage(
       "HOSPEDALE PLATFORM",
     ),
@@ -1443,7 +1546,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "id_photo_captured": MessageLookupByLibrary.simpleMessage(
       "ID photo captured and saved",
     ),
-    "id_prefix": MessageLookupByLibrary.simpleMessage("ID: #HOSP-"),
+    "id_prefix": MessageLookupByLibrary.simpleMessage("ID"),
     "id_verified_caps": MessageLookupByLibrary.simpleMessage("VERIFIED"),
     "identity_verified": MessageLookupByLibrary.simpleMessage(
       "Identity Verified",
@@ -1453,6 +1556,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "imaging_label": MessageLookupByLibrary.simpleMessage("Imaging"),
     "immediate_label": MessageLookupByLibrary.simpleMessage("Immediate"),
     "in_clinic_label": MessageLookupByLibrary.simpleMessage("In-Clinic"),
+    "in_progress_tab": MessageLookupByLibrary.simpleMessage("In Progress"),
+    "in_route_position": m9,
     "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
       "Include property-related images only (optional field)",
     ),
@@ -1495,6 +1600,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "join_network": MessageLookupByLibrary.simpleMessage(
       "Join our healthcare network and start managing your health journey today.",
     ),
+    "journal_department_label": MessageLookupByLibrary.simpleMessage(
+      "Department",
+    ),
+    "journal_search_results_label": MessageLookupByLibrary.simpleMessage(
+      "Search Results",
+    ),
+    "journal_site_label": MessageLookupByLibrary.simpleMessage("Site"),
     "keep_profile_updated_desc": MessageLookupByLibrary.simpleMessage(
       "Keep your profile updated for better care.",
     ),
@@ -1549,6 +1661,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "liability_indemnity_title": MessageLookupByLibrary.simpleMessage(
       "Liability & Indemnity",
     ),
+    "license_label": MessageLookupByLibrary.simpleMessage("License"),
     "live_label": MessageLookupByLibrary.simpleMessage("LIVE"),
     "livingRoom": MessageLookupByLibrary.simpleMessage("Living Room"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading"),
@@ -1607,6 +1720,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "male_label": MessageLookupByLibrary.simpleMessage("Male"),
     "manage_health_profiles": MessageLookupByLibrary.simpleMessage(
       "Manage health profiles and appointments",
+    ),
+    "manage_label": MessageLookupByLibrary.simpleMessage("Manage"),
+    "map_not_available_yet": MessageLookupByLibrary.simpleMessage(
+      "Live map isn\'t available yet",
     ),
     "mark_all_read": MessageLookupByLibrary.simpleMessage("Mark all read"),
     "mark_arrived": MessageLookupByLibrary.simpleMessage("Mark Arrived"),
@@ -1678,7 +1795,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "member_removed_success": MessageLookupByLibrary.simpleMessage(
       "Family member removed successfully",
     ),
-    "member_since": m9,
+    "member_since": m10,
     "member_updated_success": MessageLookupByLibrary.simpleMessage(
       "Family member updated successfully",
     ),
@@ -1697,6 +1814,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Write your first message",
     ),
     "messages_label": MessageLookupByLibrary.simpleMessage("Messages"),
+    "mi_away_suffix": MessageLookupByLibrary.simpleMessage("mi away"),
     "miles_away": MessageLookupByLibrary.simpleMessage("miles away"),
     "min_label": MessageLookupByLibrary.simpleMessage("MIN"),
     "mins_label": MessageLookupByLibrary.simpleMessage("mins"),
@@ -1722,6 +1840,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "My Current Location",
     ),
     "my_location": MessageLookupByLibrary.simpleMessage("My Location"),
+    "my_route_label": MessageLookupByLibrary.simpleMessage("My Route"),
     "my_saved_locations": MessageLookupByLibrary.simpleMessage(
       "My Saved Locations",
     ),
@@ -1745,11 +1864,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "new_assignment_title": MessageLookupByLibrary.simpleMessage(
       "New Assignment",
     ),
+    "new_note_label": MessageLookupByLibrary.simpleMessage("New Note"),
     "new_password": MessageLookupByLibrary.simpleMessage("Enter New Password"),
     "new_password_hint": MessageLookupByLibrary.simpleMessage("HealthPass123"),
     "new_password_label": MessageLookupByLibrary.simpleMessage("New Password"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "next_follow_up": MessageLookupByLibrary.simpleMessage("NEXT FOLLOW-UP"),
+    "next_visit_label": MessageLookupByLibrary.simpleMessage("Next Visit"),
     "nis_currency": MessageLookupByLibrary.simpleMessage("NIS"),
     "nis_label": MessageLookupByLibrary.simpleMessage("NIS"),
     "no": MessageLookupByLibrary.simpleMessage("No"),
@@ -1760,6 +1881,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "no_active_assignment": MessageLookupByLibrary.simpleMessage(
       "No active assignment",
+    ),
+    "no_active_patient": MessageLookupByLibrary.simpleMessage(
+      "No active patient right now",
+    ),
+    "no_active_visit_for_action": MessageLookupByLibrary.simpleMessage(
+      "No active visit right now",
     ),
     "no_address_provided": MessageLookupByLibrary.simpleMessage(
       "No address provided",
@@ -1806,6 +1933,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_doctors_found": MessageLookupByLibrary.simpleMessage(
       "No doctors found",
     ),
+    "no_emergency_contact": MessageLookupByLibrary.simpleMessage(
+      "No emergency contact on file",
+    ),
     "no_feedback_available": MessageLookupByLibrary.simpleMessage(
       "No feedback available.",
     ),
@@ -1850,6 +1980,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_reviews_yet": MessageLookupByLibrary.simpleMessage(
       "No patient reviews yet",
     ),
+    "no_routes_today": MessageLookupByLibrary.simpleMessage(
+      "No visits scheduled for this day",
+    ),
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "No saved locations yet.",
     ),
@@ -1868,11 +2001,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_specific_notes": MessageLookupByLibrary.simpleMessage(
       "No specific notes for this visit.",
     ),
+    "no_stops_for_filter": MessageLookupByLibrary.simpleMessage(
+      "No visits match this filter",
+    ),
     "no_visit_details": MessageLookupByLibrary.simpleMessage(
       "No visit details available",
     ),
     "no_vitals_found": MessageLookupByLibrary.simpleMessage(
       "No vital signs recorded yet.",
+    ),
+    "no_waiting_patients": MessageLookupByLibrary.simpleMessage(
+      "No patients waiting right now",
     ),
     "noiseReductionFeatures": MessageLookupByLibrary.simpleMessage(
       "Noise Reduction Features",
@@ -1881,6 +2020,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "normalAd": MessageLookupByLibrary.simpleMessage("Normal Ad"),
     "normal_label": MessageLookupByLibrary.simpleMessage("Normal"),
     "normal_priority": MessageLookupByLibrary.simpleMessage("NORMAL"),
+    "not_available_from_backend": MessageLookupByLibrary.simpleMessage(
+      "Not available yet",
+    ),
     "not_paid_yet": MessageLookupByLibrary.simpleMessage(
       "Patient has not paid yet",
     ),
@@ -1896,10 +2038,32 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "notes_label": MessageLookupByLibrary.simpleMessage("Notes"),
     "notification": MessageLookupByLibrary.simpleMessage("Notification"),
+    "notification_preferences_label": MessageLookupByLibrary.simpleMessage(
+      "Notification Preferences",
+    ),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "nurse": MessageLookupByLibrary.simpleMessage("Nurse"),
-    "nurse_away": m10,
+    "nurse_account_tab": MessageLookupByLibrary.simpleMessage("Account"),
+    "nurse_away": m11,
+    "nurse_clinical_tab": MessageLookupByLibrary.simpleMessage("Clinical"),
+    "nurse_credential_suffix": MessageLookupByLibrary.simpleMessage("RN"),
+    "nurse_dashboard_active_visit": MessageLookupByLibrary.simpleMessage(
+      "Active Visit",
+    ),
+    "nurse_dashboard_greeting": m12,
+    "nurse_dashboard_tab": MessageLookupByLibrary.simpleMessage("Dashboard"),
+    "nurse_dashboard_title": MessageLookupByLibrary.simpleMessage(
+      "Nurse Dashboard",
+    ),
+    "nurse_dashboard_todays_routes": MessageLookupByLibrary.simpleMessage(
+      "Today\'s Routes",
+    ),
+    "nurse_dashboard_waiting_patients": MessageLookupByLibrary.simpleMessage(
+      "Waiting Patients",
+    ),
+    "nurse_routes_tab": MessageLookupByLibrary.simpleMessage("Routes"),
     "nurse_visit": MessageLookupByLibrary.simpleMessage("Nurse Visit"),
+    "nurse_visits_tab": MessageLookupByLibrary.simpleMessage("Visits"),
     "objective_caps": MessageLookupByLibrary.simpleMessage("OBJECTIVE"),
     "officeAddress": MessageLookupByLibrary.simpleMessage(
       "Real Estate Company address",
@@ -1912,11 +2076,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "offline_caps": MessageLookupByLibrary.simpleMessage("OFFLINE"),
     "oldPassword": MessageLookupByLibrary.simpleMessage("Old Password"),
     "on_call_caps": MessageLookupByLibrary.simpleMessage("ON CALL"),
+    "on_call_label": MessageLookupByLibrary.simpleMessage("On-Call"),
     "on_site_service": MessageLookupByLibrary.simpleMessage("On-Site Service"),
     "on_the_way": MessageLookupByLibrary.simpleMessage("ON THE WAY"),
+    "on_time_rate_label": MessageLookupByLibrary.simpleMessage("On-Time Rate"),
     "online_now": MessageLookupByLibrary.simpleMessage("Online now"),
     "open_maps": MessageLookupByLibrary.simpleMessage("Open Maps"),
     "open_maps_button": MessageLookupByLibrary.simpleMessage("Open Maps"),
+    "optimize_label": MessageLookupByLibrary.simpleMessage("Optimize"),
     "orContinueWith": MessageLookupByLibrary.simpleMessage("OR CONTINUE WITH"),
     "or_continue_with": MessageLookupByLibrary.simpleMessage(
       "OR CONTINUE WITH",
@@ -1944,7 +2111,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Other Observations",
     ),
     "others": MessageLookupByLibrary.simpleMessage("Others"),
-    "otpIsSendTo": m11,
+    "otpIsSendTo": m13,
     "otpMustBe6Digits": MessageLookupByLibrary.simpleMessage(
       "OTP must be 6 digits",
     ),
@@ -1957,6 +2124,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "outdoorSeating": MessageLookupByLibrary.simpleMessage("Outdoor Seating"),
     "oxygen_sat_label": MessageLookupByLibrary.simpleMessage("Oxygen Sat."),
     "oxygen_sat_short": MessageLookupByLibrary.simpleMessage("SPO2"),
+    "oxygen_saturation_label": MessageLookupByLibrary.simpleMessage(
+      "Oxygen Saturation",
+    ),
     "packages": MessageLookupByLibrary.simpleMessage("Packages"),
     "paid": MessageLookupByLibrary.simpleMessage("Paid"),
     "paid_status": MessageLookupByLibrary.simpleMessage("PAID"),
@@ -2031,6 +2201,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "patient_feedback": MessageLookupByLibrary.simpleMessage(
       "Patient Feedback",
     ),
+    "patient_file_label": MessageLookupByLibrary.simpleMessage("Patient File"),
+    "patient_files_label": MessageLookupByLibrary.simpleMessage(
+      "Patient Files",
+    ),
     "patient_info_label": MessageLookupByLibrary.simpleMessage("Patient Info"),
     "patient_information_label": MessageLookupByLibrary.simpleMessage(
       "Patient Information",
@@ -2044,6 +2218,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "patient_profile_title": MessageLookupByLibrary.simpleMessage(
       "Patient Profile",
+    ),
+    "patient_rating_label": MessageLookupByLibrary.simpleMessage(
+      "Patient Rating",
     ),
     "patient_reaction_log": MessageLookupByLibrary.simpleMessage(
       "Patient Reaction Log",
@@ -2061,12 +2238,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "patients": MessageLookupByLibrary.simpleMessage("Patients"),
     "patients_label": MessageLookupByLibrary.simpleMessage("Patients"),
     "patients_title": MessageLookupByLibrary.simpleMessage("Patients"),
+    "patients_waiting_count": MessageLookupByLibrary.simpleMessage(
+      "Patients Waiting",
+    ),
     "pay_now": MessageLookupByLibrary.simpleMessage("Pay Now"),
     "payment_back_to_home": MessageLookupByLibrary.simpleMessage(
       "Back to Home",
     ),
-    "payment_booked_on": m12,
-    "payment_booking_ref": m13,
+    "payment_booked_on": m14,
+    "payment_booking_ref": m15,
     "payment_booking_summary": MessageLookupByLibrary.simpleMessage(
       "Booking Summary",
     ),
@@ -2078,6 +2258,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "payment_details": MessageLookupByLibrary.simpleMessage("Payment Details"),
     "payment_dispatch_label": MessageLookupByLibrary.simpleMessage("DISPATCH"),
+    "payment_history_label": MessageLookupByLibrary.simpleMessage(
+      "Payment History",
+    ),
     "payment_info": MessageLookupByLibrary.simpleMessage("Payment Information"),
     "payment_label": MessageLookupByLibrary.simpleMessage("Payment"),
     "payment_method": MessageLookupByLibrary.simpleMessage("Payment Method"),
@@ -2120,8 +2303,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "payout_to_bank": MessageLookupByLibrary.simpleMessage("Payout to Bank"),
     "pending": MessageLookupByLibrary.simpleMessage("Pending"),
+    "pending_badge": MessageLookupByLibrary.simpleMessage("PENDING"),
     "pending_label": MessageLookupByLibrary.simpleMessage("Pending"),
     "pending_payout_label": MessageLookupByLibrary.simpleMessage("Pending"),
+    "pending_reports_label": MessageLookupByLibrary.simpleMessage(
+      "Pending Reports",
+    ),
     "pending_verification": MessageLookupByLibrary.simpleMessage(
       "Verification Pending",
     ),
@@ -2290,7 +2477,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "priceMustBeAdded": MessageLookupByLibrary.simpleMessage(
       "Price must be added",
     ),
-    "pricePerMonth": m14,
+    "pricePerMonth": m16,
     "price_breakdown_header": MessageLookupByLibrary.simpleMessage(
       "PRICE BREAKDOWN",
     ),
@@ -2359,6 +2546,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "professional_credentials": MessageLookupByLibrary.simpleMessage(
       "Professional Credentials",
     ),
+    "professional_info_label": MessageLookupByLibrary.simpleMessage(
+      "Professional Info",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "profile_setup": MessageLookupByLibrary.simpleMessage("Profile Setup"),
     "profile_setup_title": MessageLookupByLibrary.simpleMessage(
@@ -2421,9 +2611,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "rate_experience": MessageLookupByLibrary.simpleMessage(
       "Rate Your Experience",
     ),
-    "rating": m15,
+    "rating": m17,
     "ratings": MessageLookupByLibrary.simpleMessage("Ratings"),
-    "ratings_count": m16,
+    "ratings_count": m18,
     "reaction_desc_label": MessageLookupByLibrary.simpleMessage(
       "Reaction Description",
     ),
@@ -2464,6 +2654,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "recent_activity_caps": MessageLookupByLibrary.simpleMessage(
       "RECENT ACTIVITY",
     ),
+    "recent_activity_label": MessageLookupByLibrary.simpleMessage(
+      "Recent Activity",
+    ),
     "recent_activity_title": MessageLookupByLibrary.simpleMessage(
       "Recent Activity",
     ),
@@ -2485,6 +2678,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "receptionArea": MessageLookupByLibrary.simpleMessage("Reception Area"),
     "record_vitals": MessageLookupByLibrary.simpleMessage("Record Vitals"),
+    "record_vitals_label": MessageLookupByLibrary.simpleMessage(
+      "Record Vitals",
+    ),
     "recorded_at": MessageLookupByLibrary.simpleMessage("Recorded At"),
     "recyclingServices": MessageLookupByLibrary.simpleMessage(
       "Recycling Services",
@@ -2553,6 +2749,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "relationship_spouse": MessageLookupByLibrary.simpleMessage("Spouse"),
     "relationship_uncle": MessageLookupByLibrary.simpleMessage("Uncle"),
     "relationship_wife": MessageLookupByLibrary.simpleMessage("Wife"),
+    "remaining_label": MessageLookupByLibrary.simpleMessage("Remaining"),
     "rememberMe": MessageLookupByLibrary.simpleMessage("Remember Me"),
     "remember_me": MessageLookupByLibrary.simpleMessage("Remember Me"),
     "remember_password_q": MessageLookupByLibrary.simpleMessage(
@@ -2560,7 +2757,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "remove": MessageLookupByLibrary.simpleMessage("Remove"),
     "remove_member": MessageLookupByLibrary.simpleMessage("Remove Member"),
-    "remove_member_confirm": m17,
+    "remove_member_confirm": m19,
     "rent": MessageLookupByLibrary.simpleMessage("Rent"),
     "rentalPrice": MessageLookupByLibrary.simpleMessage("Rental price"),
     "report_description": MessageLookupByLibrary.simpleMessage(
@@ -2625,10 +2822,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "review_submitted": MessageLookupByLibrary.simpleMessage(
       "Review submitted successfully",
     ),
-    "reviews_count": m18,
+    "reviews_count": m20,
     "role": MessageLookupByLibrary.simpleMessage("Role"),
     "rooftopDeck": MessageLookupByLibrary.simpleMessage("Rooftop Deck"),
     "route_label": MessageLookupByLibrary.simpleMessage("Route"),
+    "route_optimize_not_available": MessageLookupByLibrary.simpleMessage(
+      "Route optimization isn\'t available yet",
+    ),
+    "route_progress_label": MessageLookupByLibrary.simpleMessage(
+      "Route Progress",
+    ),
+    "routes_title": MessageLookupByLibrary.simpleMessage("Today\'s Route"),
     "routine_label": MessageLookupByLibrary.simpleMessage("Routine"),
     "safety_concern": MessageLookupByLibrary.simpleMessage("Safety concern"),
     "saled": MessageLookupByLibrary.simpleMessage("Saled"),
@@ -2639,6 +2843,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_changes": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "save_changes_button": MessageLookupByLibrary.simpleMessage("Save Changes"),
     "save_draft": MessageLookupByLibrary.simpleMessage("Save Draft"),
+    "save_label": MessageLookupByLibrary.simpleMessage("Save"),
     "save_location_btn": MessageLookupByLibrary.simpleMessage("Save Location"),
     "save_member": MessageLookupByLibrary.simpleMessage("Save Member"),
     "save_slot": MessageLookupByLibrary.simpleMessage("Save Slot"),
@@ -2650,8 +2855,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "scan_id_with_camera": MessageLookupByLibrary.simpleMessage(
       "Scan with Camera",
     ),
+    "scan_meds_label": MessageLookupByLibrary.simpleMessage("Scan Meds"),
     "scan_patient_id": MessageLookupByLibrary.simpleMessage("Scan Patient ID"),
     "schedule": MessageLookupByLibrary.simpleMessage("Schedule"),
+    "schedule_home_visit_button": MessageLookupByLibrary.simpleMessage(
+      "Save Visit Details",
+    ),
+    "schedule_home_visit_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Enter the details below to schedule a new visit for the patient.",
+    ),
+    "schedule_home_visit_title": MessageLookupByLibrary.simpleMessage(
+      "Schedule a Home Visit",
+    ),
     "schedule_label": MessageLookupByLibrary.simpleMessage("Schedule"),
     "schedule_new_absence": MessageLookupByLibrary.simpleMessage(
       "Schedule New Absence",
@@ -2667,14 +2882,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Scheduled For",
     ),
     "scheduled_label": MessageLookupByLibrary.simpleMessage("Scheduled"),
+    "scheduled_prefix": MessageLookupByLibrary.simpleMessage("Scheduled"),
+    "scheduled_status_label": MessageLookupByLibrary.simpleMessage("Scheduled"),
     "scribing_live": MessageLookupByLibrary.simpleMessage("Scribing Live..."),
     "scrollForMore": MessageLookupByLibrary.simpleMessage("Scroll for more"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "searchFor": MessageLookupByLibrary.simpleMessage("Search for..."),
     "searchNow": MessageLookupByLibrary.simpleMessage("Search now"),
     "search_location": MessageLookupByLibrary.simpleMessage("Search"),
+    "search_patient_case_hint": MessageLookupByLibrary.simpleMessage(
+      "Search Patient Name, ID, or Case...",
+    ),
     "search_patients_hint": MessageLookupByLibrary.simpleMessage(
-      "Search patients by name or ID",
+      "Search patients...",
+    ),
+    "search_records_label": MessageLookupByLibrary.simpleMessage(
+      "Search & Records",
     ),
     "second_step": MessageLookupByLibrary.simpleMessage("Second Step"),
     "seconds": MessageLookupByLibrary.simpleMessage("seconds"),
@@ -2692,6 +2915,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Security Services",
     ),
     "securitySystem": MessageLookupByLibrary.simpleMessage("Security System"),
+    "security_biometrics_label": MessageLookupByLibrary.simpleMessage(
+      "Security & Biometrics",
+    ),
     "security_checklist_title": MessageLookupByLibrary.simpleMessage(
       "SECURITY CHECKLIST",
     ),
@@ -2729,6 +2955,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "select_date": MessageLookupByLibrary.simpleMessage(
       "Please select your date of birth",
     ),
+    "select_department_hint": MessageLookupByLibrary.simpleMessage(
+      "Select Department",
+    ),
     "select_dob": MessageLookupByLibrary.simpleMessage(
       "Please select date of birth",
     ),
@@ -2745,6 +2974,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select a fluid type",
     ),
     "select_hint": MessageLookupByLibrary.simpleMessage("Select"),
+    "select_journal_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Search and manage patient journals, policies, and departmental records across clinical sites.",
+    ),
+    "select_journal_title": MessageLookupByLibrary.simpleMessage(
+      "Select Journal",
+    ),
     "select_lab_tests": MessageLookupByLibrary.simpleMessage(
       "Select Laboratory Tests",
     ),
@@ -2765,6 +3000,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "select_service_first": MessageLookupByLibrary.simpleMessage(
       "Please select a service first",
     ),
+    "select_site_hint": MessageLookupByLibrary.simpleMessage("Select Site"),
     "select_specific_area": MessageLookupByLibrary.simpleMessage(
       "SELECT SPECIFIC AREA",
     ),
@@ -2826,7 +3062,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "severity_title": MessageLookupByLibrary.simpleMessage("Severity"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("Sewage System"),
     "share": MessageLookupByLibrary.simpleMessage("Share"),
-    "shareLink": m19,
+    "shareLink": m21,
     "share_love": MessageLookupByLibrary.simpleMessage(
       "Share the love, get rewards",
     ),
@@ -2836,6 +3072,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sharedGym": MessageLookupByLibrary.simpleMessage("Shared Gym"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("Shared Pool"),
     "shift_hours_label": MessageLookupByLibrary.simpleMessage("Shift Hours"),
+    "shift_label": MessageLookupByLibrary.simpleMessage("Shift"),
     "show_profile_in_discovery": MessageLookupByLibrary.simpleMessage(
       "Show your profile in discovery results",
     ),
@@ -2864,12 +3101,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "signature_is_required": MessageLookupByLibrary.simpleMessage(
       "Signature is required",
     ),
-    "signed_on": m20,
+    "signed_on": m22,
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
     "slots_added_success": MessageLookupByLibrary.simpleMessage(
       "Slots added successfully",
     ),
-    "slots_count_caps": m21,
+    "slots_count_caps": m23,
     "slots_label_caps": MessageLookupByLibrary.simpleMessage("SLOTS"),
     "smartHomeFeatures": MessageLookupByLibrary.simpleMessage(
       "Smart Home Features",
@@ -2881,6 +3118,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "solarPower": MessageLookupByLibrary.simpleMessage("Solar Power"),
     "sold": MessageLookupByLibrary.simpleMessage("Sold"),
+    "something_went_wrong_label": MessageLookupByLibrary.simpleMessage(
+      "Something Went Wrong",
+    ),
     "spare_parts": MessageLookupByLibrary.simpleMessage("Spare Parts"),
     "special_notes_hint": MessageLookupByLibrary.simpleMessage(
       "Any special notes or instructions?",
@@ -2891,6 +3131,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "specializations_label": MessageLookupByLibrary.simpleMessage(
       "Specializations",
     ),
+    "specialties_label": MessageLookupByLibrary.simpleMessage("Specialties"),
     "specific_tasks_caps": MessageLookupByLibrary.simpleMessage(
       "SPECIFIC TASKS",
     ),
@@ -2919,7 +3160,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "start_visit": MessageLookupByLibrary.simpleMessage("Start Visit"),
     "start_visit_button": MessageLookupByLibrary.simpleMessage("Start Visit"),
+    "start_visit_label": MessageLookupByLibrary.simpleMessage("Start Visit"),
     "stat_label": MessageLookupByLibrary.simpleMessage("STAT"),
+    "stat_not_available": MessageLookupByLibrary.simpleMessage(
+      "Not yet available",
+    ),
     "status": MessageLookupByLibrary.simpleMessage("Status"),
     "status_label": MessageLookupByLibrary.simpleMessage("Status"),
     "status_label_caps": MessageLookupByLibrary.simpleMessage("STATUS"),
@@ -2981,6 +3226,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tap_to_scan_id": MessageLookupByLibrary.simpleMessage("Tap to scan ID"),
     "task_adherence": MessageLookupByLibrary.simpleMessage("Task Adherence"),
+    "tasks_label": MessageLookupByLibrary.simpleMessage("Tasks"),
     "tax_included_label": MessageLookupByLibrary.simpleMessage("Tax included"),
     "technical_support": MessageLookupByLibrary.simpleMessage(
       "Technical Support",
@@ -3002,6 +3248,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "temp_hint": MessageLookupByLibrary.simpleMessage("e.g. 37.5"),
     "temp_short": MessageLookupByLibrary.simpleMessage("TEMP"),
     "temperature": MessageLookupByLibrary.simpleMessage("Temperature"),
+    "temperature_label": MessageLookupByLibrary.simpleMessage("Temperature"),
     "tennisBasketballCourt": MessageLookupByLibrary.simpleMessage(
       "Tennis/Basketball Court",
     ),
@@ -3030,10 +3277,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("Third Step"),
     "thu_short": MessageLookupByLibrary.simpleMessage("THU"),
     "tiktok": MessageLookupByLibrary.simpleMessage("TikTok"),
-    "timeAgo": m22,
-    "timeAgoDay": m23,
-    "timeAgoHour": m24,
-    "timeAgoMinute": m25,
+    "timeAgo": m24,
+    "timeAgoDay": m25,
+    "timeAgoHour": m26,
+    "timeAgoMinute": m27,
     "time_future": MessageLookupByLibrary.simpleMessage(
       "Selected time must be in the future",
     ),
@@ -3046,12 +3293,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "title_required": MessageLookupByLibrary.simpleMessage("Title is required"),
     "today_goal_caps": MessageLookupByLibrary.simpleMessage("TODAY\'S GOAL"),
     "today_label": MessageLookupByLibrary.simpleMessage("Today"),
+    "today_tab": MessageLookupByLibrary.simpleMessage("Today"),
+    "todays_schedule_label": MessageLookupByLibrary.simpleMessage(
+      "Today\'s Schedule",
+    ),
+    "todays_tasks_label": MessageLookupByLibrary.simpleMessage(
+      "Today\'s Tasks",
+    ),
     "total": MessageLookupByLibrary.simpleMessage("Total"),
     "totalCost": MessageLookupByLibrary.simpleMessage("Total Cost"),
     "totalVat": MessageLookupByLibrary.simpleMessage("Total (VAT)"),
     "total_amount_label": MessageLookupByLibrary.simpleMessage("Total Amount"),
     "total_caps": MessageLookupByLibrary.simpleMessage("TOTAL"),
     "total_cost": MessageLookupByLibrary.simpleMessage("Total Cost"),
+    "total_distance_label": MessageLookupByLibrary.simpleMessage(
+      "Total Distance",
+    ),
     "total_earnings_mtd": MessageLookupByLibrary.simpleMessage(
       "Total Earnings (MTD)",
     ),
@@ -3061,7 +3318,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "total_service_cost_with_vat": MessageLookupByLibrary.simpleMessage(
       "Total Service Cost (with VAT)",
     ),
+    "total_suffix": MessageLookupByLibrary.simpleMessage("Total"),
+    "total_visits_label": MessageLookupByLibrary.simpleMessage("Total Visits"),
     "track_order": MessageLookupByLibrary.simpleMessage("Track Order"),
+    "tracking_active_label": MessageLookupByLibrary.simpleMessage(
+      "Tracking Active",
+    ),
+    "tracking_inactive_label": MessageLookupByLibrary.simpleMessage(
+      "Tracking Inactive",
+    ),
     "trade": MessageLookupByLibrary.simpleMessage("Trade"),
     "trashCollection": MessageLookupByLibrary.simpleMessage("Trash Collection"),
     "treating_label": MessageLookupByLibrary.simpleMessage("Treating"),
@@ -3102,6 +3367,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "unpaid": MessageLookupByLibrary.simpleMessage("Unpaid"),
     "unpaid_status": MessageLookupByLibrary.simpleMessage("UNPAID"),
     "unread_only": MessageLookupByLibrary.simpleMessage("Unread Only"),
+    "unverified_label": MessageLookupByLibrary.simpleMessage("Unverified"),
     "upcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
     "upcoming_label": MessageLookupByLibrary.simpleMessage("Upcoming"),
     "upcoming_tab": MessageLookupByLibrary.simpleMessage("Upcoming"),
@@ -3138,10 +3404,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload_symptom_photo": MessageLookupByLibrary.simpleMessage(
       "Upload Symptom Photo",
     ),
-    "uploaded_at_label": m26,
+    "uploaded_at_label": m28,
     "uploading_label": MessageLookupByLibrary.simpleMessage("Uploading..."),
     "urgent_alerts_caps": MessageLookupByLibrary.simpleMessage("URGENT ALERTS"),
+    "urgent_alerts_label": MessageLookupByLibrary.simpleMessage(
+      "Urgent Alerts",
+    ),
     "urgent_label": MessageLookupByLibrary.simpleMessage("Urgent"),
+    "urgent_tab": MessageLookupByLibrary.simpleMessage("Urgent"),
     "urgent_visit_label": MessageLookupByLibrary.simpleMessage("Urgent Visit"),
     "urgent_visits": MessageLookupByLibrary.simpleMessage("Urgent Visits"),
     "use_sms_instead": MessageLookupByLibrary.simpleMessage("Use SMS instead"),
@@ -3187,10 +3457,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "vetted_pro_badge": MessageLookupByLibrary.simpleMessage("VETTED PRO"),
     "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
     "view_all": MessageLookupByLibrary.simpleMessage("View All"),
+    "view_all_label": MessageLookupByLibrary.simpleMessage("View All"),
     "view_all_reviews": MessageLookupByLibrary.simpleMessage(
       "View All Reviews",
     ),
     "view_details": MessageLookupByLibrary.simpleMessage("View Details"),
+    "view_details_label": MessageLookupByLibrary.simpleMessage("View Details"),
     "view_label": MessageLookupByLibrary.simpleMessage("View"),
     "view_live_area_map": MessageLookupByLibrary.simpleMessage(
       "View Live Area Map",
@@ -3231,6 +3503,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "visit_not_found_desc": MessageLookupByLibrary.simpleMessage(
       "This visit could not be found. It may have been removed, cancelled, or is not assigned to you.",
+    ),
+    "visit_not_found_subtitle": MessageLookupByLibrary.simpleMessage(
+      "This visit may have been removed, reassigned, or is no longer available.",
     ),
     "visit_not_found_title": MessageLookupByLibrary.simpleMessage(
       "Visit Not Found",
@@ -3288,6 +3563,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Vitals recorded successfully",
     ),
     "vitals_trend_caps": MessageLookupByLibrary.simpleMessage("VITALS TREND"),
+    "waiting_for_visit_label": MessageLookupByLibrary.simpleMessage(
+      "Waiting for a Visit",
+    ),
+    "waiting_patients_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Today\'s queue",
+    ),
+    "waiting_patients_title": MessageLookupByLibrary.simpleMessage(
+      "Waiting Patients",
+    ),
+    "waiting_status_label": MessageLookupByLibrary.simpleMessage("Waiting"),
     "walkInCloset": MessageLookupByLibrary.simpleMessage("Walk-in Closet"),
     "walkingJoggingTrails": MessageLookupByLibrary.simpleMessage(
       "Walking/Jogging Trails",
@@ -3322,7 +3607,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wellness_score": MessageLookupByLibrary.simpleMessage("Wellness Score"),
     "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("Whatsapp Chat"),
-    "whatsappMessage": m27,
+    "whatsappMessage": m29,
     "whatsapp_label": MessageLookupByLibrary.simpleMessage("WhatsApp"),
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "Wheelchair Accessibility",
@@ -3356,6 +3641,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "write_your_allergy_hint": MessageLookupByLibrary.simpleMessage(
       "Write your allergy...",
     ),
+    "years_in_practice": m30,
     "years_of_experience_label": MessageLookupByLibrary.simpleMessage(
       "Years of Experience",
     ),

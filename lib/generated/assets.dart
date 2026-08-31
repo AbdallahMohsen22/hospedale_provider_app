@@ -79,6 +79,10 @@ class Assets {
   static const String svgsCalendar = 'assets/svgs/calendar.svg';
   static const String svgsCart = 'assets/svgs/cart.svg';
   static const String svgsCelebrate = 'assets/svgs/celebrate.svg';
+  static const String svgsClinicalNurseIcon =
+      'assets/svgs/clinical_nurse_icon.svg';
+  static const String svgsDashboardNurseIcon =
+      'assets/svgs/dashboard_nurse_icon.svg';
   static const String svgsDone = 'assets/svgs/done.svg';
   static const String svgsExplanationMark = 'assets/svgs/explanation_mark.svg';
   static const String svgsForwardButton = 'assets/svgs/forward_button.svg';
@@ -93,10 +97,14 @@ class Assets {
   static const String svgsMessage = 'assets/svgs/message.svg';
   static const String svgsPhone = 'assets/svgs/phone.svg';
   static const String svgsPhone2 = 'assets/svgs/phone_2.svg';
+  static const String svgsProfileNurseIcon =
+      'assets/svgs/profile_nurse_icon.svg';
   static const String svgsRat = 'assets/svgs/rat.svg';
   static const String svgsRefresh = 'assets/svgs/refresh.svg';
   static const String svgsRiyal = 'assets/svgs/riyal.svg';
+  static const String svgsRoutesNurseIcon = 'assets/svgs/routes_nurse_icon.svg';
   static const String svgsSearch = 'assets/svgs/search.svg';
   static const String svgsTime = 'assets/svgs/time.svg';
+  static const String svgsVisitsNurseIcon = 'assets/svgs/visits_nurse_icon.svg';
   static const String svgsWallet = 'assets/svgs/wallet.svg';
 }

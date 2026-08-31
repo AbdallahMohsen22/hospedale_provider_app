@@ -17,6 +17,10 @@ import 'package:hospedale_provider_app/features/main_doctor/patients/data/models
 import 'package:hospedale_provider_app/features/main_doctor/profile/data/models/doctor_profile_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/add_slots_request_body.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/data/models/schedule_response_model.dart';
+import 'package:hospedale_provider_app/features/main_nurse/account/data/models/nurse_profile_model.dart';
+import 'package:hospedale_provider_app/features/main_nurse/clinical/data/models/nurse_journal_model.dart';
+import 'package:hospedale_provider_app/features/main_nurse/dashboard/data/models/nurse_dashboard_stats_model.dart';
+import 'package:hospedale_provider_app/features/main_nurse/visits/data/models/nurse_visit_model.dart';
 import 'package:hospedale_provider_app/features/notifications/data/models/get_notifications_response_model.dart';
 import 'package:hospedale_provider_app/features/notifications/data/models/notifications_marked_as_read_response_model.dart';
 import 'package:retrofit/retrofit.dart';
@@ -50,7 +54,7 @@ abstract class ApiClient {
     @Field('apple_id') String appleId,
     @Field('name') String name,
     @Field('email') String email,
-    @Field('id_token') String idToken,
+    @Field('identity_token') String identityToken,
     @Field('date_of_birth') String dateOfBirth,
     @Field('gender') String gender,
     @Field('fcm_token') String? fcmToken,
@@ -793,5 +797,233 @@ abstract class ApiClient {
   @DELETE(ApiConstants.doctorDeleteSpecializationApi)
   Future<BaseResponseModel> deleteSpecialization(
     @Path("id") int id,
+  );
+
+  // ── Nurse / Profile & Shifts ─────────────────────────────────────────
+  @GET(ApiConstants.nurseProfileApi)
+  Future<NurseProfileResponseModel> getNurseProfile();
+
+  @PUT(ApiConstants.nurseProfileApi)
+  Future<NurseProfileResponseModel> updateNurseProfile(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.nurseShiftStatusApi)
+  Future<NurseShiftStatusResponseModel> getNurseShiftStatus();
+
+  @POST(ApiConstants.nurseShiftClockInApi)
+  Future<NurseShiftStatusResponseModel> nurseShiftClockIn(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.nurseShiftClockOutApi)
+  Future<NurseShiftStatusResponseModel> nurseShiftClockOut(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.nurseAvailabilityApi)
+  Future<NurseAvailabilityResponseModel> getNurseAvailability();
+
+  @POST(ApiConstants.nurseAvailabilityApi)
+  Future<NurseAvailabilityResponseModel> updateNurseAvailability(
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Nurse / Dashboard & Map Route ────────────────────────────────────
+  @GET(ApiConstants.nurseDashboardStatsApi)
+  Future<NurseDashboardStatsResponseModel> getNurseDashboardStats();
+
+  @GET(ApiConstants.nurseLiveAreaApi)
+  Future<dynamic> getNurseLiveArea();
+
+  // ── Nurse / Waiting Patients & Quota ─────────────────────────────────
+  @GET(ApiConstants.nurseWaitingPatientsApi)
+  Future<NurseWaitingPatientsResponseModel> getNurseWaitingPatients(
+    @Query("department") String? department,
+    @Query("status") String? status,
+  );
+
+  @GET(ApiConstants.nursePatientSearchApi)
+  Future<NursePatientSearchResponseModel> searchNursePatients(
+    @Query("q") String query,
+  );
+
+  @POST(ApiConstants.nursePatientVerifyIdentityApi)
+  Future<BaseResponseModel> verifyNursePatientIdentity(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Nurse / Visit Scheduling & List ──────────────────────────────────
+  @POST(ApiConstants.nurseScheduleVisitApi)
+  Future<BaseResponseModel> scheduleNurseVisit(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.nurseVisitsApi)
+  Future<NurseVisitsResponseModel> getNurseVisits(
+    @Query("date") String? date,
+    @Query("status") String? status,
+  );
+
+  @GET(ApiConstants.nurseVisitCancellationReasonsApi)
+  Future<dynamic> getNurseVisitCancellationReasons();
+
+  @POST(ApiConstants.nurseVisitCannotProceedApi)
+  Future<BaseResponseModel> nurseVisitCannotProceed(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Nurse / Patient 360 & Pre-Visit ──────────────────────────────────
+  @GET(ApiConstants.nurseVisitDetailApi)
+  Future<NurseVisitDetailResponseModel> getNurseVisitDetail(
+    @Path("id") int id,
+  );
+
+  @GET(ApiConstants.nursePatientAllergyCrosscheckApi)
+  Future<dynamic> getNursePatientAllergyCrosscheck(
+    @Path("id") int id,
+    @Query("medication_name") String? medicationName,
+  );
+
+  @GET(ApiConstants.nursePatientVitalsHistoryApi)
+  Future<dynamic> getNursePatientVitalsHistory(
+    @Path("id") int id,
+  );
+
+  // ── Nurse / Workflow State & GPS Tracking ────────────────────────────
+  @PATCH(ApiConstants.nurseVisitStatusApi)
+  Future<BaseResponseModel> updateNurseVisitStatus(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @PUT(ApiConstants.nurseVisitLocationApi)
+  Future<dynamic> updateNurseVisitLocation(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Nurse / Clinical Documentation & Procedures ──────────────────────
+  @POST(ApiConstants.nurseVisitVitalsApi)
+  Future<BaseResponseModel> recordNurseVisitVitals(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.nurseVisitTasksApi)
+  Future<NurseVisitTasksResponseModel> getNurseVisitTasks(
+    @Path("id") int id,
+  );
+
+  @PATCH(ApiConstants.nurseVisitCompleteTaskApi)
+  Future<BaseResponseModel> updateNurseVisitTask(
+    @Path("id") int id,
+    @Path("taskId") String taskId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.nurseCataloguesApi)
+  Future<dynamic> getNurseCatalogues();
+
+  @POST(ApiConstants.nurseVisitCannulationApi)
+  Future<BaseResponseModel> recordNurseVisitCannulation(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.nurseVisitMedicationsAdministerApi)
+  Future<BaseResponseModel> administerNurseVisitMedication(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.nurseVisitWoundCareApi)
+  Future<BaseResponseModel> recordNurseVisitWoundCare(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.nurseVisitPhotosApi)
+  Future<dynamic> getNurseVisitPhotos(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.nurseVisitPhotosApi)
+  Future<BaseResponseModel> addNurseVisitPhoto(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE(ApiConstants.nurseVisitDeletePhotoApi)
+  Future<BaseResponseModel> deleteNurseVisitPhoto(
+    @Path("id") int id,
+    @Path("photoId") int photoId,
+  );
+
+  // ── Nurse / Emergency SOS & Escalation ───────────────────────────────
+  @POST(ApiConstants.nurseVisitEmergencyApi)
+  Future<BaseResponseModel> triggerNurseVisitEmergency(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.nurseVisitEscalateApi)
+  Future<BaseResponseModel> escalateNurseVisit(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Nurse / Completion & Quota Deduction ─────────────────────────────
+  @GET(ApiConstants.nurseVisitCompletionStatusApi)
+  Future<dynamic> getNurseVisitCompletionStatus(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.nurseVisitCompleteApi)
+  Future<BaseResponseModel> completeNurseVisit(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.nurseVisitReportApi)
+  Future<BaseResponseModel> submitNurseVisitReport(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.nurseVisitFollowUpApi)
+  Future<BaseResponseModel> scheduleNurseVisitFollowUp(
+    @Path("id") int id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  // ── Nurse / Journals & Offline Sync ──────────────────────────────────
+  @GET(ApiConstants.nurseJournalFiltersApi)
+  Future<NurseJournalFiltersResponseModel> getNurseJournalFilters();
+
+  @GET(ApiConstants.nurseJournalsApi)
+  Future<NurseJournalsResponseModel> getNurseJournals(
+    @Query("site") String? site,
+    @Query("department") String? department,
+    @Query("q") String? query,
+    @Query("page") int? page,
+    @Query("per_page") int? perPage,
+  );
+
+  @GET(ApiConstants.nurseJournalDetailApi)
+  Future<NurseJournalDetailResponseModel> getNurseJournalDetail(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.nurseJournalsApi)
+  Future<BaseResponseModel> createNurseJournal(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST(ApiConstants.nurseSyncOfflineApi)
+  Future<dynamic> syncNurseOffline(
+    @Body() Map<String, dynamic> body,
   );
 }

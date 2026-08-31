@@ -12,6 +12,15 @@ import 'package:hospedale_provider_app/features/main_doctor/home/logic/doctor_ho
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/home_extras_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/recent_activity_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/ui/views/home_doctor_view.dart';
+import 'package:hospedale_provider_app/features/main_nurse/account/logic/nurse_profile_cubit.dart';
+import 'package:hospedale_provider_app/features/main_nurse/account/ui/views/nurse_profile_view.dart';
+import 'package:hospedale_provider_app/features/main_nurse/clinical/logic/nurse_journal_cubit.dart';
+import 'package:hospedale_provider_app/features/main_nurse/clinical/ui/views/clinical_view.dart';
+import 'package:hospedale_provider_app/features/main_nurse/dashboard/logic/nurse_dashboard_cubit.dart';
+import 'package:hospedale_provider_app/features/main_nurse/dashboard/ui/views/nurse_dashboard_view.dart';
+import 'package:hospedale_provider_app/features/main_nurse/routes/ui/views/nurse_routes_view.dart';
+import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_cubit.dart';
+import 'package:hospedale_provider_app/features/main_nurse/visits/ui/views/waiting_patients_view.dart';
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/logic/doctor_patients_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/ui/views/patients_view.dart';
@@ -33,43 +42,72 @@ class NavBar extends StatefulWidget {
 
 class _NavBarState extends State<NavBar> {
   int _selectedIndex = 0;
+  bool _isNurse = false;
+  bool _cubitsInitialized = false;
 
   // Owned here (rather than by a BlocProvider's `create:` inside
   // IndexedStack) so _onItemTapped can refresh each one directly - every
   // tab view is built once at NavBar mount time and kept alive by
   // IndexedStack, so a view's own initState() fetch only fires that one
   // time and never again on later tab visits.
-  final DoctorHomeCubit _doctorHomeCubit = di<DoctorHomeCubit>();
-  final AssignmentsCubit _assignmentsCubit = di<AssignmentsCubit>();
-  final NotificationsCubit _notificationsCubit = di<NotificationsCubit>();
-  final RecentActivityCubit _recentActivityCubit = di<RecentActivityCubit>();
-  final HomeExtrasCubit _homeExtrasCubit = di<HomeExtrasCubit>();
-  final ScheduleCubit _scheduleCubit = di<ScheduleCubit>();
-  final DoctorPatientsCubit _doctorPatientsCubit = di<DoctorPatientsCubit>();
-  final ChatCubit _chatCubit = di<ChatCubit>();
+  //
+  // Nullable because doctor and nurse roles only ever use one set of tabs
+  // each - lazily created once the role is known (see _initCubits) instead
+  // of eagerly creating (and fetching for) both roles' cubits every session.
+  DoctorHomeCubit? _doctorHomeCubit;
+  AssignmentsCubit? _assignmentsCubit; // doctor-only
+  NotificationsCubit? _notificationsCubit;
+  RecentActivityCubit? _recentActivityCubit;
+  HomeExtrasCubit? _homeExtrasCubit;
+  ScheduleCubit? _scheduleCubit; // doctor-only
+  DoctorPatientsCubit? _doctorPatientsCubit;
+  ChatCubit? _chatCubit;
 
-  @override
-  void initState() {
-    super.initState();
-    // Matches the eager loads the old per-tab BlocProvider `create:`
-    // cascades used to do at NavBar's first build.
-    _assignmentsCubit
-      ..getAvailableAssignments()
-      ..getActiveAssignment();
-    _notificationsCubit.getNotifications();
-    _recentActivityCubit.getRecentActivity();
+  // Nurse-only - real `nurse/*` endpoints (see the Postman collection's
+  // "Nurse / ..." folders), not the doctor cubits above.
+  NurseDashboardCubit? _nurseDashboardCubit;
+  NurseVisitsCubit? _nurseVisitsCubit; // shared: Routes tab + Visits tab
+  NurseProfileCubit? _nurseProfileCubit;
+  NurseJournalCubit? _nurseJournalCubit;
+
+  void _initCubits(bool isNurse) {
+    _isNurse = isNurse;
+    // Both roles show a notifications bell off the same role-agnostic
+    // endpoint.
+    _notificationsCubit = di<NotificationsCubit>()..getNotifications();
+
+    if (isNurse) {
+      _nurseDashboardCubit = di<NurseDashboardCubit>()..loadDashboard();
+      _nurseVisitsCubit = di<NurseVisitsCubit>()..getVisits();
+      _nurseProfileCubit = di<NurseProfileCubit>()..getProfile();
+      _nurseJournalCubit = di<NurseJournalCubit>();
+    } else {
+      _assignmentsCubit = di<AssignmentsCubit>()
+        ..getAvailableAssignments()
+        ..getActiveAssignment();
+      _doctorHomeCubit = di<DoctorHomeCubit>();
+      _recentActivityCubit = di<RecentActivityCubit>()..getRecentActivity();
+      _homeExtrasCubit = di<HomeExtrasCubit>();
+      _doctorPatientsCubit = di<DoctorPatientsCubit>();
+      _chatCubit = di<ChatCubit>();
+      _scheduleCubit = di<ScheduleCubit>();
+    }
   }
 
   @override
   void dispose() {
-    _doctorHomeCubit.close();
-    _assignmentsCubit.close();
-    _notificationsCubit.close();
-    _recentActivityCubit.close();
-    _homeExtrasCubit.close();
-    _scheduleCubit.close();
-    _doctorPatientsCubit.close();
-    _chatCubit.close();
+    _doctorHomeCubit?.close();
+    _assignmentsCubit?.close();
+    _notificationsCubit?.close();
+    _recentActivityCubit?.close();
+    _homeExtrasCubit?.close();
+    _scheduleCubit?.close();
+    _doctorPatientsCubit?.close();
+    _chatCubit?.close();
+    _nurseDashboardCubit?.close();
+    _nurseVisitsCubit?.close();
+    _nurseProfileCubit?.close();
+    _nurseJournalCubit?.close();
     super.dispose();
   }
 
@@ -78,19 +116,43 @@ class _NavBarState extends State<NavBar> {
       _selectedIndex = index;
     });
 
+    if (_isNurse) {
+      switch (index) {
+        case 0:
+          _nurseDashboardCubit?.loadDashboard();
+        case 1:
+        case 2:
+          _nurseVisitsCubit?.getVisits();
+        case 3:
+          // Clinical tab searches on-demand from within the screen.
+          break;
+        case 4:
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              try {
+                context.read<UserCubit>().loadUser();
+              } catch (e) {
+                // Silently handle errors
+              }
+            }
+          });
+      }
+      return;
+    }
+
     switch (index) {
       case 0:
-        _doctorHomeCubit.getDoctorHomeData();
+        _doctorHomeCubit?.getDoctorHomeData();
         _assignmentsCubit
-          ..getAvailableAssignments()
+          ?..getAvailableAssignments()
           ..getActiveAssignment();
-        _homeExtrasCubit.loadAll();
+        _homeExtrasCubit?.loadAll();
       case 1:
-        _scheduleCubit.getDoctorSchedule();
+        _scheduleCubit?.getDoctorSchedule();
       case 2:
-        _chatCubit.getChats();
+        _chatCubit?.getChats();
       case 3:
-        _doctorPatientsCubit.getDoctorPatients();
+        _doctorPatientsCubit?.getDoctorPatients();
       case 4:
         // Refresh user data when profile tab is selected
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -103,6 +165,131 @@ class _NavBarState extends State<NavBar> {
           }
         });
     }
+  }
+
+  List<Widget> _buildTabs() {
+    if (_isNurse) {
+      return [
+        MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: _nurseDashboardCubit!),
+            BlocProvider.value(value: _notificationsCubit!),
+          ],
+          child: NurseDashboardView(onNavigateToTab: _onItemTapped),
+        ),
+        BlocProvider.value(
+          value: _nurseVisitsCubit!,
+          child: const NurseRoutesView(),
+        ),
+        BlocProvider.value(
+          value: _nurseVisitsCubit!,
+          child: const WaitingPatientsView(),
+        ),
+        BlocProvider.value(
+          value: _nurseJournalCubit!,
+          child: const ClinicalView(),
+        ),
+        BlocProvider.value(
+          value: _nurseProfileCubit!,
+          child: const NurseProfileView(),
+        ),
+      ];
+    }
+
+    return [
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: _doctorHomeCubit!),
+          BlocProvider.value(value: _assignmentsCubit!),
+          BlocProvider.value(value: _notificationsCubit!),
+          BlocProvider.value(value: _recentActivityCubit!),
+          BlocProvider.value(value: _homeExtrasCubit!),
+        ],
+        child: const HomeDoctorView(),
+      ),
+      BlocProvider.value(value: _scheduleCubit!, child: const ScheduleView()),
+      BlocProvider.value(value: _chatCubit!, child: const ChatListView()),
+      BlocProvider.value(
+        value: _doctorPatientsCubit!,
+        child: const PatientsView(),
+      ),
+      BlocProvider(
+        create: (context) => di<DoctorProfileCubit>(),
+        child: const ProfileDoctorView(),
+      ),
+    ];
+  }
+
+  List<Widget> _buildNavItems() {
+    if (_isNurse) {
+      return [
+        _NavBarItem(
+          icon: Assets.svgsDashboardNurseIcon,
+          label: context.tr.nurse_dashboard_tab,
+          isSelected: _selectedIndex == 0,
+          onTap: () => _onItemTapped(0),
+        ),
+        _NavBarItem(
+          icon: Assets.svgsRoutesNurseIcon,
+          label: context.tr.nurse_routes_tab,
+          isSelected: _selectedIndex == 1,
+          onTap: () => _onItemTapped(1),
+        ),
+        _NavBarItem(
+          icon: Assets.svgsVisitsNurseIcon,
+          label: context.tr.nurse_visits_tab,
+          isSelected: _selectedIndex == 2,
+          onTap: () => _onItemTapped(2),
+        ),
+        _NavBarItem(
+          icon: Assets.svgsClinicalNurseIcon,
+          label: context.tr.nurse_clinical_tab,
+          isSelected: _selectedIndex == 3,
+          onTap: () => _onItemTapped(3),
+        ),
+        _NavBarItem(
+          icon: Assets.svgsProfileNurseIcon,
+          label: context.tr.nurse_account_tab,
+          isSelected: _selectedIndex == 4,
+          onTap: () => _onItemTapped(4),
+        ),
+      ];
+    }
+
+    return [
+      _NavBarItem(
+        icon: _selectedIndex == 0
+            ? Assets.svgsActiveHome
+            : Assets.svgsInactiveHome,
+        label: context.tr.home,
+        isSelected: _selectedIndex == 0,
+        onTap: () => _onItemTapped(0),
+      ),
+      _NavBarItem(
+        icon: Assets.svgsInActiveSchedule,
+        label: context.tr.schedule,
+        isSelected: _selectedIndex == 1,
+        onTap: () => _onItemTapped(1),
+      ),
+      _NavBarItem(
+        icon: Assets.svgsMessage,
+        label: context.tr.chat,
+        isSelected: _selectedIndex == 2,
+        onTap: () => _onItemTapped(2),
+      ),
+      _NavBarItem(
+        icon: Assets.svgsInActivePatients,
+        label: context.tr.patients,
+        isSelected: _selectedIndex == 3,
+        onTap: () => _onItemTapped(3),
+      ),
+      _NavBarItem(
+        icon: Assets.svgsInActiveProfile,
+        label: context.tr.profile,
+        isSelected: _selectedIndex == 4,
+        onTap: () => _onItemTapped(4),
+      ),
+    ];
   }
 
   @override
@@ -119,6 +306,15 @@ class _NavBarState extends State<NavBar> {
             ),
           ),
           orElse: () {
+            if (!_cubitsInitialized) {
+              final user = state.maybeWhen(
+                loaded: (u) => u,
+                orElse: () => null,
+              );
+              _initCubits((user?.role?.toLowerCase() ?? '') == 'nurse');
+              _cubitsInitialized = true;
+            }
+
             return PopScope(
               canPop: false,
               onPopInvokedWithResult: (shouldClose, value) async {
@@ -142,87 +338,35 @@ class _NavBarState extends State<NavBar> {
                 extendBody: true,
                 body: IndexedStack(
                   index: _selectedIndex,
-                  children: [
-                    MultiBlocProvider(
-                      providers: [
-                        BlocProvider.value(value: _doctorHomeCubit),
-                        BlocProvider.value(value: _assignmentsCubit),
-                        BlocProvider.value(value: _notificationsCubit),
-                        BlocProvider.value(value: _recentActivityCubit),
-                        BlocProvider.value(value: _homeExtrasCubit),
-                      ],
-                      child: const HomeDoctorView(),
-                    ),
-                    BlocProvider.value(
-                      value: _scheduleCubit,
-                      child: const ScheduleView(),
-                    ),
-                    BlocProvider.value(
-                      value: _chatCubit,
-                      child: const ChatListView(),
-                    ),
-                    BlocProvider.value(
-                      value: _doctorPatientsCubit,
-                      child: const PatientsView(),
-                    ),
-                    BlocProvider(
-                      create: (context) => di<DoctorProfileCubit>(),
-                      child: const ProfileDoctorView(),
-                    ),
-                  ],
+                  children: _buildTabs(),
                 ),
-                bottomNavigationBar: Container(
-                  decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 10,
-                        offset: const Offset(0, -5),
-                      ),
-                    ],
-                  ),
-                  child: BottomAppBar(
-                    height: 60.h,
-                    color: context.customColors.surface,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _NavBarItem(
-                          icon: _selectedIndex == 0
-                              ? Assets.svgsActiveHome
-                              : Assets.svgsInactiveHome,
-                          label: context.tr.home,
-                          isSelected: _selectedIndex == 0,
-                          onTap: () => _onItemTapped(0),
-                        ),
-                        _NavBarItem(
-                          icon: Assets.svgsInActiveSchedule,
-                          label: context.tr.schedule,
-                          isSelected: _selectedIndex == 1,
-                          onTap: () => _onItemTapped(1),
-                        ),
-                        _NavBarItem(
-                          icon: Assets.svgsMessage,
-                          label: context.tr.chat,
-                          isSelected: _selectedIndex == 2,
-                          onTap: () => _onItemTapped(2),
-                        ),
-                        _NavBarItem(
-                          icon: Assets.svgsInActivePatients,
-                          label: context.tr.patients,
-                          isSelected: _selectedIndex == 3,
-                          onTap: () => _onItemTapped(3),
-                        ),
-                        _NavBarItem(
-                          icon: Assets.svgsInActiveProfile,
-                          label: context.tr.profile,
-                          isSelected: _selectedIndex == 4,
-                          onTap: () => _onItemTapped(4),
+                bottomNavigationBar: SafeArea(
+                  // `top: false` - only the bottom inset matters here (the
+                  // iOS home-indicator area / Android gesture-nav bar);
+                  // without it the nav labels can sit flush against, or be
+                  // clipped by, the system gesture area on notched devices.
+                  top: false,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: context.customColors.surface,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.05),
+                          blurRadius: 10,
+                          offset: const Offset(0, -5),
                         ),
                       ],
+                    ),
+                    child: BottomAppBar(
+                      height: 60.h,
+                      color: context.customColors.surface,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: _buildNavItems(),
+                      ),
                     ),
                   ),
                 ),

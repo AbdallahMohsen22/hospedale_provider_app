@@ -67,6 +67,9 @@ import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/sc
 import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/visit_completion_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/visit_summary_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/schedule/ui/views/visits_view.dart';
+import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_cubit.dart';
+import 'package:hospedale_provider_app/features/main_nurse/visits/ui/views/nurse_visit_detail_view.dart';
+import 'package:hospedale_provider_app/features/main_nurse/visits/ui/views/schedule_home_visit_view.dart';
 import 'package:hospedale_provider_app/features/nav_bar/nav_bar.dart';
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart';
 import 'package:hospedale_provider_app/features/notifications/ui/views/notifications_view.dart';
@@ -477,6 +480,28 @@ class AppRouters {
           BlocProvider(
             create: (context) => di<PatientDocumentationCubit>(),
             child: PatientDocumentationView(visitId: visitId),
+          ),
+          isIOS,
+          settings,
+        );
+
+      /// Nurse Role Routes
+      case scheduleHomeVisitPageRoute:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<NurseVisitsCubit>(),
+            child: const ScheduleHomeVisitView(),
+          ),
+          isIOS,
+          settings,
+        );
+
+      case nurseVisitDetailPageRoute:
+        final visitId = settings.arguments! as int;
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<NurseVisitsCubit>(),
+            child: NurseVisitDetailView(visitId: visitId),
           ),
           isIOS,
           settings,

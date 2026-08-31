@@ -118,6 +118,22 @@ import 'package:hospedale_provider_app/features/main_doctor/schedule/data/repo/s
     as _i68;
 import 'package:hospedale_provider_app/features/main_doctor/schedule/logic/schedule_cubit.dart'
     as _i728;
+import 'package:hospedale_provider_app/features/main_nurse/account/data/repo/nurse_profile_repo.dart'
+    as _i863;
+import 'package:hospedale_provider_app/features/main_nurse/account/logic/nurse_profile_cubit.dart'
+    as _i631;
+import 'package:hospedale_provider_app/features/main_nurse/clinical/data/repo/nurse_journal_repo.dart'
+    as _i1017;
+import 'package:hospedale_provider_app/features/main_nurse/clinical/logic/nurse_journal_cubit.dart'
+    as _i899;
+import 'package:hospedale_provider_app/features/main_nurse/dashboard/data/repo/nurse_dashboard_repo.dart'
+    as _i421;
+import 'package:hospedale_provider_app/features/main_nurse/dashboard/logic/nurse_dashboard_cubit.dart'
+    as _i509;
+import 'package:hospedale_provider_app/features/main_nurse/visits/data/repo/nurse_visits_repo.dart'
+    as _i865;
+import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_cubit.dart'
+    as _i679;
 import 'package:hospedale_provider_app/features/notifications/data/repo/notifications_repo.dart'
     as _i279;
 import 'package:hospedale_provider_app/features/notifications/logic/notifications_cubit.dart'
@@ -216,6 +232,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i68.ScheduleRepo>(
       () => _i68.ScheduleRepo(gh<_i92.ApiClient>()),
     );
+    gh.lazySingleton<_i863.NurseProfileRepo>(
+      () => _i863.NurseProfileRepo(gh<_i92.ApiClient>()),
+    );
+    gh.lazySingleton<_i1017.NurseJournalRepo>(
+      () => _i1017.NurseJournalRepo(gh<_i92.ApiClient>()),
+    );
+    gh.lazySingleton<_i421.NurseDashboardRepo>(
+      () => _i421.NurseDashboardRepo(gh<_i92.ApiClient>()),
+    );
+    gh.lazySingleton<_i865.NurseVisitsRepo>(
+      () => _i865.NurseVisitsRepo(gh<_i92.ApiClient>()),
+    );
     gh.lazySingleton<_i279.NotificationsRepo>(
       () => _i279.NotificationsRepo(gh<_i92.ApiClient>()),
     );
@@ -248,6 +276,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i941.CredentialsCubit>(
       () => _i941.CredentialsCubit(gh<_i762.CredentialsRepo>()),
+    );
+    gh.factory<_i509.NurseDashboardCubit>(
+      () => _i509.NurseDashboardCubit(gh<_i421.NurseDashboardRepo>()),
     );
     gh.factory<_i482.DeleteAccountCubit>(
       () => _i482.DeleteAccountCubit(gh<_i49.SettingsRepo>()),
@@ -287,11 +318,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i475.MedicationAdminCubit>(
       () => _i475.MedicationAdminCubit(gh<_i433.MedicationAdminRepo>()),
     );
+    gh.factory<_i679.NurseVisitsCubit>(
+      () => _i679.NurseVisitsCubit(gh<_i865.NurseVisitsRepo>()),
+    );
+    gh.factory<_i631.NurseProfileCubit>(
+      () => _i631.NurseProfileCubit(gh<_i863.NurseProfileRepo>()),
+    );
     gh.factory<_i656.ForgetPasswordCubit>(
       () => _i656.ForgetPasswordCubit(gh<_i614.ForgetPasswordRepo>()),
     );
     gh.factory<_i1058.DoctorProfileCubit>(
       () => _i1058.DoctorProfileCubit(gh<_i119.DoctorProfileRepo>()),
+    );
+    gh.factory<_i899.NurseJournalCubit>(
+      () => _i899.NurseJournalCubit(gh<_i1017.NurseJournalRepo>()),
     );
     gh.factory<_i126.DoctorPatientsCubit>(
       () => _i126.DoctorPatientsCubit(gh<_i1062.DoctorPatientsRepo>()),

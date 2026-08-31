@@ -3,17 +3,13 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hospedale_provider_app/core/constants/cache_constants.dart';
+import 'package:hospedale_provider_app/core/constants/role_constants.dart';
 import 'package:hospedale_provider_app/core/database/user_cache_service.dart';
 import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
 import 'package:hospedale_provider_app/core/extensions/date_extensions.dart';
 import 'package:hospedale_provider_app/core/helpers/cache_helper.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/ui/views/login_view.dart';
-import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
-import 'package:hospedale_provider_app/features/main_doctor/home/logic/doctor_home_cubit.dart';
-import 'package:hospedale_provider_app/features/main_doctor/patients/logic/doctor_patients_cubit.dart';
-import 'package:hospedale_provider_app/features/main_doctor/profile/logic/doctor_profile_cubit.dart';
-import 'package:hospedale_provider_app/features/main_doctor/schedule/logic/schedule_cubit.dart';
 import 'package:hospedale_provider_app/features/nav_bar/nav_bar.dart';
 import 'package:intl/intl.dart';
 import 'package:toastification/toastification.dart';
@@ -278,8 +274,10 @@ Future<Widget> getMainView() async {
   final userData = await UserCacheService.getUser();
   final hasUserData = userData != null;
 
-  // Check if user is patient - this app is for doctor only
-  if (hasUserData && userData.role?.toLowerCase() != 'doctor') {
+  // This app is for providers only (doctor or nurse) - a cached user with
+  // any other role means a stale/invalid session.
+  if (hasUserData &&
+      !kAllowedProviderRoles.contains(userData.role?.toLowerCase())) {
     await UserCacheService.deleteUser();
     return BlocProvider(
       create: (context) => di<LoginCubit>(),
@@ -295,21 +293,11 @@ Future<Widget> getMainView() async {
   // - Access token exists and is not empty (primary check), AND
   // - User has seen onboarding (already checked above), AND
   // - rememberMe is true OR user data exists (secondary validation)
+  //
+  // NavBar reads the cached user's role itself and builds the matching
+  // doctor/nurse cubits and tabs - no role-specific setup needed here.
   if (hasValidToken && (hasLoggedIn || hasUserData)) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => di<DoctorHomeCubit>()),
-        BlocProvider(
-          create: (context) => di<AssignmentsCubit>()
-            ..getAvailableAssignments()
-            ..getActiveAssignment(),
-        ),
-        BlocProvider(create: (context) => di<ScheduleCubit>()),
-        BlocProvider(create: (context) => di<DoctorPatientsCubit>()),
-        BlocProvider(create: (context) => di<DoctorProfileCubit>()),
-      ],
-      child: const NavBar(),
-    );
+    return const NavBar();
   } else {
     // If access token is missing or invalid, show login screen
     return BlocProvider(

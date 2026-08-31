@@ -39,48 +39,54 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m8(userName) => "שלום\n<a>${userName}</a>";
 
-  static String m9(date) => "חבר מאז ${date}";
+  static String m9(position) => "מס\' ${position} במסלול";
 
-  static String m10(name, mins) =>
+  static String m10(date) => "חבר מאז ${date}";
+
+  static String m11(name, mins) =>
       "האחות ${name} נמצאת במרחק של ${mins} דקות משם";
 
-  static String m11(phoneNumber) => "קוד אימות נשלח אל <a>${phoneNumber}</a>";
+  static String m12(name) => "מחובר בתור ${name}";
 
-  static String m12(dateTime) => "הוזמן בתאריך ${dateTime}";
+  static String m13(phoneNumber) => "קוד אימות נשלח אל <a>${phoneNumber}</a>";
 
-  static String m13(id) => "#BK-${id}";
+  static String m14(dateTime) => "הוזמן בתאריך ${dateTime}";
 
-  static String m14(price) => "${price} <a>/חודש</a>";
+  static String m15(id) => "#BK-${id}";
 
-  static String m15(ratingCount) => "${ratingCount} הערכה";
+  static String m16(price) => "${price} <a>/חודש</a>";
 
-  static String m16(count) => "${count} דירוגים";
+  static String m17(ratingCount) => "${ratingCount} הערכה";
 
-  static String m17(name) =>
+  static String m18(count) => "${count} דירוגים";
+
+  static String m19(name) =>
       "האם אתה בטוח שברצונך להסיר את ${name} מהרשימה המשפחתית שלך?";
 
-  static String m18(count) => "(${count} ביקורות)";
+  static String m20(count) => "(${count} ביקורות)";
 
-  static String m19(productId) =>
+  static String m21(productId) =>
       "בדקו מודעה זו https://akark.coddiv.com/product/${productId}";
 
-  static String m20(date) => "נחתם בתאריך ${date}";
+  static String m22(date) => "נחתם בתאריך ${date}";
 
-  static String m21(count) => "${count} משבצות";
+  static String m23(count) => "${count} משבצות";
 
-  static String m22(count) =>
+  static String m24(count) =>
       "__T0__ =1 {לפני שנייה} other {לפני ${count} שניות}}";
 
-  static String m23(count) => "__T0__ other {לפני ${count} ימים}}";
+  static String m25(count) => "__T0__ other {לפני ${count} ימים}}";
 
-  static String m24(count) => "__T0__ other {לפני ${count} שעות}}";
+  static String m26(count) => "__T0__ other {לפני ${count} שעות}}";
 
-  static String m25(count) => "__T0__ other {לפני ${count} דקות}}";
+  static String m27(count) => "__T0__ other {לפני ${count} דקות}}";
 
-  static String m26(date) => "הועלה בתאריך ${date}";
+  static String m28(date) => "הועלה בתאריך ${date}";
 
-  static String m27(description, price, id) =>
+  static String m29(description, price, id) =>
       "שלום, אני מתעניין/ת בנכס *${description}* שמפורסם במחיר *${price} IQD*. האם תוכל/י לספק פרטים נוספים? \nhttps://akark.coddiv.com/product/${id}";
+
+  static String m30(years) => "${years} שנות ניסיון קליני";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -227,6 +233,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "active_assignment_caps": MessageLookupByLibrary.simpleMessage(
       "משימה פעילה",
     ),
+    "active_badge": MessageLookupByLibrary.simpleMessage("פעיל"),
     "active_bookings": MessageLookupByLibrary.simpleMessage("הזמנות אקטיביות"),
     "active_care_plan": MessageLookupByLibrary.simpleMessage(
       "תוכנית טיפול פעילה",
@@ -234,6 +241,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "active_case_caps": MessageLookupByLibrary.simpleMessage("מקרה פעיל"),
     "active_documents": MessageLookupByLibrary.simpleMessage("מסמכים פעילים"),
     "active_label": MessageLookupByLibrary.simpleMessage("פעיל"),
+    "active_patient_workspace_label": MessageLookupByLibrary.simpleMessage(
+      "סביבת עבודה למטופל פעיל",
+    ),
+    "active_patients_label": MessageLookupByLibrary.simpleMessage(
+      "מטופלים פעילים",
+    ),
+    "active_status_label": MessageLookupByLibrary.simpleMessage("סטטוס פעיל"),
+    "active_visit_none": MessageLookupByLibrary.simpleMessage("אין"),
+    "active_visit_yes": MessageLookupByLibrary.simpleMessage("בתהליך"),
     "ad": MessageLookupByLibrary.simpleMessage("פרסומת"),
     "adDescription": MessageLookupByLibrary.simpleMessage("תיאור המודעה"),
     "adTitle": MessageLookupByLibrary.simpleMessage("כותרת הפרסומת"),
@@ -347,6 +363,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "apartment_label": MessageLookupByLibrary.simpleMessage("דירה"),
     "apartment_number": MessageLookupByLibrary.simpleMessage("מספר דירה"),
     "apartment_number_hint": MessageLookupByLibrary.simpleMessage("מספר דירה"),
+    "app_brand_name": MessageLookupByLibrary.simpleMessage("הוספדייל אחות"),
     "app_version": MessageLookupByLibrary.simpleMessage("גרסת האפליקציה"),
     "appointments_history": MessageLookupByLibrary.simpleMessage("רשום פגישות"),
     "approved": MessageLookupByLibrary.simpleMessage("קביל"),
@@ -375,6 +392,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "assign_substitute": MessageLookupByLibrary.simpleMessage("הקצה מחליף"),
     "assigned_label": MessageLookupByLibrary.simpleMessage("שויך"),
+    "assigned_patients_label": MessageLookupByLibrary.simpleMessage(
+      "מטופלים משויכים",
+    ),
     "assigned_provider": MessageLookupByLibrary.simpleMessage("רופא מטפל"),
     "assigned_step": MessageLookupByLibrary.simpleMessage("שויך"),
     "assist_desc": MessageLookupByLibrary.simpleMessage(
@@ -389,6 +409,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "availability_available": MessageLookupByLibrary.simpleMessage("זמין"),
     "availability_busy": MessageLookupByLibrary.simpleMessage("עסוק"),
     "availability_offline": MessageLookupByLibrary.simpleMessage("לא מחובר"),
+    "availability_status_label": MessageLookupByLibrary.simpleMessage("זמינות"),
     "availability_title": MessageLookupByLibrary.simpleMessage("זמינות"),
     "available": MessageLookupByLibrary.simpleMessage("זמין"),
     "available_assignments_caps": MessageLookupByLibrary.simpleMessage(
@@ -401,6 +422,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "available_for_payout_caps": MessageLookupByLibrary.simpleMessage(
       "זמין למשיכה",
     ),
+    "available_label": MessageLookupByLibrary.simpleMessage("זמין"),
     "available_label_caps": MessageLookupByLibrary.simpleMessage("זמין"),
     "available_services": MessageLookupByLibrary.simpleMessage(
       "שירותים זמינים",
@@ -480,7 +502,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "התקשרו עכשיו ב-WhatsApp",
     ),
     "call_action": MessageLookupByLibrary.simpleMessage("תקשורת"),
-    "call_label": MessageLookupByLibrary.simpleMessage("תקשורת"),
+    "call_label": MessageLookupByLibrary.simpleMessage("התקשרות"),
     "call_patient": MessageLookupByLibrary.simpleMessage("קשר למטופל"),
     "call_patient_button": MessageLookupByLibrary.simpleMessage(
       "התקשרות למטופל",
@@ -491,6 +513,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cannot_proceed": MessageLookupByLibrary.simpleMessage("לא יכול להמשיך"),
     "cannot_proceed_button": MessageLookupByLibrary.simpleMessage(
       "לא יכול להמשיך",
+    ),
+    "cannot_proceed_label": MessageLookupByLibrary.simpleMessage(
+      "לא ניתן להמשיך",
     ),
     "carChargingStations": MessageLookupByLibrary.simpleMessage(
       "עמדות טעינה לרכב חשמלי",
@@ -503,6 +528,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "card_number": MessageLookupByLibrary.simpleMessage("מספר כרטיס בנק"),
     "care_plan_label": MessageLookupByLibrary.simpleMessage("תוכנית טיפול"),
     "case_id_label": MessageLookupByLibrary.simpleMessage("מספר תיק"),
+    "case_prefix": MessageLookupByLibrary.simpleMessage("תיק"),
     "cash_label": MessageLookupByLibrary.simpleMessage("מזומן"),
     "cash_method": MessageLookupByLibrary.simpleMessage("מזומנים"),
     "cash_method_desc": MessageLookupByLibrary.simpleMessage(
@@ -527,6 +553,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "change_language": MessageLookupByLibrary.simpleMessage("שנה שפה"),
     "change_photo": MessageLookupByLibrary.simpleMessage("שנה תמונה"),
     "changedMyMind": MessageLookupByLibrary.simpleMessage("שיניתי את דעתי"),
+    "chart_label": MessageLookupByLibrary.simpleMessage("תיק רפואי"),
     "chat": MessageLookupByLibrary.simpleMessage("שיחה"),
     "chat_with_doctor": MessageLookupByLibrary.simpleMessage(
       "צ\'אט עם הרופא המטפל",
@@ -570,7 +597,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "chronic_conditions": MessageLookupByLibrary.simpleMessage("מחלות כרוניות"),
     "chronic_conditions_label": MessageLookupByLibrary.simpleMessage(
-      "מצבים כרוניים",
+      "מחלות כרוניות",
     ),
     "chronological_journey": MessageLookupByLibrary.simpleMessage(
       "מסע כרונולוגי של המטופל והיסטוריה רפואית.",
@@ -593,6 +620,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "clinical_insights_history": MessageLookupByLibrary.simpleMessage(
       "תובנות קליניות והיסטוריה",
     ),
+    "clinical_not_available_yet": MessageLookupByLibrary.simpleMessage(
+      "אין עדיין יומנים זמינים - התכונה תגיע בקרוב.",
+    ),
     "clinical_notes": MessageLookupByLibrary.simpleMessage("הערות קליניות"),
     "clinical_notes_label": MessageLookupByLibrary.simpleMessage("הערות"),
     "clinical_portal_active": MessageLookupByLibrary.simpleMessage(
@@ -602,9 +632,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "כאן תוכל לצפות בתיק הרפואי הרשמי שלך, במעקבי המדדים ובמרשמים פעילים שנחתמו על ידי הרופא המטפל.",
     ),
     "clinical_report": MessageLookupByLibrary.simpleMessage("דווח"),
+    "clinical_search_hint": MessageLookupByLibrary.simpleMessage(
+      "חיפוש לפי שם יומן, מטופל או מדיניות...",
+    ),
+    "clinical_timeline_label": MessageLookupByLibrary.simpleMessage(
+      "ציר זמן קליני",
+    ),
     "clinically_signed": MessageLookupByLibrary.simpleMessage(
       "חתום על ידי רופא",
     ),
+    "clock_in_label": MessageLookupByLibrary.simpleMessage("התחלת משמרת"),
+    "clock_out_label": MessageLookupByLibrary.simpleMessage("סיום משמרת"),
+    "clocked_in_label": MessageLookupByLibrary.simpleMessage("במשמרת"),
+    "clocked_out_label": MessageLookupByLibrary.simpleMessage("לא במשמרת"),
     "clubhouse": MessageLookupByLibrary.simpleMessage("מועדון חברתי"),
     "codeResend": MessageLookupByLibrary.simpleMessage("הקוד נשלח שוב"),
     "codeResendError": MessageLookupByLibrary.simpleMessage(
@@ -643,7 +683,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "complete_visit_confirm_desc": MessageLookupByLibrary.simpleMessage(
       "האם אתה בטוח שברצונך לסמן את הביקור הזה כהושלם? לא ניתן לבטל פעולה זו.",
     ),
+    "complete_visit_label": MessageLookupByLibrary.simpleMessage("השלמת ביקור"),
     "completed_label": MessageLookupByLibrary.simpleMessage("להשלים"),
+    "completed_tab": MessageLookupByLibrary.simpleMessage("הושלמו"),
+    "completed_visits_label": MessageLookupByLibrary.simpleMessage(
+      "ביקורים שהושלמו",
+    ),
     "completion_rate": MessageLookupByLibrary.simpleMessage("שיעור השלמה"),
     "compliance_version": MessageLookupByLibrary.simpleMessage(
       "גרסת תאימות 4.2.0 • עודכן לאחרונה: 24 באוקטובר 2023",
@@ -743,14 +788,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "צור סיסמה חדשה",
     ),
     "created_at_label": MessageLookupByLibrary.simpleMessage("הוזמן"),
+    "credentials_label": MessageLookupByLibrary.simpleMessage("הסמכות"),
     "credentials_subtitle": MessageLookupByLibrary.simpleMessage(
       "נהל את הרישיונות הרפואיים, ההסמכות ומסמכי הציות שלך.",
     ),
     "credentials_title": MessageLookupByLibrary.simpleMessage(
       "תעודות מקצועיות",
     ),
+    "critical_allergies_label": MessageLookupByLibrary.simpleMessage(
+      "אלרגיות קריטיות",
+    ),
     "critical_lab_result": MessageLookupByLibrary.simpleMessage(
       "תוצאת מעבדה קריטית",
+    ),
+    "critical_label": MessageLookupByLibrary.simpleMessage("קריטי"),
+    "current_balance_label": MessageLookupByLibrary.simpleMessage(
+      "יתרה נוכחית",
     ),
     "current_medications": MessageLookupByLibrary.simpleMessage(
       "תרופות עדכניות",
@@ -759,6 +812,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "תרופות עדכניות",
     ),
     "current_orders": MessageLookupByLibrary.simpleMessage("הזמנות נוכחיות"),
+    "current_status_label": MessageLookupByLibrary.simpleMessage("מצב נוכחי"),
     "custom_allergy_name": MessageLookupByLibrary.simpleMessage(
       "רגישות מותאמת אישית",
     ),
@@ -849,6 +903,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "doctor_visit": MessageLookupByLibrary.simpleMessage("ביקור רופא"),
     "documentation_forms": MessageLookupByLibrary.simpleMessage("תיעוד וטפסים"),
+    "documentation_label": MessageLookupByLibrary.simpleMessage("תיעוד"),
     "documentation_submitted": MessageLookupByLibrary.simpleMessage(
       "התיעוד נשלח בהצלחה",
     ),
@@ -871,6 +926,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "earnings_label_caps": MessageLookupByLibrary.simpleMessage(
       "רווחים עבור ביקור זה",
     ),
+    "earnings_section_label": MessageLookupByLibrary.simpleMessage("רווחים"),
     "earnings_stat": MessageLookupByLibrary.simpleMessage("רווחים ↗"),
     "earnings_this_visit_caps": MessageLookupByLibrary.simpleMessage(
       "רווחים עבור ביקור זה",
@@ -901,7 +957,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "emergency_contact": MessageLookupByLibrary.simpleMessage("קשר חירום"),
     "emergency_contact_label": MessageLookupByLibrary.simpleMessage(
-      "אנשי קשר לשעת חירום",
+      "איש קשר לחירום",
     ),
     "emergency_dispatch": MessageLookupByLibrary.simpleMessage("שליחת חירום"),
     "emergency_dispatch_desc": MessageLookupByLibrary.simpleMessage(
@@ -1086,6 +1142,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "escalation_required_label": MessageLookupByLibrary.simpleMessage(
       "נדרשת הסלמה",
     ),
+    "est_time_label": MessageLookupByLibrary.simpleMessage("זמן משוער"),
     "estimated_arrival": MessageLookupByLibrary.simpleMessage("הגעה משוערת"),
     "estimated_compensation": MessageLookupByLibrary.simpleMessage(
       "פיצוי צפוי",
@@ -1109,6 +1166,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "exceptions_label": MessageLookupByLibrary.simpleMessage("חריגים"),
     "exp_label": MessageLookupByLibrary.simpleMessage("ניסיון"),
     "exp_stat": MessageLookupByLibrary.simpleMessage("מומחיות"),
+    "experience_label": MessageLookupByLibrary.simpleMessage("ניסיון"),
     "expiring_soon": MessageLookupByLibrary.simpleMessage("פג תוקף בקרוב"),
     "expiring_soon_caps": MessageLookupByLibrary.simpleMessage("פג תוקף בקרוב"),
     "expiry_date": MessageLookupByLibrary.simpleMessage(
@@ -1144,6 +1202,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "טוען נתונים רפואיים...",
     ),
     "field_is_required": MessageLookupByLibrary.simpleMessage("שדה זה חובה"),
+    "field_required": MessageLookupByLibrary.simpleMessage("שדה זה הוא חובה"),
     "file_required": MessageLookupByLibrary.simpleMessage("חובה לבחור קובץ"),
     "file_size_label": m6,
     "finalize_encounter": MessageLookupByLibrary.simpleMessage("סיים ביקור"),
@@ -1244,12 +1303,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "heart_oxygen": MessageLookupByLibrary.simpleMessage("לב וחמצן"),
     "heart_rate_bpm_label": MessageLookupByLibrary.simpleMessage("דופק (BPM)"),
     "heart_rate_hint": MessageLookupByLibrary.simpleMessage("לדוגמה: 75"),
-    "heart_rate_label": MessageLookupByLibrary.simpleMessage("דופק לב"),
+    "heart_rate_label": MessageLookupByLibrary.simpleMessage("דופק"),
     "heating": MessageLookupByLibrary.simpleMessage("הסקה"),
     "hello": m8,
     "helloFillInTheDetailsOfYourProperty": MessageLookupByLibrary.simpleMessage(
       "שלום, מלאו את פרטי <a>הנכס</a>",
     ),
+    "help_support_label": MessageLookupByLibrary.simpleMessage("עזרה ותמיכה"),
     "help_us_better_care_desc": MessageLookupByLibrary.simpleMessage(
       "עזור לנו לספק טיפול טוב יותר על ידי מילוי תיק הבריאות שלך. מידע זה נשאר חסוי לחלוטין.",
     ),
@@ -1272,7 +1332,40 @@ class MessageLookup extends MessageLookupByLibrary {
     "homeTheater": MessageLookupByLibrary.simpleMessage("קולנוע ביתי"),
     "home_care": MessageLookupByLibrary.simpleMessage("טיפול ביתי"),
     "home_hospitalization": MessageLookupByLibrary.simpleMessage("אשפוז בית"),
+    "home_visit_address_label": MessageLookupByLibrary.simpleMessage("כתובת"),
+    "home_visit_date_hint": MessageLookupByLibrary.simpleMessage(
+      "יום/חודש/שנה",
+    ),
+    "home_visit_date_label": MessageLookupByLibrary.simpleMessage(
+      "תאריך התחלה",
+    ),
+    "home_visit_date_required": MessageLookupByLibrary.simpleMessage(
+      "יש לבחור תאריך",
+    ),
     "home_visit_label": MessageLookupByLibrary.simpleMessage("ביקור בית"),
+    "home_visit_not_available_yet": MessageLookupByLibrary.simpleMessage(
+      "תזמון ביקורי בית עדיין לא מחובר לשרת - נסו שוב בקרוב.",
+    ),
+    "home_visit_notes_hint": MessageLookupByLibrary.simpleMessage(
+      "דרישות או הכנות מיוחדות...",
+    ),
+    "home_visit_notes_label": MessageLookupByLibrary.simpleMessage(
+      "הערות ביקור",
+    ),
+    "home_visit_patient_label": MessageLookupByLibrary.simpleMessage(
+      "שם המטופל",
+    ),
+    "home_visit_select_patient": MessageLookupByLibrary.simpleMessage(
+      "בחר או הקלד שם מטופל",
+    ),
+    "home_visit_select_patient_required": MessageLookupByLibrary.simpleMessage(
+      "יש לבחור מטופל",
+    ),
+    "home_visit_time_hint": MessageLookupByLibrary.simpleMessage("-- : --"),
+    "home_visit_time_label": MessageLookupByLibrary.simpleMessage("שעת התחלה"),
+    "home_visit_time_required": MessageLookupByLibrary.simpleMessage(
+      "יש לבחור שעה",
+    ),
     "hospedale_platform": MessageLookupByLibrary.simpleMessage(
       "פלטפורמת HOSPEDALE",
     ),
@@ -1304,7 +1397,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "id_photo_captured": MessageLookupByLibrary.simpleMessage(
       "תמונת התעודה צולמה ונשמרה",
     ),
-    "id_prefix": MessageLookupByLibrary.simpleMessage("מזהה: #HOSP-"),
+    "id_prefix": MessageLookupByLibrary.simpleMessage("מזהה"),
     "id_verified_caps": MessageLookupByLibrary.simpleMessage("אומת"),
     "identity_verified": MessageLookupByLibrary.simpleMessage("זהות מאומתת"),
     "ignore": MessageLookupByLibrary.simpleMessage("התעלם"),
@@ -1312,6 +1405,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "imaging_label": MessageLookupByLibrary.simpleMessage("הדמיה"),
     "immediate_label": MessageLookupByLibrary.simpleMessage("מיידי"),
     "in_clinic_label": MessageLookupByLibrary.simpleMessage("במרפאה"),
+    "in_progress_tab": MessageLookupByLibrary.simpleMessage("בביצוע"),
+    "in_route_position": m9,
     "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
       "פרסם תמונות של הנכס בלבד (קופסה אופציונלית)",
     ),
@@ -1352,6 +1447,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "join_network": MessageLookupByLibrary.simpleMessage(
       "הצטרפו לרשת הבריאות שלנו ונהלו את מסע הבריאות שלכם כבר היום.",
     ),
+    "journal_department_label": MessageLookupByLibrary.simpleMessage("מחלקה"),
+    "journal_search_results_label": MessageLookupByLibrary.simpleMessage(
+      "תוצאות חיפוש",
+    ),
+    "journal_site_label": MessageLookupByLibrary.simpleMessage("אתר"),
     "keep_profile_updated_desc": MessageLookupByLibrary.simpleMessage(
       "עדכן את הפרופיל שלך כדי לקבל טיפול טוב יותר.",
     ),
@@ -1404,6 +1504,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "liability_indemnity_title": MessageLookupByLibrary.simpleMessage(
       "אחריות ופיצויים",
     ),
+    "license_label": MessageLookupByLibrary.simpleMessage("רישיון"),
     "live_label": MessageLookupByLibrary.simpleMessage("חי"),
     "livingRoom": MessageLookupByLibrary.simpleMessage("סלון"),
     "loading": MessageLookupByLibrary.simpleMessage("טעינה"),
@@ -1459,6 +1560,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "male_label": MessageLookupByLibrary.simpleMessage("זכר"),
     "manage_health_profiles": MessageLookupByLibrary.simpleMessage(
       "ניהול פרופילי בריאות והזמנות",
+    ),
+    "manage_label": MessageLookupByLibrary.simpleMessage("ניהול"),
+    "map_not_available_yet": MessageLookupByLibrary.simpleMessage(
+      "מפה חיה עדיין לא זמינה",
     ),
     "mark_all_read": MessageLookupByLibrary.simpleMessage("סמן הכל כנקראו"),
     "mark_arrived": MessageLookupByLibrary.simpleMessage("סמן כהגיע"),
@@ -1524,7 +1629,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "member_removed_success": MessageLookupByLibrary.simpleMessage(
       "בן המשפחה הוסר בהצלחה",
     ),
-    "member_since": m9,
+    "member_since": m10,
     "member_updated_success": MessageLookupByLibrary.simpleMessage(
       "הנתונים של בן המשפחה עודכנו בהצלחה",
     ),
@@ -1543,6 +1648,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "נשמח לשמוע ממך, כתוב הודעה ראשונה",
     ),
     "messages_label": MessageLookupByLibrary.simpleMessage("הודעות"),
+    "mi_away_suffix": MessageLookupByLibrary.simpleMessage("מייל"),
     "miles_away": MessageLookupByLibrary.simpleMessage("קילומטרים משם"),
     "min_label": MessageLookupByLibrary.simpleMessage("דקה"),
     "mins_label": MessageLookupByLibrary.simpleMessage("דקה"),
@@ -1564,6 +1670,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "המיקום הנוכחי שלי",
     ),
     "my_location": MessageLookupByLibrary.simpleMessage("המיקום שלי"),
+    "my_route_label": MessageLookupByLibrary.simpleMessage("המסלול שלי"),
     "my_saved_locations": MessageLookupByLibrary.simpleMessage(
       "המיקומים השמורים שלי",
     ),
@@ -1585,6 +1692,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "אשר את הסיסמה החדשה",
     ),
     "new_assignment_title": MessageLookupByLibrary.simpleMessage("משימה חדשה"),
+    "new_note_label": MessageLookupByLibrary.simpleMessage("הערה חדשה"),
     "new_password": MessageLookupByLibrary.simpleMessage("הזן את הסיסמה החדשה"),
     "new_password_hint": MessageLookupByLibrary.simpleMessage(
       "בריאות_סיסמה123",
@@ -1592,6 +1700,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "new_password_label": MessageLookupByLibrary.simpleMessage("סיסמה חדשה"),
     "next": MessageLookupByLibrary.simpleMessage("הבא"),
     "next_follow_up": MessageLookupByLibrary.simpleMessage("מעקב הבא"),
+    "next_visit_label": MessageLookupByLibrary.simpleMessage("הביקור הבא"),
     "nis_currency": MessageLookupByLibrary.simpleMessage("NIS"),
     "nis_label": MessageLookupByLibrary.simpleMessage("NIS"),
     "no": MessageLookupByLibrary.simpleMessage("לא"),
@@ -1602,6 +1711,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "no_active_assignment": MessageLookupByLibrary.simpleMessage(
       "אין משימה פעילה",
+    ),
+    "no_active_patient": MessageLookupByLibrary.simpleMessage(
+      "אין מטופל פעיל כרגע",
+    ),
+    "no_active_visit_for_action": MessageLookupByLibrary.simpleMessage(
+      "אין ביקור פעיל כרגע",
     ),
     "no_address_provided": MessageLookupByLibrary.simpleMessage(
       "לא נמסרה כתובת",
@@ -1642,6 +1757,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "עליך לתאם ביקור רופא על מנת להתחיל צ\'אט",
     ),
     "no_doctors_found": MessageLookupByLibrary.simpleMessage("לא נמצאו רופאים"),
+    "no_emergency_contact": MessageLookupByLibrary.simpleMessage(
+      "לא נשמר איש קשר לחירום",
+    ),
     "no_feedback_available": MessageLookupByLibrary.simpleMessage(
       "אין ביקורות זמינות בשלב זה.",
     ),
@@ -1677,7 +1795,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "no_reaction_option": MessageLookupByLibrary.simpleMessage("ללא תגובה"),
     "no_recent_activity": MessageLookupByLibrary.simpleMessage(
-      "אין פעילות אחרונה עדיין",
+      "אין עדיין פעילות אחרונה",
     ),
     "no_recent_payouts": MessageLookupByLibrary.simpleMessage(
       "אין תשלומים אחרונים",
@@ -1687,6 +1805,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "no_reviews_yet": MessageLookupByLibrary.simpleMessage(
       "אין עדיין ביקורות מטופלים",
+    ),
+    "no_routes_today": MessageLookupByLibrary.simpleMessage(
+      "אין ביקורים מתוזמנים ליום זה",
     ),
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "אין עדיין מיקומים שמורים.",
@@ -1703,11 +1824,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_specific_notes": MessageLookupByLibrary.simpleMessage(
       "אין ביקורות ספציפיות עבור ביקור זה.",
     ),
+    "no_stops_for_filter": MessageLookupByLibrary.simpleMessage(
+      "אין ביקורים התואמים למסנן זה",
+    ),
     "no_visit_details": MessageLookupByLibrary.simpleMessage(
       "אין פרטים זמינים לביקור",
     ),
     "no_vitals_found": MessageLookupByLibrary.simpleMessage(
       "לא נמצאו מדדים רפואיים שמורים.",
+    ),
+    "no_waiting_patients": MessageLookupByLibrary.simpleMessage(
+      "אין מטופלים ממתינים כרגע",
     ),
     "noiseReductionFeatures": MessageLookupByLibrary.simpleMessage(
       "תכונות הפחתת רעש",
@@ -1716,6 +1843,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "normalAd": MessageLookupByLibrary.simpleMessage("מודעה רגילה"),
     "normal_label": MessageLookupByLibrary.simpleMessage("טבעי"),
     "normal_priority": MessageLookupByLibrary.simpleMessage("נורמלי"),
+    "not_available_from_backend": MessageLookupByLibrary.simpleMessage(
+      "עדיין לא זמין",
+    ),
     "not_paid_yet": MessageLookupByLibrary.simpleMessage("התשלום טרם בוצע"),
     "not_scheduled": MessageLookupByLibrary.simpleMessage("לא מתוכנן"),
     "not_verified": MessageLookupByLibrary.simpleMessage("זהות לא מאומתת"),
@@ -1727,10 +1857,34 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "notes_label": MessageLookupByLibrary.simpleMessage("הערות"),
     "notification": MessageLookupByLibrary.simpleMessage("התראה"),
+    "notification_preferences_label": MessageLookupByLibrary.simpleMessage(
+      "העדפות התראות",
+    ),
     "notifications": MessageLookupByLibrary.simpleMessage("התראות"),
     "nurse": MessageLookupByLibrary.simpleMessage("אחות"),
-    "nurse_away": m10,
+    "nurse_account_tab": MessageLookupByLibrary.simpleMessage("חשבון"),
+    "nurse_away": m11,
+    "nurse_clinical_tab": MessageLookupByLibrary.simpleMessage("קליני"),
+    "nurse_credential_suffix": MessageLookupByLibrary.simpleMessage(
+      "אחות מוסמכת",
+    ),
+    "nurse_dashboard_active_visit": MessageLookupByLibrary.simpleMessage(
+      "ביקור פעיל",
+    ),
+    "nurse_dashboard_greeting": m12,
+    "nurse_dashboard_tab": MessageLookupByLibrary.simpleMessage("לוח בקרה"),
+    "nurse_dashboard_title": MessageLookupByLibrary.simpleMessage(
+      "לוח בקרה לאחות",
+    ),
+    "nurse_dashboard_todays_routes": MessageLookupByLibrary.simpleMessage(
+      "מסלולי היום",
+    ),
+    "nurse_dashboard_waiting_patients": MessageLookupByLibrary.simpleMessage(
+      "מטופלים ממתינים",
+    ),
+    "nurse_routes_tab": MessageLookupByLibrary.simpleMessage("מסלולים"),
     "nurse_visit": MessageLookupByLibrary.simpleMessage("ביקור אחות"),
+    "nurse_visits_tab": MessageLookupByLibrary.simpleMessage("ביקורים"),
     "objective_caps": MessageLookupByLibrary.simpleMessage("אובייקטיבי"),
     "officeAddress": MessageLookupByLibrary.simpleMessage("כתובת חברת התיווך"),
     "officeName": MessageLookupByLibrary.simpleMessage("שם חברת הנדל\"ן"),
@@ -1739,11 +1893,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "offline_caps": MessageLookupByLibrary.simpleMessage("לא מקוון"),
     "oldPassword": MessageLookupByLibrary.simpleMessage("סיסמה ישנה"),
     "on_call_caps": MessageLookupByLibrary.simpleMessage("בכוננות"),
+    "on_call_label": MessageLookupByLibrary.simpleMessage("כונן"),
     "on_site_service": MessageLookupByLibrary.simpleMessage("שירותים באתר שלך"),
     "on_the_way": MessageLookupByLibrary.simpleMessage("בדרך"),
+    "on_time_rate_label": MessageLookupByLibrary.simpleMessage(
+      "אחוז דיוק בזמנים",
+    ),
     "online_now": MessageLookupByLibrary.simpleMessage("מחובר"),
     "open_maps": MessageLookupByLibrary.simpleMessage("פתח מפות"),
     "open_maps_button": MessageLookupByLibrary.simpleMessage("פתח מפות"),
+    "optimize_label": MessageLookupByLibrary.simpleMessage("אופטימיזציה"),
     "orContinueWith": MessageLookupByLibrary.simpleMessage("או המשך באמצעות"),
     "or_continue_with": MessageLookupByLibrary.simpleMessage("או המשך באמצעות"),
     "or_label": MessageLookupByLibrary.simpleMessage("או"),
@@ -1763,7 +1922,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "other": MessageLookupByLibrary.simpleMessage("אחר"),
     "other_observations": MessageLookupByLibrary.simpleMessage("הערות אחרות"),
     "others": MessageLookupByLibrary.simpleMessage("אחר"),
-    "otpIsSendTo": m11,
+    "otpIsSendTo": m13,
     "otpMustBe6Digits": MessageLookupByLibrary.simpleMessage(
       "עליך להזין 6 מספרים",
     ),
@@ -1778,6 +1937,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "oxygen_sat_label": MessageLookupByLibrary.simpleMessage("רוויית חמצן"),
     "oxygen_sat_short": MessageLookupByLibrary.simpleMessage("SPO2"),
+    "oxygen_saturation_label": MessageLookupByLibrary.simpleMessage(
+      "רוויית חמצן",
+    ),
     "packages": MessageLookupByLibrary.simpleMessage("חבילות"),
     "paid": MessageLookupByLibrary.simpleMessage("שילם"),
     "paid_status": MessageLookupByLibrary.simpleMessage("התשלום בוצע"),
@@ -1846,6 +2008,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "תיעוד מטופל",
     ),
     "patient_feedback": MessageLookupByLibrary.simpleMessage("משוב מטופלים"),
+    "patient_file_label": MessageLookupByLibrary.simpleMessage("תיק מטופל"),
+    "patient_files_label": MessageLookupByLibrary.simpleMessage("תיקי מטופלים"),
     "patient_info_label": MessageLookupByLibrary.simpleMessage(
       "מידע על המטופל",
     ),
@@ -1861,6 +2025,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "patient_profile_title": MessageLookupByLibrary.simpleMessage(
       "פרופיל מטופל",
+    ),
+    "patient_rating_label": MessageLookupByLibrary.simpleMessage(
+      "דירוג מטופלים",
     ),
     "patient_reaction_log": MessageLookupByLibrary.simpleMessage(
       "יומן תגובת מטופל",
@@ -1878,12 +2045,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "patients": MessageLookupByLibrary.simpleMessage("מטופלים"),
     "patients_label": MessageLookupByLibrary.simpleMessage("חולים"),
     "patients_title": MessageLookupByLibrary.simpleMessage("חולים"),
+    "patients_waiting_count": MessageLookupByLibrary.simpleMessage(
+      "מטופלים ממתינים",
+    ),
     "pay_now": MessageLookupByLibrary.simpleMessage("שלמו עכשיו"),
     "payment_back_to_home": MessageLookupByLibrary.simpleMessage(
       "חזרה למסך הבית",
     ),
-    "payment_booked_on": m12,
-    "payment_booking_ref": m13,
+    "payment_booked_on": m14,
+    "payment_booking_ref": m15,
     "payment_booking_summary": MessageLookupByLibrary.simpleMessage(
       "סיכום הזמנה",
     ),
@@ -1894,6 +2064,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "payment_details": MessageLookupByLibrary.simpleMessage("פרטי תשלום"),
     "payment_dispatch_label": MessageLookupByLibrary.simpleMessage(
       "רופא משובץ",
+    ),
+    "payment_history_label": MessageLookupByLibrary.simpleMessage(
+      "היסטוריית תשלומים",
     ),
     "payment_info": MessageLookupByLibrary.simpleMessage("פרטי תשלום"),
     "payment_label": MessageLookupByLibrary.simpleMessage("תשלום"),
@@ -1931,9 +2104,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "payout_to_bank": MessageLookupByLibrary.simpleMessage("העברה לבנק"),
     "pending": MessageLookupByLibrary.simpleMessage("בבדיקה"),
+    "pending_badge": MessageLookupByLibrary.simpleMessage("ממתין"),
     "pending_label": MessageLookupByLibrary.simpleMessage("ממתין"),
     "pending_payout_label": MessageLookupByLibrary.simpleMessage(
       "ממתין לתשלום",
+    ),
+    "pending_reports_label": MessageLookupByLibrary.simpleMessage(
+      "דוחות ממתינים",
     ),
     "pending_verification": MessageLookupByLibrary.simpleMessage(
       "ממתין לאימות",
@@ -2089,7 +2266,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previous_orders": MessageLookupByLibrary.simpleMessage("הזמנות קודמות"),
     "price": MessageLookupByLibrary.simpleMessage("המחיר"),
     "priceMustBeAdded": MessageLookupByLibrary.simpleMessage("יש להוסיף מחיר"),
-    "pricePerMonth": m14,
+    "pricePerMonth": m16,
     "price_breakdown_header": MessageLookupByLibrary.simpleMessage(
       "פירוט תשלום",
     ),
@@ -2152,6 +2329,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "professional_credentials": MessageLookupByLibrary.simpleMessage(
       "תעודות מקצועיות",
     ),
+    "professional_info_label": MessageLookupByLibrary.simpleMessage(
+      "מידע מקצועי",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("פרופיל"),
     "profile_setup": MessageLookupByLibrary.simpleMessage("הגדרת פרופיל"),
     "profile_setup_title": MessageLookupByLibrary.simpleMessage("הגדרת פרופיל"),
@@ -2204,9 +2384,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "rate_experience": MessageLookupByLibrary.simpleMessage(
       "דרג את החוויה שלך",
     ),
-    "rating": m15,
+    "rating": m17,
     "ratings": MessageLookupByLibrary.simpleMessage("ביקורות"),
-    "ratings_count": m16,
+    "ratings_count": m18,
     "reaction_desc_label": MessageLookupByLibrary.simpleMessage("תיאור התגובה"),
     "reaction_label": MessageLookupByLibrary.simpleMessage("תגובה:"),
     "reaction_not_specified": MessageLookupByLibrary.simpleMessage(
@@ -2243,6 +2423,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "recent_activity_caps": MessageLookupByLibrary.simpleMessage(
       "פעילות אחרונה",
     ),
+    "recent_activity_label": MessageLookupByLibrary.simpleMessage(
+      "פעילות אחרונה",
+    ),
     "recent_activity_title": MessageLookupByLibrary.simpleMessage(
       "פעילות אחרונה",
     ),
@@ -2262,6 +2445,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "receptionArea": MessageLookupByLibrary.simpleMessage("אזור קבלה"),
     "record_vitals": MessageLookupByLibrary.simpleMessage(
+      "רישום סימנים חיוניים",
+    ),
+    "record_vitals_label": MessageLookupByLibrary.simpleMessage(
       "רישום סימנים חיוניים",
     ),
     "recorded_at": MessageLookupByLibrary.simpleMessage("נרשם בתאריך"),
@@ -2318,6 +2504,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "relationship_spouse": MessageLookupByLibrary.simpleMessage("שותף"),
     "relationship_uncle": MessageLookupByLibrary.simpleMessage("דוד"),
     "relationship_wife": MessageLookupByLibrary.simpleMessage("אשה"),
+    "remaining_label": MessageLookupByLibrary.simpleMessage("נותרו"),
     "rememberMe": MessageLookupByLibrary.simpleMessage("תזכור אותי"),
     "remember_me": MessageLookupByLibrary.simpleMessage("תזכור אותי"),
     "remember_password_q": MessageLookupByLibrary.simpleMessage(
@@ -2325,7 +2512,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "remove": MessageLookupByLibrary.simpleMessage("הסרה"),
     "remove_member": MessageLookupByLibrary.simpleMessage("הסר את הפרט"),
-    "remove_member_confirm": m17,
+    "remove_member_confirm": m19,
     "rent": MessageLookupByLibrary.simpleMessage("לשכור"),
     "rentalPrice": MessageLookupByLibrary.simpleMessage("מחיר השכרה"),
     "report_description": MessageLookupByLibrary.simpleMessage(
@@ -2378,10 +2565,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "review_submitted": MessageLookupByLibrary.simpleMessage(
       "הדירוג נשלח בהצלחה",
     ),
-    "reviews_count": m18,
+    "reviews_count": m20,
     "role": MessageLookupByLibrary.simpleMessage("התפקיד"),
     "rooftopDeck": MessageLookupByLibrary.simpleMessage("משטח עליון"),
     "route_label": MessageLookupByLibrary.simpleMessage("נתיב"),
+    "route_optimize_not_available": MessageLookupByLibrary.simpleMessage(
+      "אופטימיזציית מסלול עדיין לא זמינה",
+    ),
+    "route_progress_label": MessageLookupByLibrary.simpleMessage(
+      "התקדמות המסלול",
+    ),
+    "routes_title": MessageLookupByLibrary.simpleMessage("מסלול היום"),
     "routine_label": MessageLookupByLibrary.simpleMessage("שגרתי"),
     "safety_concern": MessageLookupByLibrary.simpleMessage("דאגות בטיחות"),
     "saled": MessageLookupByLibrary.simpleMessage("נמכר"),
@@ -2392,6 +2586,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "save_changes": MessageLookupByLibrary.simpleMessage("שמור שינויים"),
     "save_changes_button": MessageLookupByLibrary.simpleMessage("שמור שינויים"),
     "save_draft": MessageLookupByLibrary.simpleMessage("שמור טיוטה"),
+    "save_label": MessageLookupByLibrary.simpleMessage("שמירה"),
     "save_location_btn": MessageLookupByLibrary.simpleMessage("שמירת כתובת"),
     "save_member": MessageLookupByLibrary.simpleMessage("שמור פרטי חבר"),
     "save_slot": MessageLookupByLibrary.simpleMessage("שמור תקופה"),
@@ -2401,10 +2596,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "יש לסרוק את תעודת המטופל לפני ההמשך",
     ),
     "scan_id_with_camera": MessageLookupByLibrary.simpleMessage("סריקה במצלמה"),
+    "scan_meds_label": MessageLookupByLibrary.simpleMessage("סריקת תרופות"),
     "scan_patient_id": MessageLookupByLibrary.simpleMessage(
       "סריקת תעודת מטופל",
     ),
     "schedule": MessageLookupByLibrary.simpleMessage("לוח"),
+    "schedule_home_visit_button": MessageLookupByLibrary.simpleMessage(
+      "שמירת פרטי הביקור",
+    ),
+    "schedule_home_visit_subtitle": MessageLookupByLibrary.simpleMessage(
+      "הזן את הפרטים למטה כדי לתזמן ביקור חדש למטופל.",
+    ),
+    "schedule_home_visit_title": MessageLookupByLibrary.simpleMessage(
+      "תזמון ביקור בית",
+    ),
     "schedule_label": MessageLookupByLibrary.simpleMessage("לוח"),
     "schedule_new_absence": MessageLookupByLibrary.simpleMessage(
       "תזמן היעדרות חדשה",
@@ -2416,14 +2621,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "scheduled_for": MessageLookupByLibrary.simpleMessage("מתוכנן ל"),
     "scheduled_for_label": MessageLookupByLibrary.simpleMessage("מתוכנן ל"),
     "scheduled_label": MessageLookupByLibrary.simpleMessage("מתוזמן"),
+    "scheduled_prefix": MessageLookupByLibrary.simpleMessage("מתוזמן"),
+    "scheduled_status_label": MessageLookupByLibrary.simpleMessage("מתוזמן"),
     "scribing_live": MessageLookupByLibrary.simpleMessage("תמלול בשידור חי..."),
     "scrollForMore": MessageLookupByLibrary.simpleMessage("החלק לעוד"),
     "search": MessageLookupByLibrary.simpleMessage("חיפוש"),
     "searchFor": MessageLookupByLibrary.simpleMessage("חפש..."),
     "searchNow": MessageLookupByLibrary.simpleMessage("חפש עכשיו"),
     "search_location": MessageLookupByLibrary.simpleMessage("חיפוש מיקום"),
+    "search_patient_case_hint": MessageLookupByLibrary.simpleMessage(
+      "חיפוש שם מטופל, מזהה או מספר תיק...",
+    ),
     "search_patients_hint": MessageLookupByLibrary.simpleMessage(
-      "חיפוש מטופלים לפי שם או מזהה",
+      "חיפוש מטופלים...",
+    ),
+    "search_records_label": MessageLookupByLibrary.simpleMessage(
+      "חיפוש ורשומות",
     ),
     "second_step": MessageLookupByLibrary.simpleMessage("שלב 2"),
     "seconds": MessageLookupByLibrary.simpleMessage("שניות"),
@@ -2437,6 +2650,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "security24_7": MessageLookupByLibrary.simpleMessage("אבטחה 24/7"),
     "securityServices": MessageLookupByLibrary.simpleMessage("שירותי אבטחה"),
     "securitySystem": MessageLookupByLibrary.simpleMessage("מערכת אבטחה"),
+    "security_biometrics_label": MessageLookupByLibrary.simpleMessage(
+      "אבטחה וזיהוי ביומטרי",
+    ),
     "security_checklist_title": MessageLookupByLibrary.simpleMessage(
       "רשימת תיוג אבטחה",
     ),
@@ -2474,6 +2690,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "select_date": MessageLookupByLibrary.simpleMessage(
       "אנא בחר את תאריך הלידה שלך",
     ),
+    "select_department_hint": MessageLookupByLibrary.simpleMessage("בחר מחלקה"),
     "select_dob": MessageLookupByLibrary.simpleMessage(
       "אנא בחר את תאריך הלידה שלך",
     ),
@@ -2486,6 +2703,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "יש לבחור סוג נוזל",
     ),
     "select_hint": MessageLookupByLibrary.simpleMessage("לבחור"),
+    "select_journal_subtitle": MessageLookupByLibrary.simpleMessage(
+      "חיפוש וניהול יומני מטופלים, מדיניות ורשומות מחלקתיות בכל האתרים הקליניים.",
+    ),
+    "select_journal_title": MessageLookupByLibrary.simpleMessage("בחירת יומן"),
     "select_lab_tests": MessageLookupByLibrary.simpleMessage(
       "בחר בדיקות מעבדה",
     ),
@@ -2504,6 +2725,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "select_service_first": MessageLookupByLibrary.simpleMessage(
       "אנא בחר תחילה את השירות",
     ),
+    "select_site_hint": MessageLookupByLibrary.simpleMessage("בחר אתר"),
     "select_specific_area": MessageLookupByLibrary.simpleMessage(
       "בחר אזור ספציפי",
     ),
@@ -2559,7 +2781,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "severity_title": MessageLookupByLibrary.simpleMessage("מצוקה"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("מערכת ניקוז"),
     "share": MessageLookupByLibrary.simpleMessage("שיתוף"),
-    "shareLink": m19,
+    "shareLink": m21,
     "share_love": MessageLookupByLibrary.simpleMessage(
       "שתפו את האפליקציה וקבלו פרסים",
     ),
@@ -2569,6 +2791,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sharedGym": MessageLookupByLibrary.simpleMessage("חדר כושר משותף"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("בריכת שחייה משותפת"),
     "shift_hours_label": MessageLookupByLibrary.simpleMessage("שעות משמרת"),
+    "shift_label": MessageLookupByLibrary.simpleMessage("משמרת"),
     "show_profile_in_discovery": MessageLookupByLibrary.simpleMessage(
       "הצג את הפרופיל שלך בתוצאות החיפוש",
     ),
@@ -2589,12 +2812,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "signature_is_required": MessageLookupByLibrary.simpleMessage(
       "נדרשת חתימה",
     ),
-    "signed_on": m20,
+    "signed_on": m22,
     "skip": MessageLookupByLibrary.simpleMessage("דלג"),
     "slots_added_success": MessageLookupByLibrary.simpleMessage(
       "תקופות נוספו בהצלחה",
     ),
-    "slots_count_caps": m21,
+    "slots_count_caps": m23,
     "slots_label_caps": MessageLookupByLibrary.simpleMessage("תקופות"),
     "smartHomeFeatures": MessageLookupByLibrary.simpleMessage(
       "תכונות של בית חכם",
@@ -2606,12 +2829,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "solarPower": MessageLookupByLibrary.simpleMessage("אנרגיה סולארית"),
     "sold": MessageLookupByLibrary.simpleMessage("הכרטיסים אזלו"),
+    "something_went_wrong_label": MessageLookupByLibrary.simpleMessage(
+      "משהו השתבש",
+    ),
     "spare_parts": MessageLookupByLibrary.simpleMessage("חלפים"),
     "special_notes_hint": MessageLookupByLibrary.simpleMessage(
       "יש הערות או הנחיות מיוחדות?",
     ),
     "specialization_label": MessageLookupByLibrary.simpleMessage("התמחות"),
     "specializations_label": MessageLookupByLibrary.simpleMessage("התמחויות"),
+    "specialties_label": MessageLookupByLibrary.simpleMessage("התמחויות"),
     "specific_tasks_caps": MessageLookupByLibrary.simpleMessage(
       "משימות ספציפיות",
     ),
@@ -2640,7 +2867,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "start_visit": MessageLookupByLibrary.simpleMessage("התחל את הביקור"),
     "start_visit_button": MessageLookupByLibrary.simpleMessage("התחלת ביקור"),
+    "start_visit_label": MessageLookupByLibrary.simpleMessage("התחלת ביקור"),
     "stat_label": MessageLookupByLibrary.simpleMessage("מיידי (STAT)"),
+    "stat_not_available": MessageLookupByLibrary.simpleMessage("עדיין לא זמין"),
     "status": MessageLookupByLibrary.simpleMessage("סטטוס"),
     "status_label": MessageLookupByLibrary.simpleMessage("סטטוס"),
     "status_label_caps": MessageLookupByLibrary.simpleMessage("סטטוס"),
@@ -2696,6 +2925,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tap_to_scan_id": MessageLookupByLibrary.simpleMessage("הקש לסריקת תעודה"),
     "task_adherence": MessageLookupByLibrary.simpleMessage("עמידה במשימות"),
+    "tasks_label": MessageLookupByLibrary.simpleMessage("משימות"),
     "tax_included_label": MessageLookupByLibrary.simpleMessage("כולל מע\"מ"),
     "technical_support": MessageLookupByLibrary.simpleMessage("תמיכה טכנית"),
     "technician_services": MessageLookupByLibrary.simpleMessage(
@@ -2713,6 +2943,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "temp_hint": MessageLookupByLibrary.simpleMessage("לדוגמה: 37.5"),
     "temp_short": MessageLookupByLibrary.simpleMessage("טמפ׳"),
     "temperature": MessageLookupByLibrary.simpleMessage("טמפרטורה"),
+    "temperature_label": MessageLookupByLibrary.simpleMessage("טמפרטורה"),
     "tennisBasketballCourt": MessageLookupByLibrary.simpleMessage(
       "מגרש טניס/כדורסל",
     ),
@@ -2731,10 +2962,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("שלב 3"),
     "thu_short": MessageLookupByLibrary.simpleMessage("יום חמישי"),
     "tiktok": MessageLookupByLibrary.simpleMessage("טיק טוק"),
-    "timeAgo": m22,
-    "timeAgoDay": m23,
-    "timeAgoHour": m24,
-    "timeAgoMinute": m25,
+    "timeAgo": m24,
+    "timeAgoDay": m25,
+    "timeAgoHour": m26,
+    "timeAgoMinute": m27,
     "time_future": MessageLookupByLibrary.simpleMessage(
       "הזמן המדויק חייב להיות בעתיד",
     ),
@@ -2745,12 +2976,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "title_required": MessageLookupByLibrary.simpleMessage("חובה להזין כותרת"),
     "today_goal_caps": MessageLookupByLibrary.simpleMessage("המטרה של היום"),
     "today_label": MessageLookupByLibrary.simpleMessage("היום"),
+    "today_tab": MessageLookupByLibrary.simpleMessage("היום"),
+    "todays_schedule_label": MessageLookupByLibrary.simpleMessage(
+      "לוח הזמנים של היום",
+    ),
+    "todays_tasks_label": MessageLookupByLibrary.simpleMessage("משימות היום"),
     "total": MessageLookupByLibrary.simpleMessage("סך הכל"),
     "totalCost": MessageLookupByLibrary.simpleMessage("עלות כוללת"),
     "totalVat": MessageLookupByLibrary.simpleMessage("סך הכל (Q.T.C.)"),
     "total_amount_label": MessageLookupByLibrary.simpleMessage("סה\"כ לתשלום"),
     "total_caps": MessageLookupByLibrary.simpleMessage("סה\"כ"),
     "total_cost": MessageLookupByLibrary.simpleMessage("עלות כוללת"),
+    "total_distance_label": MessageLookupByLibrary.simpleMessage("מרחק כולל"),
     "total_earnings_mtd": MessageLookupByLibrary.simpleMessage(
       "סך הכנסות (החודש)",
     ),
@@ -2760,7 +2997,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "total_service_cost_with_vat": MessageLookupByLibrary.simpleMessage(
       "סך הכל (כולל מע\"מ)",
     ),
+    "total_suffix": MessageLookupByLibrary.simpleMessage("סה\"כ"),
+    "total_visits_label": MessageLookupByLibrary.simpleMessage("סה\"כ ביקורים"),
     "track_order": MessageLookupByLibrary.simpleMessage("מעקב אחר הזמנות"),
+    "tracking_active_label": MessageLookupByLibrary.simpleMessage("מעקב פעיל"),
+    "tracking_inactive_label": MessageLookupByLibrary.simpleMessage(
+      "מעקב כבוי",
+    ),
     "trade": MessageLookupByLibrary.simpleMessage("להחליף"),
     "trashCollection": MessageLookupByLibrary.simpleMessage("איסוף פסולת"),
     "treating_label": MessageLookupByLibrary.simpleMessage("בטיפול"),
@@ -2795,9 +3038,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "unpaid": MessageLookupByLibrary.simpleMessage("ללא תשלום"),
     "unpaid_status": MessageLookupByLibrary.simpleMessage("התשלום לא בוצע"),
     "unread_only": MessageLookupByLibrary.simpleMessage("לא נקרא בלבד"),
+    "unverified_label": MessageLookupByLibrary.simpleMessage("לא מאומת"),
     "upcoming": MessageLookupByLibrary.simpleMessage("קרובים"),
     "upcoming_label": MessageLookupByLibrary.simpleMessage("קרובים"),
-    "upcoming_tab": MessageLookupByLibrary.simpleMessage("קרובים"),
+    "upcoming_tab": MessageLookupByLibrary.simpleMessage("קרוב"),
     "upcoming_visits": MessageLookupByLibrary.simpleMessage("ביקורים קרובים"),
     "update": MessageLookupByLibrary.simpleMessage("עדכן"),
     "updateAd": MessageLookupByLibrary.simpleMessage("עדכן את המודעה"),
@@ -2827,10 +3071,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload_symptom_photo": MessageLookupByLibrary.simpleMessage(
       "העלה תמונת תסמין",
     ),
-    "uploaded_at_label": m26,
+    "uploaded_at_label": m28,
     "uploading_label": MessageLookupByLibrary.simpleMessage("מעלה..."),
     "urgent_alerts_caps": MessageLookupByLibrary.simpleMessage("התראות דחופות"),
+    "urgent_alerts_label": MessageLookupByLibrary.simpleMessage(
+      "התראות דחופות",
+    ),
     "urgent_label": MessageLookupByLibrary.simpleMessage("דחוף"),
+    "urgent_tab": MessageLookupByLibrary.simpleMessage("דחוף"),
     "urgent_visit_label": MessageLookupByLibrary.simpleMessage("ביקור דחוף"),
     "urgent_visits": MessageLookupByLibrary.simpleMessage("ביקורים דחופים"),
     "use_sms_instead": MessageLookupByLibrary.simpleMessage(
@@ -2874,10 +3122,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "viewAll": MessageLookupByLibrary.simpleMessage("הצג הכל"),
     "view_all": MessageLookupByLibrary.simpleMessage("הצג הכל"),
+    "view_all_label": MessageLookupByLibrary.simpleMessage("הצג הכל"),
     "view_all_reviews": MessageLookupByLibrary.simpleMessage(
       "צפה בכל הביקורות",
     ),
     "view_details": MessageLookupByLibrary.simpleMessage("צפייה בפרטים"),
+    "view_details_label": MessageLookupByLibrary.simpleMessage("הצגת פרטים"),
     "view_label": MessageLookupByLibrary.simpleMessage("צפייה"),
     "view_live_area_map": MessageLookupByLibrary.simpleMessage(
       "צפה במפת אזור חי",
@@ -2914,6 +3164,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "visit_in_progress": MessageLookupByLibrary.simpleMessage("הביקור בעיצומו"),
     "visit_not_found_desc": MessageLookupByLibrary.simpleMessage(
       "לא ניתן היה למצוא ביקור זה. ייתכן שהוסר, בוטל, או שאינו משויך אליך.",
+    ),
+    "visit_not_found_subtitle": MessageLookupByLibrary.simpleMessage(
+      "ייתכן שביקור זה הוסר, הוקצה מחדש, או שאינו זמין עוד.",
     ),
     "visit_not_found_title": MessageLookupByLibrary.simpleMessage(
       "הביקור לא נמצא",
@@ -2969,6 +3222,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "vitals_trend_caps": MessageLookupByLibrary.simpleMessage(
       "מגמת סימנים חיוניים",
     ),
+    "waiting_for_visit_label": MessageLookupByLibrary.simpleMessage(
+      "ממתין לביקור",
+    ),
+    "waiting_patients_subtitle": MessageLookupByLibrary.simpleMessage(
+      "התור של היום",
+    ),
+    "waiting_patients_title": MessageLookupByLibrary.simpleMessage(
+      "מטופלים ממתינים",
+    ),
+    "waiting_status_label": MessageLookupByLibrary.simpleMessage("ממתין"),
     "walkInCloset": MessageLookupByLibrary.simpleMessage("ארון בגדים מרווח"),
     "walkingJoggingTrails": MessageLookupByLibrary.simpleMessage(
       "מסלולי הליכה/ריצה",
@@ -3003,7 +3266,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wellness_score": MessageLookupByLibrary.simpleMessage("ציון בריאות"),
     "whatsapp": MessageLookupByLibrary.simpleMessage("WhatsApp"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("צ\'אט WhatsApp"),
-    "whatsappMessage": m27,
+    "whatsappMessage": m29,
     "whatsapp_label": MessageLookupByLibrary.simpleMessage("WhatsApp"),
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "נגישות לכיסאות גלגלים",
@@ -3037,6 +3300,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "write_your_allergy_hint": MessageLookupByLibrary.simpleMessage(
       "כתוב את הרגישות שלך...",
     ),
+    "years_in_practice": m30,
     "years_of_experience_label": MessageLookupByLibrary.simpleMessage(
       "שנות ניסיון",
     ),
