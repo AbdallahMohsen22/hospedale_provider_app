@@ -23,4 +23,24 @@ class NurseProfileState with _$NurseProfileState {
   ) = _AvailabilitySuccess;
   const factory NurseProfileState.availabilityError(String message) =
       _AvailabilityError;
+
+  const factory NurseProfileState.emergencyStandbySuccess({
+    required bool enabled,
+  }) = _EmergencyStandbySuccess;
+  const factory NurseProfileState.emergencyStandbyError(String message) =
+      _EmergencyStandbyError;
+
+  const factory NurseProfileState.credentialsLoading() = _CredentialsLoading;
+  const factory NurseProfileState.credentialsSuccess(
+    List<NurseCredential> credentials,
+  ) = _CredentialsSuccess;
+  const factory NurseProfileState.credentialsError(String message) =
+      _CredentialsError;
+
+  const factory NurseProfileState.credentialActionLoading() =
+      _CredentialActionLoading;
+  const factory NurseProfileState.credentialActionSuccess(String message) =
+      _CredentialActionSuccess;
+  const factory NurseProfileState.credentialActionError(String message) =
+      _CredentialActionError;
 }

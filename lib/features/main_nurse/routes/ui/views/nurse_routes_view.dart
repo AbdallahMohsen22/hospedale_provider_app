@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/core/dependency_injection/injector.dart';
 import 'package:hospedale_provider_app/core/service/location_service.dart';
@@ -30,11 +31,18 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
   _RouteFilter _filter = _RouteFilter.today;
   double? _myLat;
   double? _myLng;
+  GoogleMapController? _mapController;
 
   @override
   void initState() {
     super.initState();
     _loadMyLocation();
+  }
+
+  @override
+  void dispose() {
+    _mapController?.dispose();
+    super.dispose();
   }
 
   Future<void> _loadMyLocation() async {
@@ -45,9 +53,134 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
         _myLat = location.latitude;
         _myLng = location.longitude;
       });
+      if (_mapController != null && _myLat != null && _myLng != null) {
+        _mapController!.animateCamera(
+          CameraUpdate.newLatLng(LatLng(_myLat!, _myLng!)),
+        );
+      }
     } catch (_) {
       // Distance chips simply stay hidden without a location fix.
     }
+  }
+
+  Future<void> _optimizeRoute() async {
+    if (_myLat == null || _myLng == null) {
+      await _loadMyLocation();
+    }
+    if (!mounted) return;
+    if (_myLat == null || _myLng == null) {
+      AppHelper.showToast(context.tr.could_not_launch_maps, isError: true);
+      return;
+    }
+    context.read<NurseVisitsCubit>().optimizeRoute(
+      latitude: _myLat!,
+      longitude: _myLng!,
+    );
+  }
+
+  Set<Marker> _buildMarkers(List<NurseVisitListItem> stops) {
+    final markers = <Marker>{};
+    if (_myLat != null && _myLng != null) {
+      markers.add(
+        Marker(
+          markerId: const MarkerId('me'),
+          position: LatLng(_myLat!, _myLng!),
+          icon: BitmapDescriptor.defaultMarkerWithHue(
+            BitmapDescriptor.hueViolet,
+          ),
+          infoWindow: InfoWindow(title: context.tr.my_route_label),
+        ),
+      );
+    }
+    for (var i = 0; i < stops.length; i++) {
+      final stop = stops[i];
+      final lat = double.tryParse(stop.latitudeText ?? '');
+      final lng = double.tryParse(stop.longitudeText ?? '');
+      if (lat == null || lng == null) continue;
+      final status = stop.status?.toLowerCase();
+      final hue = status == 'completed'
+          ? BitmapDescriptor.hueGreen
+          : _activeStatuses.contains(status)
+          ? BitmapDescriptor.hueAzure
+          : BitmapDescriptor.hueRed;
+      markers.add(
+        Marker(
+          markerId: MarkerId('stop_${stop.id ?? i}'),
+          position: LatLng(lat, lng),
+          icon: BitmapDescriptor.defaultMarkerWithHue(hue),
+          infoWindow: InfoWindow(
+            title: "#${i + 1} ${stop.patientName ?? context.tr.patient}",
+            snippet: stop.serviceName,
+          ),
+          onTap: stop.id == null
+              ? null
+              : () => context.pushNamed(
+                  nurseVisitDetailPageRoute,
+                  arguments: stop.id,
+                ),
+        ),
+      );
+    }
+    return markers;
+  }
+
+  Set<Polyline> _buildPolyline(List<NurseVisitListItem> stops) {
+    final points = <LatLng>[];
+    if (_myLat != null && _myLng != null) {
+      points.add(LatLng(_myLat!, _myLng!));
+    }
+    for (final stop in stops) {
+      final lat = double.tryParse(stop.latitudeText ?? '');
+      final lng = double.tryParse(stop.longitudeText ?? '');
+      if (lat != null && lng != null) points.add(LatLng(lat, lng));
+    }
+    if (points.length < 2) return {};
+    return {
+      Polyline(
+        polylineId: const PolylineId('route'),
+        points: points,
+        color: context.customColors.brandPrimary,
+        width: 3,
+      ),
+    };
+  }
+
+  void _fitMapToStops(List<NurseVisitListItem> stops) {
+    final controller = _mapController;
+    if (controller == null) return;
+    final points = <LatLng>[];
+    if (_myLat != null && _myLng != null) {
+      points.add(LatLng(_myLat!, _myLng!));
+    }
+    for (final stop in stops) {
+      final lat = double.tryParse(stop.latitudeText ?? '');
+      final lng = double.tryParse(stop.longitudeText ?? '');
+      if (lat != null && lng != null) points.add(LatLng(lat, lng));
+    }
+    if (points.isEmpty) return;
+    if (points.length == 1) {
+      controller.animateCamera(CameraUpdate.newLatLng(points.first));
+      return;
+    }
+    var minLat = points.first.latitude;
+    var maxLat = points.first.latitude;
+    var minLng = points.first.longitude;
+    var maxLng = points.first.longitude;
+    for (final p in points) {
+      if (p.latitude < minLat) minLat = p.latitude;
+      if (p.latitude > maxLat) maxLat = p.latitude;
+      if (p.longitude < minLng) minLng = p.longitude;
+      if (p.longitude > maxLng) maxLng = p.longitude;
+    }
+    controller.animateCamera(
+      CameraUpdate.newLatLngBounds(
+        LatLngBounds(
+          southwest: LatLng(minLat, minLng),
+          northeast: LatLng(maxLat, maxLng),
+        ),
+        60,
+      ),
+    );
   }
 
   double? _distanceMiles(String? lat, String? lng) {
@@ -87,8 +220,8 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
   List<NurseVisitListItem> _sorted(List<NurseVisitListItem> visits) {
     final list = [...visits];
     list.sort((a, b) {
-      final aTime = a.scheduledAt;
-      final bTime = b.scheduledAt;
+      final aTime = a.scheduledDateTime;
+      final bTime = b.scheduledDateTime;
       if (aTime == null && bTime == null) return 0;
       if (aTime == null) return 1;
       if (bTime == null) return -1;
@@ -100,9 +233,7 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
   List<NurseVisitListItem> _filtered(List<NurseVisitListItem> visits) {
     final now = DateTime.now();
     return visits.where((visit) {
-      final scheduledAt = visit.scheduledAt != null
-          ? DateTime.tryParse(visit.scheduledAt!)
-          : null;
+      final scheduledAt = visit.scheduledDateTime;
       switch (_filter) {
         case _RouteFilter.today:
           return scheduledAt == null ||
@@ -120,64 +251,73 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.customColors.scaffoldBackground,
-      body: SafeArea(
-        child: BlocBuilder<NurseVisitsCubit, NurseVisitsState>(
-          buildWhen: (previous, current) => current.maybeMap(
-            visitsLoading: (_) => true,
-            visitsSuccess: (_) => true,
-            visitsError: (_) => true,
-            orElse: () => false,
-          ),
-          builder: (context, state) {
-            return state.maybeWhen(
-              visitsLoading: () => AppSkeletonizer(
-                enabled: true,
-                child: ResponsiveScaffoldBody(
-                  child: ListView(
-                    padding: EdgeInsets.all(16.w),
-                    children: [
-                      AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
-                      AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
-                      AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
-                    ],
-                  ),
-                ),
-              ),
-              visitsError: (message) => Center(child: Text(message)),
-              visitsSuccess: (visits) {
-                final allStops = _sorted(visits);
-                final isTracking = allStops.any(
-                  (v) => _activeStatuses.contains(v.status?.toLowerCase()),
-                );
-                return ResponsiveScaffoldBody(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.all(16.w),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+    return BlocListener<NurseVisitsCubit, NurseVisitsState>(
+      listener: (context, state) {
+        state.maybeWhen(
+          optimizeRouteSuccess: AppHelper.showToast,
+          optimizeRouteError: (m) => AppHelper.showToast(m, isError: true),
+          orElse: () {},
+        );
+      },
+      child: Scaffold(
+        backgroundColor: context.customColors.scaffoldBackground,
+        body: SafeArea(
+          child: BlocBuilder<NurseVisitsCubit, NurseVisitsState>(
+            buildWhen: (previous, current) => current.maybeMap(
+              visitsLoading: (_) => true,
+              visitsSuccess: (_) => true,
+              visitsError: (_) => true,
+              orElse: () => false,
+            ),
+            builder: (context, state) {
+              return state.maybeWhen(
+                visitsLoading: () => AppSkeletonizer(
+                  enabled: true,
+                  child: ResponsiveScaffoldBody(
+                    child: ListView(
+                      padding: EdgeInsets.all(16.w),
                       children: [
-                        _buildHeader(context, isTracking),
-                        hGap16,
-                        _buildMapPlaceholder(context),
-                        hGap16,
-                        _buildRouteProgress(context, allStops),
-                        hGap16,
-                        if (allStops.isNotEmpty)
-                          _buildNextVisitCard(context, allStops.first),
-                        hGap16,
-                        _buildFilterTabs(context),
-                        hGap12,
-                        ..._buildStopList(context, _filtered(allStops)),
-                        hGap100,
+                        AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
+                        AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
+                        AppSkeletonCard(margin: EdgeInsets.only(bottom: 12.h)),
                       ],
                     ),
                   ),
-                );
-              },
-              orElse: () => const SizedBox.shrink(),
-            );
-          },
+                ),
+                visitsError: (message) => Center(child: Text(message)),
+                visitsSuccess: (visits) {
+                  final allStops = _sorted(visits);
+                  final isTracking = allStops.any(
+                    (v) => _activeStatuses.contains(v.status?.toLowerCase()),
+                  );
+                  return ResponsiveScaffoldBody(
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.all(16.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildHeader(context, isTracking),
+                          hGap16,
+                          _buildRouteMap(context, allStops),
+                          hGap16,
+                          _buildRouteProgress(context, allStops),
+                          hGap16,
+                          if (allStops.isNotEmpty)
+                            _buildNextVisitCard(context, allStops.first),
+                          hGap16,
+                          _buildFilterTabs(context),
+                          hGap12,
+                          ..._buildStopList(context, _filtered(allStops)),
+                          hGap100,
+                        ],
+                      ),
+                    ),
+                  );
+                },
+                orElse: () => const SizedBox.shrink(),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -215,59 +355,126 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
             ],
           ),
         ),
-        OutlinedButton.icon(
-          onPressed: () =>
-              AppHelper.showToast(context.tr.route_optimize_not_available),
-          icon: Icon(Icons.refresh_rounded, size: 15.sp),
-          label: Text(
-            context.tr.optimize_label,
-            style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+        BlocBuilder<NurseVisitsCubit, NurseVisitsState>(
+          buildWhen: (previous, current) => current.maybeMap(
+            optimizeRouteLoading: (_) => true,
+            optimizeRouteSuccess: (_) => true,
+            optimizeRouteError: (_) => true,
+            orElse: () => false,
           ),
-          style: OutlinedButton.styleFrom(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-            foregroundColor: context.customColors.textPrimary,
-            side: BorderSide(color: context.customColors.borderStrong),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10.r),
-            ),
-          ),
+          builder: (context, state) {
+            final isOptimizing = state.maybeWhen(
+              optimizeRouteLoading: () => true,
+              orElse: () => false,
+            );
+            return OutlinedButton.icon(
+              onPressed: isOptimizing ? null : _optimizeRoute,
+              icon: isOptimizing
+                  ? SizedBox(
+                      width: 15.sp,
+                      height: 15.sp,
+                      child: const CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Icon(Icons.refresh_rounded, size: 15.sp),
+              label: Text(
+                context.tr.optimize_label,
+                style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700),
+              ),
+              style: OutlinedButton.styleFrom(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                foregroundColor: context.customColors.textPrimary,
+                side: BorderSide(color: context.customColors.borderStrong),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+              ),
+            );
+          },
         ),
       ],
     );
   }
 
-  Widget _buildMapPlaceholder(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: 160.h,
-      decoration: BoxDecoration(
-        color: context.customColors.accentBlueBg,
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Stack(
-        children: [
-          Center(
-            child: Icon(
-              Icons.map_outlined,
-              size: 40.sp,
-              color: context.customColors.accentBlue.withValues(alpha: 0.5),
-            ),
+  Widget _buildRouteMap(BuildContext context, List<NurseVisitListItem> stops) {
+    final hasAnyCoords = stops.any(
+      (s) => s.latitudeText != null && s.longitudeText != null,
+    );
+    if (!hasAnyCoords && _myLat == null) {
+      return Container(
+        width: double.infinity,
+        height: 160.h,
+        decoration: BoxDecoration(
+          color: context.customColors.accentBlueBg,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Center(
+          child: Icon(
+            Icons.map_outlined,
+            size: 40.sp,
+            color: context.customColors.accentBlue.withValues(alpha: 0.5),
           ),
-          Positioned(
-            right: 12.w,
-            bottom: 12.h,
-            child: Column(
-              children: [
-                _mapButton(Icons.my_location, _loadMyLocation),
-                hGap8,
-                _mapButton(
-                  Icons.zoom_in,
-                  () => AppHelper.showToast(context.tr.map_not_available_yet),
-                ),
-              ],
+        ),
+      );
+    }
+    final initialPos = _myLat != null && _myLng != null
+        ? LatLng(_myLat!, _myLng!)
+        : (() {
+            final first = stops.firstWhere(
+              (s) => s.latitudeText != null && s.longitudeText != null,
+              orElse: () => stops.first,
+            );
+            return LatLng(
+              double.tryParse(first.latitudeText ?? '') ?? 0,
+              double.tryParse(first.longitudeText ?? '') ?? 0,
+            );
+          })();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16.r),
+      child: SizedBox(
+        width: double.infinity,
+        height: 200.h,
+        child: Stack(
+          children: [
+            GoogleMap(
+              initialCameraPosition: CameraPosition(
+                target: initialPos,
+                zoom: 12,
+              ),
+              onMapCreated: (controller) {
+                _mapController = controller;
+                _fitMapToStops(stops);
+              },
+              markers: _buildMarkers(stops),
+              polylines: _buildPolyline(stops),
+              myLocationButtonEnabled: false,
+              zoomControlsEnabled: false,
+              mapToolbarEnabled: false,
             ),
-          ),
-        ],
+            Positioned(
+              right: 12.w,
+              bottom: 12.h,
+              child: Column(
+                children: [
+                  _mapButton(Icons.my_location, _loadMyLocation),
+                  hGap8,
+                  _mapButton(
+                    Icons.zoom_in,
+                    () => _mapController?.animateCamera(
+                      CameraUpdate.zoomIn(),
+                    ),
+                  ),
+                  hGap8,
+                  _mapButton(
+                    Icons.zoom_out,
+                    () => _mapController?.animateCamera(
+                      CameraUpdate.zoomOut(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -361,7 +568,7 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
               Expanded(
                 child: _progressTile(
                   context.tr.est_time_label,
-                  context.tr.stat_not_available,
+                  '0.0 mi',
                 ),
               ),
               wGap8,
@@ -370,7 +577,7 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
                   context.tr.total_distance_label,
                   totalDistance != null
                       ? "${totalDistance.toStringAsFixed(1)} mi"
-                      : context.tr.stat_not_available,
+                      : '0.0 mi',
                 ),
               ),
             ],
@@ -418,10 +625,7 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
   Widget _buildNextVisitCard(BuildContext context, NurseVisitListItem stop) {
     final isActive = _activeStatuses.contains(stop.status?.toLowerCase());
     final distance = _distanceMiles(stop.latitudeText, stop.longitudeText);
-    DateTime? scheduledAt;
-    if (stop.scheduledAt != null) {
-      scheduledAt = DateTime.tryParse(stop.scheduledAt!);
-    }
+    final timeLabel = stop.timeFormatted ?? stop.scheduledTime;
     final hasCoords = stop.latitudeText != null && stop.longitudeText != null;
 
     return Container(
@@ -474,8 +678,8 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
               ),
               wGap4,
               Text(
-                scheduledAt != null
-                    ? DateFormat('h:mm a').format(scheduledAt)
+                (timeLabel != null && timeLabel.isNotEmpty)
+                    ? timeLabel
                     : context.tr.not_scheduled,
                 style: TextStyle(
                   fontSize: 12.sp,
@@ -545,14 +749,14 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
               ),
               wGap12,
               Expanded(
-                child: ElevatedButton(
+                child: OutlinedButton(
                   onPressed: stop.id == null
                       ? null
                       : () => context.pushNamed(
                           nurseVisitDetailPageRoute,
                           arguments: stop.id,
                         ),
-                  style: ElevatedButton.styleFrom(
+                  style: OutlinedButton.styleFrom(
                     backgroundColor: context.customColors.onBrandPrimary,
                     padding: EdgeInsets.symmetric(vertical: 10.h),
                     elevation: 0,
@@ -640,10 +844,7 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
     return List.generate(stops.length, (index) {
       final stop = stops[index];
       final isActive = _activeStatuses.contains(stop.status?.toLowerCase());
-      DateTime? scheduledAt;
-      if (stop.scheduledAt != null) {
-        scheduledAt = DateTime.tryParse(stop.scheduledAt!);
-      }
+      final timeLabel = stop.timeFormatted ?? stop.scheduledTime;
       final distance = _distanceMiles(stop.latitudeText, stop.longitudeText);
 
       return InkWell(
@@ -726,7 +927,7 @@ class _NurseRoutesViewState extends State<NurseRoutesView> {
                       ],
                     ),
                     Text(
-                      "${stop.serviceName ?? context.tr.service_label} • ${scheduledAt != null ? DateFormat('h:mm a').format(scheduledAt) : context.tr.not_scheduled}",
+                      "${stop.serviceName ?? context.tr.service_label} • ${(timeLabel != null && timeLabel.isNotEmpty) ? timeLabel : context.tr.not_scheduled}",
                       style: TextStyle(
                         fontSize: 11.sp,
                         color: context.customColors.textSecondary,

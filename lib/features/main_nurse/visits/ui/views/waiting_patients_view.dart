@@ -9,7 +9,6 @@ import 'package:hospedale_provider_app/core/service/location_service.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/data/models/nurse_visit_model.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_cubit.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_state.dart';
-import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 enum _VisitFilter { today, upcoming, inProgress, completed }
@@ -94,8 +93,8 @@ class _WaitingPatientsViewState extends State<WaitingPatientsView> {
   List<NurseVisitListItem> _sorted(List<NurseVisitListItem> visits) {
     final list = [...visits];
     list.sort((a, b) {
-      final aTime = a.scheduledAt;
-      final bTime = b.scheduledAt;
+      final aTime = a.scheduledDateTime;
+      final bTime = b.scheduledDateTime;
       if (aTime == null && bTime == null) return 0;
       if (aTime == null) return 1;
       if (bTime == null) return -1;
@@ -108,9 +107,7 @@ class _WaitingPatientsViewState extends State<WaitingPatientsView> {
     final now = DateTime.now();
     return visits.where((visit) {
       final status = visit.status?.toLowerCase();
-      final scheduledAt = visit.scheduledAt != null
-          ? DateTime.tryParse(visit.scheduledAt!)
-          : null;
+      final scheduledAt = visit.scheduledDateTime;
       switch (_filter) {
         case _VisitFilter.today:
           return scheduledAt == null ||
@@ -152,20 +149,26 @@ class _WaitingPatientsViewState extends State<WaitingPatientsView> {
                 final all = _sorted(visits);
                 final filtered = _filtered(all);
                 return ResponsiveScaffoldBody(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.all(16.w),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildHeader(context),
-                        hGap16,
-                        _buildFilterTabs(context),
-                        hGap12,
-                        _buildStatGrid(context, all),
-                        hGap16,
-                        ..._buildEntryList(context, filtered),
-                        hGap100,
-                      ],
+                  child: RefreshIndicator(
+                    onRefresh: () =>
+                        context.read<NurseVisitsCubit>().getVisits(),
+                    color: context.customColors.brandPrimary,
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: EdgeInsets.all(16.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildHeader(context),
+                          hGap16,
+                          _buildFilterTabs(context),
+                          hGap12,
+                          _buildStatGrid(context, all),
+                          hGap16,
+                          ..._buildEntryList(context, filtered),
+                          hGap100,
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -365,10 +368,7 @@ class _WaitingPatientsViewState extends State<WaitingPatientsView> {
         status == 'en_route' || status == 'arrived' || status == 'in_progress';
     final isUrgent = entry.priority?.toLowerCase() == 'urgent';
     final distance = _distanceMiles(entry.latitudeText, entry.longitudeText);
-    DateTime? scheduledAt;
-    if (entry.scheduledAt != null) {
-      scheduledAt = DateTime.tryParse(entry.scheduledAt!);
-    }
+    final timeLabel = entry.timeFormatted ?? entry.scheduledTime;
 
     final Color badgeColor;
     final Color badgeBg;
@@ -463,8 +463,8 @@ class _WaitingPatientsViewState extends State<WaitingPatientsView> {
             ),
             hGap8,
             Text(
-              scheduledAt != null
-                  ? DateFormat('h:mm a').format(scheduledAt)
+              (timeLabel != null && timeLabel.isNotEmpty)
+                  ? timeLabel
                   : context.tr.not_scheduled,
               style: TextStyle(
                 fontSize: 18.sp,

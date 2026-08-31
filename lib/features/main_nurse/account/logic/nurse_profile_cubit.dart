@@ -129,4 +129,85 @@ class NurseProfileCubit extends Cubit<NurseProfileState> {
       emit(NurseProfileState.availabilityError(e.toString()));
     }
   }
+
+  Future<void> updateEmergencyStandby({required bool enabled}) async {
+    try {
+      final response = await _repo.updateEmergencyStandby(enabled: enabled);
+      if (response.status ?? false) {
+        emit(NurseProfileState.emergencyStandbySuccess(enabled: enabled));
+      } else {
+        emit(
+          NurseProfileState.emergencyStandbyError(
+            response.message ?? "Failed to update emergency standby",
+          ),
+        );
+      }
+    } catch (e) {
+      emit(NurseProfileState.emergencyStandbyError(e.toString()));
+    }
+  }
+
+  Future<void> getCredentials() async {
+    emit(const NurseProfileState.credentialsLoading());
+    try {
+      final response = await _repo.getCredentials();
+      if (response.status ?? false) {
+        emit(NurseProfileState.credentialsSuccess(response.data ?? []));
+      } else {
+        emit(
+          NurseProfileState.credentialsError(
+            response.message ?? "Failed to fetch credentials",
+          ),
+        );
+      }
+    } catch (e) {
+      emit(NurseProfileState.credentialsError(e.toString()));
+    }
+  }
+
+  Future<void> addCredential(Map<String, dynamic> body) async {
+    emit(const NurseProfileState.credentialActionLoading());
+    try {
+      final response = await _repo.addCredential(body);
+      if (response.status ?? false) {
+        emit(
+          NurseProfileState.credentialActionSuccess(
+            response.message ?? "Credential added",
+          ),
+        );
+        await getCredentials();
+      } else {
+        emit(
+          NurseProfileState.credentialActionError(
+            response.message ?? "Failed to add credential",
+          ),
+        );
+      }
+    } catch (e) {
+      emit(NurseProfileState.credentialActionError(e.toString()));
+    }
+  }
+
+  Future<void> deleteCredential(int id) async {
+    emit(const NurseProfileState.credentialActionLoading());
+    try {
+      final response = await _repo.deleteCredential(id);
+      if (response.status ?? false) {
+        emit(
+          NurseProfileState.credentialActionSuccess(
+            response.message ?? "Credential removed",
+          ),
+        );
+        await getCredentials();
+      } else {
+        emit(
+          NurseProfileState.credentialActionError(
+            response.message ?? "Failed to remove credential",
+          ),
+        );
+      }
+    } catch (e) {
+      emit(NurseProfileState.credentialActionError(e.toString()));
+    }
+  }
 }

@@ -224,8 +224,8 @@ class _NurseDashboardViewState extends State<NurseDashboardView> {
         _buildNavCard(
           context,
           icon: _iconForTileKey(tile.icon ?? tile.key),
-          title: tile.title ?? '',
-          subtitle: tile.subtitle ?? context.tr.stat_not_available,
+          title: _titleForTile(context, tile),
+          subtitle: _subtitleForTile(context, tile),
           onTap: tabIndex != null
               ? () => widget.onNavigateToTab?.call(tabIndex)
               : null,
@@ -234,6 +234,40 @@ class _NurseDashboardViewState extends State<NurseDashboardView> {
       if (i != tiles.length - 1) cards.add(hGap12);
     }
     return cards;
+  }
+
+  // The backend's `tiles`/`bottom_metrics` arrays drive card layout
+  // dynamically, but their title/subtitle/label text always comes back in
+  // English regardless of Accept-Language. For the tile/metric keys this
+  // app already ships copy for, render the localized string instead of the
+  // raw backend text; unrecognized keys (future backend additions) still
+  // fall back to whatever text the API sent rather than showing nothing.
+  String _titleForTile(BuildContext context, NurseDashboardTile tile) {
+    switch (tile.key) {
+      case 'waiting_for_visit':
+        return context.tr.waiting_for_visit_label;
+      case 'visits':
+        return context.tr.nurse_visits_tab;
+      case 'patient_file':
+        return context.tr.patient_file_label;
+      default:
+        return tile.title ?? '';
+    }
+  }
+
+  String _subtitleForTile(BuildContext context, NurseDashboardTile tile) {
+    switch (tile.key) {
+      case 'waiting_for_visit':
+        return tile.count != null
+            ? "${tile.count} ${context.tr.patients}"
+            : context.tr.stat_not_available;
+      case 'visits':
+        return context.tr.todays_schedule_label;
+      case 'patient_file':
+        return context.tr.search_records_label;
+      default:
+        return tile.subtitle ?? context.tr.stat_not_available;
+    }
   }
 
   IconData _iconForTileKey(String? key) {
@@ -331,7 +365,7 @@ class _NurseDashboardViewState extends State<NurseDashboardView> {
             iconColor: colors.$1,
             iconBg: colors.$2,
             value: metric.count?.toString() ?? context.tr.stat_not_available,
-            label: metric.label ?? '',
+            label: _labelForMetric(context, metric),
           ),
         );
       }
@@ -457,6 +491,17 @@ class _NurseDashboardViewState extends State<NurseDashboardView> {
         return Icons.check_circle_rounded;
       default:
         return Icons.info_outline_rounded;
+    }
+  }
+
+  String _labelForMetric(BuildContext context, NurseDashboardMetric metric) {
+    switch (metric.key) {
+      case 'critical':
+        return context.tr.critical_label;
+      case 'completed':
+        return context.tr.completed_label;
+      default:
+        return metric.label ?? '';
     }
   }
 

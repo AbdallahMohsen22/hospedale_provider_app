@@ -15326,6 +15326,226 @@ class S {
     );
   }
 
+  /// `Visit Code`
+  String get visit_code_label {
+    return Intl.message(
+      'Visit Code',
+      name: 'visit_code_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dose`
+  String get dose_label {
+    return Intl.message('Dose', name: 'dose_label', desc: '', args: []);
+  }
+
+  /// `Blood Type`
+  String get blood_type_label {
+    return Intl.message(
+      'Blood Type',
+      name: 'blood_type_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pain Level`
+  String get pain_level_label {
+    return Intl.message(
+      'Pain Level',
+      name: 'pain_level_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Policy Number`
+  String get policy_number_label {
+    return Intl.message(
+      'Policy Number',
+      name: 'policy_number_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Prescribed Medications`
+  String get prescribed_medications_label {
+    return Intl.message(
+      'Prescribed Medications',
+      name: 'prescribed_medications_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remaining Visits`
+  String get remaining_visits_label {
+    return Intl.message(
+      'Remaining Visits',
+      name: 'remaining_visits_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Care Package`
+  String get care_package_label {
+    return Intl.message(
+      'Care Package',
+      name: 'care_package_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recorded`
+  String get recorded_label {
+    return Intl.message('Recorded', name: 'recorded_label', desc: '', args: []);
+  }
+
+  /// `Allergy Warning`
+  String get allergy_warning_label {
+    return Intl.message(
+      'Allergy Warning',
+      name: 'allergy_warning_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Latest Vitals`
+  String get latest_vitals_label {
+    return Intl.message(
+      'Latest Vitals',
+      name: 'latest_vitals_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No known allergies recorded`
+  String get no_allergies_recorded {
+    return Intl.message(
+      'No known allergies recorded',
+      name: 'no_allergies_recorded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Signed by`
+  String get journal_signed_by_label {
+    return Intl.message(
+      'Signed by',
+      name: 'journal_signed_by_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Earnings`
+  String get earnings_overview_label {
+    return Intl.message(
+      'Earnings',
+      name: 'earnings_overview_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Earnings`
+  String get total_earnings_label {
+    return Intl.message(
+      'Total Earnings',
+      name: 'total_earnings_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Working Hours`
+  String get working_hours_label {
+    return Intl.message(
+      'Working Hours',
+      name: 'working_hours_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Standard Hours`
+  String get standard_hours_label {
+    return Intl.message(
+      'Standard Hours',
+      name: 'standard_hours_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scheduled Break`
+  String get scheduled_break_label {
+    return Intl.message(
+      'Scheduled Break',
+      name: 'scheduled_break_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Working Days`
+  String get working_days_label {
+    return Intl.message(
+      'Working Days',
+      name: 'working_days_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Emergency Standby`
+  String get emergency_standby_label {
+    return Intl.message(
+      'Emergency Standby',
+      name: 'emergency_standby_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Key Skills`
+  String get key_skills_label {
+    return Intl.message(
+      'Key Skills',
+      name: 'key_skills_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `License Number`
+  String get license_number_label {
+    return Intl.message(
+      'License Number',
+      name: 'license_number_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Issuer`
+  String get issuer_label {
+    return Intl.message('Issuer', name: 'issuer_label', desc: '', args: []);
+  }
+
+  /// `Expires`
+  String get expires_label {
+    return Intl.message('Expires', name: 'expires_label', desc: '', args: []);
+  }
+
   /// `This visit may have been removed, reassigned, or is no longer available.`
   String get visit_not_found_subtitle {
     return Intl.message(

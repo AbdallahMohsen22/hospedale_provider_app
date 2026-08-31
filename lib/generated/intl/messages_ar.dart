@@ -351,6 +351,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "alerts": MessageLookupByLibrary.simpleMessage("الاشعارات"),
     "all": MessageLookupByLibrary.simpleMessage("الكل"),
     "allergies_label": MessageLookupByLibrary.simpleMessage("الحساسية"),
+    "allergy_warning_label": MessageLookupByLibrary.simpleMessage(
+      "تحذير من الحساسية",
+    ),
     "allow_data_exchange": MessageLookupByLibrary.simpleMessage(
       "السماح بتبادل البيانات مع الشركاء",
     ),
@@ -503,6 +506,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "blood_group_label": MessageLookupByLibrary.simpleMessage("فصيلة الدم"),
     "blood_pressure": MessageLookupByLibrary.simpleMessage("ضغط الدم"),
     "blood_pressure_label": MessageLookupByLibrary.simpleMessage("ضغط الدم"),
+    "blood_type_label": MessageLookupByLibrary.simpleMessage("فصيلة الدم"),
     "book_now": MessageLookupByLibrary.simpleMessage("احجز الآن"),
     "book_visit": MessageLookupByLibrary.simpleMessage("حجز زيارة"),
     "booked_on": MessageLookupByLibrary.simpleMessage("تم الحجز بتاريخ"),
@@ -556,6 +560,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ادفع بأمان باستخدام بطاقتك الائتمانية",
     ),
     "card_number": MessageLookupByLibrary.simpleMessage("رقم البطاقة البنكيه"),
+    "care_package_label": MessageLookupByLibrary.simpleMessage("باقة الرعاية"),
     "care_plan_label": MessageLookupByLibrary.simpleMessage("خطة الرعاية"),
     "case_id_label": MessageLookupByLibrary.simpleMessage("رقم الحالة"),
     "case_prefix": MessageLookupByLibrary.simpleMessage("الحالة"),
@@ -970,6 +975,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "dose_administered": MessageLookupByLibrary.simpleMessage("الجرعة المعطاة"),
     "dose_hint": MessageLookupByLibrary.simpleMessage("مثال: 40 ملغ"),
+    "dose_label": MessageLookupByLibrary.simpleMessage("الجرعة"),
     "down_from": MessageLookupByLibrary.simpleMessage("أقل من"),
     "download_pdf": MessageLookupByLibrary.simpleMessage("تحميل PDF"),
     "drip_rate_caps": MessageLookupByLibrary.simpleMessage(
@@ -980,6 +986,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "earnings_label_caps": MessageLookupByLibrary.simpleMessage(
       "الأرباح لهذه الزيارة",
     ),
+    "earnings_overview_label": MessageLookupByLibrary.simpleMessage("الأرباح"),
     "earnings_section_label": MessageLookupByLibrary.simpleMessage("الأرباح"),
     "earnings_stat": MessageLookupByLibrary.simpleMessage("الأرباح ↗"),
     "earnings_this_visit_caps": MessageLookupByLibrary.simpleMessage(
@@ -1028,6 +1035,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "emergency_services": MessageLookupByLibrary.simpleMessage("خدمات الطوارئ"),
     "emergency_sos": MessageLookupByLibrary.simpleMessage(
       "نداء استغاثة للطوارئ",
+    ),
+    "emergency_standby_label": MessageLookupByLibrary.simpleMessage(
+      "استعداد للطوارئ",
     ),
     "emr_coding_label": m4,
     "emr_instruction_status": MessageLookupByLibrary.simpleMessage(
@@ -1235,6 +1245,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "exp_label": MessageLookupByLibrary.simpleMessage("الخبرة"),
     "exp_stat": MessageLookupByLibrary.simpleMessage("خبرة"),
     "experience_label": MessageLookupByLibrary.simpleMessage("الخبرة"),
+    "expires_label": MessageLookupByLibrary.simpleMessage("تاريخ الانتهاء"),
     "expiring_soon": MessageLookupByLibrary.simpleMessage("ينتهي قريباً"),
     "expiring_soon_caps": MessageLookupByLibrary.simpleMessage("تنتهي قريبًا"),
     "expiry_date": MessageLookupByLibrary.simpleMessage("تاريخ انتهاء البطاقة"),
@@ -1518,6 +1529,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "دعوة الأصدقاء",
     ),
     "iqd": MessageLookupByLibrary.simpleMessage("د.ع"),
+    "issuer_label": MessageLookupByLibrary.simpleMessage("جهة الإصدار"),
     "itching_option": MessageLookupByLibrary.simpleMessage("حكة"),
     "iv_fluid_type_caps": MessageLookupByLibrary.simpleMessage(
       "نوع السائل الوريدي",
@@ -1542,9 +1554,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "journal_search_results_label": MessageLookupByLibrary.simpleMessage(
       "نتائج البحث",
     ),
+    "journal_signed_by_label": MessageLookupByLibrary.simpleMessage(
+      "موقّع من قِبل",
+    ),
     "journal_site_label": MessageLookupByLibrary.simpleMessage("الموقع"),
     "keep_profile_updated_desc": MessageLookupByLibrary.simpleMessage(
       "حافظ على تحديث ملفك الشخصي للحصول على رعاية أفضل.",
+    ),
+    "key_skills_label": MessageLookupByLibrary.simpleMessage(
+      "المهارات الأساسية",
     ),
     "kitchen": MessageLookupByLibrary.simpleMessage("مطبخ"),
     "lab_reports_findings": MessageLookupByLibrary.simpleMessage(
@@ -1572,6 +1590,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "late_warning_label": MessageLookupByLibrary.simpleMessage("تحذير تأخير"),
     "late_warnings": MessageLookupByLibrary.simpleMessage("تحذيرات تأخير"),
     "latest_measurement": MessageLookupByLibrary.simpleMessage("آخر قياس"),
+    "latest_vitals_label": MessageLookupByLibrary.simpleMessage(
+      "أحدث العلامات الحيوية",
+    ),
     "launch_lexicon": MessageLookupByLibrary.simpleMessage("فتح المعجم 🌐"),
     "laundryRoom": MessageLookupByLibrary.simpleMessage("غرفة غسيل"),
     "leave_your_message": MessageLookupByLibrary.simpleMessage("اترك رسالتك"),
@@ -1592,6 +1613,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "المسؤولية والتعويض",
     ),
     "license_label": MessageLookupByLibrary.simpleMessage("الترخيص"),
+    "license_number_label": MessageLookupByLibrary.simpleMessage("رقم الترخيص"),
     "livingRoom": MessageLookupByLibrary.simpleMessage("غرفة معيشة"),
     "loading": MessageLookupByLibrary.simpleMessage("جاري التحميل"),
     "loading_address": MessageLookupByLibrary.simpleMessage(
@@ -1823,6 +1845,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "no_allergies_listed": MessageLookupByLibrary.simpleMessage(
       "لا توجد حساسية مدرجة",
+    ),
+    "no_allergies_recorded": MessageLookupByLibrary.simpleMessage(
+      "لا توجد حساسية مسجلة",
     ),
     "no_allergies_reported": MessageLookupByLibrary.simpleMessage(
       "لا توجد حساسية مسجلة",
@@ -2058,6 +2083,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "0 (لا ألم) – 10 (أشد ألم)",
     ),
     "pain_label": MessageLookupByLibrary.simpleMessage("مستوى الألم"),
+    "pain_level_label": MessageLookupByLibrary.simpleMessage("مستوى الألم"),
     "pain_score_label": MessageLookupByLibrary.simpleMessage("درجة الألم"),
     "pain_score_required": MessageLookupByLibrary.simpleMessage(
       "الرجاء اختيار درجة الألم",
@@ -2376,12 +2402,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_select_saved_location": MessageLookupByLibrary.simpleMessage(
       "يرجى تحديد موقع محفوظ للمتابعة",
     ),
+    "policy_number_label": MessageLookupByLibrary.simpleMessage("رقم البوليصة"),
     "policy_questions": MessageLookupByLibrary.simpleMessage(
       "هل لديك أسئلة حول هذه السياسة؟",
     ),
     "postCode": MessageLookupByLibrary.simpleMessage("الرمز بريدي"),
     "preferences": MessageLookupByLibrary.simpleMessage("التفضيلات"),
     "prescribed": MessageLookupByLibrary.simpleMessage("موصوف"),
+    "prescribed_medications_label": MessageLookupByLibrary.simpleMessage(
+      "الأدوية الموصوفة",
+    ),
     "prescription": MessageLookupByLibrary.simpleMessage("وصفة طبية"),
     "previous_orders": MessageLookupByLibrary.simpleMessage("الطلبات السابقه"),
     "price": MessageLookupByLibrary.simpleMessage("السعر"),
@@ -2589,6 +2619,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تسجيل العلامات الحيوية",
     ),
     "recorded_at": MessageLookupByLibrary.simpleMessage("وقت التسجيل"),
+    "recorded_label": MessageLookupByLibrary.simpleMessage("تم التسجيل"),
     "recyclingServices": MessageLookupByLibrary.simpleMessage(
       "خدمات إعادة التدوير",
     ),
@@ -2651,6 +2682,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "relationship_uncle": MessageLookupByLibrary.simpleMessage("عم/خال"),
     "relationship_wife": MessageLookupByLibrary.simpleMessage("زوجة"),
     "remaining_label": MessageLookupByLibrary.simpleMessage("المتبقي"),
+    "remaining_visits_label": MessageLookupByLibrary.simpleMessage(
+      "الزيارات المتبقية",
+    ),
     "rememberMe": MessageLookupByLibrary.simpleMessage("تذكرني"),
     "remember_me": MessageLookupByLibrary.simpleMessage("تذكرني"),
     "remember_password_q": MessageLookupByLibrary.simpleMessage(
@@ -2769,6 +2803,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "schedule_order": MessageLookupByLibrary.simpleMessage("جدولة الطلب"),
     "schedule_visit": MessageLookupByLibrary.simpleMessage("جدولة الزيارة"),
+    "scheduled_break_label": MessageLookupByLibrary.simpleMessage(
+      "استراحة مجدولة",
+    ),
     "scheduled_breaks": MessageLookupByLibrary.simpleMessage(
       "فترات الراحة المجدولة",
     ),
@@ -3018,6 +3055,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "spo2_hint": MessageLookupByLibrary.simpleMessage("مثال: 98"),
     "spo2_label": MessageLookupByLibrary.simpleMessage("تشبع الأكسجين"),
     "staff_label": MessageLookupByLibrary.simpleMessage("الفريق الطبي"),
+    "standard_hours_label": MessageLookupByLibrary.simpleMessage(
+      "الساعات القياسية",
+    ),
     "standard_working_hours": MessageLookupByLibrary.simpleMessage(
       "ساعات العمل الاعتيادية",
     ),
@@ -3164,6 +3204,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "total_cost": MessageLookupByLibrary.simpleMessage("اجمالي التكلفة"),
     "total_distance_label": MessageLookupByLibrary.simpleMessage(
       "إجمالي المسافة",
+    ),
+    "total_earnings_label": MessageLookupByLibrary.simpleMessage(
+      "إجمالي الأرباح",
     ),
     "total_earnings_mtd": MessageLookupByLibrary.simpleMessage(
       "إجمالي الأرباح (الشهر الحالي)",
@@ -3317,6 +3360,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "عرض تفاصيل الطلب",
     ),
     "visa_label": MessageLookupByLibrary.simpleMessage("فيزا"),
+    "visit_code_label": MessageLookupByLibrary.simpleMessage("رمز الزيارة"),
     "visit_completed": MessageLookupByLibrary.simpleMessage(
       "تم اكتمال الزيارة",
     ),
@@ -3473,6 +3517,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawal_amount_caps": MessageLookupByLibrary.simpleMessage(
       "مبلغ السحب",
     ),
+    "working_days_label": MessageLookupByLibrary.simpleMessage("أيام العمل"),
+    "working_hours_label": MessageLookupByLibrary.simpleMessage("ساعات العمل"),
     "worst_pain_label": MessageLookupByLibrary.simpleMessage("أسوأ ألم"),
     "would_recommend": MessageLookupByLibrary.simpleMessage(
       "هل توصي بهذا الطبيب؟",

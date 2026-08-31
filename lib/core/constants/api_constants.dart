@@ -270,6 +270,17 @@ class ApiConstants {
   // Dashboard & Map Route
   static const nurseDashboardStatsApi = "nurse/dashboard-stats"; // GET
   static const nurseLiveAreaApi = "nurse/live-area"; // GET
+  static const nurseRouteApi = "nurse/route"; // GET
+  static const nurseRouteOptimizeApi = "nurse/route/optimize"; // POST
+
+  // Emergency standby (distinct from the availability toggle's
+  // emergency_standby field - a dedicated on/off endpoint)
+  static const nurseEmergencyStandbyApi = "nurse/emergency-standby"; // POST
+
+  // Own credentials (license/certification records the nurse manages) -
+  // distinct from the read-only credentials array in the profile response
+  static const nurseCredentialsApi = "nurse/credentials"; // GET/POST
+  static const nurseDeleteCredentialApi = "nurse/credentials/{id}"; // DELETE
 
   // Waiting Patients & Quota
   static const nurseWaitingPatientsApi = "nurse/waiting-patients"; // GET
@@ -298,6 +309,9 @@ class ApiConstants {
   static const nurseVisitLocationApi = "nurse/visits/{id}/location"; // PUT
 
   // Clinical Documentation & Procedures
+  static const nurseClinicalWorkspaceApi = "nurse/clinical/workspace"; // GET
+  static const nurseClinicalScanMedsApi = "nurse/clinical/scan-meds"; // POST
+  static const nurseClinicalNotesApi = "nurse/clinical/notes"; // POST
   static const nurseVisitVitalsApi = "nurse/visits/{id}/vitals"; // POST
   static const nurseVisitTasksApi = "nurse/visits/{id}/tasks"; // GET
   static const nurseVisitCompleteTaskApi =

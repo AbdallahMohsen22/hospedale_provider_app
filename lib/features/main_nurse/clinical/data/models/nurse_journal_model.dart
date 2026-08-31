@@ -114,5 +114,36 @@ class NurseJournalDetailResponseModel {
   ) => _$NurseJournalDetailResponseModelFromJson(json);
   final bool? status;
   final String? message;
-  final NurseJournalItem? data;
+  final NurseJournalDetailData? data;
+}
+
+/// GET /nurse/journals/{id} returns a much sparser, differently-shaped
+/// payload than the search-list row ([NurseJournalItem]) - just the signed
+/// clinical note and its authorship, not the site/department/policy
+/// metadata the list carries. Kept as its own model rather than reusing
+/// [NurseJournalItem] so real fields (`clinical_note`, `signed_at`,
+/// `author`) aren't silently dropped by a field-name mismatch.
+@JsonSerializable()
+class NurseJournalDetailData {
+  NurseJournalDetailData({
+    this.id,
+    this.journalName,
+    this.patientName,
+    this.clinicalNote,
+    this.signedAt,
+    this.author,
+  });
+
+  factory NurseJournalDetailData.fromJson(Map<String, dynamic> json) =>
+      _$NurseJournalDetailDataFromJson(json);
+  final String? id;
+  @JsonKey(name: 'journal_name')
+  final String? journalName;
+  @JsonKey(name: 'patient_name')
+  final String? patientName;
+  @JsonKey(name: 'clinical_note')
+  final String? clinicalNote;
+  @JsonKey(name: 'signed_at')
+  final String? signedAt;
+  final String? author;
 }

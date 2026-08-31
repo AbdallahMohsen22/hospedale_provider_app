@@ -114,4 +114,77 @@ class NurseVisitsRepo {
   ) {
     return _apiClient.recordNurseVisitWoundCare(id, body);
   }
+
+  Future<NurseRouteResponseModel> getRoute({String? tab}) {
+    return _apiClient.getNurseRoute(tab);
+  }
+
+  Future<NurseRouteResponseModel> optimizeRoute(Map<String, dynamic> body) {
+    return _apiClient.optimizeNurseRoute(body);
+  }
+
+  Future<dynamic> updateVisitLocation(int id, Map<String, dynamic> body) {
+    return _apiClient.updateNurseVisitLocation(id, body);
+  }
+
+  Future<dynamic> getLiveArea() {
+    return _apiClient.getNurseLiveArea();
+  }
+
+  Future<dynamic> getPatientVitalsHistory(int patientId) {
+    return _apiClient.getNursePatientVitalsHistory(patientId);
+  }
+
+  Future<dynamic> getPatientAllergyCrosscheck(
+    int patientId, {
+    String? medicationName,
+  }) {
+    return _apiClient.getNursePatientAllergyCrosscheck(
+      patientId,
+      medicationName,
+    );
+  }
+
+  Future<dynamic> getPatientPackages(int patientId) {
+    return _apiClient.getNursePatientPackages(patientId);
+  }
+
+  Future<BaseResponseModel> verifyPatientIdentity(
+    int patientId,
+    Map<String, dynamic> body,
+  ) {
+    return _apiClient.verifyNursePatientIdentity(patientId, body);
+  }
+
+  Future<dynamic> getVisitPhotos(int id) {
+    return _apiClient.getNurseVisitPhotos(id);
+  }
+
+  Future<BaseResponseModel> addVisitPhoto(int id, Map<String, dynamic> body) {
+    return _apiClient.addNurseVisitPhoto(id, body);
+  }
+
+  Future<BaseResponseModel> deleteVisitPhoto(int id, int photoId) {
+    return _apiClient.deleteNurseVisitPhoto(id, photoId);
+  }
+
+  Future<dynamic> getCompletionStatus(int id) {
+    return _apiClient.getNurseVisitCompletionStatus(id);
+  }
+
+  Future<dynamic> getCatalogues() {
+    return _apiClient.getNurseCatalogues();
+  }
+
+  Future<dynamic> getClinicalWorkspace() {
+    return _apiClient.getNurseClinicalWorkspace();
+  }
+
+  Future<dynamic> scanClinicalMeds(Map<String, dynamic> body) {
+    return _apiClient.scanNurseClinicalMeds(body);
+  }
+
+  Future<BaseResponseModel> addClinicalNote(Map<String, dynamic> body) {
+    return _apiClient.addNurseClinicalNote(body);
+  }
 }

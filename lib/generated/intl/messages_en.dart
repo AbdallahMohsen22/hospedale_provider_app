@@ -366,6 +366,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "alerts": MessageLookupByLibrary.simpleMessage("Notifications"),
     "all": MessageLookupByLibrary.simpleMessage("All"),
     "allergies_label": MessageLookupByLibrary.simpleMessage("Allergies"),
+    "allergy_warning_label": MessageLookupByLibrary.simpleMessage(
+      "Allergy Warning",
+    ),
     "allow_data_exchange": MessageLookupByLibrary.simpleMessage(
       "Allow data exchange with partners",
     ),
@@ -526,6 +529,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "blood_pressure_label": MessageLookupByLibrary.simpleMessage(
       "Blood Pressure",
     ),
+    "blood_type_label": MessageLookupByLibrary.simpleMessage("Blood Type"),
     "book_now": MessageLookupByLibrary.simpleMessage("Book Now"),
     "book_visit": MessageLookupByLibrary.simpleMessage("Book Visit"),
     "booked_on": MessageLookupByLibrary.simpleMessage("Booked on"),
@@ -583,6 +587,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Pay securely with your credit/debit card",
     ),
     "card_number": MessageLookupByLibrary.simpleMessage("Card Number"),
+    "care_package_label": MessageLookupByLibrary.simpleMessage("Care Package"),
     "care_plan_label": MessageLookupByLibrary.simpleMessage("Care Plan"),
     "case_id_label": MessageLookupByLibrary.simpleMessage("Case ID"),
     "case_prefix": MessageLookupByLibrary.simpleMessage("Case"),
@@ -1026,6 +1031,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Dose Administered",
     ),
     "dose_hint": MessageLookupByLibrary.simpleMessage("e.g. 40mg"),
+    "dose_label": MessageLookupByLibrary.simpleMessage("Dose"),
     "down_from": MessageLookupByLibrary.simpleMessage("Down from"),
     "download_pdf": MessageLookupByLibrary.simpleMessage("Download PDF"),
     "drip_rate_caps": MessageLookupByLibrary.simpleMessage(
@@ -1036,6 +1042,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "earnings_label_caps": MessageLookupByLibrary.simpleMessage(
       "EARNINGS FOR THIS VISIT",
     ),
+    "earnings_overview_label": MessageLookupByLibrary.simpleMessage("Earnings"),
     "earnings_section_label": MessageLookupByLibrary.simpleMessage("Earnings"),
     "earnings_stat": MessageLookupByLibrary.simpleMessage("EARNINGS ↗"),
     "earnings_this_visit_caps": MessageLookupByLibrary.simpleMessage(
@@ -1083,6 +1090,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Emergency services",
     ),
     "emergency_sos": MessageLookupByLibrary.simpleMessage("Emergency SOS"),
+    "emergency_standby_label": MessageLookupByLibrary.simpleMessage(
+      "Emergency Standby",
+    ),
     "emr_coding_label": m4,
     "emr_instruction_status": MessageLookupByLibrary.simpleMessage(
       "Instruction / Status",
@@ -1293,6 +1303,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "exp_label": MessageLookupByLibrary.simpleMessage("EXP."),
     "exp_stat": MessageLookupByLibrary.simpleMessage("EXP."),
     "experience_label": MessageLookupByLibrary.simpleMessage("Experience"),
+    "expires_label": MessageLookupByLibrary.simpleMessage("Expires"),
     "expiring_soon": MessageLookupByLibrary.simpleMessage("Expiring Soon"),
     "expiring_soon_caps": MessageLookupByLibrary.simpleMessage("EXPIRING SOON"),
     "expiry_date": MessageLookupByLibrary.simpleMessage("Expiry Date"),
@@ -1582,6 +1593,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Invite Friends",
     ),
     "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
+    "issuer_label": MessageLookupByLibrary.simpleMessage("Issuer"),
     "itching_option": MessageLookupByLibrary.simpleMessage("Itching"),
     "iv_fluid_type_caps": MessageLookupByLibrary.simpleMessage("IV FLUID TYPE"),
     "iv_report_submitted": MessageLookupByLibrary.simpleMessage(
@@ -1606,10 +1618,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "journal_search_results_label": MessageLookupByLibrary.simpleMessage(
       "Search Results",
     ),
+    "journal_signed_by_label": MessageLookupByLibrary.simpleMessage(
+      "Signed by",
+    ),
     "journal_site_label": MessageLookupByLibrary.simpleMessage("Site"),
     "keep_profile_updated_desc": MessageLookupByLibrary.simpleMessage(
       "Keep your profile updated for better care.",
     ),
+    "key_skills_label": MessageLookupByLibrary.simpleMessage("Key Skills"),
     "kitchen": MessageLookupByLibrary.simpleMessage("Kitchen"),
     "lab_reports_findings": MessageLookupByLibrary.simpleMessage(
       "LAB REPORTS & FINDINGS",
@@ -1640,6 +1656,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "latest_measurement": MessageLookupByLibrary.simpleMessage(
       "Latest Measurement",
     ),
+    "latest_vitals_label": MessageLookupByLibrary.simpleMessage(
+      "Latest Vitals",
+    ),
     "launch_lexicon": MessageLookupByLibrary.simpleMessage("Launch Lexicon 🌐"),
     "laundryRoom": MessageLookupByLibrary.simpleMessage("Laundry Room"),
     "leave_your_message": MessageLookupByLibrary.simpleMessage(
@@ -1662,6 +1681,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Liability & Indemnity",
     ),
     "license_label": MessageLookupByLibrary.simpleMessage("License"),
+    "license_number_label": MessageLookupByLibrary.simpleMessage(
+      "License Number",
+    ),
     "live_label": MessageLookupByLibrary.simpleMessage("LIVE"),
     "livingRoom": MessageLookupByLibrary.simpleMessage("Living Room"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading"),
@@ -1896,6 +1918,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "no_allergies_listed": MessageLookupByLibrary.simpleMessage(
       "No Allergies Listed",
+    ),
+    "no_allergies_recorded": MessageLookupByLibrary.simpleMessage(
+      "No known allergies recorded",
     ),
     "no_allergies_reported": MessageLookupByLibrary.simpleMessage(
       "No allergies reported",
@@ -2132,6 +2157,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "paid_status": MessageLookupByLibrary.simpleMessage("PAID"),
     "pain_hint": MessageLookupByLibrary.simpleMessage("0 (none) – 10 (worst)"),
     "pain_label": MessageLookupByLibrary.simpleMessage("Pain Level"),
+    "pain_level_label": MessageLookupByLibrary.simpleMessage("Pain Level"),
     "pain_score_label": MessageLookupByLibrary.simpleMessage("Pain Score"),
     "pain_score_required": MessageLookupByLibrary.simpleMessage(
       "Please select a pain score",
@@ -2465,12 +2491,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_select_saved_location": MessageLookupByLibrary.simpleMessage(
       "Please select a saved location to proceed",
     ),
+    "policy_number_label": MessageLookupByLibrary.simpleMessage(
+      "Policy Number",
+    ),
     "policy_questions": MessageLookupByLibrary.simpleMessage(
       "Questions about this policy?",
     ),
     "postCode": MessageLookupByLibrary.simpleMessage("Post Code"),
     "preferences": MessageLookupByLibrary.simpleMessage("PREFERENCES"),
     "prescribed": MessageLookupByLibrary.simpleMessage("Prescribed"),
+    "prescribed_medications_label": MessageLookupByLibrary.simpleMessage(
+      "Prescribed Medications",
+    ),
     "prescription": MessageLookupByLibrary.simpleMessage("Prescription"),
     "previous_orders": MessageLookupByLibrary.simpleMessage("Previous Orders"),
     "price": MessageLookupByLibrary.simpleMessage("Price"),
@@ -2682,6 +2714,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Record Vitals",
     ),
     "recorded_at": MessageLookupByLibrary.simpleMessage("Recorded At"),
+    "recorded_label": MessageLookupByLibrary.simpleMessage("Recorded"),
     "recyclingServices": MessageLookupByLibrary.simpleMessage(
       "Recycling Services",
     ),
@@ -2750,6 +2783,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "relationship_uncle": MessageLookupByLibrary.simpleMessage("Uncle"),
     "relationship_wife": MessageLookupByLibrary.simpleMessage("Wife"),
     "remaining_label": MessageLookupByLibrary.simpleMessage("Remaining"),
+    "remaining_visits_label": MessageLookupByLibrary.simpleMessage(
+      "Remaining Visits",
+    ),
     "rememberMe": MessageLookupByLibrary.simpleMessage("Remember Me"),
     "remember_me": MessageLookupByLibrary.simpleMessage("Remember Me"),
     "remember_password_q": MessageLookupByLibrary.simpleMessage(
@@ -2873,6 +2909,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "schedule_order": MessageLookupByLibrary.simpleMessage("Schedule Order"),
     "schedule_visit": MessageLookupByLibrary.simpleMessage("Schedule Visit"),
+    "scheduled_break_label": MessageLookupByLibrary.simpleMessage(
+      "Scheduled Break",
+    ),
     "scheduled_breaks": MessageLookupByLibrary.simpleMessage(
       "Scheduled Breaks",
     ),
@@ -3138,6 +3177,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "spo2_hint": MessageLookupByLibrary.simpleMessage("e.g. 98"),
     "spo2_label": MessageLookupByLibrary.simpleMessage("SpO2"),
     "staff_label": MessageLookupByLibrary.simpleMessage("Staff"),
+    "standard_hours_label": MessageLookupByLibrary.simpleMessage(
+      "Standard Hours",
+    ),
     "standard_working_hours": MessageLookupByLibrary.simpleMessage(
       "Standard Working Hours",
     ),
@@ -3309,6 +3351,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "total_distance_label": MessageLookupByLibrary.simpleMessage(
       "Total Distance",
     ),
+    "total_earnings_label": MessageLookupByLibrary.simpleMessage(
+      "Total Earnings",
+    ),
     "total_earnings_mtd": MessageLookupByLibrary.simpleMessage(
       "Total Earnings (MTD)",
     ),
@@ -3473,6 +3518,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "view_tracking": MessageLookupByLibrary.simpleMessage("View Tracking"),
     "visa_label": MessageLookupByLibrary.simpleMessage("Visa"),
+    "visit_code_label": MessageLookupByLibrary.simpleMessage("Visit Code"),
     "visit_completed": MessageLookupByLibrary.simpleMessage("Visit Completed"),
     "visit_completed_desc": MessageLookupByLibrary.simpleMessage(
       "The visit has been successfully completed. Thank you for your service.",
@@ -3627,6 +3673,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "willBeShipped": MessageLookupByLibrary.simpleMessage("Will be Shipped?"),
     "withdrawal_amount_caps": MessageLookupByLibrary.simpleMessage(
       "WITHDRAWAL AMOUNT",
+    ),
+    "working_days_label": MessageLookupByLibrary.simpleMessage("Working Days"),
+    "working_hours_label": MessageLookupByLibrary.simpleMessage(
+      "Working Hours",
     ),
     "worst_pain_label": MessageLookupByLibrary.simpleMessage("WORST PAIN"),
     "would_recommend": MessageLookupByLibrary.simpleMessage(

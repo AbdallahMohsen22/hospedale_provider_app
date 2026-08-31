@@ -341,6 +341,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "alerts": MessageLookupByLibrary.simpleMessage("התראות"),
     "all": MessageLookupByLibrary.simpleMessage("כל אחד"),
     "allergies_label": MessageLookupByLibrary.simpleMessage("אלרגיות"),
+    "allergy_warning_label": MessageLookupByLibrary.simpleMessage(
+      "אזהרת אלרגיה",
+    ),
     "allow_data_exchange": MessageLookupByLibrary.simpleMessage(
       "אפשר חילופי נתונים עם שותפים",
     ),
@@ -473,6 +476,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "blood_group_label": MessageLookupByLibrary.simpleMessage("סוג דם"),
     "blood_pressure": MessageLookupByLibrary.simpleMessage("לחץ דם"),
     "blood_pressure_label": MessageLookupByLibrary.simpleMessage("לחץ דם"),
+    "blood_type_label": MessageLookupByLibrary.simpleMessage("סוג דם"),
     "book_now": MessageLookupByLibrary.simpleMessage("הזמינו עכשיו"),
     "book_visit": MessageLookupByLibrary.simpleMessage("הזמנת ביקור"),
     "booked_on": MessageLookupByLibrary.simpleMessage("הוזמן ב"),
@@ -526,6 +530,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "שלם בצורה מאובטחת באמצעות כרטיס האשראי שלך",
     ),
     "card_number": MessageLookupByLibrary.simpleMessage("מספר כרטיס בנק"),
+    "care_package_label": MessageLookupByLibrary.simpleMessage("חבילת טיפול"),
     "care_plan_label": MessageLookupByLibrary.simpleMessage("תוכנית טיפול"),
     "case_id_label": MessageLookupByLibrary.simpleMessage("מספר תיק"),
     "case_prefix": MessageLookupByLibrary.simpleMessage("תיק"),
@@ -916,6 +921,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "dose_administered": MessageLookupByLibrary.simpleMessage("מינון שניתן"),
     "dose_hint": MessageLookupByLibrary.simpleMessage("לדוגמה: 40 מ\"ג"),
+    "dose_label": MessageLookupByLibrary.simpleMessage("מינון"),
     "down_from": MessageLookupByLibrary.simpleMessage("ירידה מ"),
     "download_pdf": MessageLookupByLibrary.simpleMessage("הורדת PDF"),
     "drip_rate_caps": MessageLookupByLibrary.simpleMessage(
@@ -926,6 +932,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "earnings_label_caps": MessageLookupByLibrary.simpleMessage(
       "רווחים עבור ביקור זה",
     ),
+    "earnings_overview_label": MessageLookupByLibrary.simpleMessage("רווחים"),
     "earnings_section_label": MessageLookupByLibrary.simpleMessage("רווחים"),
     "earnings_stat": MessageLookupByLibrary.simpleMessage("רווחים ↗"),
     "earnings_this_visit_caps": MessageLookupByLibrary.simpleMessage(
@@ -965,6 +972,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "emergency_services": MessageLookupByLibrary.simpleMessage("שירותי חירום"),
     "emergency_sos": MessageLookupByLibrary.simpleMessage("SOS חירום"),
+    "emergency_standby_label": MessageLookupByLibrary.simpleMessage(
+      "כוננות חירום",
+    ),
     "emr_coding_label": m4,
     "emr_instruction_status": MessageLookupByLibrary.simpleMessage(
       "הנחיות וסטטוס",
@@ -1167,6 +1177,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "exp_label": MessageLookupByLibrary.simpleMessage("ניסיון"),
     "exp_stat": MessageLookupByLibrary.simpleMessage("מומחיות"),
     "experience_label": MessageLookupByLibrary.simpleMessage("ניסיון"),
+    "expires_label": MessageLookupByLibrary.simpleMessage("תפוגה"),
     "expiring_soon": MessageLookupByLibrary.simpleMessage("פג תוקף בקרוב"),
     "expiring_soon_caps": MessageLookupByLibrary.simpleMessage("פג תוקף בקרוב"),
     "expiry_date": MessageLookupByLibrary.simpleMessage(
@@ -1427,6 +1438,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "invite_friends_title": MessageLookupByLibrary.simpleMessage("הזמן חברים"),
     "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
+    "issuer_label": MessageLookupByLibrary.simpleMessage("גורם מנפיק"),
     "itching_option": MessageLookupByLibrary.simpleMessage("גירוד"),
     "iv_fluid_type_caps": MessageLookupByLibrary.simpleMessage(
       "סוג הנוזל התוך ורידי",
@@ -1451,10 +1463,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "journal_search_results_label": MessageLookupByLibrary.simpleMessage(
       "תוצאות חיפוש",
     ),
+    "journal_signed_by_label": MessageLookupByLibrary.simpleMessage(
+      "נחתם על ידי",
+    ),
     "journal_site_label": MessageLookupByLibrary.simpleMessage("אתר"),
     "keep_profile_updated_desc": MessageLookupByLibrary.simpleMessage(
       "עדכן את הפרופיל שלך כדי לקבל טיפול טוב יותר.",
     ),
+    "key_skills_label": MessageLookupByLibrary.simpleMessage("כישורים מרכזיים"),
     "kitchen": MessageLookupByLibrary.simpleMessage("מטבח"),
     "lab_reports_findings": MessageLookupByLibrary.simpleMessage(
       "דוחות ובדיקות מעבדה",
@@ -1483,6 +1499,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "late_warning_label": MessageLookupByLibrary.simpleMessage("אזהרת איחור"),
     "late_warnings": MessageLookupByLibrary.simpleMessage("אזהרות איחור"),
     "latest_measurement": MessageLookupByLibrary.simpleMessage("מדידה אחרונה"),
+    "latest_vitals_label": MessageLookupByLibrary.simpleMessage(
+      "סימנים חיוניים אחרונים",
+    ),
     "launch_lexicon": MessageLookupByLibrary.simpleMessage(
       "הסבר מונחים רפואיים 🌐",
     ),
@@ -1505,6 +1524,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "אחריות ופיצויים",
     ),
     "license_label": MessageLookupByLibrary.simpleMessage("רישיון"),
+    "license_number_label": MessageLookupByLibrary.simpleMessage("מספר רישיון"),
     "live_label": MessageLookupByLibrary.simpleMessage("חי"),
     "livingRoom": MessageLookupByLibrary.simpleMessage("סלון"),
     "loading": MessageLookupByLibrary.simpleMessage("טעינה"),
@@ -1727,6 +1747,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_allergies_listed": MessageLookupByLibrary.simpleMessage(
       "לא רשומות אלרגיות",
     ),
+    "no_allergies_recorded": MessageLookupByLibrary.simpleMessage(
+      "לא נרשמו אלרגיות ידועות",
+    ),
     "no_allergies_reported": MessageLookupByLibrary.simpleMessage(
       "לא דווח על אלרגיות",
     ),
@@ -1947,6 +1970,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "0 (ללא כאב) – 10 (כאב חמור מאוד)",
     ),
     "pain_label": MessageLookupByLibrary.simpleMessage("רמת כאב"),
+    "pain_level_label": MessageLookupByLibrary.simpleMessage("רמת כאב"),
     "pain_score_label": MessageLookupByLibrary.simpleMessage("רמת כאב"),
     "pain_score_required": MessageLookupByLibrary.simpleMessage(
       "יש לבחור רמת כאב",
@@ -2256,12 +2280,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_select_document": MessageLookupByLibrary.simpleMessage(
       "נא לבחור קובץ מזהה תחילה",
     ),
+    "policy_number_label": MessageLookupByLibrary.simpleMessage("מספר פוליסה"),
     "policy_questions": MessageLookupByLibrary.simpleMessage(
       "יש לך שאלות לגבי מדיניות זו?",
     ),
     "postCode": MessageLookupByLibrary.simpleMessage("מיקוד"),
     "preferences": MessageLookupByLibrary.simpleMessage("העדפות"),
     "prescribed": MessageLookupByLibrary.simpleMessage("ניתן מרשם"),
+    "prescribed_medications_label": MessageLookupByLibrary.simpleMessage(
+      "תרופות רשומות",
+    ),
     "prescription": MessageLookupByLibrary.simpleMessage("מרשם"),
     "previous_orders": MessageLookupByLibrary.simpleMessage("הזמנות קודמות"),
     "price": MessageLookupByLibrary.simpleMessage("המחיר"),
@@ -2451,6 +2479,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "רישום סימנים חיוניים",
     ),
     "recorded_at": MessageLookupByLibrary.simpleMessage("נרשם בתאריך"),
+    "recorded_label": MessageLookupByLibrary.simpleMessage("נרשם"),
     "recyclingServices": MessageLookupByLibrary.simpleMessage("שירותי מיחזור"),
     "redeem_label": MessageLookupByLibrary.simpleMessage("מימוש"),
     "referral_code_copied": MessageLookupByLibrary.simpleMessage(
@@ -2505,6 +2534,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "relationship_uncle": MessageLookupByLibrary.simpleMessage("דוד"),
     "relationship_wife": MessageLookupByLibrary.simpleMessage("אשה"),
     "remaining_label": MessageLookupByLibrary.simpleMessage("נותרו"),
+    "remaining_visits_label": MessageLookupByLibrary.simpleMessage(
+      "ביקורים שנותרו",
+    ),
     "rememberMe": MessageLookupByLibrary.simpleMessage("תזכור אותי"),
     "remember_me": MessageLookupByLibrary.simpleMessage("תזכור אותי"),
     "remember_password_q": MessageLookupByLibrary.simpleMessage(
@@ -2616,6 +2648,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "schedule_order": MessageLookupByLibrary.simpleMessage("תזמן את הבקשה"),
     "schedule_visit": MessageLookupByLibrary.simpleMessage("קבע ביקור"),
+    "scheduled_break_label": MessageLookupByLibrary.simpleMessage(
+      "הפסקה מתוזמנת",
+    ),
     "scheduled_breaks": MessageLookupByLibrary.simpleMessage("הפסקות מתוזמנות"),
     "scheduled_caps": MessageLookupByLibrary.simpleMessage("מתוזמן"),
     "scheduled_for": MessageLookupByLibrary.simpleMessage("מתוכנן ל"),
@@ -2845,6 +2880,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "spo2_hint": MessageLookupByLibrary.simpleMessage("לדוגמה: 98"),
     "spo2_label": MessageLookupByLibrary.simpleMessage("ריווי חמצן בדם"),
     "staff_label": MessageLookupByLibrary.simpleMessage("צוות רפואי"),
+    "standard_hours_label": MessageLookupByLibrary.simpleMessage(
+      "שעות סטנדרטיות",
+    ),
     "standard_working_hours": MessageLookupByLibrary.simpleMessage(
       "שעות עבודה סטנדרטיות",
     ),
@@ -2988,6 +3026,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "total_caps": MessageLookupByLibrary.simpleMessage("סה\"כ"),
     "total_cost": MessageLookupByLibrary.simpleMessage("עלות כוללת"),
     "total_distance_label": MessageLookupByLibrary.simpleMessage("מרחק כולל"),
+    "total_earnings_label": MessageLookupByLibrary.simpleMessage(
+      "סך הכל רווחים",
+    ),
     "total_earnings_mtd": MessageLookupByLibrary.simpleMessage(
       "סך הכנסות (החודש)",
     ),
@@ -3138,6 +3179,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "view_tracking": MessageLookupByLibrary.simpleMessage("הצג מעקב"),
     "visa_label": MessageLookupByLibrary.simpleMessage("כרטיס אשראי"),
+    "visit_code_label": MessageLookupByLibrary.simpleMessage("קוד ביקור"),
     "visit_completed": MessageLookupByLibrary.simpleMessage("הביקור הושלם"),
     "visit_completed_desc": MessageLookupByLibrary.simpleMessage(
       "הביקור הסתיים בהצלחה. תודה על השירות שלך.",
@@ -3287,6 +3329,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawal_amount_caps": MessageLookupByLibrary.simpleMessage(
       "סכום משיכה",
     ),
+    "working_days_label": MessageLookupByLibrary.simpleMessage("ימי עבודה"),
+    "working_hours_label": MessageLookupByLibrary.simpleMessage("שעות עבודה"),
     "worst_pain_label": MessageLookupByLibrary.simpleMessage("כאב חמור"),
     "would_recommend": MessageLookupByLibrary.simpleMessage(
       "האם אתה ממליץ על הרופא הזה?",

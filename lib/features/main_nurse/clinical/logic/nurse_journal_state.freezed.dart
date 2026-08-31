@@ -143,7 +143,7 @@ return detailError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( NurseJournalFiltersData filters)?  filtersSuccess,TResult Function( String message)?  filtersError,TResult Function()?  searchLoading,TResult Function( List<NurseJournalItem> journals)?  searchSuccess,TResult Function( String message)?  searchError,TResult Function()?  detailLoading,TResult Function( NurseJournalItem journal)?  detailSuccess,TResult Function( String message)?  detailError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( NurseJournalFiltersData filters)?  filtersSuccess,TResult Function( String message)?  filtersError,TResult Function()?  searchLoading,TResult Function( List<NurseJournalItem> journals)?  searchSuccess,TResult Function( String message)?  searchError,TResult Function()?  detailLoading,TResult Function( NurseJournalDetailData journal)?  detailSuccess,TResult Function( String message)?  detailError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _FiltersSuccess() when filtersSuccess != null:
@@ -172,7 +172,7 @@ return detailError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( NurseJournalFiltersData filters)  filtersSuccess,required TResult Function( String message)  filtersError,required TResult Function()  searchLoading,required TResult Function( List<NurseJournalItem> journals)  searchSuccess,required TResult Function( String message)  searchError,required TResult Function()  detailLoading,required TResult Function( NurseJournalItem journal)  detailSuccess,required TResult Function( String message)  detailError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( NurseJournalFiltersData filters)  filtersSuccess,required TResult Function( String message)  filtersError,required TResult Function()  searchLoading,required TResult Function( List<NurseJournalItem> journals)  searchSuccess,required TResult Function( String message)  searchError,required TResult Function()  detailLoading,required TResult Function( NurseJournalDetailData journal)  detailSuccess,required TResult Function( String message)  detailError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _FiltersSuccess():
@@ -200,7 +200,7 @@ return detailError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( NurseJournalFiltersData filters)?  filtersSuccess,TResult? Function( String message)?  filtersError,TResult? Function()?  searchLoading,TResult? Function( List<NurseJournalItem> journals)?  searchSuccess,TResult? Function( String message)?  searchError,TResult? Function()?  detailLoading,TResult? Function( NurseJournalItem journal)?  detailSuccess,TResult? Function( String message)?  detailError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( NurseJournalFiltersData filters)?  filtersSuccess,TResult? Function( String message)?  filtersError,TResult? Function()?  searchLoading,TResult? Function( List<NurseJournalItem> journals)?  searchSuccess,TResult? Function( String message)?  searchError,TResult? Function()?  detailLoading,TResult? Function( NurseJournalDetailData journal)?  detailSuccess,TResult? Function( String message)?  detailError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _FiltersSuccess() when filtersSuccess != null:
@@ -592,7 +592,7 @@ class _DetailSuccess implements NurseJournalState {
   const _DetailSuccess(this.journal);
   
 
- final  NurseJournalItem journal;
+ final  NurseJournalDetailData journal;
 
 /// Create a copy of NurseJournalState
 /// with the given fields replaced by the non-null parameter values.
@@ -624,7 +624,7 @@ abstract mixin class _$DetailSuccessCopyWith<$Res> implements $NurseJournalState
   factory _$DetailSuccessCopyWith(_DetailSuccess value, $Res Function(_DetailSuccess) _then) = __$DetailSuccessCopyWithImpl;
 @useResult
 $Res call({
- NurseJournalItem journal
+ NurseJournalDetailData journal
 });
 
 
@@ -644,7 +644,7 @@ class __$DetailSuccessCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? journal = null,}) {
   return _then(_DetailSuccess(
 null == journal ? _self.journal : journal // ignore: cast_nullable_to_non_nullable
-as NurseJournalItem,
+as NurseJournalDetailData,
   ));
 }
 

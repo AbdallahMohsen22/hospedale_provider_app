@@ -19,7 +19,8 @@ class NurseJournalState with _$NurseJournalState {
   const factory NurseJournalState.searchError(String message) = _SearchError;
 
   const factory NurseJournalState.detailLoading() = _DetailLoading;
-  const factory NurseJournalState.detailSuccess(NurseJournalItem journal) =
-      _DetailSuccess;
+  const factory NurseJournalState.detailSuccess(
+    NurseJournalDetailData journal,
+  ) = _DetailSuccess;
   const factory NurseJournalState.detailError(String message) = _DetailError;
 }

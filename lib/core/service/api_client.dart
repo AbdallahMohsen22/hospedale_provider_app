@@ -829,12 +829,36 @@ abstract class ApiClient {
     @Body() Map<String, dynamic> body,
   );
 
+  @POST(ApiConstants.nurseEmergencyStandbyApi)
+  Future<BaseResponseModel> updateNurseEmergencyStandby(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET(ApiConstants.nurseCredentialsApi)
+  Future<NurseCredentialsResponseModel> getNurseCredentials();
+
+  @POST(ApiConstants.nurseCredentialsApi)
+  Future<NurseCredentialsResponseModel> addNurseCredential(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE(ApiConstants.nurseDeleteCredentialApi)
+  Future<BaseResponseModel> deleteNurseCredential(@Path("id") int id);
+
   // ── Nurse / Dashboard & Map Route ────────────────────────────────────
   @GET(ApiConstants.nurseDashboardStatsApi)
   Future<NurseDashboardStatsResponseModel> getNurseDashboardStats();
 
   @GET(ApiConstants.nurseLiveAreaApi)
   Future<dynamic> getNurseLiveArea();
+
+  @GET(ApiConstants.nurseRouteApi)
+  Future<NurseRouteResponseModel> getNurseRoute(@Query("tab") String? tab);
+
+  @POST(ApiConstants.nurseRouteOptimizeApi)
+  Future<NurseRouteResponseModel> optimizeNurseRoute(
+    @Body() Map<String, dynamic> body,
+  );
 
   // ── Nurse / Waiting Patients & Quota ─────────────────────────────────
   @GET(ApiConstants.nurseWaitingPatientsApi)
@@ -853,6 +877,9 @@ abstract class ApiClient {
     @Path("id") int id,
     @Body() Map<String, dynamic> body,
   );
+
+  @GET(ApiConstants.nursePatientPackagesApi)
+  Future<dynamic> getNursePatientPackages(@Path("id") int id);
 
   // ── Nurse / Visit Scheduling & List ──────────────────────────────────
   @POST(ApiConstants.nurseScheduleVisitApi)
@@ -906,6 +933,17 @@ abstract class ApiClient {
   );
 
   // ── Nurse / Clinical Documentation & Procedures ──────────────────────
+  @GET(ApiConstants.nurseClinicalWorkspaceApi)
+  Future<dynamic> getNurseClinicalWorkspace();
+
+  @POST(ApiConstants.nurseClinicalScanMedsApi)
+  Future<dynamic> scanNurseClinicalMeds(@Body() Map<String, dynamic> body);
+
+  @POST(ApiConstants.nurseClinicalNotesApi)
+  Future<BaseResponseModel> addNurseClinicalNote(
+    @Body() Map<String, dynamic> body,
+  );
+
   @POST(ApiConstants.nurseVisitVitalsApi)
   Future<BaseResponseModel> recordNurseVisitVitals(
     @Path("id") int id,

@@ -5,6 +5,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_nurse/clinical/data/models/nurse_journal_model.dart';
 import 'package:hospedale_provider_app/features/main_nurse/clinical/logic/nurse_journal_cubit.dart';
 import 'package:hospedale_provider_app/features/main_nurse/clinical/logic/nurse_journal_state.dart';
+import 'package:intl/intl.dart';
 
 /// "Select Journal" - backed by the real GET /nurse/journal-filters and
 /// GET /nurse/journals endpoints.
@@ -50,104 +51,203 @@ class _ClinicalViewState extends State<ClinicalView> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-      ),
+      backgroundColor: Colors.transparent,
       builder: (sheetContext) {
         return BlocProvider.value(
           value: context.read<NurseJournalCubit>(),
           child: DraggableScrollableSheet(
-            initialChildSize: 0.6,
-            minChildSize: 0.4,
+            initialChildSize: 0.55,
+            minChildSize: 0.35,
             maxChildSize: 0.9,
             expand: false,
             builder: (context, scrollController) {
-              return BlocBuilder<NurseJournalCubit, NurseJournalState>(
-                builder: (context, state) {
-                  return state.maybeWhen(
-                    detailLoading: () => const Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                    detailError: (message) => Center(child: Text(message)),
-                    detailSuccess: (detail) => SingleChildScrollView(
-                      controller: scrollController,
-                      padding: EdgeInsets.all(20.r),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            detail.journalName ??
-                                detail.title ??
-                                journal.journalName ??
-                                journal.title ??
-                                '',
-                            style: TextStyle(
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.w800,
-                              color: context.customColors.textPrimary,
-                            ),
-                          ),
-                          if (detail.patientName != null) ...[
-                            hGap4,
-                            Text(
-                              detail.patientName!,
-                              style: TextStyle(
-                                fontSize: 13.sp,
-                                color: context.customColors.textSecondary,
-                              ),
-                            ),
-                          ],
-                          hGap12,
-                          if (detail.department != null)
-                            _detailField(
-                              context,
-                              context.tr.journal_department_label,
-                              detail.department!,
-                            ),
-                          if (detail.policyTypes != null)
-                            _detailField(
-                              context,
-                              context.tr.select_journal_title,
-                              detail.policyTypes!,
-                            ),
-                          if (detail.patientHomeAddress != null)
-                            _detailField(
-                              context,
-                              context.tr.home_visit_address_label,
-                              detail.patientHomeAddress!,
-                            ),
-                          if (detail.typedBy != null)
-                            _detailField(
-                              context,
-                              context.tr.nurse,
-                              detail.typedBy!,
-                            ),
-                          if (detail.lastEntry != null)
-                            _detailField(
-                              context,
-                              context.tr.est_time_label,
-                              detail.lastEntry!,
-                            ),
-                          hGap16,
-                          Text(
-                            detail.notes ??
-                                context.tr.clinical_not_available_yet,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              color: context.customColors.textPrimary,
-                            ),
-                          ),
-                        ],
+              return Container(
+                decoration: BoxDecoration(
+                  color: context.customColors.surface,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(24.r),
+                  ),
+                ),
+                child: BlocBuilder<NurseJournalCubit, NurseJournalState>(
+                  builder: (context, state) {
+                    return state.maybeWhen(
+                      detailLoading: () => const Center(
+                        child: CircularProgressIndicator(),
                       ),
-                    ),
-                    orElse: () => const SizedBox.shrink(),
-                  );
-                },
+                      detailError: (message) => Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(24.w),
+                          child: Text(
+                            message,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: context.customColors.textSecondary,
+                            ),
+                          ),
+                        ),
+                      ),
+                      detailSuccess: (detail) => _buildJournalDetailSheet(
+                        context,
+                        scrollController,
+                        detail,
+                        journal,
+                      ),
+                      orElse: () => const SizedBox.shrink(),
+                    );
+                  },
+                ),
               );
             },
           ),
         );
       },
+    );
+  }
+
+  Widget _buildJournalDetailSheet(
+    BuildContext context,
+    ScrollController scrollController,
+    NurseJournalDetailData detail,
+    NurseJournalItem fallback,
+  ) {
+    DateTime? signedAt;
+    if (detail.signedAt != null) {
+      signedAt = DateTime.tryParse(detail.signedAt!);
+    }
+    final title =
+        detail.journalName ?? fallback.journalName ?? fallback.title ?? '';
+    final patientName = detail.patientName ?? fallback.patientName;
+
+    return SingleChildScrollView(
+      controller: scrollController,
+      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Center(
+            child: Container(
+              width: 40.w,
+              height: 4.h,
+              decoration: BoxDecoration(
+                color: context.customColors.borderStrong,
+                borderRadius: BorderRadius.circular(4.r),
+              ),
+            ),
+          ),
+          hGap20,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: EdgeInsets.all(10.r),
+                decoration: BoxDecoration(
+                  color: context.customColors.accentBlueBg,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: Icon(
+                  Icons.menu_book_rounded,
+                  color: context.customColors.accentBlue,
+                  size: 20.sp,
+                ),
+              ),
+              wGap12,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 17.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
+                    if (patientName != null) ...[
+                      SizedBox(height: 2.h),
+                      Text(
+                        patientName,
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          color: context.customColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (detail.author != null || signedAt != null) ...[
+            hGap16,
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(12.w),
+              decoration: BoxDecoration(
+                color: context.customColors.surfaceMuted,
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.verified_user_outlined,
+                    size: 16.sp,
+                    color: context.customColors.success,
+                  ),
+                  wGap8,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (detail.author != null)
+                          Text(
+                            "${context.tr.journal_signed_by_label} ${detail.author}",
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                              color: context.customColors.textPrimary,
+                            ),
+                          ),
+                        if (signedAt != null)
+                          Text(
+                            context.tr.signed_on(
+                              DateFormat(
+                                'MMM d, yyyy • h:mm a',
+                              ).format(signedAt),
+                            ),
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              color: context.customColors.textMuted,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          hGap20,
+          Text(
+            context.tr.clinical_notes_label,
+            style: TextStyle(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w700,
+              color: context.customColors.textMuted,
+              letterSpacing: 0.3,
+            ),
+          ),
+          hGap8,
+          Text(
+            detail.clinicalNote ?? context.tr.clinical_not_available_yet,
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: context.customColors.textPrimary,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -397,37 +497,6 @@ class _ClinicalViewState extends State<ClinicalView> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _detailField(BuildContext context, String label, String value) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 6.h),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 90.w,
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w600,
-                color: context.customColors.textMuted,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: TextStyle(
-                fontSize: 12.sp,
-                color: context.customColors.textPrimary,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

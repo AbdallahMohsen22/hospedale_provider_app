@@ -370,4 +370,33 @@ class NurseVisitsCubit extends Cubit<NurseVisitsState> {
       emit(NurseVisitsState.followUpError(e.toString()));
     }
   }
+
+  Future<void> optimizeRoute({
+    required double latitude,
+    required double longitude,
+  }) async {
+    emit(const NurseVisitsState.optimizeRouteLoading());
+    try {
+      final response = await _repo.optimizeRoute({
+        'latitude': latitude,
+        'longitude': longitude,
+      });
+      if (response.status ?? false) {
+        emit(
+          NurseVisitsState.optimizeRouteSuccess(
+            response.message ?? "Route optimized",
+          ),
+        );
+        await getVisits();
+      } else {
+        emit(
+          NurseVisitsState.optimizeRouteError(
+            response.message ?? "Failed to optimize route",
+          ),
+        );
+      }
+    } catch (e) {
+      emit(NurseVisitsState.optimizeRouteError(e.toString()));
+    }
+  }
 }

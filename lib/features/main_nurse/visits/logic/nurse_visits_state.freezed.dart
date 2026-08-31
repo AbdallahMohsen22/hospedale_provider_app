@@ -55,7 +55,7 @@ extension NurseVisitsStatePatterns on NurseVisitsState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _WaitingPatientsLoading value)?  waitingPatientsLoading,TResult Function( _WaitingPatientsSuccess value)?  waitingPatientsSuccess,TResult Function( _WaitingPatientsError value)?  waitingPatientsError,TResult Function( _PatientSearchLoading value)?  patientSearchLoading,TResult Function( _PatientSearchSuccess value)?  patientSearchSuccess,TResult Function( _PatientSearchError value)?  patientSearchError,TResult Function( _ScheduleVisitLoading value)?  scheduleVisitLoading,TResult Function( _ScheduleVisitSuccess value)?  scheduleVisitSuccess,TResult Function( _ScheduleVisitError value)?  scheduleVisitError,TResult Function( _VisitsLoading value)?  visitsLoading,TResult Function( _VisitsSuccess value)?  visitsSuccess,TResult Function( _VisitsError value)?  visitsError,TResult Function( _VisitDetailLoading value)?  visitDetailLoading,TResult Function( _VisitDetailSuccess value)?  visitDetailSuccess,TResult Function( _VisitDetailNotFound value)?  visitDetailNotFound,TResult Function( _VisitDetailError value)?  visitDetailError,TResult Function( _UpdateStatusLoading value)?  updateStatusLoading,TResult Function( _UpdateStatusSuccess value)?  updateStatusSuccess,TResult Function( _UpdateStatusError value)?  updateStatusError,TResult Function( _TasksLoading value)?  tasksLoading,TResult Function( _TasksSuccess value)?  tasksSuccess,TResult Function( _TasksError value)?  tasksError,TResult Function( _UpdateTaskSuccess value)?  updateTaskSuccess,TResult Function( _UpdateTaskError value)?  updateTaskError,TResult Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult Function( _RecordVitalsError value)?  recordVitalsError,TResult Function( _CancellationReasonsSuccess value)?  cancellationReasonsSuccess,TResult Function( _CancellationReasonsError value)?  cancellationReasonsError,TResult Function( _CannotProceedLoading value)?  cannotProceedLoading,TResult Function( _CannotProceedSuccess value)?  cannotProceedSuccess,TResult Function( _CannotProceedError value)?  cannotProceedError,TResult Function( _CompleteVisitLoading value)?  completeVisitLoading,TResult Function( _CompleteVisitSuccess value)?  completeVisitSuccess,TResult Function( _CompleteVisitError value)?  completeVisitError,TResult Function( _EscalateLoading value)?  escalateLoading,TResult Function( _EscalateSuccess value)?  escalateSuccess,TResult Function( _EscalateError value)?  escalateError,TResult Function( _EmergencyLoading value)?  emergencyLoading,TResult Function( _EmergencySuccess value)?  emergencySuccess,TResult Function( _EmergencyError value)?  emergencyError,TResult Function( _FollowUpLoading value)?  followUpLoading,TResult Function( _FollowUpSuccess value)?  followUpSuccess,TResult Function( _FollowUpError value)?  followUpError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _WaitingPatientsLoading value)?  waitingPatientsLoading,TResult Function( _WaitingPatientsSuccess value)?  waitingPatientsSuccess,TResult Function( _WaitingPatientsError value)?  waitingPatientsError,TResult Function( _PatientSearchLoading value)?  patientSearchLoading,TResult Function( _PatientSearchSuccess value)?  patientSearchSuccess,TResult Function( _PatientSearchError value)?  patientSearchError,TResult Function( _ScheduleVisitLoading value)?  scheduleVisitLoading,TResult Function( _ScheduleVisitSuccess value)?  scheduleVisitSuccess,TResult Function( _ScheduleVisitError value)?  scheduleVisitError,TResult Function( _VisitsLoading value)?  visitsLoading,TResult Function( _VisitsSuccess value)?  visitsSuccess,TResult Function( _VisitsError value)?  visitsError,TResult Function( _VisitDetailLoading value)?  visitDetailLoading,TResult Function( _VisitDetailSuccess value)?  visitDetailSuccess,TResult Function( _VisitDetailNotFound value)?  visitDetailNotFound,TResult Function( _VisitDetailError value)?  visitDetailError,TResult Function( _UpdateStatusLoading value)?  updateStatusLoading,TResult Function( _UpdateStatusSuccess value)?  updateStatusSuccess,TResult Function( _UpdateStatusError value)?  updateStatusError,TResult Function( _TasksLoading value)?  tasksLoading,TResult Function( _TasksSuccess value)?  tasksSuccess,TResult Function( _TasksError value)?  tasksError,TResult Function( _UpdateTaskSuccess value)?  updateTaskSuccess,TResult Function( _UpdateTaskError value)?  updateTaskError,TResult Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult Function( _RecordVitalsError value)?  recordVitalsError,TResult Function( _CancellationReasonsSuccess value)?  cancellationReasonsSuccess,TResult Function( _CancellationReasonsError value)?  cancellationReasonsError,TResult Function( _CannotProceedLoading value)?  cannotProceedLoading,TResult Function( _CannotProceedSuccess value)?  cannotProceedSuccess,TResult Function( _CannotProceedError value)?  cannotProceedError,TResult Function( _CompleteVisitLoading value)?  completeVisitLoading,TResult Function( _CompleteVisitSuccess value)?  completeVisitSuccess,TResult Function( _CompleteVisitError value)?  completeVisitError,TResult Function( _EscalateLoading value)?  escalateLoading,TResult Function( _EscalateSuccess value)?  escalateSuccess,TResult Function( _EscalateError value)?  escalateError,TResult Function( _EmergencyLoading value)?  emergencyLoading,TResult Function( _EmergencySuccess value)?  emergencySuccess,TResult Function( _EmergencyError value)?  emergencyError,TResult Function( _FollowUpLoading value)?  followUpLoading,TResult Function( _FollowUpSuccess value)?  followUpSuccess,TResult Function( _FollowUpError value)?  followUpError,TResult Function( _OptimizeRouteLoading value)?  optimizeRouteLoading,TResult Function( _OptimizeRouteSuccess value)?  optimizeRouteSuccess,TResult Function( _OptimizeRouteError value)?  optimizeRouteError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -103,7 +103,10 @@ return emergencySuccess(_that);case _EmergencyError() when emergencyError != nul
 return emergencyError(_that);case _FollowUpLoading() when followUpLoading != null:
 return followUpLoading(_that);case _FollowUpSuccess() when followUpSuccess != null:
 return followUpSuccess(_that);case _FollowUpError() when followUpError != null:
-return followUpError(_that);case _:
+return followUpError(_that);case _OptimizeRouteLoading() when optimizeRouteLoading != null:
+return optimizeRouteLoading(_that);case _OptimizeRouteSuccess() when optimizeRouteSuccess != null:
+return optimizeRouteSuccess(_that);case _OptimizeRouteError() when optimizeRouteError != null:
+return optimizeRouteError(_that);case _:
   return orElse();
 
 }
@@ -121,7 +124,7 @@ return followUpError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _WaitingPatientsLoading value)  waitingPatientsLoading,required TResult Function( _WaitingPatientsSuccess value)  waitingPatientsSuccess,required TResult Function( _WaitingPatientsError value)  waitingPatientsError,required TResult Function( _PatientSearchLoading value)  patientSearchLoading,required TResult Function( _PatientSearchSuccess value)  patientSearchSuccess,required TResult Function( _PatientSearchError value)  patientSearchError,required TResult Function( _ScheduleVisitLoading value)  scheduleVisitLoading,required TResult Function( _ScheduleVisitSuccess value)  scheduleVisitSuccess,required TResult Function( _ScheduleVisitError value)  scheduleVisitError,required TResult Function( _VisitsLoading value)  visitsLoading,required TResult Function( _VisitsSuccess value)  visitsSuccess,required TResult Function( _VisitsError value)  visitsError,required TResult Function( _VisitDetailLoading value)  visitDetailLoading,required TResult Function( _VisitDetailSuccess value)  visitDetailSuccess,required TResult Function( _VisitDetailNotFound value)  visitDetailNotFound,required TResult Function( _VisitDetailError value)  visitDetailError,required TResult Function( _UpdateStatusLoading value)  updateStatusLoading,required TResult Function( _UpdateStatusSuccess value)  updateStatusSuccess,required TResult Function( _UpdateStatusError value)  updateStatusError,required TResult Function( _TasksLoading value)  tasksLoading,required TResult Function( _TasksSuccess value)  tasksSuccess,required TResult Function( _TasksError value)  tasksError,required TResult Function( _UpdateTaskSuccess value)  updateTaskSuccess,required TResult Function( _UpdateTaskError value)  updateTaskError,required TResult Function( _RecordVitalsLoading value)  recordVitalsLoading,required TResult Function( _RecordVitalsSuccess value)  recordVitalsSuccess,required TResult Function( _RecordVitalsError value)  recordVitalsError,required TResult Function( _CancellationReasonsSuccess value)  cancellationReasonsSuccess,required TResult Function( _CancellationReasonsError value)  cancellationReasonsError,required TResult Function( _CannotProceedLoading value)  cannotProceedLoading,required TResult Function( _CannotProceedSuccess value)  cannotProceedSuccess,required TResult Function( _CannotProceedError value)  cannotProceedError,required TResult Function( _CompleteVisitLoading value)  completeVisitLoading,required TResult Function( _CompleteVisitSuccess value)  completeVisitSuccess,required TResult Function( _CompleteVisitError value)  completeVisitError,required TResult Function( _EscalateLoading value)  escalateLoading,required TResult Function( _EscalateSuccess value)  escalateSuccess,required TResult Function( _EscalateError value)  escalateError,required TResult Function( _EmergencyLoading value)  emergencyLoading,required TResult Function( _EmergencySuccess value)  emergencySuccess,required TResult Function( _EmergencyError value)  emergencyError,required TResult Function( _FollowUpLoading value)  followUpLoading,required TResult Function( _FollowUpSuccess value)  followUpSuccess,required TResult Function( _FollowUpError value)  followUpError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _WaitingPatientsLoading value)  waitingPatientsLoading,required TResult Function( _WaitingPatientsSuccess value)  waitingPatientsSuccess,required TResult Function( _WaitingPatientsError value)  waitingPatientsError,required TResult Function( _PatientSearchLoading value)  patientSearchLoading,required TResult Function( _PatientSearchSuccess value)  patientSearchSuccess,required TResult Function( _PatientSearchError value)  patientSearchError,required TResult Function( _ScheduleVisitLoading value)  scheduleVisitLoading,required TResult Function( _ScheduleVisitSuccess value)  scheduleVisitSuccess,required TResult Function( _ScheduleVisitError value)  scheduleVisitError,required TResult Function( _VisitsLoading value)  visitsLoading,required TResult Function( _VisitsSuccess value)  visitsSuccess,required TResult Function( _VisitsError value)  visitsError,required TResult Function( _VisitDetailLoading value)  visitDetailLoading,required TResult Function( _VisitDetailSuccess value)  visitDetailSuccess,required TResult Function( _VisitDetailNotFound value)  visitDetailNotFound,required TResult Function( _VisitDetailError value)  visitDetailError,required TResult Function( _UpdateStatusLoading value)  updateStatusLoading,required TResult Function( _UpdateStatusSuccess value)  updateStatusSuccess,required TResult Function( _UpdateStatusError value)  updateStatusError,required TResult Function( _TasksLoading value)  tasksLoading,required TResult Function( _TasksSuccess value)  tasksSuccess,required TResult Function( _TasksError value)  tasksError,required TResult Function( _UpdateTaskSuccess value)  updateTaskSuccess,required TResult Function( _UpdateTaskError value)  updateTaskError,required TResult Function( _RecordVitalsLoading value)  recordVitalsLoading,required TResult Function( _RecordVitalsSuccess value)  recordVitalsSuccess,required TResult Function( _RecordVitalsError value)  recordVitalsError,required TResult Function( _CancellationReasonsSuccess value)  cancellationReasonsSuccess,required TResult Function( _CancellationReasonsError value)  cancellationReasonsError,required TResult Function( _CannotProceedLoading value)  cannotProceedLoading,required TResult Function( _CannotProceedSuccess value)  cannotProceedSuccess,required TResult Function( _CannotProceedError value)  cannotProceedError,required TResult Function( _CompleteVisitLoading value)  completeVisitLoading,required TResult Function( _CompleteVisitSuccess value)  completeVisitSuccess,required TResult Function( _CompleteVisitError value)  completeVisitError,required TResult Function( _EscalateLoading value)  escalateLoading,required TResult Function( _EscalateSuccess value)  escalateSuccess,required TResult Function( _EscalateError value)  escalateError,required TResult Function( _EmergencyLoading value)  emergencyLoading,required TResult Function( _EmergencySuccess value)  emergencySuccess,required TResult Function( _EmergencyError value)  emergencyError,required TResult Function( _FollowUpLoading value)  followUpLoading,required TResult Function( _FollowUpSuccess value)  followUpSuccess,required TResult Function( _FollowUpError value)  followUpError,required TResult Function( _OptimizeRouteLoading value)  optimizeRouteLoading,required TResult Function( _OptimizeRouteSuccess value)  optimizeRouteSuccess,required TResult Function( _OptimizeRouteError value)  optimizeRouteError,}){
 final _that = this;
 switch (_that) {
 case _Initial():
@@ -169,7 +172,10 @@ return emergencySuccess(_that);case _EmergencyError():
 return emergencyError(_that);case _FollowUpLoading():
 return followUpLoading(_that);case _FollowUpSuccess():
 return followUpSuccess(_that);case _FollowUpError():
-return followUpError(_that);case _:
+return followUpError(_that);case _OptimizeRouteLoading():
+return optimizeRouteLoading(_that);case _OptimizeRouteSuccess():
+return optimizeRouteSuccess(_that);case _OptimizeRouteError():
+return optimizeRouteError(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -186,7 +192,7 @@ return followUpError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _WaitingPatientsLoading value)?  waitingPatientsLoading,TResult? Function( _WaitingPatientsSuccess value)?  waitingPatientsSuccess,TResult? Function( _WaitingPatientsError value)?  waitingPatientsError,TResult? Function( _PatientSearchLoading value)?  patientSearchLoading,TResult? Function( _PatientSearchSuccess value)?  patientSearchSuccess,TResult? Function( _PatientSearchError value)?  patientSearchError,TResult? Function( _ScheduleVisitLoading value)?  scheduleVisitLoading,TResult? Function( _ScheduleVisitSuccess value)?  scheduleVisitSuccess,TResult? Function( _ScheduleVisitError value)?  scheduleVisitError,TResult? Function( _VisitsLoading value)?  visitsLoading,TResult? Function( _VisitsSuccess value)?  visitsSuccess,TResult? Function( _VisitsError value)?  visitsError,TResult? Function( _VisitDetailLoading value)?  visitDetailLoading,TResult? Function( _VisitDetailSuccess value)?  visitDetailSuccess,TResult? Function( _VisitDetailNotFound value)?  visitDetailNotFound,TResult? Function( _VisitDetailError value)?  visitDetailError,TResult? Function( _UpdateStatusLoading value)?  updateStatusLoading,TResult? Function( _UpdateStatusSuccess value)?  updateStatusSuccess,TResult? Function( _UpdateStatusError value)?  updateStatusError,TResult? Function( _TasksLoading value)?  tasksLoading,TResult? Function( _TasksSuccess value)?  tasksSuccess,TResult? Function( _TasksError value)?  tasksError,TResult? Function( _UpdateTaskSuccess value)?  updateTaskSuccess,TResult? Function( _UpdateTaskError value)?  updateTaskError,TResult? Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult? Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult? Function( _RecordVitalsError value)?  recordVitalsError,TResult? Function( _CancellationReasonsSuccess value)?  cancellationReasonsSuccess,TResult? Function( _CancellationReasonsError value)?  cancellationReasonsError,TResult? Function( _CannotProceedLoading value)?  cannotProceedLoading,TResult? Function( _CannotProceedSuccess value)?  cannotProceedSuccess,TResult? Function( _CannotProceedError value)?  cannotProceedError,TResult? Function( _CompleteVisitLoading value)?  completeVisitLoading,TResult? Function( _CompleteVisitSuccess value)?  completeVisitSuccess,TResult? Function( _CompleteVisitError value)?  completeVisitError,TResult? Function( _EscalateLoading value)?  escalateLoading,TResult? Function( _EscalateSuccess value)?  escalateSuccess,TResult? Function( _EscalateError value)?  escalateError,TResult? Function( _EmergencyLoading value)?  emergencyLoading,TResult? Function( _EmergencySuccess value)?  emergencySuccess,TResult? Function( _EmergencyError value)?  emergencyError,TResult? Function( _FollowUpLoading value)?  followUpLoading,TResult? Function( _FollowUpSuccess value)?  followUpSuccess,TResult? Function( _FollowUpError value)?  followUpError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _WaitingPatientsLoading value)?  waitingPatientsLoading,TResult? Function( _WaitingPatientsSuccess value)?  waitingPatientsSuccess,TResult? Function( _WaitingPatientsError value)?  waitingPatientsError,TResult? Function( _PatientSearchLoading value)?  patientSearchLoading,TResult? Function( _PatientSearchSuccess value)?  patientSearchSuccess,TResult? Function( _PatientSearchError value)?  patientSearchError,TResult? Function( _ScheduleVisitLoading value)?  scheduleVisitLoading,TResult? Function( _ScheduleVisitSuccess value)?  scheduleVisitSuccess,TResult? Function( _ScheduleVisitError value)?  scheduleVisitError,TResult? Function( _VisitsLoading value)?  visitsLoading,TResult? Function( _VisitsSuccess value)?  visitsSuccess,TResult? Function( _VisitsError value)?  visitsError,TResult? Function( _VisitDetailLoading value)?  visitDetailLoading,TResult? Function( _VisitDetailSuccess value)?  visitDetailSuccess,TResult? Function( _VisitDetailNotFound value)?  visitDetailNotFound,TResult? Function( _VisitDetailError value)?  visitDetailError,TResult? Function( _UpdateStatusLoading value)?  updateStatusLoading,TResult? Function( _UpdateStatusSuccess value)?  updateStatusSuccess,TResult? Function( _UpdateStatusError value)?  updateStatusError,TResult? Function( _TasksLoading value)?  tasksLoading,TResult? Function( _TasksSuccess value)?  tasksSuccess,TResult? Function( _TasksError value)?  tasksError,TResult? Function( _UpdateTaskSuccess value)?  updateTaskSuccess,TResult? Function( _UpdateTaskError value)?  updateTaskError,TResult? Function( _RecordVitalsLoading value)?  recordVitalsLoading,TResult? Function( _RecordVitalsSuccess value)?  recordVitalsSuccess,TResult? Function( _RecordVitalsError value)?  recordVitalsError,TResult? Function( _CancellationReasonsSuccess value)?  cancellationReasonsSuccess,TResult? Function( _CancellationReasonsError value)?  cancellationReasonsError,TResult? Function( _CannotProceedLoading value)?  cannotProceedLoading,TResult? Function( _CannotProceedSuccess value)?  cannotProceedSuccess,TResult? Function( _CannotProceedError value)?  cannotProceedError,TResult? Function( _CompleteVisitLoading value)?  completeVisitLoading,TResult? Function( _CompleteVisitSuccess value)?  completeVisitSuccess,TResult? Function( _CompleteVisitError value)?  completeVisitError,TResult? Function( _EscalateLoading value)?  escalateLoading,TResult? Function( _EscalateSuccess value)?  escalateSuccess,TResult? Function( _EscalateError value)?  escalateError,TResult? Function( _EmergencyLoading value)?  emergencyLoading,TResult? Function( _EmergencySuccess value)?  emergencySuccess,TResult? Function( _EmergencyError value)?  emergencyError,TResult? Function( _FollowUpLoading value)?  followUpLoading,TResult? Function( _FollowUpSuccess value)?  followUpSuccess,TResult? Function( _FollowUpError value)?  followUpError,TResult? Function( _OptimizeRouteLoading value)?  optimizeRouteLoading,TResult? Function( _OptimizeRouteSuccess value)?  optimizeRouteSuccess,TResult? Function( _OptimizeRouteError value)?  optimizeRouteError,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -234,7 +240,10 @@ return emergencySuccess(_that);case _EmergencyError() when emergencyError != nul
 return emergencyError(_that);case _FollowUpLoading() when followUpLoading != null:
 return followUpLoading(_that);case _FollowUpSuccess() when followUpSuccess != null:
 return followUpSuccess(_that);case _FollowUpError() when followUpError != null:
-return followUpError(_that);case _:
+return followUpError(_that);case _OptimizeRouteLoading() when optimizeRouteLoading != null:
+return optimizeRouteLoading(_that);case _OptimizeRouteSuccess() when optimizeRouteSuccess != null:
+return optimizeRouteSuccess(_that);case _OptimizeRouteError() when optimizeRouteError != null:
+return optimizeRouteError(_that);case _:
   return null;
 
 }
@@ -251,7 +260,7 @@ return followUpError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  waitingPatientsLoading,TResult Function( List<NurseWaitingPatientItem> patients)?  waitingPatientsSuccess,TResult Function( String message)?  waitingPatientsError,TResult Function()?  patientSearchLoading,TResult Function( List<NursePatientSearchItem> patients)?  patientSearchSuccess,TResult Function( String message)?  patientSearchError,TResult Function()?  scheduleVisitLoading,TResult Function( String message)?  scheduleVisitSuccess,TResult Function( String message)?  scheduleVisitError,TResult Function()?  visitsLoading,TResult Function( List<NurseVisitListItem> visits)?  visitsSuccess,TResult Function( String message)?  visitsError,TResult Function()?  visitDetailLoading,TResult Function( NurseVisitListItem visit)?  visitDetailSuccess,TResult Function()?  visitDetailNotFound,TResult Function( String message)?  visitDetailError,TResult Function()?  updateStatusLoading,TResult Function( String message)?  updateStatusSuccess,TResult Function( String message)?  updateStatusError,TResult Function()?  tasksLoading,TResult Function( List<NurseVisitTaskItem> tasks)?  tasksSuccess,TResult Function( String message)?  tasksError,TResult Function( String message)?  updateTaskSuccess,TResult Function( String message)?  updateTaskError,TResult Function()?  recordVitalsLoading,TResult Function( String message)?  recordVitalsSuccess,TResult Function( String message)?  recordVitalsError,TResult Function( dynamic reasons)?  cancellationReasonsSuccess,TResult Function( String message)?  cancellationReasonsError,TResult Function()?  cannotProceedLoading,TResult Function( String message)?  cannotProceedSuccess,TResult Function( String message)?  cannotProceedError,TResult Function()?  completeVisitLoading,TResult Function( String message)?  completeVisitSuccess,TResult Function( String message)?  completeVisitError,TResult Function()?  escalateLoading,TResult Function( String message)?  escalateSuccess,TResult Function( String message)?  escalateError,TResult Function()?  emergencyLoading,TResult Function( String message)?  emergencySuccess,TResult Function( String message)?  emergencyError,TResult Function()?  followUpLoading,TResult Function( String message)?  followUpSuccess,TResult Function( String message)?  followUpError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  waitingPatientsLoading,TResult Function( List<NurseWaitingPatientItem> patients)?  waitingPatientsSuccess,TResult Function( String message)?  waitingPatientsError,TResult Function()?  patientSearchLoading,TResult Function( List<NursePatientSearchItem> patients)?  patientSearchSuccess,TResult Function( String message)?  patientSearchError,TResult Function()?  scheduleVisitLoading,TResult Function( String message)?  scheduleVisitSuccess,TResult Function( String message)?  scheduleVisitError,TResult Function()?  visitsLoading,TResult Function( List<NurseVisitListItem> visits)?  visitsSuccess,TResult Function( String message)?  visitsError,TResult Function()?  visitDetailLoading,TResult Function( NurseVisitDetailData visit)?  visitDetailSuccess,TResult Function()?  visitDetailNotFound,TResult Function( String message)?  visitDetailError,TResult Function()?  updateStatusLoading,TResult Function( String message)?  updateStatusSuccess,TResult Function( String message)?  updateStatusError,TResult Function()?  tasksLoading,TResult Function( List<NurseVisitTaskItem> tasks)?  tasksSuccess,TResult Function( String message)?  tasksError,TResult Function( String message)?  updateTaskSuccess,TResult Function( String message)?  updateTaskError,TResult Function()?  recordVitalsLoading,TResult Function( String message)?  recordVitalsSuccess,TResult Function( String message)?  recordVitalsError,TResult Function( dynamic reasons)?  cancellationReasonsSuccess,TResult Function( String message)?  cancellationReasonsError,TResult Function()?  cannotProceedLoading,TResult Function( String message)?  cannotProceedSuccess,TResult Function( String message)?  cannotProceedError,TResult Function()?  completeVisitLoading,TResult Function( String message)?  completeVisitSuccess,TResult Function( String message)?  completeVisitError,TResult Function()?  escalateLoading,TResult Function( String message)?  escalateSuccess,TResult Function( String message)?  escalateError,TResult Function()?  emergencyLoading,TResult Function( String message)?  emergencySuccess,TResult Function( String message)?  emergencyError,TResult Function()?  followUpLoading,TResult Function( String message)?  followUpSuccess,TResult Function( String message)?  followUpError,TResult Function()?  optimizeRouteLoading,TResult Function( String message)?  optimizeRouteSuccess,TResult Function( String message)?  optimizeRouteError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _WaitingPatientsLoading() when waitingPatientsLoading != null:
@@ -298,7 +307,10 @@ return emergencySuccess(_that.message);case _EmergencyError() when emergencyErro
 return emergencyError(_that.message);case _FollowUpLoading() when followUpLoading != null:
 return followUpLoading();case _FollowUpSuccess() when followUpSuccess != null:
 return followUpSuccess(_that.message);case _FollowUpError() when followUpError != null:
-return followUpError(_that.message);case _:
+return followUpError(_that.message);case _OptimizeRouteLoading() when optimizeRouteLoading != null:
+return optimizeRouteLoading();case _OptimizeRouteSuccess() when optimizeRouteSuccess != null:
+return optimizeRouteSuccess(_that.message);case _OptimizeRouteError() when optimizeRouteError != null:
+return optimizeRouteError(_that.message);case _:
   return orElse();
 
 }
@@ -316,7 +328,7 @@ return followUpError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  waitingPatientsLoading,required TResult Function( List<NurseWaitingPatientItem> patients)  waitingPatientsSuccess,required TResult Function( String message)  waitingPatientsError,required TResult Function()  patientSearchLoading,required TResult Function( List<NursePatientSearchItem> patients)  patientSearchSuccess,required TResult Function( String message)  patientSearchError,required TResult Function()  scheduleVisitLoading,required TResult Function( String message)  scheduleVisitSuccess,required TResult Function( String message)  scheduleVisitError,required TResult Function()  visitsLoading,required TResult Function( List<NurseVisitListItem> visits)  visitsSuccess,required TResult Function( String message)  visitsError,required TResult Function()  visitDetailLoading,required TResult Function( NurseVisitListItem visit)  visitDetailSuccess,required TResult Function()  visitDetailNotFound,required TResult Function( String message)  visitDetailError,required TResult Function()  updateStatusLoading,required TResult Function( String message)  updateStatusSuccess,required TResult Function( String message)  updateStatusError,required TResult Function()  tasksLoading,required TResult Function( List<NurseVisitTaskItem> tasks)  tasksSuccess,required TResult Function( String message)  tasksError,required TResult Function( String message)  updateTaskSuccess,required TResult Function( String message)  updateTaskError,required TResult Function()  recordVitalsLoading,required TResult Function( String message)  recordVitalsSuccess,required TResult Function( String message)  recordVitalsError,required TResult Function( dynamic reasons)  cancellationReasonsSuccess,required TResult Function( String message)  cancellationReasonsError,required TResult Function()  cannotProceedLoading,required TResult Function( String message)  cannotProceedSuccess,required TResult Function( String message)  cannotProceedError,required TResult Function()  completeVisitLoading,required TResult Function( String message)  completeVisitSuccess,required TResult Function( String message)  completeVisitError,required TResult Function()  escalateLoading,required TResult Function( String message)  escalateSuccess,required TResult Function( String message)  escalateError,required TResult Function()  emergencyLoading,required TResult Function( String message)  emergencySuccess,required TResult Function( String message)  emergencyError,required TResult Function()  followUpLoading,required TResult Function( String message)  followUpSuccess,required TResult Function( String message)  followUpError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  waitingPatientsLoading,required TResult Function( List<NurseWaitingPatientItem> patients)  waitingPatientsSuccess,required TResult Function( String message)  waitingPatientsError,required TResult Function()  patientSearchLoading,required TResult Function( List<NursePatientSearchItem> patients)  patientSearchSuccess,required TResult Function( String message)  patientSearchError,required TResult Function()  scheduleVisitLoading,required TResult Function( String message)  scheduleVisitSuccess,required TResult Function( String message)  scheduleVisitError,required TResult Function()  visitsLoading,required TResult Function( List<NurseVisitListItem> visits)  visitsSuccess,required TResult Function( String message)  visitsError,required TResult Function()  visitDetailLoading,required TResult Function( NurseVisitDetailData visit)  visitDetailSuccess,required TResult Function()  visitDetailNotFound,required TResult Function( String message)  visitDetailError,required TResult Function()  updateStatusLoading,required TResult Function( String message)  updateStatusSuccess,required TResult Function( String message)  updateStatusError,required TResult Function()  tasksLoading,required TResult Function( List<NurseVisitTaskItem> tasks)  tasksSuccess,required TResult Function( String message)  tasksError,required TResult Function( String message)  updateTaskSuccess,required TResult Function( String message)  updateTaskError,required TResult Function()  recordVitalsLoading,required TResult Function( String message)  recordVitalsSuccess,required TResult Function( String message)  recordVitalsError,required TResult Function( dynamic reasons)  cancellationReasonsSuccess,required TResult Function( String message)  cancellationReasonsError,required TResult Function()  cannotProceedLoading,required TResult Function( String message)  cannotProceedSuccess,required TResult Function( String message)  cannotProceedError,required TResult Function()  completeVisitLoading,required TResult Function( String message)  completeVisitSuccess,required TResult Function( String message)  completeVisitError,required TResult Function()  escalateLoading,required TResult Function( String message)  escalateSuccess,required TResult Function( String message)  escalateError,required TResult Function()  emergencyLoading,required TResult Function( String message)  emergencySuccess,required TResult Function( String message)  emergencyError,required TResult Function()  followUpLoading,required TResult Function( String message)  followUpSuccess,required TResult Function( String message)  followUpError,required TResult Function()  optimizeRouteLoading,required TResult Function( String message)  optimizeRouteSuccess,required TResult Function( String message)  optimizeRouteError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _WaitingPatientsLoading():
@@ -363,7 +375,10 @@ return emergencySuccess(_that.message);case _EmergencyError():
 return emergencyError(_that.message);case _FollowUpLoading():
 return followUpLoading();case _FollowUpSuccess():
 return followUpSuccess(_that.message);case _FollowUpError():
-return followUpError(_that.message);case _:
+return followUpError(_that.message);case _OptimizeRouteLoading():
+return optimizeRouteLoading();case _OptimizeRouteSuccess():
+return optimizeRouteSuccess(_that.message);case _OptimizeRouteError():
+return optimizeRouteError(_that.message);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -380,7 +395,7 @@ return followUpError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  waitingPatientsLoading,TResult? Function( List<NurseWaitingPatientItem> patients)?  waitingPatientsSuccess,TResult? Function( String message)?  waitingPatientsError,TResult? Function()?  patientSearchLoading,TResult? Function( List<NursePatientSearchItem> patients)?  patientSearchSuccess,TResult? Function( String message)?  patientSearchError,TResult? Function()?  scheduleVisitLoading,TResult? Function( String message)?  scheduleVisitSuccess,TResult? Function( String message)?  scheduleVisitError,TResult? Function()?  visitsLoading,TResult? Function( List<NurseVisitListItem> visits)?  visitsSuccess,TResult? Function( String message)?  visitsError,TResult? Function()?  visitDetailLoading,TResult? Function( NurseVisitListItem visit)?  visitDetailSuccess,TResult? Function()?  visitDetailNotFound,TResult? Function( String message)?  visitDetailError,TResult? Function()?  updateStatusLoading,TResult? Function( String message)?  updateStatusSuccess,TResult? Function( String message)?  updateStatusError,TResult? Function()?  tasksLoading,TResult? Function( List<NurseVisitTaskItem> tasks)?  tasksSuccess,TResult? Function( String message)?  tasksError,TResult? Function( String message)?  updateTaskSuccess,TResult? Function( String message)?  updateTaskError,TResult? Function()?  recordVitalsLoading,TResult? Function( String message)?  recordVitalsSuccess,TResult? Function( String message)?  recordVitalsError,TResult? Function( dynamic reasons)?  cancellationReasonsSuccess,TResult? Function( String message)?  cancellationReasonsError,TResult? Function()?  cannotProceedLoading,TResult? Function( String message)?  cannotProceedSuccess,TResult? Function( String message)?  cannotProceedError,TResult? Function()?  completeVisitLoading,TResult? Function( String message)?  completeVisitSuccess,TResult? Function( String message)?  completeVisitError,TResult? Function()?  escalateLoading,TResult? Function( String message)?  escalateSuccess,TResult? Function( String message)?  escalateError,TResult? Function()?  emergencyLoading,TResult? Function( String message)?  emergencySuccess,TResult? Function( String message)?  emergencyError,TResult? Function()?  followUpLoading,TResult? Function( String message)?  followUpSuccess,TResult? Function( String message)?  followUpError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  waitingPatientsLoading,TResult? Function( List<NurseWaitingPatientItem> patients)?  waitingPatientsSuccess,TResult? Function( String message)?  waitingPatientsError,TResult? Function()?  patientSearchLoading,TResult? Function( List<NursePatientSearchItem> patients)?  patientSearchSuccess,TResult? Function( String message)?  patientSearchError,TResult? Function()?  scheduleVisitLoading,TResult? Function( String message)?  scheduleVisitSuccess,TResult? Function( String message)?  scheduleVisitError,TResult? Function()?  visitsLoading,TResult? Function( List<NurseVisitListItem> visits)?  visitsSuccess,TResult? Function( String message)?  visitsError,TResult? Function()?  visitDetailLoading,TResult? Function( NurseVisitDetailData visit)?  visitDetailSuccess,TResult? Function()?  visitDetailNotFound,TResult? Function( String message)?  visitDetailError,TResult? Function()?  updateStatusLoading,TResult? Function( String message)?  updateStatusSuccess,TResult? Function( String message)?  updateStatusError,TResult? Function()?  tasksLoading,TResult? Function( List<NurseVisitTaskItem> tasks)?  tasksSuccess,TResult? Function( String message)?  tasksError,TResult? Function( String message)?  updateTaskSuccess,TResult? Function( String message)?  updateTaskError,TResult? Function()?  recordVitalsLoading,TResult? Function( String message)?  recordVitalsSuccess,TResult? Function( String message)?  recordVitalsError,TResult? Function( dynamic reasons)?  cancellationReasonsSuccess,TResult? Function( String message)?  cancellationReasonsError,TResult? Function()?  cannotProceedLoading,TResult? Function( String message)?  cannotProceedSuccess,TResult? Function( String message)?  cannotProceedError,TResult? Function()?  completeVisitLoading,TResult? Function( String message)?  completeVisitSuccess,TResult? Function( String message)?  completeVisitError,TResult? Function()?  escalateLoading,TResult? Function( String message)?  escalateSuccess,TResult? Function( String message)?  escalateError,TResult? Function()?  emergencyLoading,TResult? Function( String message)?  emergencySuccess,TResult? Function( String message)?  emergencyError,TResult? Function()?  followUpLoading,TResult? Function( String message)?  followUpSuccess,TResult? Function( String message)?  followUpError,TResult? Function()?  optimizeRouteLoading,TResult? Function( String message)?  optimizeRouteSuccess,TResult? Function( String message)?  optimizeRouteError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _WaitingPatientsLoading() when waitingPatientsLoading != null:
@@ -427,7 +442,10 @@ return emergencySuccess(_that.message);case _EmergencyError() when emergencyErro
 return emergencyError(_that.message);case _FollowUpLoading() when followUpLoading != null:
 return followUpLoading();case _FollowUpSuccess() when followUpSuccess != null:
 return followUpSuccess(_that.message);case _FollowUpError() when followUpError != null:
-return followUpError(_that.message);case _:
+return followUpError(_that.message);case _OptimizeRouteLoading() when optimizeRouteLoading != null:
+return optimizeRouteLoading();case _OptimizeRouteSuccess() when optimizeRouteSuccess != null:
+return optimizeRouteSuccess(_that.message);case _OptimizeRouteError() when optimizeRouteError != null:
+return optimizeRouteError(_that.message);case _:
   return null;
 
 }
@@ -1180,7 +1198,7 @@ class _VisitDetailSuccess implements NurseVisitsState {
   const _VisitDetailSuccess(this.visit);
   
 
- final  NurseVisitListItem visit;
+ final  NurseVisitDetailData visit;
 
 /// Create a copy of NurseVisitsState
 /// with the given fields replaced by the non-null parameter values.
@@ -1212,7 +1230,7 @@ abstract mixin class _$VisitDetailSuccessCopyWith<$Res> implements $NurseVisitsS
   factory _$VisitDetailSuccessCopyWith(_VisitDetailSuccess value, $Res Function(_VisitDetailSuccess) _then) = __$VisitDetailSuccessCopyWithImpl;
 @useResult
 $Res call({
- NurseVisitListItem visit
+ NurseVisitDetailData visit
 });
 
 
@@ -1232,7 +1250,7 @@ class __$VisitDetailSuccessCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? visit = null,}) {
   return _then(_VisitDetailSuccess(
 null == visit ? _self.visit : visit // ignore: cast_nullable_to_non_nullable
-as NurseVisitListItem,
+as NurseVisitDetailData,
   ));
 }
 
@@ -2911,6 +2929,170 @@ class __$FollowUpErrorCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_FollowUpError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _OptimizeRouteLoading implements NurseVisitsState {
+  const _OptimizeRouteLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OptimizeRouteLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'NurseVisitsState.optimizeRouteLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _OptimizeRouteSuccess implements NurseVisitsState {
+  const _OptimizeRouteSuccess(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of NurseVisitsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OptimizeRouteSuccessCopyWith<_OptimizeRouteSuccess> get copyWith => __$OptimizeRouteSuccessCopyWithImpl<_OptimizeRouteSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OptimizeRouteSuccess&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'NurseVisitsState.optimizeRouteSuccess(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OptimizeRouteSuccessCopyWith<$Res> implements $NurseVisitsStateCopyWith<$Res> {
+  factory _$OptimizeRouteSuccessCopyWith(_OptimizeRouteSuccess value, $Res Function(_OptimizeRouteSuccess) _then) = __$OptimizeRouteSuccessCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$OptimizeRouteSuccessCopyWithImpl<$Res>
+    implements _$OptimizeRouteSuccessCopyWith<$Res> {
+  __$OptimizeRouteSuccessCopyWithImpl(this._self, this._then);
+
+  final _OptimizeRouteSuccess _self;
+  final $Res Function(_OptimizeRouteSuccess) _then;
+
+/// Create a copy of NurseVisitsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_OptimizeRouteSuccess(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _OptimizeRouteError implements NurseVisitsState {
+  const _OptimizeRouteError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of NurseVisitsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OptimizeRouteErrorCopyWith<_OptimizeRouteError> get copyWith => __$OptimizeRouteErrorCopyWithImpl<_OptimizeRouteError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OptimizeRouteError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'NurseVisitsState.optimizeRouteError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OptimizeRouteErrorCopyWith<$Res> implements $NurseVisitsStateCopyWith<$Res> {
+  factory _$OptimizeRouteErrorCopyWith(_OptimizeRouteError value, $Res Function(_OptimizeRouteError) _then) = __$OptimizeRouteErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$OptimizeRouteErrorCopyWithImpl<$Res>
+    implements _$OptimizeRouteErrorCopyWith<$Res> {
+  __$OptimizeRouteErrorCopyWithImpl(this._self, this._then);
+
+  final _OptimizeRouteError _self;
+  final $Res Function(_OptimizeRouteError) _then;
+
+/// Create a copy of NurseVisitsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_OptimizeRouteError(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));

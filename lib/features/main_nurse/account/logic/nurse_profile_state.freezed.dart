@@ -55,7 +55,7 @@ extension NurseProfileStatePatterns on NurseProfileState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _ProfileLoading value)?  profileLoading,TResult Function( _ProfileSuccess value)?  profileSuccess,TResult Function( _ProfileError value)?  profileError,TResult Function( _ShiftLoading value)?  shiftLoading,TResult Function( _ShiftSuccess value)?  shiftSuccess,TResult Function( _ShiftError value)?  shiftError,TResult Function( _AvailabilityLoading value)?  availabilityLoading,TResult Function( _AvailabilitySuccess value)?  availabilitySuccess,TResult Function( _AvailabilityError value)?  availabilityError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _ProfileLoading value)?  profileLoading,TResult Function( _ProfileSuccess value)?  profileSuccess,TResult Function( _ProfileError value)?  profileError,TResult Function( _ShiftLoading value)?  shiftLoading,TResult Function( _ShiftSuccess value)?  shiftSuccess,TResult Function( _ShiftError value)?  shiftError,TResult Function( _AvailabilityLoading value)?  availabilityLoading,TResult Function( _AvailabilitySuccess value)?  availabilitySuccess,TResult Function( _AvailabilityError value)?  availabilityError,TResult Function( _EmergencyStandbySuccess value)?  emergencyStandbySuccess,TResult Function( _EmergencyStandbyError value)?  emergencyStandbyError,TResult Function( _CredentialsLoading value)?  credentialsLoading,TResult Function( _CredentialsSuccess value)?  credentialsSuccess,TResult Function( _CredentialsError value)?  credentialsError,TResult Function( _CredentialActionLoading value)?  credentialActionLoading,TResult Function( _CredentialActionSuccess value)?  credentialActionSuccess,TResult Function( _CredentialActionError value)?  credentialActionError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -68,7 +68,15 @@ return shiftSuccess(_that);case _ShiftError() when shiftError != null:
 return shiftError(_that);case _AvailabilityLoading() when availabilityLoading != null:
 return availabilityLoading(_that);case _AvailabilitySuccess() when availabilitySuccess != null:
 return availabilitySuccess(_that);case _AvailabilityError() when availabilityError != null:
-return availabilityError(_that);case _:
+return availabilityError(_that);case _EmergencyStandbySuccess() when emergencyStandbySuccess != null:
+return emergencyStandbySuccess(_that);case _EmergencyStandbyError() when emergencyStandbyError != null:
+return emergencyStandbyError(_that);case _CredentialsLoading() when credentialsLoading != null:
+return credentialsLoading(_that);case _CredentialsSuccess() when credentialsSuccess != null:
+return credentialsSuccess(_that);case _CredentialsError() when credentialsError != null:
+return credentialsError(_that);case _CredentialActionLoading() when credentialActionLoading != null:
+return credentialActionLoading(_that);case _CredentialActionSuccess() when credentialActionSuccess != null:
+return credentialActionSuccess(_that);case _CredentialActionError() when credentialActionError != null:
+return credentialActionError(_that);case _:
   return orElse();
 
 }
@@ -86,7 +94,7 @@ return availabilityError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _ProfileLoading value)  profileLoading,required TResult Function( _ProfileSuccess value)  profileSuccess,required TResult Function( _ProfileError value)  profileError,required TResult Function( _ShiftLoading value)  shiftLoading,required TResult Function( _ShiftSuccess value)  shiftSuccess,required TResult Function( _ShiftError value)  shiftError,required TResult Function( _AvailabilityLoading value)  availabilityLoading,required TResult Function( _AvailabilitySuccess value)  availabilitySuccess,required TResult Function( _AvailabilityError value)  availabilityError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _ProfileLoading value)  profileLoading,required TResult Function( _ProfileSuccess value)  profileSuccess,required TResult Function( _ProfileError value)  profileError,required TResult Function( _ShiftLoading value)  shiftLoading,required TResult Function( _ShiftSuccess value)  shiftSuccess,required TResult Function( _ShiftError value)  shiftError,required TResult Function( _AvailabilityLoading value)  availabilityLoading,required TResult Function( _AvailabilitySuccess value)  availabilitySuccess,required TResult Function( _AvailabilityError value)  availabilityError,required TResult Function( _EmergencyStandbySuccess value)  emergencyStandbySuccess,required TResult Function( _EmergencyStandbyError value)  emergencyStandbyError,required TResult Function( _CredentialsLoading value)  credentialsLoading,required TResult Function( _CredentialsSuccess value)  credentialsSuccess,required TResult Function( _CredentialsError value)  credentialsError,required TResult Function( _CredentialActionLoading value)  credentialActionLoading,required TResult Function( _CredentialActionSuccess value)  credentialActionSuccess,required TResult Function( _CredentialActionError value)  credentialActionError,}){
 final _that = this;
 switch (_that) {
 case _Initial():
@@ -99,7 +107,15 @@ return shiftSuccess(_that);case _ShiftError():
 return shiftError(_that);case _AvailabilityLoading():
 return availabilityLoading(_that);case _AvailabilitySuccess():
 return availabilitySuccess(_that);case _AvailabilityError():
-return availabilityError(_that);case _:
+return availabilityError(_that);case _EmergencyStandbySuccess():
+return emergencyStandbySuccess(_that);case _EmergencyStandbyError():
+return emergencyStandbyError(_that);case _CredentialsLoading():
+return credentialsLoading(_that);case _CredentialsSuccess():
+return credentialsSuccess(_that);case _CredentialsError():
+return credentialsError(_that);case _CredentialActionLoading():
+return credentialActionLoading(_that);case _CredentialActionSuccess():
+return credentialActionSuccess(_that);case _CredentialActionError():
+return credentialActionError(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -116,7 +132,7 @@ return availabilityError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _ProfileLoading value)?  profileLoading,TResult? Function( _ProfileSuccess value)?  profileSuccess,TResult? Function( _ProfileError value)?  profileError,TResult? Function( _ShiftLoading value)?  shiftLoading,TResult? Function( _ShiftSuccess value)?  shiftSuccess,TResult? Function( _ShiftError value)?  shiftError,TResult? Function( _AvailabilityLoading value)?  availabilityLoading,TResult? Function( _AvailabilitySuccess value)?  availabilitySuccess,TResult? Function( _AvailabilityError value)?  availabilityError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _ProfileLoading value)?  profileLoading,TResult? Function( _ProfileSuccess value)?  profileSuccess,TResult? Function( _ProfileError value)?  profileError,TResult? Function( _ShiftLoading value)?  shiftLoading,TResult? Function( _ShiftSuccess value)?  shiftSuccess,TResult? Function( _ShiftError value)?  shiftError,TResult? Function( _AvailabilityLoading value)?  availabilityLoading,TResult? Function( _AvailabilitySuccess value)?  availabilitySuccess,TResult? Function( _AvailabilityError value)?  availabilityError,TResult? Function( _EmergencyStandbySuccess value)?  emergencyStandbySuccess,TResult? Function( _EmergencyStandbyError value)?  emergencyStandbyError,TResult? Function( _CredentialsLoading value)?  credentialsLoading,TResult? Function( _CredentialsSuccess value)?  credentialsSuccess,TResult? Function( _CredentialsError value)?  credentialsError,TResult? Function( _CredentialActionLoading value)?  credentialActionLoading,TResult? Function( _CredentialActionSuccess value)?  credentialActionSuccess,TResult? Function( _CredentialActionError value)?  credentialActionError,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -129,7 +145,15 @@ return shiftSuccess(_that);case _ShiftError() when shiftError != null:
 return shiftError(_that);case _AvailabilityLoading() when availabilityLoading != null:
 return availabilityLoading(_that);case _AvailabilitySuccess() when availabilitySuccess != null:
 return availabilitySuccess(_that);case _AvailabilityError() when availabilityError != null:
-return availabilityError(_that);case _:
+return availabilityError(_that);case _EmergencyStandbySuccess() when emergencyStandbySuccess != null:
+return emergencyStandbySuccess(_that);case _EmergencyStandbyError() when emergencyStandbyError != null:
+return emergencyStandbyError(_that);case _CredentialsLoading() when credentialsLoading != null:
+return credentialsLoading(_that);case _CredentialsSuccess() when credentialsSuccess != null:
+return credentialsSuccess(_that);case _CredentialsError() when credentialsError != null:
+return credentialsError(_that);case _CredentialActionLoading() when credentialActionLoading != null:
+return credentialActionLoading(_that);case _CredentialActionSuccess() when credentialActionSuccess != null:
+return credentialActionSuccess(_that);case _CredentialActionError() when credentialActionError != null:
+return credentialActionError(_that);case _:
   return null;
 
 }
@@ -146,7 +170,7 @@ return availabilityError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  profileLoading,TResult Function( NurseProfileData profile)?  profileSuccess,TResult Function( String message)?  profileError,TResult Function()?  shiftLoading,TResult Function( NurseShiftStatusData shift)?  shiftSuccess,TResult Function( String message)?  shiftError,TResult Function()?  availabilityLoading,TResult Function( NurseAvailabilityData availability)?  availabilitySuccess,TResult Function( String message)?  availabilityError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  profileLoading,TResult Function( NurseProfileData profile)?  profileSuccess,TResult Function( String message)?  profileError,TResult Function()?  shiftLoading,TResult Function( NurseShiftStatusData shift)?  shiftSuccess,TResult Function( String message)?  shiftError,TResult Function()?  availabilityLoading,TResult Function( NurseAvailabilityData availability)?  availabilitySuccess,TResult Function( String message)?  availabilityError,TResult Function( bool enabled)?  emergencyStandbySuccess,TResult Function( String message)?  emergencyStandbyError,TResult Function()?  credentialsLoading,TResult Function( List<NurseCredential> credentials)?  credentialsSuccess,TResult Function( String message)?  credentialsError,TResult Function()?  credentialActionLoading,TResult Function( String message)?  credentialActionSuccess,TResult Function( String message)?  credentialActionError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _ProfileLoading() when profileLoading != null:
@@ -158,7 +182,15 @@ return shiftSuccess(_that.shift);case _ShiftError() when shiftError != null:
 return shiftError(_that.message);case _AvailabilityLoading() when availabilityLoading != null:
 return availabilityLoading();case _AvailabilitySuccess() when availabilitySuccess != null:
 return availabilitySuccess(_that.availability);case _AvailabilityError() when availabilityError != null:
-return availabilityError(_that.message);case _:
+return availabilityError(_that.message);case _EmergencyStandbySuccess() when emergencyStandbySuccess != null:
+return emergencyStandbySuccess(_that.enabled);case _EmergencyStandbyError() when emergencyStandbyError != null:
+return emergencyStandbyError(_that.message);case _CredentialsLoading() when credentialsLoading != null:
+return credentialsLoading();case _CredentialsSuccess() when credentialsSuccess != null:
+return credentialsSuccess(_that.credentials);case _CredentialsError() when credentialsError != null:
+return credentialsError(_that.message);case _CredentialActionLoading() when credentialActionLoading != null:
+return credentialActionLoading();case _CredentialActionSuccess() when credentialActionSuccess != null:
+return credentialActionSuccess(_that.message);case _CredentialActionError() when credentialActionError != null:
+return credentialActionError(_that.message);case _:
   return orElse();
 
 }
@@ -176,7 +208,7 @@ return availabilityError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  profileLoading,required TResult Function( NurseProfileData profile)  profileSuccess,required TResult Function( String message)  profileError,required TResult Function()  shiftLoading,required TResult Function( NurseShiftStatusData shift)  shiftSuccess,required TResult Function( String message)  shiftError,required TResult Function()  availabilityLoading,required TResult Function( NurseAvailabilityData availability)  availabilitySuccess,required TResult Function( String message)  availabilityError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  profileLoading,required TResult Function( NurseProfileData profile)  profileSuccess,required TResult Function( String message)  profileError,required TResult Function()  shiftLoading,required TResult Function( NurseShiftStatusData shift)  shiftSuccess,required TResult Function( String message)  shiftError,required TResult Function()  availabilityLoading,required TResult Function( NurseAvailabilityData availability)  availabilitySuccess,required TResult Function( String message)  availabilityError,required TResult Function( bool enabled)  emergencyStandbySuccess,required TResult Function( String message)  emergencyStandbyError,required TResult Function()  credentialsLoading,required TResult Function( List<NurseCredential> credentials)  credentialsSuccess,required TResult Function( String message)  credentialsError,required TResult Function()  credentialActionLoading,required TResult Function( String message)  credentialActionSuccess,required TResult Function( String message)  credentialActionError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _ProfileLoading():
@@ -188,7 +220,15 @@ return shiftSuccess(_that.shift);case _ShiftError():
 return shiftError(_that.message);case _AvailabilityLoading():
 return availabilityLoading();case _AvailabilitySuccess():
 return availabilitySuccess(_that.availability);case _AvailabilityError():
-return availabilityError(_that.message);case _:
+return availabilityError(_that.message);case _EmergencyStandbySuccess():
+return emergencyStandbySuccess(_that.enabled);case _EmergencyStandbyError():
+return emergencyStandbyError(_that.message);case _CredentialsLoading():
+return credentialsLoading();case _CredentialsSuccess():
+return credentialsSuccess(_that.credentials);case _CredentialsError():
+return credentialsError(_that.message);case _CredentialActionLoading():
+return credentialActionLoading();case _CredentialActionSuccess():
+return credentialActionSuccess(_that.message);case _CredentialActionError():
+return credentialActionError(_that.message);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,7 +245,7 @@ return availabilityError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  profileLoading,TResult? Function( NurseProfileData profile)?  profileSuccess,TResult? Function( String message)?  profileError,TResult? Function()?  shiftLoading,TResult? Function( NurseShiftStatusData shift)?  shiftSuccess,TResult? Function( String message)?  shiftError,TResult? Function()?  availabilityLoading,TResult? Function( NurseAvailabilityData availability)?  availabilitySuccess,TResult? Function( String message)?  availabilityError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  profileLoading,TResult? Function( NurseProfileData profile)?  profileSuccess,TResult? Function( String message)?  profileError,TResult? Function()?  shiftLoading,TResult? Function( NurseShiftStatusData shift)?  shiftSuccess,TResult? Function( String message)?  shiftError,TResult? Function()?  availabilityLoading,TResult? Function( NurseAvailabilityData availability)?  availabilitySuccess,TResult? Function( String message)?  availabilityError,TResult? Function( bool enabled)?  emergencyStandbySuccess,TResult? Function( String message)?  emergencyStandbyError,TResult? Function()?  credentialsLoading,TResult? Function( List<NurseCredential> credentials)?  credentialsSuccess,TResult? Function( String message)?  credentialsError,TResult? Function()?  credentialActionLoading,TResult? Function( String message)?  credentialActionSuccess,TResult? Function( String message)?  credentialActionError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _ProfileLoading() when profileLoading != null:
@@ -217,7 +257,15 @@ return shiftSuccess(_that.shift);case _ShiftError() when shiftError != null:
 return shiftError(_that.message);case _AvailabilityLoading() when availabilityLoading != null:
 return availabilityLoading();case _AvailabilitySuccess() when availabilitySuccess != null:
 return availabilitySuccess(_that.availability);case _AvailabilityError() when availabilityError != null:
-return availabilityError(_that.message);case _:
+return availabilityError(_that.message);case _EmergencyStandbySuccess() when emergencyStandbySuccess != null:
+return emergencyStandbySuccess(_that.enabled);case _EmergencyStandbyError() when emergencyStandbyError != null:
+return emergencyStandbyError(_that.message);case _CredentialsLoading() when credentialsLoading != null:
+return credentialsLoading();case _CredentialsSuccess() when credentialsSuccess != null:
+return credentialsSuccess(_that.credentials);case _CredentialsError() when credentialsError != null:
+return credentialsError(_that.message);case _CredentialActionLoading() when credentialActionLoading != null:
+return credentialActionLoading();case _CredentialActionSuccess() when credentialActionSuccess != null:
+return credentialActionSuccess(_that.message);case _CredentialActionError() when credentialActionError != null:
+return credentialActionError(_that.message);case _:
   return null;
 
 }
@@ -741,6 +789,472 @@ class __$AvailabilityErrorCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_AvailabilityError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _EmergencyStandbySuccess implements NurseProfileState {
+  const _EmergencyStandbySuccess({required this.enabled});
+  
+
+ final  bool enabled;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EmergencyStandbySuccessCopyWith<_EmergencyStandbySuccess> get copyWith => __$EmergencyStandbySuccessCopyWithImpl<_EmergencyStandbySuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmergencyStandbySuccess&&(identical(other.enabled, enabled) || other.enabled == enabled));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,enabled);
+
+@override
+String toString() {
+  return 'NurseProfileState.emergencyStandbySuccess(enabled: $enabled)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EmergencyStandbySuccessCopyWith<$Res> implements $NurseProfileStateCopyWith<$Res> {
+  factory _$EmergencyStandbySuccessCopyWith(_EmergencyStandbySuccess value, $Res Function(_EmergencyStandbySuccess) _then) = __$EmergencyStandbySuccessCopyWithImpl;
+@useResult
+$Res call({
+ bool enabled
+});
+
+
+
+
+}
+/// @nodoc
+class __$EmergencyStandbySuccessCopyWithImpl<$Res>
+    implements _$EmergencyStandbySuccessCopyWith<$Res> {
+  __$EmergencyStandbySuccessCopyWithImpl(this._self, this._then);
+
+  final _EmergencyStandbySuccess _self;
+  final $Res Function(_EmergencyStandbySuccess) _then;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? enabled = null,}) {
+  return _then(_EmergencyStandbySuccess(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _EmergencyStandbyError implements NurseProfileState {
+  const _EmergencyStandbyError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EmergencyStandbyErrorCopyWith<_EmergencyStandbyError> get copyWith => __$EmergencyStandbyErrorCopyWithImpl<_EmergencyStandbyError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmergencyStandbyError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'NurseProfileState.emergencyStandbyError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EmergencyStandbyErrorCopyWith<$Res> implements $NurseProfileStateCopyWith<$Res> {
+  factory _$EmergencyStandbyErrorCopyWith(_EmergencyStandbyError value, $Res Function(_EmergencyStandbyError) _then) = __$EmergencyStandbyErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$EmergencyStandbyErrorCopyWithImpl<$Res>
+    implements _$EmergencyStandbyErrorCopyWith<$Res> {
+  __$EmergencyStandbyErrorCopyWithImpl(this._self, this._then);
+
+  final _EmergencyStandbyError _self;
+  final $Res Function(_EmergencyStandbyError) _then;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_EmergencyStandbyError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _CredentialsLoading implements NurseProfileState {
+  const _CredentialsLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CredentialsLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'NurseProfileState.credentialsLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _CredentialsSuccess implements NurseProfileState {
+  const _CredentialsSuccess(final  List<NurseCredential> credentials): _credentials = credentials;
+  
+
+ final  List<NurseCredential> _credentials;
+ List<NurseCredential> get credentials {
+  if (_credentials is EqualUnmodifiableListView) return _credentials;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_credentials);
+}
+
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CredentialsSuccessCopyWith<_CredentialsSuccess> get copyWith => __$CredentialsSuccessCopyWithImpl<_CredentialsSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CredentialsSuccess&&const DeepCollectionEquality().equals(other._credentials, _credentials));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_credentials));
+
+@override
+String toString() {
+  return 'NurseProfileState.credentialsSuccess(credentials: $credentials)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CredentialsSuccessCopyWith<$Res> implements $NurseProfileStateCopyWith<$Res> {
+  factory _$CredentialsSuccessCopyWith(_CredentialsSuccess value, $Res Function(_CredentialsSuccess) _then) = __$CredentialsSuccessCopyWithImpl;
+@useResult
+$Res call({
+ List<NurseCredential> credentials
+});
+
+
+
+
+}
+/// @nodoc
+class __$CredentialsSuccessCopyWithImpl<$Res>
+    implements _$CredentialsSuccessCopyWith<$Res> {
+  __$CredentialsSuccessCopyWithImpl(this._self, this._then);
+
+  final _CredentialsSuccess _self;
+  final $Res Function(_CredentialsSuccess) _then;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? credentials = null,}) {
+  return _then(_CredentialsSuccess(
+null == credentials ? _self._credentials : credentials // ignore: cast_nullable_to_non_nullable
+as List<NurseCredential>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _CredentialsError implements NurseProfileState {
+  const _CredentialsError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CredentialsErrorCopyWith<_CredentialsError> get copyWith => __$CredentialsErrorCopyWithImpl<_CredentialsError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CredentialsError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'NurseProfileState.credentialsError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CredentialsErrorCopyWith<$Res> implements $NurseProfileStateCopyWith<$Res> {
+  factory _$CredentialsErrorCopyWith(_CredentialsError value, $Res Function(_CredentialsError) _then) = __$CredentialsErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$CredentialsErrorCopyWithImpl<$Res>
+    implements _$CredentialsErrorCopyWith<$Res> {
+  __$CredentialsErrorCopyWithImpl(this._self, this._then);
+
+  final _CredentialsError _self;
+  final $Res Function(_CredentialsError) _then;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_CredentialsError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _CredentialActionLoading implements NurseProfileState {
+  const _CredentialActionLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CredentialActionLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'NurseProfileState.credentialActionLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _CredentialActionSuccess implements NurseProfileState {
+  const _CredentialActionSuccess(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CredentialActionSuccessCopyWith<_CredentialActionSuccess> get copyWith => __$CredentialActionSuccessCopyWithImpl<_CredentialActionSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CredentialActionSuccess&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'NurseProfileState.credentialActionSuccess(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CredentialActionSuccessCopyWith<$Res> implements $NurseProfileStateCopyWith<$Res> {
+  factory _$CredentialActionSuccessCopyWith(_CredentialActionSuccess value, $Res Function(_CredentialActionSuccess) _then) = __$CredentialActionSuccessCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$CredentialActionSuccessCopyWithImpl<$Res>
+    implements _$CredentialActionSuccessCopyWith<$Res> {
+  __$CredentialActionSuccessCopyWithImpl(this._self, this._then);
+
+  final _CredentialActionSuccess _self;
+  final $Res Function(_CredentialActionSuccess) _then;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_CredentialActionSuccess(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _CredentialActionError implements NurseProfileState {
+  const _CredentialActionError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CredentialActionErrorCopyWith<_CredentialActionError> get copyWith => __$CredentialActionErrorCopyWithImpl<_CredentialActionError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CredentialActionError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'NurseProfileState.credentialActionError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CredentialActionErrorCopyWith<$Res> implements $NurseProfileStateCopyWith<$Res> {
+  factory _$CredentialActionErrorCopyWith(_CredentialActionError value, $Res Function(_CredentialActionError) _then) = __$CredentialActionErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$CredentialActionErrorCopyWithImpl<$Res>
+    implements _$CredentialActionErrorCopyWith<$Res> {
+  __$CredentialActionErrorCopyWithImpl(this._self, this._then);
+
+  final _CredentialActionError _self;
+  final $Res Function(_CredentialActionError) _then;
+
+/// Create a copy of NurseProfileState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_CredentialActionError(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));

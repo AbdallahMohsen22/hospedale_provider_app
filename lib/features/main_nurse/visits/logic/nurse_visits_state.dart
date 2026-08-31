@@ -40,8 +40,9 @@ class NurseVisitsState with _$NurseVisitsState {
 
   // Visit detail
   const factory NurseVisitsState.visitDetailLoading() = _VisitDetailLoading;
-  const factory NurseVisitsState.visitDetailSuccess(NurseVisitListItem visit) =
-      _VisitDetailSuccess;
+  const factory NurseVisitsState.visitDetailSuccess(
+    NurseVisitDetailData visit,
+  ) = _VisitDetailSuccess;
   const factory NurseVisitsState.visitDetailNotFound() = _VisitDetailNotFound;
   const factory NurseVisitsState.visitDetailError(String message) =
       _VisitDetailError;
@@ -105,4 +106,12 @@ class NurseVisitsState with _$NurseVisitsState {
   const factory NurseVisitsState.followUpSuccess(String message) =
       _FollowUpSuccess;
   const factory NurseVisitsState.followUpError(String message) = _FollowUpError;
+
+  // Route optimize
+  const factory NurseVisitsState.optimizeRouteLoading() =
+      _OptimizeRouteLoading;
+  const factory NurseVisitsState.optimizeRouteSuccess(String message) =
+      _OptimizeRouteSuccess;
+  const factory NurseVisitsState.optimizeRouteError(String message) =
+      _OptimizeRouteError;
 }

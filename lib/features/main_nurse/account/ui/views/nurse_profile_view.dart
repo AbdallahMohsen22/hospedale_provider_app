@@ -12,11 +12,10 @@ import 'package:hospedale_provider_app/features/main_nurse/account/logic/nurse_p
 import 'package:hospedale_provider_app/features/main_nurse/account/logic/nurse_profile_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// The nurse's "Account" tab - backed by the real GET /nurse/profile,
+/// The nurse's "Account" tab - backed by the real GET /nurse/profile
+/// (which also returns credentials, earnings, and working-hours snapshots),
 /// GET /nurse/shift/status + clock-in/out, and GET/POST /nurse/availability
-/// endpoints. The doctor profile's Credentials and Earnings sections are
-/// dropped entirely rather than faked - the Postman collection has no
-/// nurse-facing endpoint for either.
+/// endpoints.
 class NurseProfileView extends StatefulWidget {
   const NurseProfileView({super.key});
 
@@ -31,6 +30,7 @@ class _NurseProfileViewState extends State<NurseProfileView> {
     context.read<NurseProfileCubit>().getProfile();
     context.read<NurseProfileCubit>().getShiftStatus();
     context.read<NurseProfileCubit>().getAvailability();
+    context.read<NurseProfileCubit>().getCredentials();
   }
 
   Future<void> _call(String? phone) async {
@@ -73,6 +73,9 @@ class _NurseProfileViewState extends State<NurseProfileView> {
           profileError: (m) => AppHelper.showToast(m, isError: true),
           shiftError: (m) => AppHelper.showToast(m, isError: true),
           availabilityError: (m) => AppHelper.showToast(m, isError: true),
+          emergencyStandbyError: (m) => AppHelper.showToast(m, isError: true),
+          credentialActionSuccess: AppHelper.showToast,
+          credentialActionError: (m) => AppHelper.showToast(m, isError: true),
           orElse: () {},
         );
       },
@@ -116,7 +119,9 @@ class _NurseProfileViewState extends State<NurseProfileView> {
                                 Expanded(
                                   child: _buildStatTile(
                                     icon: Icons.star_rounded,
-                                    value: _formatRating(profile?.reviewsAvg),
+                                    value:
+                                        profile?.ratings?.ratingFormatted ??
+                                        context.tr.stat_not_available,
                                     label: context.tr.patient_rating_label,
                                   ),
                                 ),
@@ -124,25 +129,40 @@ class _NurseProfileViewState extends State<NurseProfileView> {
                                 Expanded(
                                   child: _buildStatTile(
                                     icon: Icons.timer_outlined,
-                                    value: context.tr.stat_not_available,
+                                    value:
+                                        profile?.ratings?.onTimeFormatted ??
+                                        context.tr.stat_not_available,
                                     label: context.tr.on_time_rate_label,
                                   ),
                                 ),
                               ],
                             ),
                             hGap12,
-                            _buildCompletedVisitsBanner(
-                              context,
-                              profile?.totalVisits,
-                            ),
+                            _buildCompletedVisitsBanner(context, profile),
                             hGap16,
-                            _buildShiftCard(context),
+                            _buildShiftCard(context, profile),
                             hGap16,
-                            if ((profile?.specialty ?? '').isNotEmpty)
-                              _buildProfessionalInfo(context, profile!),
-                            if ((profile?.specialty ?? '').isNotEmpty) hGap16,
+                            if (profile?.professionalInfo != null)
+                              _buildProfessionalInfo(
+                                context,
+                                profile!.professionalInfo!,
+                              ),
+                            if (profile?.professionalInfo != null) hGap16,
                             _buildEmergencyContact(context, profile),
                             hGap16,
+                            _buildCredentialsCard(context, profile),
+                            hGap16,
+                            if (profile?.earnings != null) ...[
+                              _buildEarningsCard(context, profile!.earnings!),
+                              hGap16,
+                            ],
+                            if (profile?.availability != null) ...[
+                              _buildWorkingHoursCard(
+                                context,
+                                profile!.availability!,
+                              ),
+                              hGap16,
+                            ],
                             _buildAvailabilityCard(context),
                             hGap16,
                             _buildSettingsRow(
@@ -171,15 +191,6 @@ class _NurseProfileViewState extends State<NurseProfileView> {
         ),
       ),
     );
-  }
-
-  String _formatRating(dynamic reviewsAvg) {
-    if (reviewsAvg == null) return "0.0";
-    final value = reviewsAvg is num
-        ? reviewsAvg.toDouble()
-        : double.tryParse(reviewsAvg.toString());
-    if (value == null) return "0.0";
-    return '${value.toStringAsFixed(1)}/5';
   }
 
   Widget _buildHeaderCard(
@@ -243,13 +254,24 @@ class _NurseProfileViewState extends State<NurseProfileView> {
               color: context.customColors.textPrimary,
             ),
           ),
-          if ((profile?.specialty ?? '').isNotEmpty) ...[
-            hGap8,
+          if ((profile?.title ?? '').isNotEmpty) ...[
+            hGap4,
             Text(
-              profile!.specialty!,
+              profile!.title!,
               style: TextStyle(
                 fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
                 color: context.customColors.textSecondary,
+              ),
+            ),
+          ],
+          if ((profile?.district ?? '').isNotEmpty) ...[
+            hGap4,
+            Text(
+              profile!.district!,
+              style: TextStyle(
+                fontSize: 11.sp,
+                color: context.customColors.textMuted,
               ),
             ),
           ],
@@ -306,7 +328,14 @@ class _NurseProfileViewState extends State<NurseProfileView> {
     );
   }
 
-  Widget _buildCompletedVisitsBanner(BuildContext context, int? totalVisits) {
+  Widget _buildCompletedVisitsBanner(
+    BuildContext context,
+    NurseProfileData? profile,
+  ) {
+    final value =
+        profile?.completedVisitsFormatted ??
+        profile?.completedVisitsTotal?.toString() ??
+        context.tr.stat_not_available;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
@@ -321,7 +350,7 @@ class _NurseProfileViewState extends State<NurseProfileView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                totalVisits?.toString() ?? context.tr.stat_not_available,
+                value,
                 style: TextStyle(
                   fontSize: 22.sp,
                   fontWeight: FontWeight.w800,
@@ -400,7 +429,7 @@ class _NurseProfileViewState extends State<NurseProfileView> {
     );
   }
 
-  Widget _buildShiftCard(BuildContext context) {
+  Widget _buildShiftCard(BuildContext context, NurseProfileData? profile) {
     return BlocBuilder<NurseProfileCubit, NurseProfileState>(
       buildWhen: (previous, current) => current.maybeMap(
         shiftLoading: (_) => true,
@@ -413,7 +442,11 @@ class _NurseProfileViewState extends State<NurseProfileView> {
           shiftSuccess: (shift) => shift,
           orElse: () => null,
         );
-        final isClockedIn = shift?.isClockedIn ?? false;
+        // The dedicated shift-status endpoint is the live source once it has
+        // loaded; fall back to the profile response's snapshot until then.
+        final isClockedIn =
+            shift?.isClockedIn ?? profile?.activeShift?.isClockedIn ?? false;
+        final durationMinutes = profile?.activeShift?.shiftDurationMinutes;
         return _buildSectionCard(
           icon: Icons.access_time_rounded,
           title: context.tr.shift_label,
@@ -428,15 +461,28 @@ class _NurseProfileViewState extends State<NurseProfileView> {
               ),
               wGap8,
               Expanded(
-                child: Text(
-                  isClockedIn
-                      ? context.tr.clocked_in_label
-                      : context.tr.clocked_out_label,
-                  style: TextStyle(
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
-                    color: context.customColors.textPrimary,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isClockedIn
+                          ? context.tr.clocked_in_label
+                          : context.tr.clocked_out_label,
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w700,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
+                    if (isClockedIn && durationMinutes != null)
+                      Text(
+                        "${durationMinutes ~/ 60}h ${durationMinutes % 60}m",
+                        style: TextStyle(
+                          fontSize: 11.sp,
+                          color: context.customColors.textMuted,
+                        ),
+                      ),
+                  ],
                 ),
               ),
               OutlinedButton(
@@ -470,29 +516,35 @@ class _NurseProfileViewState extends State<NurseProfileView> {
 
   Widget _buildProfessionalInfo(
     BuildContext context,
-    NurseProfileData profile,
+    NurseProfessionalInfo info,
   ) {
+    final specialties = (info.specialties ?? const <String>[]).isNotEmpty
+        ? info.specialties!
+        : (info.specialty != null ? [info.specialty!] : const <String>[]);
     return _buildSectionCard(
       icon: Icons.work_outline_rounded,
       title: context.tr.professional_info_label,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.tr.specialties_label.toUpperCase(),
-            style: TextStyle(
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w700,
-              color: context.customColors.textMuted,
+          if (specialties.isNotEmpty) ...[
+            Text(
+              context.tr.specialties_label.toUpperCase(),
+              style: TextStyle(
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w700,
+                color: context.customColors.textMuted,
+              ),
             ),
-          ),
-          hGap8,
-          Wrap(
-            spacing: 8.w,
-            runSpacing: 8.h,
-            children: [_buildChip(profile.specialty!)],
-          ),
-          if (profile.yearsOfExperience != null) ...[
+            hGap8,
+            Wrap(
+              spacing: 8.w,
+              runSpacing: 8.h,
+              children: specialties.map(_buildChip).toList(),
+            ),
+          ],
+          if ((info.experience ?? '').isNotEmpty ||
+              info.yearsOfExperience != null) ...[
             hGap12,
             Text(
               context.tr.experience_label.toUpperCase(),
@@ -504,12 +556,30 @@ class _NurseProfileViewState extends State<NurseProfileView> {
             ),
             hGap6,
             Text(
-              context.tr.years_in_practice(profile.yearsOfExperience!),
+              info.experience ??
+                  context.tr.years_in_practice(info.yearsOfExperience!),
               style: TextStyle(
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w600,
                 color: context.customColors.textPrimary,
               ),
+            ),
+          ],
+          if ((info.keySkills ?? []).isNotEmpty) ...[
+            hGap12,
+            Text(
+              context.tr.key_skills_label.toUpperCase(),
+              style: TextStyle(
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w700,
+                color: context.customColors.textMuted,
+              ),
+            ),
+            hGap8,
+            Wrap(
+              spacing: 8.w,
+              runSpacing: 8.h,
+              children: info.keySkills!.map(_buildChip).toList(),
             ),
           ],
         ],
@@ -539,9 +609,9 @@ class _NurseProfileViewState extends State<NurseProfileView> {
     BuildContext context,
     NurseProfileData? profile,
   ) {
+    final contact = profile?.emergencyContact;
     final hasContact =
-        (profile?.emergencyContactName ?? '').isNotEmpty ||
-        (profile?.emergencyContactPhone ?? '').isNotEmpty;
+        (contact?.name ?? '').isNotEmpty || (contact?.phone ?? '').isNotEmpty;
     return _buildSectionCard(
       icon: Icons.contact_emergency_outlined,
       title: context.tr.emergency_contact_label,
@@ -550,21 +620,34 @@ class _NurseProfileViewState extends State<NurseProfileView> {
               children: [
                 Expanded(
                   child: Text(
-                    "${profile?.emergencyContactName ?? ''}\n${profile?.emergencyContactPhone ?? ''}",
+                    [
+                      contact?.name,
+                      if ((contact?.relationship ?? '').isNotEmpty)
+                        "(${contact!.relationship})",
+                    ].where((e) => e != null && e.isNotEmpty).join(' '),
                     style: TextStyle(
                       fontSize: 13.sp,
+                      fontWeight: FontWeight.w700,
                       color: context.customColors.textPrimary,
                     ),
                   ),
                 ),
-                if ((profile?.emergencyContactPhone ?? '').isNotEmpty)
+                if ((contact?.phone ?? '').isNotEmpty) ...[
+                  Text(
+                    contact!.phone!,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: context.customColors.textSecondary,
+                    ),
+                  ),
                   IconButton(
                     icon: Icon(
                       Icons.call_outlined,
                       color: context.customColors.brandPrimary,
                     ),
-                    onPressed: () => _call(profile?.emergencyContactPhone),
+                    onPressed: () => _call(contact.phone),
                   ),
+                ],
               ],
             )
           : Text(
@@ -574,6 +657,387 @@ class _NurseProfileViewState extends State<NurseProfileView> {
                 color: context.customColors.textMuted,
               ),
             ),
+    );
+  }
+
+  Widget _buildCredentialsCard(
+    BuildContext context,
+    NurseProfileData? profile,
+  ) {
+    return BlocBuilder<NurseProfileCubit, NurseProfileState>(
+      buildWhen: (previous, current) => current.maybeMap(
+        credentialsLoading: (_) => true,
+        credentialsSuccess: (_) => true,
+        credentialsError: (_) => true,
+        credentialActionLoading: (_) => true,
+        orElse: () => false,
+      ),
+      builder: (context, state) {
+        // The dedicated GET /nurse/credentials endpoint is the source of
+        // truth once it has loaded (it's what add/delete act on); fall back
+        // to the profile response's snapshot only until then.
+        final credentials = state.maybeWhen(
+          credentialsSuccess: (list) => list,
+          orElse: () => profile?.credentials,
+        );
+        final isBusy = state.maybeWhen(
+          credentialActionLoading: () => true,
+          orElse: () => false,
+        );
+        return _buildSectionCard(
+          icon: Icons.verified_outlined,
+          title: context.tr.credentials_label,
+          trailing: IconButton(
+            icon: Icon(
+              Icons.add_circle_outline,
+              size: 20.sp,
+              color: context.customColors.brandPrimary,
+            ),
+            onPressed: isBusy ? null : () => _showAddCredentialDialog(context),
+          ),
+          child: (credentials == null || credentials.isEmpty)
+              ? Text(
+                  context.tr.no_emergency_contact,
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    color: context.customColors.textMuted,
+                  ),
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: credentials
+                      .map((c) => _buildCredentialRow(context, c, isBusy))
+                      .toList(),
+                ),
+        );
+      },
+    );
+  }
+
+  void _showAddCredentialDialog(BuildContext context) {
+    final licenseNumberController = TextEditingController();
+    final licenseTypeController = TextEditingController();
+    final issuingAuthorityController = TextEditingController();
+    var type = 'license';
+    final cubit = context.read<NurseProfileCubit>();
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text(context.tr.credentials_label),
+          content: StatefulBuilder(
+            builder: (context, setDialogState) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DropdownButtonFormField<String>(
+                    initialValue: type,
+                    items: const [
+                      DropdownMenuItem(
+                        value: 'license',
+                        child: Text('License'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'certification',
+                        child: Text('Certification'),
+                      ),
+                    ],
+                    onChanged: (v) => setDialogState(() => type = v ?? type),
+                  ),
+                  hGap12,
+                  TextField(
+                    controller: licenseTypeController,
+                    decoration: InputDecoration(
+                      hintText: context.tr.credentials_label,
+                    ),
+                  ),
+                  hGap12,
+                  TextField(
+                    controller: licenseNumberController,
+                    decoration: InputDecoration(
+                      hintText: context.tr.license_number_label,
+                    ),
+                  ),
+                  hGap12,
+                  TextField(
+                    controller: issuingAuthorityController,
+                    decoration: InputDecoration(
+                      hintText: context.tr.issuer_label,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(context.tr.cancel),
+            ),
+            TextButton(
+              onPressed: () {
+                cubit.addCredential({
+                  'type': type,
+                  'license_type': licenseTypeController.text.trim(),
+                  'license_number': licenseNumberController.text.trim(),
+                  'issuing_authority': issuingAuthorityController.text.trim(),
+                });
+                Navigator.pop(dialogContext);
+              },
+              child: Text(context.tr.save_label),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildCredentialRow(
+    BuildContext context,
+    NurseCredential cred,
+    bool isBusy,
+  ) {
+    final isValid =
+        (cred.statusBadge ?? cred.status ?? '').toLowerCase().contains(
+          'valid',
+        ) ||
+        (cred.statusBadge ?? cred.status ?? '').toLowerCase().contains(
+          'verified',
+        );
+    return Padding(
+      padding: EdgeInsets.only(bottom: 10.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            cred.type == 'license'
+                ? Icons.badge_outlined
+                : Icons.workspace_premium_outlined,
+            size: 16.sp,
+            color: context.customColors.textMuted,
+          ),
+          wGap8,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  cred.title ?? '',
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: context.customColors.textPrimary,
+                  ),
+                ),
+                if ((cred.licenseNumber ?? '').isNotEmpty)
+                  Text(
+                    "${context.tr.license_number_label}: ${cred.licenseNumber}",
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: context.customColors.textMuted,
+                    ),
+                  ),
+                if ((cred.issuer ?? '').isNotEmpty)
+                  Text(
+                    "${context.tr.issuer_label}: ${cred.issuer}",
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: context.customColors.textMuted,
+                    ),
+                  ),
+                if ((cred.expiresAt ?? '').isNotEmpty)
+                  Text(
+                    "${context.tr.expires_label}: ${cred.expiresAt}",
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: context.customColors.textMuted,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if ((cred.statusBadge ?? cred.status) != null)
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+              decoration: BoxDecoration(
+                color: isValid
+                    ? context.customColors.successBg
+                    : context.customColors.warningBg,
+                borderRadius: BorderRadius.circular(6.r),
+              ),
+              child: Text(
+                (cred.statusBadge ?? cred.status)!.toUpperCase(),
+                style: TextStyle(
+                  fontSize: 9.sp,
+                  fontWeight: FontWeight.w800,
+                  color: isValid
+                      ? context.customColors.success
+                      : context.customColors.warning,
+                ),
+              ),
+            ),
+          if (cred.id != null)
+            IconButton(
+              icon: Icon(
+                Icons.delete_outline,
+                size: 18.sp,
+                color: context.customColors.danger,
+              ),
+              onPressed: isBusy
+                  ? null
+                  : () => context.read<NurseProfileCubit>().deleteCredential(
+                      cred.id!,
+                    ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEarningsCard(
+    BuildContext context,
+    NurseProfileEarnings earnings,
+  ) {
+    return _buildSectionCard(
+      icon: Icons.account_balance_wallet_outlined,
+      title: context.tr.earnings_overview_label,
+      child: Row(
+        children: [
+          if (earnings.currentBalance != null)
+            Expanded(
+              child: _buildEarningsStat(
+                context,
+                context.tr.current_balance_label,
+                earnings.currentBalance!,
+              ),
+            ),
+          if (earnings.pendingPayout != null)
+            Expanded(
+              child: _buildEarningsStat(
+                context,
+                context.tr.pending_payout_label,
+                earnings.pendingPayout!,
+              ),
+            ),
+          if (earnings.totalEarnings != null)
+            Expanded(
+              child: _buildEarningsStat(
+                context,
+                context.tr.total_earnings_label,
+                earnings.totalEarnings!,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEarningsStat(BuildContext context, String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w800,
+            color: context.customColors.textPrimary,
+          ),
+        ),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 9.sp,
+            fontWeight: FontWeight.w600,
+            color: context.customColors.textMuted,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWorkingHoursCard(
+    BuildContext context,
+    NurseProfileAvailabilityInfo info,
+  ) {
+    return _buildSectionCard(
+      icon: Icons.schedule_outlined,
+      title: context.tr.working_hours_label,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if ((info.standardHours ?? '').isNotEmpty)
+            _workingHoursRow(
+              context,
+              context.tr.standard_hours_label,
+              info.standardHours!,
+            ),
+          if ((info.scheduledBreak ?? '').isNotEmpty)
+            _workingHoursRow(
+              context,
+              context.tr.scheduled_break_label,
+              info.scheduledBreak!,
+            ),
+          if ((info.workingDays ?? []).isNotEmpty)
+            _workingHoursRow(
+              context,
+              context.tr.working_days_label,
+              info.workingDays!.join(', '),
+            ),
+          if (info.emergencyStandby != null)
+            BlocBuilder<NurseProfileCubit, NurseProfileState>(
+              buildWhen: (previous, current) => current.maybeMap(
+                emergencyStandbySuccess: (_) => true,
+                orElse: () => false,
+              ),
+              builder: (context, state) {
+                final enabled = state.maybeWhen(
+                  emergencyStandbySuccess: (enabled) => enabled,
+                  orElse: () => info.emergencyStandby!,
+                );
+                return _buildToggleRow(
+                  context.tr.emergency_standby_label,
+                  enabled,
+                  (value) => context
+                      .read<NurseProfileCubit>()
+                      .updateEmergencyStandby(enabled: value),
+                );
+              },
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _workingHoursRow(BuildContext context, String label, String value) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 110.w,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
+                color: context.customColors.textMuted,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: context.customColors.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

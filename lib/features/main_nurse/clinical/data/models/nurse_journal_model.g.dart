@@ -123,7 +123,7 @@ NurseJournalDetailResponseModel _$NurseJournalDetailResponseModelFromJson(
   message: json['message'] as String?,
   data: json['data'] == null
       ? null
-      : NurseJournalItem.fromJson(json['data'] as Map<String, dynamic>),
+      : NurseJournalDetailData.fromJson(json['data'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$NurseJournalDetailResponseModelToJson(
@@ -132,4 +132,26 @@ Map<String, dynamic> _$NurseJournalDetailResponseModelToJson(
   'status': instance.status,
   'message': instance.message,
   'data': instance.data,
+};
+
+NurseJournalDetailData _$NurseJournalDetailDataFromJson(
+  Map<String, dynamic> json,
+) => NurseJournalDetailData(
+  id: json['id'] as String?,
+  journalName: json['journal_name'] as String?,
+  patientName: json['patient_name'] as String?,
+  clinicalNote: json['clinical_note'] as String?,
+  signedAt: json['signed_at'] as String?,
+  author: json['author'] as String?,
+);
+
+Map<String, dynamic> _$NurseJournalDetailDataToJson(
+  NurseJournalDetailData instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'journal_name': instance.journalName,
+  'patient_name': instance.patientName,
+  'clinical_note': instance.clinicalNote,
+  'signed_at': instance.signedAt,
+  'author': instance.author,
 };

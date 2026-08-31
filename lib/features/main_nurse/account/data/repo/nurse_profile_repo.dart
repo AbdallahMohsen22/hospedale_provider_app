@@ -1,4 +1,5 @@
 import 'package:hospedale_provider_app/core/service/api_client.dart';
+import 'package:hospedale_provider_app/core/shared/models/base_response_model.dart';
 import 'package:hospedale_provider_app/features/main_nurse/account/data/models/nurse_profile_model.dart';
 import 'package:injectable/injectable.dart';
 
@@ -37,5 +38,23 @@ class NurseProfileRepo {
     Map<String, dynamic> body,
   ) {
     return _apiClient.updateNurseAvailability(body);
+  }
+
+  Future<BaseResponseModel> updateEmergencyStandby({required bool enabled}) {
+    return _apiClient.updateNurseEmergencyStandby({'enabled': enabled});
+  }
+
+  Future<NurseCredentialsResponseModel> getCredentials() {
+    return _apiClient.getNurseCredentials();
+  }
+
+  Future<NurseCredentialsResponseModel> addCredential(
+    Map<String, dynamic> body,
+  ) {
+    return _apiClient.addNurseCredential(body);
+  }
+
+  Future<BaseResponseModel> deleteCredential(int id) {
+    return _apiClient.deleteNurseCredential(id);
   }
 }
