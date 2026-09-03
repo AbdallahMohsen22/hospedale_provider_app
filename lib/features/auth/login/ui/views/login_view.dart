@@ -7,7 +7,7 @@ import 'package:hospedale_provider_app/core/database/user_cache_service.dart';
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_cubit.dart';
 import 'package:hospedale_provider_app/features/auth/login/logic/login_state.dart';
-import 'package:hospedale_provider_app/features/auth/ui/widgets/social_auth_buttons.dart';
+// import 'package:hospedale_provider_app/features/auth/ui/widgets/social_auth_buttons.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -314,27 +314,27 @@ class _LoginViewState extends State<LoginView> {
                       );
                     },
                   ),
-                  hGap20,
-                  Row(
-                    children: [
-                      const Expanded(child: Divider()),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: Text(
-                          context.tr.or_label,
-                          style: CustomTextStyle.kGreyTextStyle.copyWith(
-                            fontSize: 11.sp,
-                          ),
-                        ),
-                      ),
-                      const Expanded(child: Divider()),
-                    ],
-                  ),
-                  hGap20,
-                  SocialAuthButtons(
-                    appleLabel: context.tr.continue_apple,
-                    googleLabel: context.tr.continue_google,
-                  ),
+                  // hGap20,
+                  // Row(
+                  //   children: [
+                  //     const Expanded(child: Divider()),
+                  //     Padding(
+                  //       padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  //       child: Text(
+                  //         context.tr.or_label,
+                  //         style: CustomTextStyle.kGreyTextStyle.copyWith(
+                  //           fontSize: 11.sp,
+                  //         ),
+                  //       ),
+                  //     ),
+                  //     const Expanded(child: Divider()),
+                  //   ],
+                  // ),
+                  // hGap20,
+                  // SocialAuthButtons(
+                  //   appleLabel: context.tr.continue_apple,
+                  //   googleLabel: context.tr.continue_google,
+                  // ),
                   hGap24,
                   Center(
                     child: GestureDetector(
