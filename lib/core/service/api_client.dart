@@ -45,6 +45,7 @@ abstract class ApiClient {
     @Field('id_token') String idToken,
     @Field('date_of_birth') String dateOfBirth,
     @Field('gender') String gender,
+    @Field('role') String role,
     @Field('fcm_token') String? fcmToken,
   );
 
@@ -57,6 +58,7 @@ abstract class ApiClient {
     @Field('identity_token') String identityToken,
     @Field('date_of_birth') String dateOfBirth,
     @Field('gender') String gender,
+    @Field('role') String role,
     @Field('fcm_token') String? fcmToken,
   );
 

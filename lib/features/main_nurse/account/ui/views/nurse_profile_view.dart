@@ -723,73 +723,213 @@ class _NurseProfileViewState extends State<NurseProfileView> {
     showDialog(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          title: Text(context.tr.credentials_label),
-          content: StatefulBuilder(
-            builder: (context, setDialogState) {
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DropdownButtonFormField<String>(
-                    initialValue: type,
-                    items: const [
-                      DropdownMenuItem(
-                        value: 'license',
-                        child: Text('License'),
+        return Dialog(
+          backgroundColor: context.customColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24.r),
+          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 420.w),
+            // A scroll view - rather than a bare Column - is what keeps this
+            // from overflowing when the keyboard opens and shrinks the
+            // dialog's available height on smaller screens.
+            child: StatefulBuilder(
+              builder: (context, setDialogState) {
+                return SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(24.w, 24.h, 24.w, 20.h),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.all(10.r),
+                            decoration: BoxDecoration(
+                              color: context.customColors.accentBlueBg,
+                              borderRadius: BorderRadius.circular(12.r),
+                            ),
+                            child: Icon(
+                              Icons.verified_outlined,
+                              color: context.customColors.accentBlue,
+                              size: 20.sp,
+                            ),
+                          ),
+                          wGap12,
+                          Expanded(
+                            child: Text(
+                              context.tr.credentials_label,
+                              style: TextStyle(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.w800,
+                                color: context.customColors.textPrimary,
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () => Navigator.pop(dialogContext),
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            icon: Icon(
+                              Icons.close_rounded,
+                              size: 20.sp,
+                              color: context.customColors.textMuted,
+                            ),
+                          ),
+                        ],
                       ),
-                      DropdownMenuItem(
-                        value: 'certification',
-                        child: Text('Certification'),
+                      hGap20,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _credentialTypeOption(
+                              context,
+                              icon: Icons.badge_outlined,
+                              label: 'License',
+                              isSelected: type == 'license',
+                              onTap: () =>
+                                  setDialogState(() => type = 'license'),
+                            ),
+                          ),
+                          wGap12,
+                          Expanded(
+                            child: _credentialTypeOption(
+                              context,
+                              icon: Icons.workspace_premium_outlined,
+                              label: 'Certification',
+                              isSelected: type == 'certification',
+                              onTap: () => setDialogState(
+                                () => type = 'certification',
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      hGap16,
+                      CustomFormField(
+                        controller: licenseTypeController,
+                        label: context.tr.credentials_label,
+                        hint: context.tr.credentials_label,
+                      ),
+                      hGap12,
+                      CustomFormField(
+                        controller: licenseNumberController,
+                        label: context.tr.license_number_label,
+                        hint: context.tr.license_number_label,
+                      ),
+                      hGap12,
+                      CustomFormField(
+                        controller: issuingAuthorityController,
+                        label: context.tr.issuer_label,
+                        hint: context.tr.issuer_label,
+                      ),
+                      hGap24,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: () => Navigator.pop(dialogContext),
+                              style: OutlinedButton.styleFrom(
+                                padding: EdgeInsets.symmetric(vertical: 14.h),
+                                side: BorderSide(
+                                  color: context.customColors.borderStrong,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                ),
+                              ),
+                              child: Text(context.tr.cancel),
+                            ),
+                          ),
+                          wGap12,
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                cubit.addCredential({
+                                  'type': type,
+                                  'license_type': licenseTypeController.text
+                                      .trim(),
+                                  'license_number': licenseNumberController.text
+                                      .trim(),
+                                  'issuing_authority':
+                                      issuingAuthorityController.text.trim(),
+                                });
+                                Navigator.pop(dialogContext);
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor:
+                                    context.customColors.brandPrimary,
+                                foregroundColor:
+                                    context.customColors.onBrandPrimary,
+                                padding: EdgeInsets.symmetric(vertical: 14.h),
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                ),
+                              ),
+                              child: Text(context.tr.save_label),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
-                    onChanged: (v) => setDialogState(() => type = v ?? type),
                   ),
-                  hGap12,
-                  TextField(
-                    controller: licenseTypeController,
-                    decoration: InputDecoration(
-                      hintText: context.tr.credentials_label,
-                    ),
-                  ),
-                  hGap12,
-                  TextField(
-                    controller: licenseNumberController,
-                    decoration: InputDecoration(
-                      hintText: context.tr.license_number_label,
-                    ),
-                  ),
-                  hGap12,
-                  TextField(
-                    controller: issuingAuthorityController,
-                    decoration: InputDecoration(
-                      hintText: context.tr.issuer_label,
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(context.tr.cancel),
-            ),
-            TextButton(
-              onPressed: () {
-                cubit.addCredential({
-                  'type': type,
-                  'license_type': licenseTypeController.text.trim(),
-                  'license_number': licenseNumberController.text.trim(),
-                  'issuing_authority': issuingAuthorityController.text.trim(),
-                });
-                Navigator.pop(dialogContext);
+                );
               },
-              child: Text(context.tr.save_label),
             ),
-          ],
+          ),
         );
       },
+    );
+  }
+
+  Widget _credentialTypeOption(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12.r),
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 12.h),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? context.customColors.brandPrimary
+              : context.customColors.surfaceMuted,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isSelected
+                ? context.customColors.brandPrimary
+                : Colors.transparent,
+          ),
+        ),
+        child: Column(
+          children: [
+            Icon(
+              icon,
+              size: 20.sp,
+              color: isSelected
+                  ? context.customColors.onBrandPrimary
+                  : context.customColors.textPrimary,
+            ),
+            hGap4,
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+                color: isSelected
+                    ? context.customColors.onBrandPrimary
+                    : context.customColors.textPrimary,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

@@ -31,7 +31,7 @@ class SocialAuthService {
     );
   }
 
-  Future<GoogleAuthCredentials> signInWithGoogle() async {
+  Future<GoogleAuthCredentials> signInWithGoogle({required String role}) async {
     try {
       final googleSignIn = _googleSignIn();
       await googleSignIn.signOut();
@@ -65,10 +65,11 @@ class SocialAuthService {
       final googleId = account.id.trim().isNotEmpty
           ? account.id
           : (jwtClaims?['sub'] as String? ?? '');
-      final email = (account.email.isNotEmpty
-              ? account.email
-              : (jwtClaims?['email'] as String? ?? ''))
-          .trim();
+      final email =
+          (account.email.isNotEmpty
+                  ? account.email
+                  : (jwtClaims?['email'] as String? ?? ''))
+              .trim();
       final name = (account.displayName ?? jwtClaims?['name'] as String? ?? '')
           .trim();
 
@@ -83,6 +84,7 @@ class SocialAuthService {
         name: name,
         email: email,
         idToken: idToken,
+        role: role,
       );
     } on SocialAuthException {
       rethrow;
@@ -116,7 +118,7 @@ class SocialAuthService {
     );
   }
 
-  Future<AppleAuthCredentials> signInWithApple() async {
+  Future<AppleAuthCredentials> signInWithApple({required String role}) async {
     if (!Platform.isIOS && !Platform.isMacOS) {
       final isAvailable = await SignInWithApple.isAvailable();
       if (!isAvailable) {
@@ -146,8 +148,8 @@ class SocialAuthService {
       }
 
       final jwtClaims = _decodeJwtPayload(identityToken);
-      final appleId = (credential.userIdentifier ?? jwtClaims?['sub'] as String?)
-              ?.trim() ??
+      final appleId =
+          (credential.userIdentifier ?? jwtClaims?['sub'] as String?)?.trim() ??
           '';
 
       if (appleId.isEmpty) {
@@ -162,19 +164,20 @@ class SocialAuthService {
       // fresh credential fields are null.
       final (cachedName, cachedEmail) = await _loadCachedAppleUserInfo();
 
-      final givenName  = credential.givenName  ?? '';
+      final givenName = credential.givenName ?? '';
       final familyName = credential.familyName ?? '';
-      final freshName  = '$givenName $familyName'.trim();
+      final freshName = '$givenName $familyName'.trim();
 
       // Prefer: fresh name → cached name → email-prefix fallback
       var name = freshName.isNotEmpty
           ? freshName
           : cachedName.isNotEmpty
-              ? cachedName
-              : '';
+          ? cachedName
+          : '';
 
       // ── Resolve email ──────────────────────────────────────────────────────
-      var email = (credential.email?.trim().isNotEmpty ?? false
+      var email =
+          (credential.email?.trim().isNotEmpty ?? false
               ? credential.email!
               : null) ??
           (jwtClaims?['email'] as String?)?.trim() ??
@@ -198,6 +201,7 @@ class SocialAuthService {
         name: name,
         email: email,
         idToken: identityToken,
+        role: role,
       );
     } on SignInWithAppleAuthorizationException catch (e) {
       if (e.code == AuthorizationErrorCode.canceled) {

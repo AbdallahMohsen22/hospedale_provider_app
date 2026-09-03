@@ -57,6 +57,7 @@ class _ApiClient implements ApiClient {
     String idToken,
     String dateOfBirth,
     String gender,
+    String role,
     String? fcmToken,
   ) async {
     final _extra = <String, dynamic>{};
@@ -70,6 +71,7 @@ class _ApiClient implements ApiClient {
       'id_token': idToken,
       'date_of_birth': dateOfBirth,
       'gender': gender,
+      'role': role,
       'fcm_token': fcmToken,
     };
     _data.removeWhere((k, v) => v == null);
@@ -107,6 +109,7 @@ class _ApiClient implements ApiClient {
     String identityToken,
     String dateOfBirth,
     String gender,
+    String role,
     String? fcmToken,
   ) async {
     final _extra = <String, dynamic>{};
@@ -120,6 +123,7 @@ class _ApiClient implements ApiClient {
       'identity_token': identityToken,
       'date_of_birth': dateOfBirth,
       'gender': gender,
+      'role': role,
       'fcm_token': fcmToken,
     };
     _data.removeWhere((k, v) => v == null);

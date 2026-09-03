@@ -12,6 +12,7 @@ class GoogleAuthCredentials {
     required this.name,
     required this.email,
     required this.idToken,
+    required this.role,
     this.dateOfBirth = SocialLoginDefaults.dateOfBirth,
     this.gender = SocialLoginDefaults.gender,
   });
@@ -20,6 +21,11 @@ class GoogleAuthCredentials {
   final String name;
   final String email;
   final String idToken;
+  // 'doctor' or 'nurse' - this app is provider-only, and the backend's
+  // login/google endpoint auto-creates an account (defaulting to a
+  // non-provider role) the first time an Google ID is seen, so the intended
+  // role has to be supplied up front rather than assigned after the fact.
+  final String role;
   final String dateOfBirth;
   final String gender;
 }
@@ -30,6 +36,7 @@ class AppleAuthCredentials {
     required this.name,
     required this.email,
     required this.idToken,
+    required this.role,
     this.dateOfBirth = SocialLoginDefaults.dateOfBirth,
     this.gender = SocialLoginDefaults.gender,
   });
@@ -38,6 +45,8 @@ class AppleAuthCredentials {
   final String name;
   final String email;
   final String idToken;
+  // 'doctor' or 'nurse' - same reasoning as GoogleAuthCredentials.role.
+  final String role;
   final String dateOfBirth;
   final String gender;
 }

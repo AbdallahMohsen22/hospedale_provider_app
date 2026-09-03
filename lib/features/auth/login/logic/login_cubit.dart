@@ -39,10 +39,12 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  Future<void> loginWithGoogle() async {
+  Future<void> loginWithGoogle({required String role}) async {
     emit(const LoginState.loading());
     try {
-      final credentials = await _socialAuthService.signInWithGoogle();
+      final credentials = await _socialAuthService.signInWithGoogle(
+        role: role,
+      );
       final fcmToken = await FcmService.getDeviceToken();
       final response = await _loginRepo.loginWithGoogle(
         credentials: credentials,
@@ -60,10 +62,12 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  Future<void> loginWithApple() async {
+  Future<void> loginWithApple({required String role}) async {
     emit(const LoginState.loading());
     try {
-      final credentials = await _socialAuthService.signInWithApple();
+      final credentials = await _socialAuthService.signInWithApple(
+        role: role,
+      );
       final fcmToken = await FcmService.getDeviceToken();
       final response = await _loginRepo.loginWithApple(
         credentials: credentials,

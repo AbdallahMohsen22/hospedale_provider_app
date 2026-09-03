@@ -25,6 +25,7 @@ class LoginRepo {
       credentials.idToken,
       credentials.dateOfBirth,
       credentials.gender,
+      credentials.role,
       fcmToken,
     );
   }
@@ -40,6 +41,7 @@ class LoginRepo {
       credentials.idToken,
       credentials.dateOfBirth,
       credentials.gender,
+      credentials.role,
       fcmToken,
     );
   }
