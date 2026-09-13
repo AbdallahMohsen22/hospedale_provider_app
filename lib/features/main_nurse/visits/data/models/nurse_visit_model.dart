@@ -166,6 +166,7 @@ class NurseVisitListItem {
     this.status,
     this.priority,
     this.notes,
+    this.appointmentMode,
   });
 
   factory NurseVisitListItem.fromJson(Map<String, dynamic> json) =>
@@ -194,6 +195,14 @@ class NurseVisitListItem {
   final String? status;
   final String? priority;
   final String? notes;
+  // 'online' vs in-person. Not yet confirmed on a live response for this
+  // endpoint - mirrors the field name the patient booking endpoints use for
+  // the same concept (see the Postman collection's POST /api/v1/appointments
+  // body).
+  @JsonKey(name: 'appointment_mode')
+  final String? appointmentMode;
+
+  bool get isOnlineConsultation => appointmentMode?.toLowerCase() == 'online';
 
   /// `address` comes back as either a plain string, or - inconsistently -
   /// a one-element list wrapping a JSON-encoded string of address parts
@@ -330,6 +339,7 @@ class NurseVisitDetailData {
     this.latestVitals,
     this.tasks,
     this.prescribedMedications,
+    this.appointmentMode,
   });
 
   factory NurseVisitDetailData.fromJson(Map<String, dynamic> json) =>
@@ -350,6 +360,12 @@ class NurseVisitDetailData {
   final List<NurseVisitTaskItem>? tasks;
   @JsonKey(name: 'prescribed_medications')
   final List<NurseVisitMedication>? prescribedMedications;
+  // 'online' vs in-person. Not yet confirmed on a live response for this
+  // endpoint - see the note on NurseVisitListItem.appointmentMode.
+  @JsonKey(name: 'appointment_mode')
+  final String? appointmentMode;
+
+  bool get isOnlineConsultation => appointmentMode?.toLowerCase() == 'online';
 }
 
 @JsonSerializable()

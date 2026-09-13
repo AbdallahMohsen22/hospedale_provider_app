@@ -58,6 +58,8 @@ import 'package:hospedale_provider_app/features/main_doctor/home/patient_documen
 import 'package:hospedale_provider_app/features/main_doctor/home/patient_documentation/ui/views/patient_documentation_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/clinical_forms/logic/clinical_forms_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/clinical_forms/ui/views/clinical_forms_view.dart';
+import 'package:hospedale_provider_app/features/shared/call/logic/call_cubit.dart';
+import 'package:hospedale_provider_app/features/shared/call/ui/views/video_call_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/logic/patient_profile_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/ui/views/patient_profile_view.dart';
 import 'package:hospedale_provider_app/features/main_doctor/patients/ui/views/patients_view.dart';
@@ -209,6 +211,19 @@ class AppRouters {
           BlocProvider(
             create: (context) => di<ClinicalFormsCubit>(),
             child: const ClinicalFormsView(),
+          ),
+          isIOS,
+          settings,
+        );
+      case videoCallPageRoute:
+        final args = settings.arguments! as VideoCallRouteArgs;
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<CallCubit>(),
+            child: VideoCallView(
+              bookingId: args.bookingId,
+              otherPartyName: args.otherPartyName,
+            ),
           ),
           isIOS,
           settings,

@@ -47,6 +47,12 @@ class ApiConstants {
   static const privacyPolicyApi = "privacy-policy"; // GET
   static const termsAndConditionsApi = "terms-and-conditions"; // GET
 
+  // Real-time consultation (Agora RTC media + Pusher call-lifecycle signaling)
+  static const broadcastingAuthApi = "broadcasting/auth"; // POST
+  static const bookingCallTokenApi = "bookings/{id}/call-token"; // GET
+  static const bookingJoinCallApi = "bookings/{id}/join-call"; // POST
+  static const bookingEndCallApi = "bookings/{id}/end-call"; // POST
+
   // Doctor / Nurse (provider)
   static const doctorSlotsApi = "doctors/{id}/slots"; // GET
   static const doctorStatusApi = "doctor/status"; // GET

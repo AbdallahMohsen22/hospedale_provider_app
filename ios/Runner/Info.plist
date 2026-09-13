@@ -79,7 +79,9 @@
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>Hospedale Provider requires permission to save photos and generated reports to your photo library.</string>
 		<key>NSCameraUsageDescription</key>
-		<string>Hospedale Provider requires access to your camera to take profile pictures, scan documents, and capture medical attachments.</string>
+		<string>Hospedale Provider requires access to your camera to take profile pictures, scan documents, capture medical attachments, and for video consultations.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>Hospedale Provider requires access to your microphone for video and voice consultations with patients.</string>
 		<key>UIBackgroundModes</key>
 		<array>
 			<string>fetch</string>

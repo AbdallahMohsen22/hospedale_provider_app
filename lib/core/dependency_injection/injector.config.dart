@@ -16,6 +16,8 @@ import 'package:hospedale_provider_app/core/dependency_injection/app_module.dart
 import 'package:hospedale_provider_app/core/service/api_client.dart' as _i92;
 import 'package:hospedale_provider_app/core/service/location_service.dart'
     as _i764;
+import 'package:hospedale_provider_app/core/service/pusher_service.dart'
+    as _i127;
 import 'package:hospedale_provider_app/core/service/social_auth_service.dart'
     as _i285;
 import 'package:hospedale_provider_app/core/shared/cubits/user_cubit/user_cubit.dart'
@@ -142,6 +144,10 @@ import 'package:hospedale_provider_app/features/settings/data/repo/settings_repo
     as _i49;
 import 'package:hospedale_provider_app/features/settings/logic/delete_account_cubit.dart'
     as _i482;
+import 'package:hospedale_provider_app/features/shared/call/data/repo/call_repo.dart'
+    as _i186;
+import 'package:hospedale_provider_app/features/shared/call/logic/call_cubit.dart'
+    as _i330;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -250,6 +256,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i49.SettingsRepo>(
       () => _i49.SettingsRepo(gh<_i92.ApiClient>()),
     );
+    gh.lazySingleton<_i186.CallRepo>(
+      () => _i186.CallRepo(gh<_i92.ApiClient>()),
+    );
+    gh.lazySingleton<_i127.PusherService>(
+      () => _i127.PusherService(gh<_i186.CallRepo>()),
+    );
     gh.factory<_i668.RegisterCubit>(
       () => _i668.RegisterCubit(gh<_i466.RegisterRepo>()),
     );
@@ -317,6 +329,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i475.MedicationAdminCubit>(
       () => _i475.MedicationAdminCubit(gh<_i433.MedicationAdminRepo>()),
+    );
+    gh.factory<_i330.CallCubit>(
+      () => _i330.CallCubit(gh<_i186.CallRepo>(), gh<_i127.PusherService>()),
     );
     gh.factory<_i679.NurseVisitsCubit>(
       () => _i679.NurseVisitsCubit(gh<_i865.NurseVisitsRepo>()),

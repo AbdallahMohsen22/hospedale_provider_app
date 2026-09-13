@@ -9,6 +9,7 @@ import 'package:hospedale_provider_app/features/main_doctor/home/data/models/vis
 import 'package:hospedale_provider_app/features/main_doctor/home/data/models/visit_tracking_response_model.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_cubit.dart';
 import 'package:hospedale_provider_app/features/main_doctor/home/logic/assignments_state.dart';
+import 'package:hospedale_provider_app/features/shared/call/ui/views/video_call_view.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -190,7 +191,9 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                     hGap16,
                     _buildCurrentAppointmentCard(),
                     hGap16,
-                    _buildMapSection(),
+                    (visitDetails?.isOnlineConsultation ?? false)
+                        ? _buildOnlineConsultationSection()
+                        : _buildMapSection(),
                     hGap24,
                     _buildTrackingTimeline(isLoading),
                     const Spacer(),
@@ -593,6 +596,92 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
     );
   }
 
+  /// Online consultations have no coordinates to track (their `address` is
+  /// `{"type": "virtual", ...}`, `latitude`/`longitude` are null), so this
+  /// replaces the map for them - same flex slot, same card language, but
+  /// its one job is getting the doctor into the call via [VideoCallView].
+  /// Joining before the backend's join window opens is handled there (see
+  /// CallCubit.getCallToken), not duplicated here.
+  Widget _buildOnlineConsultationSection() {
+    final patient = visitDetails?.patient;
+    final modeLabel = visitDetails?.appointmentModeInfo?.localizedLabel(
+      Localizations.localeOf(context).languageCode,
+    );
+
+    return Expanded(
+      flex: 4,
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 24.w),
+        padding: EdgeInsets.all(24.r),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24.r),
+          color: context.customColors.surfaceMuted,
+          border: Border.all(color: context.customColors.borderStrong),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: EdgeInsets.all(20.r),
+              decoration: BoxDecoration(
+                color: context.customColors.brandPrimary.withValues(
+                  alpha: 0.1,
+                ),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.videocam_rounded,
+                size: 40.sp,
+                color: context.customColors.brandPrimary,
+              ),
+            ),
+            hGap16,
+            Text(
+              modeLabel ?? context.tr.online_consultation_label,
+              style: TextStyle(
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w800,
+                color: context.customColors.textPrimary,
+              ),
+            ),
+            hGap4,
+            Text(
+              patient?.fullName ?? context.tr.patient,
+              style: TextStyle(
+                fontSize: 13.sp,
+                color: context.customColors.textSecondary,
+              ),
+            ),
+            hGap24,
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () => context.pushNamed(
+                  videoCallPageRoute,
+                  arguments: VideoCallRouteArgs(
+                    bookingId: visitDetails?.id ?? widget.visitId,
+                    otherPartyName: patient?.fullName,
+                  ),
+                ),
+                icon: const Icon(Icons.video_call_rounded),
+                label: Text(context.tr.join_consultation_action),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: context.customColors.success,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildSmallStatusCard(IconData icon, String label, String value) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
@@ -982,30 +1071,36 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
         children: [
           Row(
             children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () {
-                    if (visitDetails?.latitude != null &&
-                        visitDetails?.longitude != null) {
-                      _launchMap(
-                        visitDetails!.latitude!,
-                        visitDetails!.longitude!,
-                      );
-                    }
-                  },
-                  icon: const Icon(Icons.explore_outlined),
-                  label: Text(context.tr.open_maps),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: Size(double.infinity, 56.h),
-                    foregroundColor: context.customColors.textPrimary,
-                    side: BorderSide(color: context.customColors.borderStrong),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15.r),
+              // No coordinates to open for an online consultation - see
+              // _buildOnlineConsultationSection.
+              if (!(visitDetails?.isOnlineConsultation ?? false)) ...[
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      if (visitDetails?.latitude != null &&
+                          visitDetails?.longitude != null) {
+                        _launchMap(
+                          visitDetails!.latitude!,
+                          visitDetails!.longitude!,
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.explore_outlined),
+                    label: Text(context.tr.open_maps),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: Size(double.infinity, 56.h),
+                      foregroundColor: context.customColors.textPrimary,
+                      side: BorderSide(
+                        color: context.customColors.borderStrong,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.r),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              wGap12,
+                wGap12,
+              ],
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () {

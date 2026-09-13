@@ -101,6 +101,7 @@ VisitModel _$VisitModelFromJson(Map<String, dynamic> json) => VisitModel(
   patient: json['patient'] == null
       ? null
       : PatientModel.fromJson(json['patient'] as Map<String, dynamic>),
+  appointmentMode: json['appointment_mode'] as String?,
 );
 
 Map<String, dynamic> _$VisitModelToJson(VisitModel instance) =>
@@ -115,6 +116,7 @@ Map<String, dynamic> _$VisitModelToJson(VisitModel instance) =>
       'notes': instance.notes,
       'service': instance.service,
       'patient': instance.patient,
+      'appointment_mode': instance.appointmentMode,
     };
 
 AddressModel _$AddressModelFromJson(Map<String, dynamic> json) => AddressModel(

@@ -16035,6 +16035,111 @@ class S {
   String get tasks_label {
     return Intl.message('Tasks', name: 'tasks_label', desc: '', args: []);
   }
+
+  /// `Visit Details`
+  String get visit_details_title {
+    return Intl.message(
+      'Visit Details',
+      name: 'visit_details_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Online Consultation`
+  String get online_consultation_label {
+    return Intl.message(
+      'Online Consultation',
+      name: 'online_consultation_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join Consultation`
+  String get join_consultation_action {
+    return Intl.message(
+      'Join Consultation',
+      name: 'join_consultation_action',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preparing your call...`
+  String get preparing_your_call {
+    return Intl.message(
+      'Preparing your call...',
+      name: 'preparing_your_call',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connecting...`
+  String get connecting_call {
+    return Intl.message(
+      'Connecting...',
+      name: 'connecting_call',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not start the call. Please try again.`
+  String get call_setup_failed {
+    return Intl.message(
+      'Could not start the call. Please try again.',
+      name: 'call_setup_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Microphone permission is required for this call.`
+  String get microphone_permission_required {
+    return Intl.message(
+      'Microphone permission is required for this call.',
+      name: 'microphone_permission_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Camera permission is required for this video call.`
+  String get camera_permission_required {
+    return Intl.message(
+      'Camera permission is required for this video call.',
+      name: 'camera_permission_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call Ended`
+  String get call_ended {
+    return Intl.message('Call Ended', name: 'call_ended', desc: '', args: []);
+  }
+
+  /// `Waiting for the patient to join...`
+  String get waiting_for_patient {
+    return Intl.message(
+      'Waiting for the patient to join...',
+      name: 'waiting_for_patient',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You'll be able to join at {time}`
+  String join_window_opens_label(Object time) {
+    return Intl.message(
+      'You\'ll be able to join at $time',
+      name: 'join_window_opens_label',
+      desc: '',
+      args: [time],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

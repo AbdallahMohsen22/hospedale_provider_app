@@ -2073,5 +2073,16 @@
   "save_label": "Save",
   "cannot_proceed_label": "Cannot Proceed",
   "complete_visit_label": "Complete Visit",
-  "tasks_label": "Tasks"
+  "tasks_label": "Tasks",
+  "visit_details_title": "Visit Details",
+  "online_consultation_label": "Online Consultation",
+  "join_consultation_action": "Join Consultation",
+  "preparing_your_call": "Preparing your call...",
+  "connecting_call": "Connecting...",
+  "call_setup_failed": "Could not start the call. Please try again.",
+  "microphone_permission_required": "Microphone permission is required for this call.",
+  "camera_permission_required": "Camera permission is required for this video call.",
+  "call_ended": "Call Ended",
+  "waiting_for_patient": "Waiting for the patient to join...",
+  "join_window_opens_label": "You'll be able to join at {time}"
 }

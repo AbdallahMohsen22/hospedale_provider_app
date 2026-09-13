@@ -2040,5 +2040,16 @@
   "save_label": "حفظ",
   "cannot_proceed_label": "تعذر المتابعة",
   "complete_visit_label": "إنهاء الزيارة",
-  "tasks_label": "المهام"
+  "tasks_label": "المهام",
+  "visit_details_title": "تفاصيل الزيارة",
+  "online_consultation_label": "استشارة عن بُعد",
+  "join_consultation_action": "الانضمام إلى الاستشارة",
+  "preparing_your_call": "جارٍ تجهيز المكالمة...",
+  "connecting_call": "جارٍ الاتصال...",
+  "call_setup_failed": "تعذر بدء المكالمة. يرجى المحاولة مرة أخرى.",
+  "microphone_permission_required": "إذن الميكروفون مطلوب لهذه المكالمة.",
+  "camera_permission_required": "إذن الكاميرا مطلوب لمكالمة الفيديو هذه.",
+  "call_ended": "انتهت المكالمة",
+  "waiting_for_patient": "في انتظار انضمام المريض...",
+  "join_window_opens_label": "ستتمكن من الانضمام في {time}"
 }

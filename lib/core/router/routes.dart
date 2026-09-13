@@ -63,6 +63,7 @@ const String labTestRequestPageRoute = '/labTestRequest';
 const String radiologyRequestPageRoute = '/radiologyRequest';
 const String patientDocumentationPageRoute = '/patientDocumentation';
 const String clinicalFormsPageRoute = '/clinicalFormsView';
+const String videoCallPageRoute = '/videoCall';
 
 /// Nurse-only Routes
 ///

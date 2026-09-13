@@ -5,6 +5,7 @@ import 'package:hospedale_provider_app/core/core.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/data/models/nurse_visit_model.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_cubit.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_state.dart';
+import 'package:hospedale_provider_app/features/shared/call/ui/views/video_call_view.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -389,6 +390,34 @@ class _NurseVisitDetailViewState extends State<NurseVisitDetailView> {
               scheduledAt: scheduledAt,
               statusColors: statusColors,
             ),
+            if (visit.isOnlineConsultation && !isCompleted && !isCancelled) ...[
+              hGap16,
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: visit.id == null
+                      ? null
+                      : () => context.pushNamed(
+                          videoCallPageRoute,
+                          arguments: VideoCallRouteArgs(
+                            bookingId: visit.id!,
+                            otherPartyName: patient?.fullName,
+                          ),
+                        ),
+                  icon: const Icon(Icons.video_call_rounded),
+                  label: Text(context.tr.join_consultation_action),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: context.customColors.success,
+                    foregroundColor: Colors.white,
+                    padding: EdgeInsets.symmetric(vertical: 14.h),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                  ),
+                ),
+              ),
+            ],
             if (patient != null) ...[
               hGap16,
               _buildPatientInfoCard(context, patient),

@@ -223,6 +223,14 @@ class DioFactory {
           // "not found" to the user by up to 90s.
           if (statusCode == 404) return false;
 
+          // 403 Forbidden is a deterministic permission/business-rule
+          // denial (e.g. "this consultation isn't joinable until its
+          // waiting room opens") - the same request will be rejected
+          // identically on every retry until the underlying condition
+          // changes, which won't happen within a 90s retry window, so
+          // retrying only delays surfacing the real explanation.
+          if (statusCode == 403) return false;
+
           final path = error.requestOptions.path;
           final isAuthPath =
               path.contains(ApiConstants.loginAppleApi) ||

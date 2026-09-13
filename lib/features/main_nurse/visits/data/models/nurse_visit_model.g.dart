@@ -185,6 +185,7 @@ NurseVisitListItem _$NurseVisitListItemFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String?,
       priority: json['priority'] as String?,
       notes: json['notes'] as String?,
+      appointmentMode: json['appointment_mode'] as String?,
     );
 
 Map<String, dynamic> _$NurseVisitListItemToJson(NurseVisitListItem instance) =>
@@ -203,6 +204,7 @@ Map<String, dynamic> _$NurseVisitListItemToJson(NurseVisitListItem instance) =>
       'status': instance.status,
       'priority': instance.priority,
       'notes': instance.notes,
+      'appointment_mode': instance.appointmentMode,
     };
 
 NurseRouteResponseModel _$NurseRouteResponseModelFromJson(
@@ -274,6 +276,7 @@ NurseVisitDetailData _$NurseVisitDetailDataFromJson(
   prescribedMedications: (json['prescribed_medications'] as List<dynamic>?)
       ?.map((e) => NurseVisitMedication.fromJson(e as Map<String, dynamic>))
       .toList(),
+  appointmentMode: json['appointment_mode'] as String?,
 );
 
 Map<String, dynamic> _$NurseVisitDetailDataToJson(
@@ -289,6 +292,7 @@ Map<String, dynamic> _$NurseVisitDetailDataToJson(
   'latest_vitals': instance.latestVitals,
   'tasks': instance.tasks,
   'prescribed_medications': instance.prescribedMedications,
+  'appointment_mode': instance.appointmentMode,
 };
 
 NurseVisitPatient _$NurseVisitPatientFromJson(Map<String, dynamic> json) =>

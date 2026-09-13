@@ -23,6 +23,7 @@ import 'package:hospedale_provider_app/features/main_nurse/dashboard/data/models
 import 'package:hospedale_provider_app/features/main_nurse/visits/data/models/nurse_visit_model.dart';
 import 'package:hospedale_provider_app/features/notifications/data/models/get_notifications_response_model.dart';
 import 'package:hospedale_provider_app/features/notifications/data/models/notifications_marked_as_read_response_model.dart';
+import 'package:hospedale_provider_app/features/shared/call/data/models/call_token_model.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_client.g.dart';
@@ -1065,5 +1066,28 @@ abstract class ApiClient {
   @POST(ApiConstants.nurseSyncOfflineApi)
   Future<dynamic> syncNurseOffline(
     @Body() Map<String, dynamic> body,
+  );
+
+  // ── Real-time consultation (Agora RTC + Pusher signaling) ────────────────
+  @POST(ApiConstants.broadcastingAuthApi)
+  @FormUrlEncoded()
+  Future<dynamic> broadcastingAuth(
+    @Field('socket_id') String socketId,
+    @Field('channel_name') String channelName,
+  );
+
+  @GET(ApiConstants.bookingCallTokenApi)
+  Future<CallTokenResponseModel> getCallToken(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.bookingJoinCallApi)
+  Future<dynamic> joinCall(
+    @Path("id") int id,
+  );
+
+  @POST(ApiConstants.bookingEndCallApi)
+  Future<dynamic> endCall(
+    @Path("id") int id,
   );
 }

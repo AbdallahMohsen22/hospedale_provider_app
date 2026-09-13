@@ -1875,5 +1875,16 @@
   "save_label": "שמירה",
   "cannot_proceed_label": "לא ניתן להמשיך",
   "complete_visit_label": "השלמת ביקור",
-  "tasks_label": "משימות"
+  "tasks_label": "משימות",
+  "visit_details_title": "פרטי הביקור",
+  "online_consultation_label": "ייעוץ מקוון",
+  "join_consultation_action": "הצטרפות לייעוץ",
+  "preparing_your_call": "מכין את השיחה שלך...",
+  "connecting_call": "מתחבר...",
+  "call_setup_failed": "לא ניתן היה להתחיל את השיחה. נסו שוב.",
+  "microphone_permission_required": "נדרשת הרשאת מיקרופון לשיחה זו.",
+  "camera_permission_required": "נדרשת הרשאת מצלמה לשיחת וידאו זו.",
+  "call_ended": "השיחה הסתיימה",
+  "waiting_for_patient": "ממתין להצטרפות המטופל...",
+  "join_window_opens_label": "תוכל/י להצטרף בשעה {time}"
 }

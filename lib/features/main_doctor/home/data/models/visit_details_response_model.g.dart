@@ -51,6 +51,14 @@ VisitDetailsData _$VisitDetailsDataFromJson(
   payment: json['payment'],
   feedback: json['feedback'],
   createdAt: json['created_at'] as String?,
+  appointmentMode: json['appointment_mode'] as String?,
+  appointmentModeInfo: json['appointment_mode_info'] == null
+      ? null
+      : AppointmentModeInfo.fromJson(
+          json['appointment_mode_info'] as Map<String, dynamic>,
+        ),
+  roomId: json['room_id'] as String?,
+  joinWindowOpensAt: json['join_window_opens_at'] as String?,
 );
 
 Map<String, dynamic> _$VisitDetailsDataToJson(VisitDetailsData instance) =>
@@ -75,7 +83,36 @@ Map<String, dynamic> _$VisitDetailsDataToJson(VisitDetailsData instance) =>
       'payment': instance.payment,
       'feedback': instance.feedback,
       'created_at': instance.createdAt,
+      'appointment_mode': instance.appointmentMode,
+      'appointment_mode_info': instance.appointmentModeInfo,
+      'room_id': instance.roomId,
+      'join_window_opens_at': instance.joinWindowOpensAt,
     };
+
+AppointmentModeInfo _$AppointmentModeInfoFromJson(Map<String, dynamic> json) =>
+    AppointmentModeInfo(
+      code: json['code'] as String?,
+      value: json['value'] as String?,
+      label: json['label'] as String?,
+      labelAr: json['label_ar'] as String?,
+      labelHe: json['label_he'] as String?,
+      badgeColor: json['badge_color'] as String?,
+      icon: json['icon'] as String?,
+      isVirtual: json['is_virtual'] as bool?,
+    );
+
+Map<String, dynamic> _$AppointmentModeInfoToJson(
+  AppointmentModeInfo instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'value': instance.value,
+  'label': instance.label,
+  'label_ar': instance.labelAr,
+  'label_he': instance.labelHe,
+  'badge_color': instance.badgeColor,
+  'icon': instance.icon,
+  'is_virtual': instance.isVirtual,
+};
 
 AddressModel _$AddressModelFromJson(Map<String, dynamic> json) => AddressModel(
   city: json['city'] as String?,

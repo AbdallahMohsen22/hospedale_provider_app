@@ -753,39 +753,53 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
           hGap20,
           Row(
             children: [
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    if (visit?.latitude != null && visit?.longitude != null) {
-                      _launchMap(visit!.latitude!, visit.longitude!);
-                    }
-                  },
-                  icon: const Icon(Icons.near_me_outlined),
-                  label: Text(context.tr.navigate_action),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: context.customColors.surface,
-                    foregroundColor: context.customColors.textPrimary,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
+              // Navigating to a physical address makes no sense for an
+              // online consultation (there are no coordinates to open in
+              // Maps) - Visit Tracking itself decides what to show next
+              // (map + arrival flow, or the Join Consultation button)
+              // based on the same appointment_mode, so this button is the
+              // only thing that differs between the two cases.
+              if (!(visit?.isOnlineConsultation ?? false)) ...[
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      if (visit?.latitude != null && visit?.longitude != null) {
+                        _launchMap(visit!.latitude!, visit.longitude!);
+                      }
+                    },
+                    icon: const Icon(Icons.near_me_outlined),
+                    label: Text(context.tr.navigate_action),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: context.customColors.surface,
+                      foregroundColor: context.customColors.textPrimary,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              wGap12,
+                wGap12,
+              ],
               Expanded(
                 child: ElevatedButton.icon(
                   onPressed: () {
                     if (visit?.id != null) {
-                      // Start on Tracking (en-route/arrival); it hands off
-                      // to Visit Execution automatically once arrived.
+                      // Start on Tracking (en-route/arrival for an
+                      // in-person visit; Join Consultation for an online
+                      // one) - it hands off to Visit Execution
+                      // automatically once arrived.
                       context.pushNamed(
                         visitTrackingPageRoute,
                         arguments: visit!.id,
                       );
                     }
                   },
-                  icon: const Icon(Icons.medical_services_outlined),
+                  icon: Icon(
+                    visit?.isOnlineConsultation ?? false
+                        ? Icons.video_call_outlined
+                        : Icons.medical_services_outlined,
+                  ),
                   label: Text(context.tr.start_visit),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white.withValues(alpha: 0.1),

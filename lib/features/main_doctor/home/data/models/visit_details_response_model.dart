@@ -5,7 +5,6 @@ part 'visit_details_response_model.g.dart';
 
 @JsonSerializable()
 class VisitDetailsResponseModel {
-
   VisitDetailsResponseModel({this.status, this.message, this.data});
 
   factory VisitDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -19,7 +18,6 @@ class VisitDetailsResponseModel {
 
 @JsonSerializable()
 class VisitDetailsData {
-
   VisitDetailsData({
     this.id,
     this.status,
@@ -41,6 +39,10 @@ class VisitDetailsData {
     this.payment,
     this.feedback,
     this.createdAt,
+    this.appointmentMode,
+    this.appointmentModeInfo,
+    this.roomId,
+    this.joinWindowOpensAt,
   });
 
   factory VisitDetailsData.fromJson(Map<String, dynamic> json) =>
@@ -75,14 +77,80 @@ class VisitDetailsData {
   final dynamic feedback;
   @JsonKey(name: 'created_at')
   final String? createdAt;
+  // Confirmed on a live GET /doctor/visits/{id} response (2026-09-13):
+  // 'online' vs 'home' (in-person). VisitModel.appointmentMode (used by the
+  // lighter active-assignment/available-assignments list items) is the same
+  // concept but not yet independently confirmed on those endpoints.
+  @JsonKey(name: 'appointment_mode')
+  final String? appointmentMode;
+  @JsonKey(name: 'appointment_mode_info')
+  final AppointmentModeInfo? appointmentModeInfo;
+  // Present but null until the call is ready to join (still null while the
+  // visit is only 'assigned' in the confirmed sample) - once populated this
+  // may be the real identifier the call-token endpoint expects, distinct
+  // from this visit's own [id]. Not yet wired into the Join Consultation
+  // flow, which still uses [id] - worth confirming with backend before
+  // relying on [id] once a live online visit reaches its join window.
+  @JsonKey(name: 'room_id')
+  final String? roomId;
+  @JsonKey(name: 'join_window_opens_at')
+  final String? joinWindowOpensAt;
+
+  bool get isOnlineConsultation => appointmentMode?.toLowerCase() == 'online';
 
   Map<String, dynamic> toJson() => _$VisitDetailsDataToJson(this);
 }
 
+/// Nested localized/display metadata for [VisitDetailsData.appointmentMode]
+/// - confirmed on a live response alongside the bare `appointment_mode`
+/// string.
+@JsonSerializable()
+class AppointmentModeInfo {
+  AppointmentModeInfo({
+    this.code,
+    this.value,
+    this.label,
+    this.labelAr,
+    this.labelHe,
+    this.badgeColor,
+    this.icon,
+    this.isVirtual,
+  });
+
+  factory AppointmentModeInfo.fromJson(Map<String, dynamic> json) =>
+      _$AppointmentModeInfoFromJson(json);
+  final String? code;
+  final String? value;
+  final String? label;
+  @JsonKey(name: 'label_ar')
+  final String? labelAr;
+  @JsonKey(name: 'label_he')
+  final String? labelHe;
+  @JsonKey(name: 'badge_color')
+  final String? badgeColor;
+  final String? icon;
+  @JsonKey(name: 'is_virtual')
+  final bool? isVirtual;
+
+  /// Picks the response's `_ar`/`_he` variant for the given app language,
+  /// falling back to the bare (backend-default, English) `label`.
+  String? localizedLabel(String languageCode) {
+    if (languageCode == 'ar' && (labelAr?.isNotEmpty ?? false)) return labelAr;
+    if (languageCode == 'he' && (labelHe?.isNotEmpty ?? false)) return labelHe;
+    return label;
+  }
+
+  Map<String, dynamic> toJson() => _$AppointmentModeInfoToJson(this);
+}
+
 @JsonSerializable()
 class AddressModel {
-
-  AddressModel({this.city, this.street, this.houseNumber, this.apartmentNumber});
+  AddressModel({
+    this.city,
+    this.street,
+    this.houseNumber,
+    this.apartmentNumber,
+  });
 
   factory AddressModel.fromJson(Map<String, dynamic> json) =>
       _$AddressModelFromJson(json);
@@ -98,7 +166,6 @@ class AddressModel {
 
 @JsonSerializable()
 class ServiceDetailsModel {
-
   ServiceDetailsModel({
     this.id,
     this.name,
@@ -127,7 +194,6 @@ String? _servicePriceFromJson(dynamic json) => json?.toString();
 
 @JsonSerializable()
 class PatientDetailsModel {
-
   PatientDetailsModel({
     this.id,
     this.fullName,

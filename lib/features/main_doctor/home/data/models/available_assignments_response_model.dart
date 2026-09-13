@@ -92,6 +92,7 @@ class VisitModel {
     this.notes,
     this.service,
     this.patient,
+    this.appointmentMode,
   });
 
   factory VisitModel.fromJson(Map<String, dynamic> json) =>
@@ -108,6 +109,14 @@ class VisitModel {
   final String? notes;
   final ServiceModel? service;
   final PatientModel? patient;
+  // 'online' vs in-person (any other/absent value). Not yet confirmed on a
+  // live response for this endpoint - mirrors the field name the patient
+  // booking endpoints use for the same concept (see the Postman collection's
+  // POST /api/v1/appointments body).
+  @JsonKey(name: 'appointment_mode')
+  final String? appointmentMode;
+
+  bool get isOnlineConsultation => appointmentMode?.toLowerCase() == 'online';
 }
 
 @JsonSerializable()
