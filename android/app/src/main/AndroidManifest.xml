@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.hospedale_provider.app">
 
     <!-- Required for Agora RTC video/voice consultation calls. The plugin
@@ -8,6 +9,22 @@
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+
+    <!-- agora_rtc_engine transitively pulls in io.agora.rtc:full-screen-sharing,
+         which declares FOREGROUND_SERVICE and the typed
+         FOREGROUND_SERVICE_MEDIA_PROJECTION permission for its screen-share
+         capability - this app only ever does camera/mic video/voice calls,
+         never screen sharing, so that module's permissions are stripped
+         here. Without this, Play Console blocks publishing until a
+         "Foreground service permissions" declaration is filled in for a
+         capability the app doesn't actually have (confirmed via
+         build/app/outputs/logs/manifest-merger-release-report.txt - both
+         permissions trace to that module and nothing else in this project).
+         If a real foreground service (e.g. an ongoing-call notification) or
+         genuine screen sharing is ever added, remove these overrides and
+         complete the Play Console declaration instead. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" tools:node="remove"/>
 
     <application
         android:label="Hospedale Provider"
