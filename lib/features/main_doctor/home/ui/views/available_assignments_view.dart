@@ -160,24 +160,49 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: context.customColors.accentBlueBg,
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                child: Text(
-                  serviceName,
-                  style: TextStyle(
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    color: context.customColors.accentBlue,
-                  ),
+              // Row only gives its children their natural (unbounded)
+              // width, so without Expanded here the Wrap never sees a
+              // width to actually wrap within - it just laid the service
+              // chip and visit-type badge on one line regardless of
+              // available space, overflowing on narrower screens or with
+              // longer localized text (Arabic/Hebrew service names, "Online
+              // Consultation"). Expanded gives it real bounds to wrap
+              // inside.
+              Expanded(
+                child: Wrap(
+                  spacing: 8.w,
+                  runSpacing: 6.h,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.customColors.accentBlueBg,
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Text(
+                        serviceName,
+                        style: TextStyle(
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w800,
+                          color: context.customColors.accentBlue,
+                        ),
+                      ),
+                    ),
+                    _buildVisitTypeBadge(
+                      context,
+                      isOnline: visit?.isOnlineConsultation ?? false,
+                    ),
+                  ],
                 ),
               ),
-              if (visit?.priority != null)
+              if (visit?.priority != null) ...[
+                wGap8,
                 Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 10.w,
@@ -200,6 +225,7 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                     ),
                   ),
                 ),
+              ],
             ],
           ),
           hGap16,
@@ -228,27 +254,37 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                 : context.tr.not_scheduled,
           ),
           hGap12,
-          Row(
-            children: [
-              Expanded(
-                child: _buildInfoRow(
-                  Icons.location_on_rounded,
-                  "${address?.street ?? ''}, ${address?.houseNumber ?? ''} ${address?.apartmentNumber != null ? ', ${context.tr.apartment_label} ${address?.apartmentNumber}' : ''}, ${address?.city ?? ''}",
-                ),
-              ),
-              if (visit?.latitude != null && visit?.longitude != null)
-                IconButton(
-                  onPressed: () =>
-                      _launchMap(visit!.latitude!, visit.longitude!),
-                  icon: Icon(
+          // Online consultations carry a virtual `{type, label}` address
+          // shape with no street/city/house_number - formatting that with
+          // the same in-person template below would print empty ", , "
+          // punctuation, so it gets its own honest row instead.
+          if (visit?.isOnlineConsultation ?? false)
+            _buildInfoRow(
+              Icons.videocam_rounded,
+              context.tr.online_consultation_label,
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: _buildInfoRow(
                     Icons.location_on_rounded,
-                    color: context.customColors.textPrimary,
-                    size: 20.sp,
+                    "${address?.street ?? ''}, ${address?.houseNumber ?? ''} ${address?.apartmentNumber != null ? ', ${context.tr.apartment_label} ${address?.apartmentNumber}' : ''}, ${address?.city ?? ''}",
                   ),
-                  tooltip: context.tr.view_on_map,
                 ),
-            ],
-          ),
+                if (visit?.latitude != null && visit?.longitude != null)
+                  IconButton(
+                    onPressed: () =>
+                        _launchMap(visit!.latitude!, visit.longitude!),
+                    icon: Icon(
+                      Icons.location_on_rounded,
+                      color: context.customColors.textPrimary,
+                      size: 20.sp,
+                    ),
+                    tooltip: context.tr.view_on_map,
+                  ),
+              ],
+            ),
           hGap24,
           Row(
             children: [
@@ -307,6 +343,45 @@ class _AvailableAssignmentsViewState extends State<AvailableAssignmentsView> {
                 ),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Small icon+label pill distinguishing an online consultation (no
+  /// physical address to travel to) from a home visit.
+  Widget _buildVisitTypeBadge(BuildContext context, {required bool isOnline}) {
+    final color = isOnline
+        ? context.customColors.accentBlue
+        : context.customColors.textSecondary;
+    final bgColor = isOnline
+        ? context.customColors.accentBlueBg
+        : context.customColors.surfaceMuted;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(8.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            isOnline ? Icons.videocam_rounded : Icons.home_outlined,
+            size: 12.sp,
+            color: color,
+          ),
+          wGap4,
+          Text(
+            isOnline
+                ? context.tr.online_consultation_label
+                : context.tr.home_visit_label,
+            style: TextStyle(
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
           ),
         ],
       ),

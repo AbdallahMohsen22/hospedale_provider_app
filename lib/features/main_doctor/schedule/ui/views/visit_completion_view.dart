@@ -269,6 +269,21 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
     );
   }
 
+  /// GET /doctor/visit-outcome-reasons sends `name_en`/`name_ar`/`name_he`
+  /// alongside a bare `name` (the backend-default/English copy) - picks the
+  /// variant matching the app's current language, falling back to `name`
+  /// when that specific translation is missing.
+  String _localizedReasonName(BuildContext context, Map<String, dynamic> r) {
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final localized = switch (languageCode) {
+      'ar' => r['name_ar'],
+      'he' => r['name_he'],
+      _ => r['name_en'],
+    }?.toString();
+    if (localized != null && localized.isNotEmpty) return localized;
+    return (r['name'] ?? r['reason'] ?? r['label'] ?? '').toString();
+  }
+
   Widget _buildReasonDropdown() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -298,10 +313,7 @@ class _VisitCompletionViewState extends State<VisitCompletionView> {
                   .map(
                     (r) => DropdownMenuItem<int>(
                       value: (r['id'] as num?)?.toInt(),
-                      child: Text(
-                        (r['reason'] ?? r['name'] ?? r['label'] ?? '')
-                            .toString(),
-                      ),
+                      child: Text(_localizedReasonName(context, r)),
                     ),
                   )
                   .toList(),

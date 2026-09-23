@@ -124,6 +124,8 @@ AddressModel _$AddressModelFromJson(Map<String, dynamic> json) => AddressModel(
   street: json['street'] as String?,
   houseNumber: json['house_number'] as String?,
   apartmentNumber: json['apartment_number'] as String?,
+  type: json['type'] as String?,
+  label: json['label'] as String?,
 );
 
 Map<String, dynamic> _$AddressModelToJson(AddressModel instance) =>
@@ -132,6 +134,8 @@ Map<String, dynamic> _$AddressModelToJson(AddressModel instance) =>
       'street': instance.street,
       'house_number': instance.houseNumber,
       'apartment_number': instance.apartmentNumber,
+      'type': instance.type,
+      'label': instance.label,
     };
 
 ServiceModel _$ServiceModelFromJson(Map<String, dynamic> json) => ServiceModel(

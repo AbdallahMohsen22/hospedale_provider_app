@@ -924,14 +924,14 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
             );
           }),
           hGap16,
-          Text(
+          /*Text(
             context.tr.lab_reports_findings,
             style: TextStyle(
               fontSize: 10.sp,
               fontWeight: FontWeight.w800,
               color: context.customColors.textMuted,
             ),
-          ),
+          ),*/
           hGap10,
           ...ctx.reports.map(
             (r) => Container(
@@ -980,7 +980,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
               ),
             ),
           ),
-          OutlinedButton.icon(
+          /*OutlinedButton.icon(
             onPressed: () {},
             icon: const Icon(Icons.upload_file_outlined, size: 16),
             label: Text(context.tr.upload_new_report),
@@ -993,7 +993,7 @@ class _PatientDocumentationViewState extends State<PatientDocumentationView> {
               ),
             ),
           ),
-          hGap16,
+          hGap16,*/
           Text(
             context.tr.clinical_assessment_caps,
             style: TextStyle(

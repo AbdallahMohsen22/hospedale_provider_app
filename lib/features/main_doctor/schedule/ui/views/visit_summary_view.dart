@@ -80,7 +80,7 @@ class VisitSummaryView extends StatelessWidget {
               ),
             ),
             hGap40,
-            _buildEarningsCard(context),
+            //_buildEarningsCard(context),
             hGap24,
             if (_field(['follow_up', 'follow_up_triggered']) != null) ...[
               _buildFollowUpTrigger(context),

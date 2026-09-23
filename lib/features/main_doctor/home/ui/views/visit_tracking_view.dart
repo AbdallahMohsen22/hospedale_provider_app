@@ -186,20 +186,25 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
               ? _buildNotFoundState()
               : isLoading && trackingData == null
               ? _buildTrackingSkeleton()
-              : Column(
-                  children: [
-                    hGap16,
-                    _buildCurrentAppointmentCard(),
-                    hGap16,
-                    (visitDetails?.isOnlineConsultation ?? false)
-                        ? _buildOnlineConsultationSection()
-                        : _buildMapSection(),
-                    hGap24,
-                    _buildTrackingTimeline(isLoading),
-                    const Spacer(),
-                    _buildBottomActions(isLoading),
-                    hGap32,
-                  ],
+              : ResponsiveScaffoldBody(
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: Column(
+                      children: [
+                        hGap16,
+                        _buildCurrentAppointmentCard(),
+                        hGap16,
+                        (visitDetails?.isOnlineConsultation ?? false)
+                            ? _buildOnlineConsultationSection()
+                            : _buildMapSection(),
+                        hGap24,
+                        _buildTrackingTimeline(isLoading),
+                        hGap24,
+                        _buildBottomActions(isLoading),
+                        hGap32,
+                      ],
+                    ),
+                  ),
                 ),
         );
       },
@@ -303,6 +308,7 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
                       const Bone.text(width: 90),
                       hGap8,
                       const Bone.text(width: 160, fontSize: 22),
+                      hGap8,
                       const Bone.text(width: 110),
                     ],
                   ),
@@ -500,8 +506,8 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
       );
     }
 
-    return Expanded(
-      flex: 4,
+    return SizedBox(
+      height: 320.h,
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 24.w),
         decoration: BoxDecoration(
@@ -608,8 +614,8 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
       Localizations.localeOf(context).languageCode,
     );
 
-    return Expanded(
-      flex: 4,
+    return SizedBox(
+      height: 320.h,
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 24.w),
         padding: EdgeInsets.all(24.r),
@@ -618,65 +624,67 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
           color: context.customColors.surfaceMuted,
           border: Border.all(color: context.customColors.borderStrong),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: EdgeInsets.all(20.r),
-              decoration: BoxDecoration(
-                color: context.customColors.brandPrimary.withValues(
-                  alpha: 0.1,
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: EdgeInsets.all(20.r),
+                decoration: BoxDecoration(
+                  color: context.customColors.brandPrimary.withValues(
+                    alpha: 0.1,
+                  ),
+                  shape: BoxShape.circle,
                 ),
-                shape: BoxShape.circle,
+                child: Icon(
+                  Icons.videocam_rounded,
+                  size: 40.sp,
+                  color: context.customColors.brandPrimary,
+                ),
               ),
-              child: Icon(
-                Icons.videocam_rounded,
-                size: 40.sp,
-                color: context.customColors.brandPrimary,
+              hGap16,
+              Text(
+                modeLabel ?? context.tr.online_consultation_label,
+                style: TextStyle(
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.customColors.textPrimary,
+                ),
               ),
-            ),
-            hGap16,
-            Text(
-              modeLabel ?? context.tr.online_consultation_label,
-              style: TextStyle(
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w800,
-                color: context.customColors.textPrimary,
+              hGap4,
+              Text(
+                patient?.fullName ?? context.tr.patient,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: context.customColors.textSecondary,
+                ),
               ),
-            ),
-            hGap4,
-            Text(
-              patient?.fullName ?? context.tr.patient,
-              style: TextStyle(
-                fontSize: 13.sp,
-                color: context.customColors.textSecondary,
-              ),
-            ),
-            hGap24,
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () => context.pushNamed(
-                  videoCallPageRoute,
-                  arguments: VideoCallRouteArgs(
-                    bookingId: visitDetails?.id ?? widget.visitId,
-                    otherPartyName: patient?.fullName,
+              hGap24,
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () => context.pushNamed(
+                    videoCallPageRoute,
+                    arguments: VideoCallRouteArgs(
+                      bookingId: visitDetails?.id ?? widget.visitId,
+                      otherPartyName: patient?.fullName,
+                    ),
+                  ),
+                  icon: const Icon(Icons.video_call_rounded),
+                  label: Text(context.tr.join_consultation_action),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: context.customColors.success,
+                    foregroundColor: Colors.white,
+                    padding: EdgeInsets.symmetric(vertical: 16.h),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
                   ),
                 ),
-                icon: const Icon(Icons.video_call_rounded),
-                label: Text(context.tr.join_consultation_action),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: context.customColors.success,
-                  foregroundColor: Colors.white,
-                  padding: EdgeInsets.symmetric(vertical: 16.h),
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14.r),
-                  ),
-                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

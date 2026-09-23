@@ -638,21 +638,36 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(6.r),
-                ),
-                child: Text(
-                  assignment.assignmentStatus?.toUpperCase() ??
-                      context.tr.accepted_caps,
-                  style: TextStyle(
-                    fontSize: 9.sp,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
+              Wrap(
+                spacing: 6.w,
+                runSpacing: 4.h,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                    child: Text(
+                      assignment.assignmentStatus?.toUpperCase() ??
+                          context.tr.accepted_caps,
+                      style: TextStyle(
+                        fontSize: 9.sp,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
-                ),
+                  _buildVisitTypeBadge(
+                    context,
+                    isOnline: visit?.isOnlineConsultation ?? false,
+                    onDarkBackground: true,
+                  ),
+                ],
               ),
               if (scheduledAt != null)
                 Column(
@@ -905,6 +920,60 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
     );
   }
 
+  /// Small icon+label pill distinguishing an online consultation (no
+  /// physical address to travel to) from a home visit - both
+  /// `_buildAvailableAssignmentsItem` and `_buildActiveAssignmentCard`
+  /// already branch their action buttons on the same
+  /// `visit.isOnlineConsultation` flag, but until now nothing told the
+  /// doctor which kind of visit they were looking at before tapping in.
+  Widget _buildVisitTypeBadge(
+    BuildContext context, {
+    required bool isOnline,
+    bool onDarkBackground = false,
+  }) {
+    // `_buildActiveAssignmentCard`'s badge sits on a solid brandPrimary
+    // card, where either tint below would be invisible - it always renders
+    // as translucent white, matching that card's own status pill.
+    final color = onDarkBackground
+        ? Colors.white
+        : (isOnline
+              ? context.customColors.brandPrimary
+              : context.customColors.textSecondary);
+    final bgColor = onDarkBackground
+        ? Colors.white.withValues(alpha: 0.1)
+        : (isOnline
+              ? context.customColors.brandPrimary.withValues(alpha: 0.1)
+              : context.customColors.surfaceMuted);
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(6.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            isOnline ? Icons.videocam_rounded : Icons.home_outlined,
+            size: 11.sp,
+            color: color,
+          ),
+          wGap4,
+          Text(
+            isOnline
+                ? context.tr.online_consultation_label
+                : context.tr.home_visit_label,
+            style: TextStyle(
+              fontSize: 9.sp,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildAvailableAssignmentsItem(AssignmentModel assignment) {
     final visit = assignment.visit;
     final patient = visit?.patient;
@@ -989,6 +1058,11 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                           fontSize: 12.sp,
                           color: context.customColors.textSecondary,
                         ),
+                      ),
+                      hGap4,
+                      _buildVisitTypeBadge(
+                        context,
+                        isOnline: visit?.isOnlineConsultation ?? false,
                       ),
                     ],
                   ),

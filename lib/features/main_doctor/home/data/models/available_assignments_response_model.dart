@@ -109,14 +109,25 @@ class VisitModel {
   final String? notes;
   final ServiceModel? service;
   final PatientModel? patient;
-  // 'online' vs in-person (any other/absent value). Not yet confirmed on a
-  // live response for this endpoint - mirrors the field name the patient
-  // booking endpoints use for the same concept (see the Postman collection's
-  // POST /api/v1/appointments body).
+  // 'online' vs in-person (any other/absent value). Confirmed present on
+  // GET /doctor/visits/{id}, but GET /available-assignments and
+  // /active-assignment's `visit` object never includes this field at all
+  // (confirmed on a live response 2026-09-23) - isOnlineConsultation below
+  // falls back to the address shape for those endpoints instead of trusting
+  // this alone.
   @JsonKey(name: 'appointment_mode')
   final String? appointmentMode;
 
-  bool get isOnlineConsultation => appointmentMode?.toLowerCase() == 'online';
+  /// GET /available-assignments and /active-assignment never send
+  /// `appointment_mode`, so this is the only reliable signal there: an
+  /// online consultation's `address` is `{"type": "virtual", "label":
+  /// "Online Telehealth Consultation"}` with null latitude/longitude,
+  /// while a home visit's `address` has real `city`/`street` fields and
+  /// non-null coordinates (confirmed on a live response 2026-09-23).
+  bool get isOnlineConsultation =>
+      appointmentMode?.toLowerCase() == 'online' ||
+      address?.type?.toLowerCase() == 'virtual' ||
+      (address?.label?.toLowerCase().contains('online') ?? false);
 }
 
 @JsonSerializable()
@@ -126,6 +137,8 @@ class AddressModel {
     this.street,
     this.houseNumber,
     this.apartmentNumber,
+    this.type,
+    this.label,
   });
 
   factory AddressModel.fromJson(Map<String, dynamic> json) =>
@@ -136,6 +149,11 @@ class AddressModel {
   final String? houseNumber;
   @JsonKey(name: 'apartment_number')
   final String? apartmentNumber;
+  // Only present for a virtual/online-consultation address, e.g.
+  // {"type": "virtual", "label": "Online Telehealth Consultation"} - see
+  // VisitModel.isOnlineConsultation.
+  final String? type;
+  final String? label;
 }
 
 @JsonSerializable()
