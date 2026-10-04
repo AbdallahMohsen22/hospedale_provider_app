@@ -2511,6 +2511,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_select_saved_location": MessageLookupByLibrary.simpleMessage(
       "Please select a saved location to proceed",
     ),
+    "please_specify_hint": MessageLookupByLibrary.simpleMessage(
+      "Please specify",
+    ),
     "policy_number_label": MessageLookupByLibrary.simpleMessage(
       "Policy Number",
     ),
@@ -3540,6 +3543,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "View Request Details",
     ),
     "view_tracking": MessageLookupByLibrary.simpleMessage("View Tracking"),
+    "view_visit_details_desc": MessageLookupByLibrary.simpleMessage(
+      "View full visit details",
+    ),
     "visa_label": MessageLookupByLibrary.simpleMessage("Visa"),
     "visit_code_label": MessageLookupByLibrary.simpleMessage("Visit Code"),
     "visit_completed": MessageLookupByLibrary.simpleMessage("Visit Completed"),

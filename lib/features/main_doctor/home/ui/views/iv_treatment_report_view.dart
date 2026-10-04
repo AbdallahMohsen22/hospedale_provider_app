@@ -25,11 +25,20 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
 
   final _batchController = TextEditingController();
   final _dripRateController = TextEditingController();
+  final _otherFluidController = TextEditingController();
+  final _otherSiteController = TextEditingController();
 
   List<Map<String, dynamic>> _fluids = [];
-  String? _selectedFluidId;
-  String _selectedFluidLabel = "";
-  String _selectedSite = "R. Forearm";
+
+  // Multi-select: the doctor/nurse may be running more than one fluid or
+  // using more than one insertion site in the same visit. "Other" is kept
+  // as its own flag (rather than just another entry in the sets) so its
+  // free-text controllers only need to be read when actually toggled on.
+  final Set<String> _selectedFluids = {};
+  bool _otherFluidSelected = false;
+  final Set<String> _selectedSites = {"R. Forearm"};
+  bool _otherSiteSelected = false;
+
   VisitDetailsData? visitDetails;
 
   @override
@@ -43,20 +52,58 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
   void dispose() {
     _batchController.dispose();
     _dripRateController.dispose();
+    _otherFluidController.dispose();
+    _otherSiteController.dispose();
     super.dispose();
   }
 
+  /// All currently-chosen fluid labels, in selection order, including the
+  /// free-text "Other" entry (if toggled on and non-empty).
+  List<String> get _fluidLabels => [
+    ..._selectedFluids,
+    if (_otherFluidSelected && _otherFluidController.text.trim().isNotEmpty)
+      _otherFluidController.text.trim(),
+  ];
+
+  List<String> get _siteLabels => [
+    ..._selectedSites,
+    if (_otherSiteSelected && _otherSiteController.text.trim().isNotEmpty)
+      _otherSiteController.text.trim(),
+  ];
+
   void _submit() {
-    if (_selectedFluidLabel.isEmpty) {
+    final fluidLabels = _fluidLabels;
+    final siteLabels = _siteLabels;
+    if (fluidLabels.isEmpty) {
       AppHelper.showToast(context.tr.select_fluid_type, isError: true);
       return;
     }
+    // The IV report endpoint's `fluid_type`/`insertion_site` fields are
+    // plain strings (confirmed on the Postman collection's IV-report body),
+    // not arrays - multi-select and the free-text "Other" entry are purely
+    // a UI convenience, so every selection is flattened into one
+    // comma-joined string per field rather than changing the request shape.
+    //
+    // `fluid_type_id` only makes sense when exactly one *catalogue* fluid
+    // is selected and "Other" isn't in play - with multiple fluids or a
+    // custom entry there's no single id that honestly represents the
+    // selection, so it's simply omitted rather than sending an arbitrary
+    // one; `fluid_type` (the joined string) still carries the full picture.
+    String? fluidTypeId;
+    if (_selectedFluids.length == 1 && !_otherFluidSelected) {
+      final match = _fluids.firstWhere(
+        (f) => (f['name'] ?? f['label'])?.toString() == _selectedFluids.first,
+        orElse: () => const {},
+      );
+      fluidTypeId = match['id']?.toString();
+    }
+
     context.read<AssignmentsCubit>().submitIvReport(widget.visitId, {
-      if (_selectedFluidId != null) 'fluid_type_id': _selectedFluidId,
-      'fluid_type': _selectedFluidLabel,
+      if (fluidTypeId != null) 'fluid_type_id': fluidTypeId,
+      'fluid_type': fluidLabels.join(', '),
       'batch_number': _batchController.text,
       'drip_rate': _dripRateController.text,
-      'insertion_site': _selectedSite,
+      'insertion_site': siteLabels.join(', '),
     });
   }
 
@@ -194,7 +241,7 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
                   ),
                 ),
                 Text(
-                  "${patient?.age ?? ''} ${context.tr.yrs_label} • ${patient?.bloodType ?? '--'}",
+                  "${patient?.age ?? ''} ${context.tr.yrs_label} • ${patient?.bloodType ?? ''}",
                   style: TextStyle(
                     fontSize: 13.sp,
                     color: context.customColors.textMuted,
@@ -219,69 +266,108 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
     );
   }
 
-  Widget _buildFluidSelection(List<String> fluidOptions) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 3,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-      ),
-      itemCount: fluidOptions.length,
-      itemBuilder: (context, index) {
-        final fluid = fluidOptions[index];
-        final isSelected = _selectedFluidLabel == fluid;
-        return GestureDetector(
-          onTap: () {
-            setState(() {
-              _selectedFluidLabel = fluid;
-              final match = _fluids.firstWhere(
-                (f) => (f['name'] ?? f['label'])?.toString() == fluid,
-                orElse: () => const {},
-              );
-              _selectedFluidId = match['id']?.toString();
-            });
-          },
-          child: Container(
-            decoration: BoxDecoration(
-              color: context.customColors.surface,
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(
-                color: isSelected
-                    ? context.customColors.brandPrimary
-                    : context.customColors.borderStrong,
-                width: isSelected ? 2 : 1,
+  /// A selectable chip used by both the fluid-type grid and the "Other"
+  /// toggle - multiple chips can be active at once (multi-select), unlike
+  /// the single-select style this screen used before.
+  Widget _buildSelectableChip({
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: context.customColors.surface,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isSelected
+                ? context.customColors.brandPrimary
+                : context.customColors.borderStrong,
+            width: isSelected ? 2 : 1,
+          ),
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w800,
+                  color: isSelected
+                      ? context.customColors.textPrimary
+                      : context.customColors.textSecondary,
+                ),
               ),
             ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Text(
-                  fluid,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w800,
-                    color: isSelected
-                        ? context.customColors.textPrimary
-                        : context.customColors.textSecondary,
-                  ),
+            if (isSelected)
+              Positioned(
+                right: 8,
+                child: Icon(
+                  Icons.check_circle,
+                  size: 16,
+                  color: context.customColors.textPrimary,
                 ),
-                if (isSelected)
-                  Positioned(
-                    right: 8,
-                    child: Icon(
-                      Icons.check_circle,
-                      size: 16,
-                      color: context.customColors.textPrimary,
-                    ),
-                  ),
-              ],
-            ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFluidSelection(List<String> fluidOptions) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            childAspectRatio: 3,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
           ),
-        );
-      },
+          // +1 for the "Other" chip, always shown last.
+          itemCount: fluidOptions.length + 1,
+          itemBuilder: (context, index) {
+            if (index == fluidOptions.length) {
+              return _buildSelectableChip(
+                label: context.tr.other,
+                isSelected: _otherFluidSelected,
+                onTap: () =>
+                    setState(() => _otherFluidSelected = !_otherFluidSelected),
+              );
+            }
+            final fluid = fluidOptions[index];
+            final isSelected = _selectedFluids.contains(fluid);
+            return _buildSelectableChip(
+              label: fluid,
+              isSelected: isSelected,
+              onTap: () => setState(() {
+                if (isSelected) {
+                  _selectedFluids.remove(fluid);
+                } else {
+                  _selectedFluids.add(fluid);
+                }
+              }),
+            );
+          },
+        ),
+        if (_otherFluidSelected) ...[
+          hGap12,
+          _buildInputField(
+            context.tr.please_specify_hint,
+            _otherFluidController,
+          ),
+        ],
+      ],
     );
   }
 
@@ -327,51 +413,80 @@ class _IVTreatmentReportViewState extends State<IVTreatmentReportView> {
   }
 
   Widget _buildInsertionSiteGrid() {
-    return Container(
-      height: 200.h,
-      decoration: BoxDecoration(
-        color: context.customColors.surface,
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: context.customColors.border),
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Icon(
-            Icons.person,
-            size: 120,
-            color: context.customColors.hintDisabled.withValues(alpha: 0.5),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          height: 200.h,
+          decoration: BoxDecoration(
+            color: context.customColors.surface,
+            borderRadius: BorderRadius.circular(20.r),
+            border: Border.all(color: context.customColors.border),
           ),
-          Column(
+          child: Stack(
+            alignment: Alignment.center,
             children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    _buildSiteButton(_sites[0]),
-                    _buildSiteButton(_sites[1]),
-                  ],
+              Icon(
+                Icons.person,
+                size: 120,
+                color: context.customColors.hintDisabled.withValues(
+                  alpha: 0.5,
                 ),
               ),
-              Expanded(
-                child: Row(
-                  children: [
-                    _buildSiteButton(_sites[2]),
-                    _buildSiteButton(_sites[3]),
-                  ],
-                ),
+              Column(
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildSiteButton(_sites[0]),
+                        _buildSiteButton(_sites[1]),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildSiteButton(_sites[2]),
+                        _buildSiteButton(_sites[3]),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
+        ),
+        hGap12,
+        // Kept outside the fixed 2x2 body-diagram layout above (the
+        // anatomical grid has no room for a 5th slot) - tapping it reveals
+        // a free-text field below, same pattern as fluid type's "Other".
+        _buildSelectableChip(
+          label: context.tr.other,
+          isSelected: _otherSiteSelected,
+          onTap: () => setState(() => _otherSiteSelected = !_otherSiteSelected),
+        ),
+        if (_otherSiteSelected) ...[
+          hGap12,
+          _buildInputField(
+            context.tr.please_specify_hint,
+            _otherSiteController,
+          ),
         ],
-      ),
+      ],
     );
   }
 
   Widget _buildSiteButton(String site) {
-    final isSelected = _selectedSite == site;
+    final isSelected = _selectedSites.contains(site);
     return Expanded(
       child: GestureDetector(
-        onTap: () => setState(() => _selectedSite = site),
+        onTap: () => setState(() {
+          if (isSelected) {
+            _selectedSites.remove(site);
+          } else {
+            _selectedSites.add(site);
+          }
+        }),
         child: Container(
           margin: EdgeInsets.all(8.r),
           decoration: BoxDecoration(

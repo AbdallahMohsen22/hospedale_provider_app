@@ -2422,6 +2422,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_select_saved_location": MessageLookupByLibrary.simpleMessage(
       "يرجى تحديد موقع محفوظ للمتابعة",
     ),
+    "please_specify_hint": MessageLookupByLibrary.simpleMessage("يرجى التحديد"),
     "policy_number_label": MessageLookupByLibrary.simpleMessage("رقم البوليصة"),
     "policy_questions": MessageLookupByLibrary.simpleMessage(
       "هل لديك أسئلة حول هذه السياسة؟",
@@ -3381,6 +3382,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "view_on_map": MessageLookupByLibrary.simpleMessage("عرض على الخريطة"),
     "view_request_details": MessageLookupByLibrary.simpleMessage(
       "عرض تفاصيل الطلب",
+    ),
+    "view_visit_details_desc": MessageLookupByLibrary.simpleMessage(
+      "عرض تفاصيل الزيارة كاملة",
     ),
     "visa_label": MessageLookupByLibrary.simpleMessage("فيزا"),
     "visit_code_label": MessageLookupByLibrary.simpleMessage("رمز الزيارة"),

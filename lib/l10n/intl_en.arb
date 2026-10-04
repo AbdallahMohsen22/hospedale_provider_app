@@ -1617,6 +1617,7 @@
   "lab_result": "Lab Result",
   "prescription": "Prescription",
   "other": "Other",
+  "please_specify_hint": "Please specify",
   "select_category": "Select Category",
   "file_size_label": "Size: {size}",
   "@file_size_label": {
@@ -2021,6 +2022,7 @@
   "navigate_label": "Navigate",
   "start_visit_label": "Start Visit",
   "view_details_label": "View Details",
+  "view_visit_details_desc": "View full visit details",
   "today_tab": "Today",
   "upcoming_tab": "Upcoming",
   "urgent_tab": "Urgent",

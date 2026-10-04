@@ -133,7 +133,7 @@ class DioFactory {
             // parallel 401 responses (home screen firing many APIs at once)
             // don't stack multiple "Session expired" toasts.
             if (!_hasShownSessionToast) {
-              _hasShownSessionToast = true;
+              //_hasShownSessionToast = true;
               AppHelper.showToast(
                 "Session expired. Please login again.",
                 isError: true,

@@ -12136,6 +12136,16 @@ class S {
     return Intl.message('Other', name: 'other', desc: '', args: []);
   }
 
+  /// `Please specify`
+  String get please_specify_hint {
+    return Intl.message(
+      'Please specify',
+      name: 'please_specify_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Select Category`
   String get select_category {
     return Intl.message(
@@ -15641,6 +15651,16 @@ class S {
     return Intl.message(
       'View Details',
       name: 'view_details_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View full visit details`
+  String get view_visit_details_desc {
+    return Intl.message(
+      'View full visit details',
+      name: 'view_visit_details_desc',
       desc: '',
       args: [],
     );

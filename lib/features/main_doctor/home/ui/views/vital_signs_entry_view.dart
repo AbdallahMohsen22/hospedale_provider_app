@@ -40,24 +40,20 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
   }
 
   void _submit() {
-    if (_painScore == null) {
-      AppHelper.showToast(context.tr.pain_score_required, isError: true);
-      return;
-    }
     if (_formKey.currentState!.validate()) {
       context.read<AssignmentsCubit>().recordVitals(
         widget.visitId,
-        {
-          'temp_c': _tempController.text,
-          'bp_systolic': _systolicController.text,
-          'bp_diastolic': _diastolicController.text,
-          'heart_rate': _heartRateController.text,
-          'spo2': _spo2Controller.text,
-          'weight_kg': _weightController.text,
-          'glucose_mgdl': _glucoseController.text,
-          'pain_score': _painScore.toString(),
-          'clinical_notes': _notesController.text,
-        },
+        <String, String>{
+          'temp_c': _tempController.text.trim(),
+          'bp_systolic': _systolicController.text.trim(),
+          'bp_diastolic': _diastolicController.text.trim(),
+          'heart_rate': _heartRateController.text.trim(),
+          'spo2': _spo2Controller.text.trim(),
+          'weight_kg': _weightController.text.trim(),
+          'glucose_mgdl': _glucoseController.text.trim(),
+          if (_painScore != null) 'pain_score': _painScore.toString(),
+          'clinical_notes': _notesController.text.trim(),
+        }..removeWhere((key, value) => value.trim().isEmpty),
       );
     }
   }
@@ -352,7 +348,7 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
     final isSelected = _painScore == score;
     final (bg, fg) = _painScoreColors(score);
     return GestureDetector(
-      onTap: () => setState(() => _painScore = score),
+      onTap: () => setState(() => _painScore = isSelected ? null : score),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
         width: 40.w,
@@ -416,14 +412,7 @@ class _VitalSignsEntryViewState extends State<VitalSignsEntryView> {
             fontSize: 14.sp,
             color: context.customColors.textPrimary,
           ),
-          validator:
-              validator ??
-              (value) {
-                if (value == null || value.isEmpty) {
-                  return context.tr.field_is_required;
-                }
-                return null;
-              },
+          validator: validator,
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(

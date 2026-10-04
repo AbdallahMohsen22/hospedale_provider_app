@@ -191,64 +191,145 @@ class _NurseVisitDetailViewState extends State<NurseVisitDetailView> {
     showDialog(
       context: context,
       builder: (dialogContext) {
-        return AlertDialog(
-          title: Text(context.tr.cannot_proceed_label),
-          content: StatefulBuilder(
-            builder: (context, setDialogState) {
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DropdownButtonFormField<String>(
-                    initialValue: reasonCode,
-                    items: const [
-                      DropdownMenuItem(
-                        value: 'patient_absent',
-                        child: Text('Patient absent'),
-                      ),
-                      DropdownMenuItem(
-                        value: 'access_denied',
-                        child: Text('Access denied'),
-                      ),
-                      DropdownMenuItem(
-                        value: 'other',
-                        child: Text('Other'),
-                      ),
-                    ],
-                    onChanged: (v) =>
-                        setDialogState(() => reasonCode = v ?? reasonCode),
-                  ),
-                  hGap12,
-                  TextField(
-                    controller: notesController,
-                    maxLines: 3,
-                    decoration: InputDecoration(
-                      hintText: context.tr.home_visit_notes_label,
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 380.w),
+              child: Container(
+                padding: EdgeInsets.all(24.r),
+                decoration: BoxDecoration(
+                  color: context.customColors.surface,
+                  borderRadius: BorderRadius.circular(20.r),
+                  border: Border.all(color: context.customColors.border),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.08),
+                      blurRadius: 24,
+                      offset: const Offset(0, 8),
                     ),
-                  ),
-                ],
-              );
-            },
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr.cannot_proceed_label,
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w800,
+                        color: context.customColors.textPrimary,
+                      ),
+                    ),
+                    hGap16,
+                    StatefulBuilder(
+                      builder: (context, setDialogState) {
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            DropdownButtonFormField<String>(
+                              initialValue: reasonCode,
+                              items: const [
+                                DropdownMenuItem(
+                                  value: 'patient_absent',
+                                  child: Text('Patient absent'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'access_denied',
+                                  child: Text('Access denied'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'other',
+                                  child: Text('Other'),
+                                ),
+                              ],
+                              onChanged: (v) => setDialogState(
+                                () => reasonCode = v ?? reasonCode,
+                              ),
+                            ),
+                            hGap12,
+                            TextField(
+                              controller: notesController,
+                              maxLines: 3,
+                              decoration: InputDecoration(
+                                hintText: context.tr.home_visit_notes_label,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                    hGap24,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () => Navigator.pop(dialogContext),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: Size(double.infinity, 48.h),
+                              side: BorderSide(
+                                color: context.customColors.textSecondary,
+                              ),
+                              foregroundColor:
+                                  context.customColors.textSecondary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12.r),
+                              ),
+                            ),
+                            child: Text(
+                              context.tr.no,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                                color: context.customColors.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                        wGap12,
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () {
+                              context.read<NurseVisitsCubit>().cannotProceed(
+                                widget.visitId,
+                                reasonCode: reasonCode,
+                                notes: notesController.text.trim().isEmpty
+                                    ? null
+                                    : notesController.text.trim(),
+                              );
+                              Navigator.pop(dialogContext);
+                            },
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: Size(double.infinity, 48.h),
+                              side: BorderSide(
+                                color: context.customColors.danger,
+                                width: 1.4,
+                              ),
+                              foregroundColor: context.customColors.danger,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12.r),
+                              ),
+                            ),
+                            child: Text(
+                              context.tr.yes,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w700,
+                                color: context.customColors.danger,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(context.tr.no),
-            ),
-            TextButton(
-              onPressed: () {
-                context.read<NurseVisitsCubit>().cannotProceed(
-                  widget.visitId,
-                  reasonCode: reasonCode,
-                  notes: notesController.text.trim().isEmpty
-                      ? null
-                      : notesController.text.trim(),
-                );
-                Navigator.pop(dialogContext);
-              },
-              child: Text(context.tr.yes),
-            ),
-          ],
         );
       },
     );
@@ -690,6 +771,8 @@ class _NurseVisitDetailViewState extends State<NurseVisitDetailView> {
           Icons.badge_outlined,
           "${context.tr.id_number}: ${patient.idNumber ?? patient.nationalId}",
         ),
+      if ((patient.phone ?? '').isNotEmpty)
+        (Icons.call_outlined, patient.phone!),
     ];
     return _sectionCard(
       context,

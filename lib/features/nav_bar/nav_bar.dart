@@ -16,8 +16,6 @@ import 'package:hospedale_provider_app/features/main_nurse/account/logic/nurse_p
 import 'package:hospedale_provider_app/features/main_nurse/account/ui/views/nurse_profile_view.dart';
 import 'package:hospedale_provider_app/features/main_nurse/clinical/logic/nurse_journal_cubit.dart';
 import 'package:hospedale_provider_app/features/main_nurse/clinical/ui/views/clinical_view.dart';
-import 'package:hospedale_provider_app/features/main_nurse/dashboard/logic/nurse_dashboard_cubit.dart';
-import 'package:hospedale_provider_app/features/main_nurse/dashboard/ui/views/nurse_dashboard_view.dart';
 import 'package:hospedale_provider_app/features/main_nurse/routes/ui/views/nurse_routes_view.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/logic/nurse_visits_cubit.dart';
 import 'package:hospedale_provider_app/features/main_nurse/visits/ui/views/waiting_patients_view.dart';
@@ -65,7 +63,13 @@ class _NavBarState extends State<NavBar> {
 
   // Nurse-only - real `nurse/*` endpoints (see the Postman collection's
   // "Nurse / ..." folders), not the doctor cubits above.
-  NurseDashboardCubit? _nurseDashboardCubit;
+  //
+  // NOTE: the nurse's Dashboard tab (index 0) now reuses HomeDoctorView
+  // instead of NurseDashboardView (per request), so it reuses the *doctor*
+  // cubits declared above (_doctorHomeCubit, _assignmentsCubit,
+  // _homeExtrasCubit, _recentActivityCubit) rather than a nurse-specific
+  // dashboard cubit - see _initCubits/_buildTabs below. NurseDashboardCubit
+  // is no longer wired here at all.
   NurseVisitsCubit? _nurseVisitsCubit; // shared: Routes tab + Visits tab
   NurseProfileCubit? _nurseProfileCubit;
   NurseJournalCubit? _nurseJournalCubit;
@@ -77,7 +81,29 @@ class _NavBarState extends State<NavBar> {
     _notificationsCubit = di<NotificationsCubit>()..getNotifications();
 
     if (isNurse) {
-      _nurseDashboardCubit = di<NurseDashboardCubit>()..loadDashboard();
+      // Dashboard tab (index 0) now shows HomeDoctorView, so it needs the
+      // same doctor cubits the doctor role's own Home tab uses below -
+      // NurseDashboardCubit is intentionally no longer created here.
+      //
+      // IMPORTANT / unverified: this makes the nurse app call
+      // /doctor/active-case, /doctor/wellness, /doctor/ai-insights,
+      // /available-assignments, /active-assignment, /doctor/recent-activity,
+      // and PUT /doctor/status with a *nurse's* auth token. Unlike the
+      // confirmed role-agnostic "Shared Provider Routes" (e.g.
+      // visitTrackingPageRoute) nurses already use elsewhere, these specific
+      // `/doctor/...`-prefixed endpoints have not been confirmed to
+      // authorize a nurse token - verify against a real nurse login before
+      // shipping; if the backend rejects them, HomeDoctorView's sections fed
+      // by these cubits will show their existing error/empty states rather
+      // than crash, but the Dashboard tab would be functionally broken for
+      // nurses until the backend is confirmed or adjusted.
+      _assignmentsCubit = di<AssignmentsCubit>()
+        ..getAvailableAssignments()
+        ..getActiveAssignment();
+      _doctorHomeCubit = di<DoctorHomeCubit>();
+      _recentActivityCubit = di<RecentActivityCubit>()..getRecentActivity();
+      _homeExtrasCubit = di<HomeExtrasCubit>();
+
       _nurseVisitsCubit = di<NurseVisitsCubit>()..getVisits();
       _nurseProfileCubit = di<NurseProfileCubit>()..getProfile();
       _nurseJournalCubit = di<NurseJournalCubit>();
@@ -104,7 +130,6 @@ class _NavBarState extends State<NavBar> {
     _scheduleCubit?.close();
     _doctorPatientsCubit?.close();
     _chatCubit?.close();
-    _nurseDashboardCubit?.close();
     _nurseVisitsCubit?.close();
     _nurseProfileCubit?.close();
     _nurseJournalCubit?.close();
@@ -119,7 +144,14 @@ class _NavBarState extends State<NavBar> {
     if (_isNurse) {
       switch (index) {
         case 0:
-          _nurseDashboardCubit?.loadDashboard();
+          // Dashboard tab now shows HomeDoctorView - refresh the same
+          // doctor cubits it reads, mirroring the doctor role's own case 0
+          // below.
+          _doctorHomeCubit?.getDoctorHomeData();
+          _assignmentsCubit
+            ?..getAvailableAssignments()
+            ..getActiveAssignment();
+          _homeExtrasCubit?.loadAll();
         case 1:
         case 2:
           _nurseVisitsCubit?.getVisits();
@@ -170,12 +202,21 @@ class _NavBarState extends State<NavBar> {
   List<Widget> _buildTabs() {
     if (_isNurse) {
       return [
+        // Dashboard tab: shows HomeDoctorView instead of NurseDashboardView
+        // (per request) - provides the same doctor cubits the doctor
+        // role's own Home tab provides below, since HomeDoctorView reads
+        // them via context.read/BlocBuilder regardless of which role is
+        // viewing it. See the NOTE in _initCubits about the `/doctor/...`
+        // endpoints this pulls in for a nurse session.
         MultiBlocProvider(
           providers: [
-            BlocProvider.value(value: _nurseDashboardCubit!),
+            BlocProvider.value(value: _doctorHomeCubit!),
+            BlocProvider.value(value: _assignmentsCubit!),
             BlocProvider.value(value: _notificationsCubit!),
+            BlocProvider.value(value: _recentActivityCubit!),
+            BlocProvider.value(value: _homeExtrasCubit!),
           ],
-          child: NurseDashboardView(onNavigateToTab: _onItemTapped),
+          child: const HomeDoctorView(),
         ),
         BlocProvider.value(
           value: _nurseVisitsCubit!,

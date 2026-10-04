@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:geocoding/geocoding.dart' hide Location;
 import 'package:location/location.dart';
 
@@ -30,7 +32,16 @@ class LocationService {
   Future<LocationData> getLocation() async {
     await checkAndRequestLocationService();
     await checkAndRequestLocationPermission();
-    return location.getLocation();
+    // `location.getLocation()` waits for an actual GPS/network fix and has
+    // no built-in timeout - indoors, on an emulator, or with a weak signal
+    // it can simply never resolve. Without this timeout, every caller that
+    // awaits it (e.g. HomeDoctorView's live-map card) gets stuck in its
+    // loading state forever, since neither the success nor the error branch
+    // of its try/catch ever runs.
+    return location.getLocation().timeout(
+      const Duration(seconds: 15),
+      onTimeout: () => throw LocationTimeoutException(),
+    );
   }
 
   Future<String> getReadableLocation() async {
@@ -54,11 +65,15 @@ class LocationService {
         final place = placeMarks.first;
         final parts = [
           if (place.street != null && place.street!.isNotEmpty) place.street,
-          if (place.subLocality != null && place.subLocality!.isNotEmpty) place.subLocality,
-          if (place.locality != null && place.locality!.isNotEmpty) place.locality,
+          if (place.subLocality != null && place.subLocality!.isNotEmpty)
+            place.subLocality,
+          if (place.locality != null && place.locality!.isNotEmpty)
+            place.locality,
           if (place.country != null && place.country!.isNotEmpty) place.country,
         ];
-        return parts.isNotEmpty ? parts.join(', ') : "${lat.toStringAsFixed(4)}, ${lng.toStringAsFixed(4)}";
+        return parts.isNotEmpty
+            ? parts.join(', ')
+            : "${lat.toStringAsFixed(4)}, ${lng.toStringAsFixed(4)}";
       }
     } on Exception catch (_) {}
     return "${lat.toStringAsFixed(4)}, ${lng.toStringAsFixed(4)}";
@@ -68,3 +83,10 @@ class LocationService {
 class LocationServiceException implements Exception {}
 
 class LocationPermissionException implements Exception {}
+
+/// Thrown when `location.getLocation()` can't acquire a GPS/network fix
+/// within a reasonable time (see [LocationService.getLocation]) - distinct
+/// from [LocationServiceException] (location services off) and
+/// [LocationPermissionException] (permission denied), both of which fail
+/// immediately rather than hang.
+class LocationTimeoutException implements Exception {}

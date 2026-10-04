@@ -1419,6 +1419,7 @@
   "lab_result": "תוצאת מעבדה",
   "prescription": "מרשם",
   "other": "אחר",
+  "please_specify_hint": "אנא פרט/י",
   "select_category": "בחר קטגוריה",
   "file_size_label": "גודל: {size}",
   "@file_size_label": {
@@ -1823,6 +1824,7 @@
   "navigate_label": "ניווט",
   "start_visit_label": "התחלת ביקור",
   "view_details_label": "הצגת פרטים",
+  "view_visit_details_desc": "הצגת כל פרטי הביקור",
   "today_tab": "היום",
   "upcoming_tab": "קרוב",
   "urgent_tab": "דחוף",

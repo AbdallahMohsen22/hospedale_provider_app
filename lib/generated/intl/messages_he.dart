@@ -2300,6 +2300,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_select_document": MessageLookupByLibrary.simpleMessage(
       "נא לבחור קובץ מזהה תחילה",
     ),
+    "please_specify_hint": MessageLookupByLibrary.simpleMessage("אנא פרט/י"),
     "policy_number_label": MessageLookupByLibrary.simpleMessage("מספר פוליסה"),
     "policy_questions": MessageLookupByLibrary.simpleMessage(
       "יש לך שאלות לגבי מדיניות זו?",
@@ -3201,6 +3202,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "צפה בפרטי הבקשה",
     ),
     "view_tracking": MessageLookupByLibrary.simpleMessage("הצג מעקב"),
+    "view_visit_details_desc": MessageLookupByLibrary.simpleMessage(
+      "הצגת כל פרטי הביקור",
+    ),
     "visa_label": MessageLookupByLibrary.simpleMessage("כרטיס אשראי"),
     "visit_code_label": MessageLookupByLibrary.simpleMessage("קוד ביקור"),
     "visit_completed": MessageLookupByLibrary.simpleMessage("הביקור הושלם"),

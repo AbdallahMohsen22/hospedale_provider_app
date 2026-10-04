@@ -983,51 +983,15 @@ class _VisitTrackingViewState extends State<VisitTrackingView> {
   Future<bool> _confirmDialog(String title, String desc) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: context.customColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
-        ),
-        title: Text(
-          title,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w800,
-            color: context.customColors.textPrimary,
-          ),
-        ),
-        content: Text(
-          desc,
-          style: TextStyle(
-            fontSize: 13.sp,
-            color: context.customColors.textSecondary,
-          ),
-        ),
-        actionsPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(
-              context.tr.cancel,
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                color: context.customColors.textSecondary,
-              ),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: context.customColors.brandPrimary,
-              foregroundColor: Colors.white,
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.r),
-              ),
-            ),
-            child: Text(context.tr.confirm),
-          ),
-        ],
+      builder: (dialogContext) => DefaultAlertDialog(
+        title: title,
+        description: desc,
+        iconColor: context.customColors.brandPrimary,
+        btn1: context.tr.cancel,
+        btn1Color: context.customColors.textSecondary,
+        btn2: context.tr.confirm,
+        onPressed1: () => Navigator.pop(dialogContext, false),
+        onPressed2: () => Navigator.pop(dialogContext, true),
       ),
     );
     return confirmed ?? false;

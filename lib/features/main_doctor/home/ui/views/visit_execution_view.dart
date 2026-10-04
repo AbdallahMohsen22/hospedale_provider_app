@@ -768,6 +768,8 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
           //_buildStartTreatmentPrompt(isBusy),
           const SizedBox.shrink(),
         ] else ...[
+          _buildViewDetialsButton(),
+          hGap16,
           _buildVitalsButton(),
           hGap16,
           _buildMedicationAdminButton(),
@@ -900,6 +902,18 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               ],
             ),
           ),
+          /*wGap8,
+          IconButton(
+            onPressed: () => context.pushNamed(
+              nurseVisitDetailPageRoute,
+              arguments: widget.visitId,
+            ),
+            icon: Icon(
+              Icons.visibility_outlined,
+              color: context.customColors.brandPrimary,
+            ),
+            tooltip: context.tr.view_details_label,
+          ),*/
         ],
       ),
     );
@@ -1084,6 +1098,66 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
     );
   }
 
+  Widget _buildViewDetialsButton() {
+    return InkWell(
+      onTap: () => context.pushNamed(
+        nurseVisitDetailPageRoute,
+        arguments: widget.visitId,
+      ),
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: context.customColors.surface,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: context.customColors.border),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(10.r),
+              decoration: BoxDecoration(
+                color: context.customColors.surfaceMuted,
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: Icon(
+                Icons.visibility_outlined,
+                color: context.customColors.textPrimary,
+              ),
+            ),
+            wGap16,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr.view_details_label,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                      color: context.customColors.textPrimary,
+                    ),
+                  ),
+                  Text(
+                    context.tr.view_visit_details_desc,
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      color: context.customColors.textMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.chevron_right,
+              color: context.customColors.borderStrong,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildVitalsButton() {
     return InkWell(
       onTap: () {
@@ -1109,7 +1183,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Icon(
-                Icons.assignment_outlined,
+                Icons.monitor_heart_rounded,
                 color: context.customColors.textPrimary,
               ),
             ),
@@ -1137,7 +1211,7 @@ class _VisitExecutionViewState extends State<VisitExecutionView> {
               ),
             ),
             Icon(
-              Icons.monitor_heart_rounded,
+              Icons.chevron_right,
               color: context.customColors.borderStrong,
             ),
           ],

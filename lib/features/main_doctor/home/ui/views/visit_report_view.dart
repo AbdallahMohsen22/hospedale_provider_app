@@ -27,7 +27,6 @@ class _VisitReportViewState extends State<VisitReportView> {
   final _treatmentGivenController = TextEditingController();
   final _followUpNeededController = TextEditingController();
   late SignatureController _signatureController;
-  bool _signatureMissing = false;
   bool _signatureThemeApplied = false;
 
   @override
@@ -55,15 +54,10 @@ class _VisitReportViewState extends State<VisitReportView> {
     }
   }
 
-  // Repaint the pad's empty-state hint and clear any validation error as
-  // soon as the doctor starts/stops drawing.
+  // Repaint the pad's empty-state hint as the doctor draws or clears it.
   void _attachSignatureListener() {
     _signatureController.addListener(() {
-      if (_signatureMissing && _signatureController.isNotEmpty) {
-        setState(() => _signatureMissing = false);
-      } else {
-        setState(() {});
-      }
+      setState(() {});
     });
   }
 
@@ -81,26 +75,25 @@ class _VisitReportViewState extends State<VisitReportView> {
   }
 
   Future<void> _submit() async {
-    final formValid = _formKey.currentState!.validate();
-    final hasSignature = _signatureController.isNotEmpty;
-    setState(() => _signatureMissing = !hasSignature);
-    if (!formValid || !hasSignature) return;
+    if (!_formKey.currentState!.validate()) return;
 
-    final pngBytes = await _signatureController.toPngBytes();
+    final pngBytes = _signatureController.isNotEmpty
+        ? await _signatureController.toPngBytes()
+        : null;
     if (!mounted) return;
 
-    context.read<AssignmentsCubit>().submitReport(
+    await context.read<AssignmentsCubit>().submitReport(
       widget.visitId,
-      {
-        'chief_complaint': _chiefComplaintController.text,
-        'history': _historyController.text,
-        'physical_exam': _physicalExamController.text,
-        'findings': _findingsController.text,
-        'assessment': _assessmentController.text,
-        'treatment_given': _treatmentGivenController.text,
-        'follow_up_needed': _followUpNeededController.text,
-        'signature': pngBytes != null ? base64Encode(pngBytes) : '',
-      },
+      <String, String>{
+        'chief_complaint': _chiefComplaintController.text.trim(),
+        'history': _historyController.text.trim(),
+        'physical_exam': _physicalExamController.text.trim(),
+        'findings': _findingsController.text.trim(),
+        'assessment': _assessmentController.text.trim(),
+        'treatment_given': _treatmentGivenController.text.trim(),
+        'follow_up_needed': _followUpNeededController.text.trim(),
+        if (pngBytes != null) 'signature': base64Encode(pngBytes),
+      }..removeWhere((key, value) => value.trim().isEmpty),
     );
   }
 
@@ -174,6 +167,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                     label: context.tr.chief_complaint,
                     hint: context.tr.chief_complaint_hint,
                     icon: Icons.personal_injury_outlined,
+                    isRequired: true,
                   ),
                   hGap16,
                   _buildTextField(
@@ -205,6 +199,7 @@ class _VisitReportViewState extends State<VisitReportView> {
                     label: context.tr.assessment_diagnosis,
                     hint: context.tr.assessment_diagnosis_hint,
                     icon: Icons.analytics_outlined,
+                    isRequired: true,
                   ),
                   hGap16,
                   _buildTextField(
@@ -262,13 +257,14 @@ class _VisitReportViewState extends State<VisitReportView> {
     required String hint,
     IconData? icon,
     int maxLines = 1,
+    bool isRequired = false,
     String? Function(String?)? validator,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          isRequired ? '$label *' : label,
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: FontWeight.w600,
@@ -283,10 +279,11 @@ class _VisitReportViewState extends State<VisitReportView> {
             fontSize: 14.sp,
             color: context.customColors.textPrimary,
           ),
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           validator:
               validator ??
               (value) {
-                if (value == null || value.isEmpty) {
+                if (isRequired && (value == null || value.trim().isEmpty)) {
                   return context.tr.field_is_required;
                 }
                 return null;
@@ -318,11 +315,9 @@ class _VisitReportViewState extends State<VisitReportView> {
 
   Widget _buildSignaturePad() {
     final isEmpty = _signatureController.isEmpty;
-    final borderColor = _signatureMissing
-        ? context.customColors.danger
-        : (isEmpty
-              ? context.customColors.borderStrong
-              : context.customColors.brandPrimary);
+    final borderColor = isEmpty
+        ? context.customColors.borderStrong
+        : context.customColors.brandPrimary;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -456,22 +451,13 @@ class _VisitReportViewState extends State<VisitReportView> {
           ),
         ),
         hGap6,
-        if (_signatureMissing)
-          Text(
-            context.tr.signature_is_required,
-            style: TextStyle(
-              fontSize: 11.sp,
-              color: context.customColors.danger,
-            ),
-          )
-        else
-          Text(
-            context.tr.doctor_signature_hint,
-            style: TextStyle(
-              fontSize: 11.sp,
-              color: context.customColors.textMuted,
-            ),
+        Text(
+          context.tr.doctor_signature_hint,
+          style: TextStyle(
+            fontSize: 11.sp,
+            color: context.customColors.textMuted,
           ),
+        ),
       ],
     );
   }

@@ -147,48 +147,43 @@ List<SettingCategory> getSettingsCategories(BuildContext context) {
           onTap: () async {
             showDialog(
               context: context,
-              builder: (context) => AlertDialog(
-                title: Text(context.tr.logout),
-                content: Text(context.tr.logout_confirm),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(context.tr.cancel),
-                  ),
-                  TextButton(
-                    onPressed: () async {
-                      // Best-effort server-side logout - local session is
-                      // always cleared below regardless of the outcome.
-                      try {
-                        await GetIt.instance<SettingsRepo>().logout();
-                      } catch (_) {}
+              builder: (dialogContext) => DefaultAlertDialog(
+                title: context.tr.logout,
+                description: context.tr.logout_confirm,
+                icon: Icons.logout,
+                btn1: context.tr.cancel,
+                btn1Color: context.customColors.textSecondary,
+                btn2: context.tr.logout,
+                btn2Color: context.customColors.danger,
+                onPressed1: () => Navigator.pop(dialogContext),
+                onPressed2: () async {
+                  Navigator.pop(dialogContext);
+                  // Best-effort server-side logout - local session is
+                  // always cleared below regardless of the outcome.
+                  try {
+                    await GetIt.instance<SettingsRepo>().logout();
+                  } catch (_) {}
 
-                      // Clear all saved data
-                      await CacheHelper.removeData(CacheConstants.rememberMe);
-                      await CacheHelper.removeSecuredData(
-                        CacheConstants.userAccessTokenKey,
-                      );
-                      await CacheHelper.removeSecuredData(
-                        CacheConstants.refreshTokenKey,
-                      );
-                      await UserCacheService.deleteUser();
+                  // Clear all saved data
+                  await CacheHelper.removeData(CacheConstants.rememberMe);
+                  await CacheHelper.removeSecuredData(
+                    CacheConstants.userAccessTokenKey,
+                  );
+                  await CacheHelper.removeSecuredData(
+                    CacheConstants.refreshTokenKey,
+                  );
+                  await UserCacheService.deleteUser();
 
-                      // Clear Dio headers
-                      DioFactory.clearTokenFromHeader();
+                  // Clear Dio headers
+                  DioFactory.clearTokenFromHeader();
 
-                      if (context.mounted) {
-                        context.pushNamedAndRemoveUntil(
-                          loginPageRoute,
-                          predicate: (route) => false,
-                        );
-                      }
-                    },
-                    child: Text(
-                      context.tr.logout,
-                      style: TextStyle(color: context.customColors.danger),
-                    ),
-                  ),
-                ],
+                  if (context.mounted) {
+                    context.pushNamedAndRemoveUntil(
+                      loginPageRoute,
+                      predicate: (route) => false,
+                    );
+                  }
+                },
               ),
             );
           },
@@ -260,72 +255,21 @@ void _showDeleteAccountDialog(BuildContext context) {
             loading: () => true,
             orElse: () => false,
           );
-          return AlertDialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            title: Row(
-              children: [
-                Icon(
-                  Icons.warning_amber_rounded,
-                  color: builderContext.customColors.dangerStrong,
-                ),
-                SizedBox(width: 8.w),
-                Text(
-                  context.tr.delete_account,
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w800,
-                    color: builderContext.customColors.dangerStrong,
-                  ),
-                ),
-              ],
-            ),
-            content: Text(
-              context.tr.delete_account_desc,
-              style: TextStyle(
-                fontSize: 13.sp,
-                color: builderContext.customColors.textSecondary,
-                height: 1.5,
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: isLoading
-                    ? null
-                    : () => Navigator.of(builderContext).pop(),
-                child: Text(
-                  context.tr.cancel,
-                  style: TextStyle(
-                    color: builderContext.customColors.textSecondary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              TextButton(
-                onPressed: isLoading
-                    ? null
-                    : () => builderContext
-                          .read<DeleteAccountCubit>()
-                          .deleteAccount(),
-                child: isLoading
-                    ? SizedBox(
-                        width: 18.r,
-                        height: 18.r,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: builderContext.customColors.dangerStrong,
-                        ),
-                      )
-                    : Text(
-                        context.tr.confirm,
-                        style: TextStyle(
-                          color: builderContext.customColors.dangerStrong,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-              ),
-            ],
+          return DefaultAlertDialog(
+            title: context.tr.delete_account,
+            description: context.tr.delete_account_desc,
+            icon: Icons.warning_amber_rounded,
+            iconColor: builderContext.customColors.dangerStrong,
+            btn1: context.tr.cancel,
+            btn1Color: builderContext.customColors.textSecondary,
+            btn2: context.tr.confirm,
+            btn2Color: builderContext.customColors.dangerStrong,
+            btn2Loading: isLoading,
+            onPressed1: isLoading
+                ? null
+                : () => Navigator.of(builderContext).pop(),
+            onPressed2: () =>
+                builderContext.read<DeleteAccountCubit>().deleteAccount(),
           );
         },
       ),

@@ -783,29 +783,23 @@ class _ClinicalSubmissionDetailsViewState
   void _confirmDelete(int submissionId) {
     showDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(context.tr.delete),
-        content: const Text('Delete this clinical form submission?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(context.tr.cancel),
-          ),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(dialogContext);
-              final deleted = await context
-                  .read<ClinicalFormsCubit>()
-                  .deleteSubmission(submissionId);
-              if (!mounted) return;
-              if (deleted) Navigator.pop(context);
-            },
-            child: Text(
-              context.tr.delete,
-              style: TextStyle(color: context.customColors.danger),
-            ),
-          ),
-        ],
+      builder: (dialogContext) => DefaultAlertDialog(
+        title: context.tr.delete,
+        description: 'Delete this clinical form submission?',
+        icon: Icons.delete_outline_rounded,
+        btn1: context.tr.cancel,
+        btn1Color: context.customColors.textSecondary,
+        btn2: context.tr.delete,
+        btn2Color: context.customColors.danger,
+        onPressed1: () => Navigator.pop(dialogContext),
+        onPressed2: () async {
+          Navigator.pop(dialogContext);
+          final deleted = await context
+              .read<ClinicalFormsCubit>()
+              .deleteSubmission(submissionId);
+          if (!mounted) return;
+          if (deleted) Navigator.pop(context);
+        },
       ),
     );
   }

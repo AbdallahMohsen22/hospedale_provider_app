@@ -151,18 +151,11 @@ class _MedicationAdministrationViewState
   }
 
   void _submit(BuildContext context) {
-    if (!(_formKey.currentState?.validate() ?? false)) {
-      AppHelper.showToast(
-        context.tr.please_fill_required_fields,
-        isError: true,
-      );
-      return;
-    }
     context.read<MedicationAdminCubit>().confirmAdministration(
       visitId: widget.visitId,
       medication: _medicationController.text,
       dose: _doseController.text,
-      route: _selectedRoute!,
+      route: _selectedRoute ?? '',
       reactions: _reactions.toList(),
       notes: _notesController.text,
     );
@@ -328,20 +321,12 @@ class _MedicationAdministrationViewState
           _label(context.tr.medication_name),
           TextFormField(
             controller: _medicationController,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            validator: (v) => (v == null || v.trim().isEmpty)
-                ? context.tr.required_field
-                : null,
             decoration: _inputDecoration(context.tr.medication_name_hint),
           ),
           hGap16,
           _label(context.tr.dose_administered),
           TextFormField(
             controller: _doseController,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            validator: (v) => (v == null || v.trim().isEmpty)
-                ? context.tr.required_field
-                : null,
             decoration: _inputDecoration(context.tr.dose_hint),
           ),
           hGap16,
@@ -399,17 +384,11 @@ class _MedicationAdministrationViewState
           TextFormField(
             controller: _notesController,
             maxLines: 3,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            validator: (v) => (v == null || v.trim().isEmpty)
-                ? context.tr.required_field
-                : null,
             decoration: _inputDecoration(context.tr.additional_clinical_notes),
           ),
           hGap20,
           ElevatedButton.icon(
-            onPressed: (state.isSubmitting || _selectedRoute == null)
-                ? null
-                : () => _submit(context),
+            onPressed: state.isSubmitting ? null : () => _submit(context),
             icon: state.isSubmitting
                 ? const SizedBox(
                     width: 16,

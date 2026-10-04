@@ -344,7 +344,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     ),
                     Text(
                       isLoading
-                          ? 'Dr. Loading Name'
+                          ? 'Loading Name'
                           : (user?.name != null
                                 ? user!.name
                                 : context.tr.doctor),
@@ -352,6 +352,14 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w800,
                         color: context.customColors.textPrimary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      user?.role ?? '',
+                      style: TextStyle(
+                        color: context.customColors.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -1690,7 +1698,7 @@ class _HomeDoctorViewState extends State<HomeDoctorView> {
                     zoom: 15.5,
                   ),
                   myLocationEnabled: true,
-                  myLocationButtonEnabled: false,
+                  myLocationButtonEnabled: true,
                   zoomControlsEnabled: false,
                   zoomGesturesEnabled: false,
                   scrollGesturesEnabled: false,

@@ -1584,6 +1584,7 @@
   "lab_result": "نتيجة تحاليل",
   "prescription": "وصفة طبية",
   "other": "أخرى",
+  "please_specify_hint": "يرجى التحديد",
   "select_category": "اختر الفئة",
   "file_size_label": "الحجم: {size}",
   "@file_size_label": {
@@ -1988,6 +1989,7 @@
   "navigate_label": "الملاحة",
   "start_visit_label": "بدء الزيارة",
   "view_details_label": "عرض التفاصيل",
+  "view_visit_details_desc": "عرض تفاصيل الزيارة كاملة",
   "today_tab": "اليوم",
   "upcoming_tab": "القادمة",
   "urgent_tab": "عاجلة",
