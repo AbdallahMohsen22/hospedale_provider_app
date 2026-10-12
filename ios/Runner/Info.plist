@@ -45,6 +45,10 @@
 	<string>Hospedale Provider requires location access to connect you with nearby patients and provide navigation during active provider visits.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Hospedale Provider requires location access to connect you with nearby patients, optimize appointment routing, and track service locations.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Hospedale Provider requires Bluetooth access to route audio through Bluetooth headsets and earphones during video and voice consultations.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Hospedale Provider requires Bluetooth access to connect Bluetooth audio devices for consultations.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Hospedale Provider requires access to your microphone for video and voice consultations with patients.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
@@ -80,6 +84,7 @@
 		<string>remote-notification</string>
 		<string>audio</string>
 		<string>location</string>
+		<string>voip</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

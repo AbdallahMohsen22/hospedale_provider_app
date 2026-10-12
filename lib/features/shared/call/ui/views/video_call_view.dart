@@ -104,6 +104,28 @@ class _VideoCallViewState extends State<VideoCallView> {
     await engine.release();
   }
 
+  /// Requests [permission] and returns true if granted.
+  ///
+  /// On iOS a permission can be [PermissionStatus.permanentlyDenied] when the
+  /// user previously denied the prompt and iOS will never show it again.  In
+  /// that case we open the app's Settings page so the user can grant it
+  /// manually — just showing a "failed" screen with a Retry button is
+  /// useless because Retry will always get the same denial.
+  Future<bool> _requestPermission(Permission permission) async {
+    PermissionStatus status = await permission.request();
+
+    // iOS reports `restricted` when parental controls block the permission —
+    // treat it like a permanent denial (the user cannot fix it themselves).
+    if (status.isPermanentlyDenied || status.isRestricted) {
+      await openAppSettings();
+      // After returning from Settings, re-check the status — the user may
+      // have just toggled it on.
+      status = await permission.status;
+    }
+
+    return status.isGranted;
+  }
+
   Future<void> _joinCall(CallTokenModel token) async {
     if (token.rtcToken == null ||
         token.channelName == null ||
@@ -120,13 +142,18 @@ class _VideoCallViewState extends State<VideoCallView> {
 
     // The mic/camera permissions are declared in the manifest (via the
     // Agora plugin's own merged AndroidManifest / this app's Info.plist),
-    // but that alone doesn't grant them at runtime on Android 6+/iOS -
+    // but that alone doesn't grant them at runtime on Android 6+/iOS —
     // without an explicit request+grant here, Agora's native audio device
     // module fails to open the microphone and the call fails with no
     // usable audio, so this must run before the engine ever touches the
     // hardware.
-    final micStatus = await Permission.microphone.request();
-    if (!micStatus.isGranted) {
+    //
+    // On iOS, `permission_handler` requires each permission's compile-time
+    // macro to be defined in the Podfile (PERMISSION_MICROPHONE=1, etc.) —
+    // if the macro is absent the handler is stripped and every request()
+    // silently returns `denied` regardless of Info.plist entries.
+    final micGranted = await _requestPermission(Permission.microphone);
+    if (!micGranted) {
       if (!mounted) return;
       setState(() {
         _stage = _CallStage.failed;
@@ -135,8 +162,8 @@ class _VideoCallViewState extends State<VideoCallView> {
       return;
     }
     if (_isVideo) {
-      final cameraStatus = await Permission.camera.request();
-      if (!cameraStatus.isGranted) {
+      final cameraGranted = await _requestPermission(Permission.camera);
+      if (!cameraGranted) {
         if (!mounted) return;
         setState(() {
           _stage = _CallStage.failed;
