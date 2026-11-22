@@ -19,24 +19,25 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
         final results = await Future.wait([
           _doctorPatientsRepo
               .getPatientConditions(id)
-              .catchError(
-                (_) => <Map<String, dynamic>>[],
-              ),
+              .catchError((_) => <Map<String, dynamic>>[]),
           _doctorPatientsRepo
               .getPatientMedications(id)
-              .catchError(
-                (_) => <Map<String, dynamic>>[],
-              ),
+              .catchError((_) => <Map<String, dynamic>>[]),
           _doctorPatientsRepo
               .getPatientEmergencyContact(id)
-              .catchError(
-                (_) => null,
-              ),
+              .catchError((_) => null),
           _doctorPatientsRepo
               .getPatientConsents(id)
-              .catchError(
-                (_) => <Map<String, dynamic>>[],
-              ),
+              .catchError((_) => <Map<String, dynamic>>[]),
+          _doctorPatientsRepo
+              .getPatientPackages(id)
+              .catchError((_) => <Map<String, dynamic>>[]),
+          _doctorPatientsRepo
+              .getPatientReports(id)
+              .catchError((_) => <Map<String, dynamic>>[]),
+          _doctorPatientsRepo
+              .getPatientVitals(id)
+              .catchError((_) => <Map<String, dynamic>>[]),
         ]);
         emit(
           PatientProfileState.success(
@@ -46,6 +47,9 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
               medications: results[1]! as List<Map<String, dynamic>>,
               emergencyContact: results[2] as Map<String, dynamic>?,
               consents: results[3]! as List<Map<String, dynamic>>,
+              packages: results[4]! as List<Map<String, dynamic>>,
+              reports: results[5]! as List<Map<String, dynamic>>,
+              vitals: results[6]! as List<Map<String, dynamic>>,
             ),
           ),
         );
@@ -56,8 +60,18 @@ class PatientProfileCubit extends Cubit<PatientProfileState> {
           ),
         );
       }
-    } catch (e) {
+    } on Object catch (e) {
       emit(PatientProfileState.error(message: e.toString()));
+    }
+  }
+
+  Future<bool> addPrescription(int patientId, Map<String, dynamic> data) async {
+    try {
+      await _doctorPatientsRepo.addPatientPrescription(patientId, data);
+      await getPatientProfile(patientId);
+      return true;
+    } on Object catch (_) {
+      return false;
     }
   }
 }

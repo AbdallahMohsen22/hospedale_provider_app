@@ -13,12 +13,18 @@ class PatientProfileExtras {
     this.medications = const [],
     this.emergencyContact,
     this.consents = const [],
+    this.packages = const [],
+    this.reports = const [],
+    this.vitals = const [],
   });
 
   final List<Map<String, dynamic>> conditions;
   final List<Map<String, dynamic>> medications;
   final Map<String, dynamic>? emergencyContact;
   final List<Map<String, dynamic>> consents;
+  final List<Map<String, dynamic>> packages;
+  final List<Map<String, dynamic>> reports;
+  final List<Map<String, dynamic>> vitals;
 }
 
 @freezed

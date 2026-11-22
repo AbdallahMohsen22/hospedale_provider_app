@@ -47,4 +47,58 @@ class DoctorPatientsRepo {
     if (raw is List) return raw.whereType<Map<String, dynamic>>().toList();
     return const [];
   }
+
+  Future<List<Map<String, dynamic>>> getPatientPackages(int id) async {
+    final response = await _apiClient.getNursePatientPackages(id);
+    final raw = response is Map<String, dynamic>
+        ? (response['data'] ?? response['packages'])
+        : response;
+    if (raw is List) return raw.whereType<Map<String, dynamic>>().toList();
+    if (raw is Map<String, dynamic>) return [raw];
+    return const [];
+  }
+
+  Future<List<Map<String, dynamic>>> getPatientReports(int id) async {
+    try {
+      final response = await _apiClient.getDoctorPatientReports(id);
+      final raw = response is Map<String, dynamic>
+          ? (response['data'] ?? response['reports'])
+          : response;
+      if (raw is List) return raw.whereType<Map<String, dynamic>>().toList();
+      if (raw is Map<String, dynamic>) return [raw];
+    } on Object catch (_) {}
+
+    try {
+      final docResponse = await _apiClient.getPatientDocumentation(id);
+      final docRaw = docResponse is Map<String, dynamic>
+          ? docResponse['data']
+          : docResponse;
+      if (docRaw is List) return docRaw.whereType<Map<String, dynamic>>().toList();
+      if (docRaw is Map<String, dynamic>) return [docRaw];
+    } on Object catch (_) {}
+
+    return const [];
+  }
+
+  Future<List<Map<String, dynamic>>> getPatientVitals(int id) async {
+    final response = await _apiClient.getPatientVitalsHistory(id);
+    final raw = response is Map<String, dynamic>
+        ? (response['data'] ?? response['vitals'])
+        : response;
+    if (raw is List) return raw.whereType<Map<String, dynamic>>().toList();
+    if (raw is Map<String, dynamic>) return [raw];
+    return const [];
+  }
+
+  Future<dynamic> addPatientPrescription(
+    int patientId,
+    Map<String, dynamic> data,
+  ) async {
+    return _apiClient.addPatientDocumentation(patientId, {
+      'type': 'prescription',
+      'title': data['medication_name'] ?? 'Prescription',
+      'notes': 'Dose: ${data['dose']}, Freq: ${data['frequency']}, Days: ${data['duration_days']}',
+      ...data,
+    });
+  }
 }

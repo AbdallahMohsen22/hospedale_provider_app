@@ -190,6 +190,11 @@ abstract class ApiClient {
     @Path("id") int id,
   );
 
+  @GET(ApiConstants.doctorReportsApi)
+  Future<dynamic> getDoctorPatientReports(
+    @Path("id") int id,
+  );
+
   @GET(ApiConstants.doctorScheduleApi)
   Future<ScheduleResponseModel> getDoctorSchedule();
 
